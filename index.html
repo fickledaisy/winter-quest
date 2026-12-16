@@ -2,8 +2,143 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>冬休みクエスト</title>
 <style>body{font-family:"Hiragino Maru Gothic ProN","PingFang SC",system-ui,sans-serif;background:#fdf6e3;color:#16213e;margin:0;padding:32px 20px;text-align:center}
-h1{font-size:28px;margin:8px 0 24px}a{display:block;max-width:420px;margin:14px auto;padding:20px;border-radius:18px;font-size:24px;font-weight:700;text-decoration:none;color:#fff}
-.s{background:#e76f51}.k{background:#2a9d8f}.r{background:#457b9d}.y{background:#8e6c8a}</style></head>
+h1{font-size:28px;margin:8px 0 18px}a{display:flex;align-items:center;justify-content:center;gap:12px;max-width:420px;margin:14px auto;padding:16px 20px;border-radius:18px;font-size:24px;font-weight:700;text-decoration:none;color:#fff}
+a small{font-size:14px;font-weight:700;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
+.s{background:#e76f51}.k{background:#2a9d8f}.r{background:#457b9d}.y{background:#8e6c8a}
+.hero{max-width:420px;margin:0 auto 6px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 14px;text-align:left}
+.lv{flex:none;font-weight:800;font-size:18px;background:#16213e;color:#fdf6e3;border-radius:14px;padding:6px 12px}.lv b{font-size:22px}
+.xw{flex:1;min-width:0}.xt{font-size:14px;font-weight:700;color:#5b6274}.bar{height:12px;border-radius:8px;background:#e6e1d3;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff7b54)}
+details{max-width:760px;margin:26px auto 0;text-align:left}summary{cursor:pointer;font-size:18px;font-weight:800;text-align:center;padding:12px;border-radius:14px;background:#fff;list-style:none;min-height:24px}
+h3{margin:18px 0 8px;font-size:16px}.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.dc{display:flex;flex-direction:column;align-items:center;gap:3px;background:#fff;border-radius:14px;padding:8px 6px;text-align:center;font-size:12px;line-height:1.25}.dc b{font-size:13px}
+.sil{filter:brightness(0);opacity:.22}
+</style></head>
 <body><h1>冬休みクエスト</h1>
-<a class="s" href="sansu.html">算数</a><a class="k" href="kokugo.html">国語</a><a class="r" href="rika.html">理科</a><a class="y" href="shakai.html">社会</a>
+<div id="hero"></div>
+<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a>
+<details id="dex"><summary></summary><div id="dg"></div></details>
+<script>
+{
+const RS={};
+RS.sansu={
+ 'd1-m':{ja:'テンテンジェル',zh:'小数点果冻',b:'blob',c:'#7ed957',g:'.',m:'smile'},
+ 'd1-b':{ja:'ギャクサンキング',zh:'逆算国王',b:'beast',c:'#8e5cd9',g:'□',boss:1},
+ 'p1-m':{ja:'シュウキバット',zh:'周期蝙蝠',b:'wing',c:'#5b6ee1',g:'+3',m:'o'},
+ 'p1-b':{ja:'ヤクバイサーペント',zh:'约倍大蛇',b:'serp',c:'#26a65b',g:'×',boss:1},
+ 'd2-m':{ja:'トケイロボ',zh:'时钟机器人',b:'robo',c:'#fdcb6e',g:'分'},
+ 'd2-b':{ja:'ソクドウルフ',zh:'速度狼',b:'beast',c:'#4aa3a2',g:'速',boss:1},
+ 'p2-m':{ja:'ブンスウゴースト',zh:'分数幽灵',b:'ghost',c:'#c8cffd',g:'½',m:'o'},
+ 'p2-b':{ja:'ナゾトキオウル',zh:'推理猫头鹰',b:'owl',c:'#c58b4c',g:'？',boss:1},
+ 'd3-m':{ja:'ハシルキューブ',zh:'奔跑方块',b:'cube',c:'#ff9f43',g:'→',m:'zig'},
+ 'd3-b':{ja:'トッキュウロボ',zh:'特快机器人',b:'robo',c:'#e74c3c',g:'⇄',boss:1},
+ 'p3-m':{ja:'テンビンクラブ',zh:'天平蟹',b:'crab',c:'#ff7b54',g:'＝',m:'smile'},
+ 'p3-b':{ja:'ショウキョゴーレム',zh:'消去石像',b:'block',c:'#8d99ae',g:'消',boss:1},
+ 'd4-m':{ja:'ヘイキンジェリー',zh:'平均水母',b:'jelly',c:'#ff9ff3',g:'均',m:'o'},
+ 'd4-b':{ja:'ワリアイタイタン',zh:'比例巨人',b:'block',c:'#c0392b',g:'%',boss:1},
+ 'p4-m':{ja:'サンカクバット',zh:'三角蝙蝠',b:'wing',c:'#f6b93b',g:'△',m:'zig'},
+ 'p4-b':{ja:'オウギサーペント',zh:'扇形大蛇',b:'serp',c:'#6c5ce7',g:'°',boss:1},
+ 'd5-m':{ja:'ズケイロボ',zh:'图形机器人',b:'robo',c:'#74b9ff',g:'◇'},
+ 'd5-b':{ja:'メンセキビースト',zh:'面积巨兽',b:'beast',c:'#e17055',g:'㎠',boss:1},
+ 'p5-m':{ja:'テンカイジェリー',zh:'展开图水母',b:'jelly',c:'#55efc4',g:'展',m:'smile'},
+ 'p5-b':{ja:'タイセキキューブ',zh:'体积魔方',b:'cube',c:'#0984e3',g:'㎤',boss:1},
+ 'u1':{ja:'ケタズレ大王',zh:'错位大王',b:'owl',c:'#7f8c8d',g:'.0',boss:1,weak:1},
+ 'u2':{ja:'ツウブンサーペント',zh:'通分大蛇',b:'serp',c:'#e84393',g:'分',boss:1,weak:1},
+ 'u3':{ja:'カッコゴーレム',zh:'括号石像',b:'block',c:'#a1887f',g:'( )',boss:1,weak:1},
+ 'u4':{ja:'モトスウビースト',zh:'原数巨兽',b:'beast',c:'#fd79a8',g:'倍',boss:1,weak:1},
+ 'u5':{ja:'マワリクラブ',zh:'周长蟹',b:'crab',c:'#d35400',g:'㎡',boss:1,weak:1},
+ 'u6':{ja:'カクドバット',zh:'角度蝙蝠',b:'wing',c:'#2d3436',g:'∠',boss:1,weak:1},
+ 'u7':{ja:'ウエキジェリー',zh:'植树水母',b:'jelly',c:'#00a8a8',g:'日',boss:1,weak:1},
+ 'u8':{ja:'ブンショウロボ',zh:'应用题机器人',b:'robo',c:'#6c7a89',g:'文',boss:1,weak:1},
+ 'calc':{ja:'ケイサンジェル',zh:'计算果冻',b:'blob',c:'#00b894',g:'＋',m:'zig'},
+ 'rv':{ja:'リベンジファントム',zh:'复仇幻影',b:'ghost',c:'#636e72',g:'再',boss:1,weak:1}
+};
+
+RS.kokugo={
+ 'A-m':{ja:'カキトリン',zh:'听写小妖',b:'blob',c:'#ffb3c1',g:'書',m:'smile'},
+ 'A-b':{ja:'ニタジキング',zh:'形近字国王',b:'beast',c:'#c0392b',g:'録',boss:1},
+ 'B-m':{ja:'オナジオン',zh:'同音小幽灵',b:'ghost',c:'#b8e1ff',g:'音',m:'o'},
+ 'B-b':{ja:'オクリガナーガ',zh:'送假名大蛇',b:'serp',c:'#16a085',g:'送',boss:1},
+ 'C-m':{ja:'ブシュガニ',zh:'部首蟹',b:'crab',c:'#f39c12',g:'部',m:'smile'},
+ 'C-b':{ja:'ヒツジュンロボ',zh:'笔顺机器人',b:'robo',c:'#7f8fa6',g:'筆',boss:1},
+ 'D-m':{ja:'カンヨウバット',zh:'惯用句蝙蝠',b:'wing',c:'#9b59b6',g:'耳',m:'o'},
+ 'D-b':{ja:'コトワザオウル',zh:'谚语猫头鹰',b:'owl',c:'#b9773e',g:'諺',boss:1},
+ 'E-m':{ja:'ケイゴースト',zh:'敬语幽灵',b:'ghost',c:'#fff3b0',g:'様',m:'smile'},
+ 'E-b':{ja:'ブンポウキューブ',zh:'语法魔方',b:'cube',c:'#2e86de',g:'主',boss:1},
+ 'F-m':{ja:'カキカケジェル',zh:'写一半果冻',b:'jelly',c:'#a3e4d7',g:'…',m:'o'},
+ 'F-b':{ja:'ネジレブンオウ',zh:'拧句大王',b:'block',c:'#6c5ce7',g:'↻',boss:1},
+ 'rv':{ja:'マチガエル',zh:'错题蛙王',b:'blob',c:'#27ae60',g:'？',boss:1,weak:1}};
+
+RS.rika={
+ 'A-m':{ja:'バネバネ',zh:'弹簧弹弹',b:'jelly',c:'#74b9ff',g:'↕',m:'smile'},
+ 'A-b':{ja:'ボウチョウキング',zh:'热胀国王',b:'beast',c:'#e17055',g:'℃',boss:1},
+ 'B-m':{ja:'モエモエ',zh:'小火苗',b:'blob',c:'#ff9f68',g:'火',m:'o'},
+ 'B-b':{ja:'デンジロボ',zh:'电磁机器人',b:'robo',c:'#0984e3',g:'N',boss:1},
+ 'C-m':{ja:'ホシクズン',zh:'星屑精灵',b:'ghost',c:'#dfe6e9',g:'★',m:'smile'},
+ 'C-b':{ja:'ツキヨノオウル',zh:'月夜猫头鹰',b:'owl',c:'#5f6caf',g:'☾',boss:1},
+ 'D-m':{ja:'ハネムシン',zh:'小飞虫',b:'wing',c:'#badc58',g:'6',m:'smile'},
+ 'D-b':{ja:'アマグモドラゴン',zh:'雨云龙',b:'serp',c:'#5dade2',g:'☂',boss:1},
+ 'rv':{ja:'シッパイフラスコ',zh:'失败烧瓶',b:'block',c:'#d63031',g:'！',boss:1,weak:1}};
+
+RS.shakai={
+ 'A-m':{ja:'ケンチョウン',zh:'县厅君',b:'block',c:'#fab1a0',g:'県',m:'smile'},
+ 'A-b':{ja:'グラフロボ',zh:'图表机器人',b:'robo',c:'#00b894',g:'表',boss:1},
+ 'B-m':{ja:'ハントウン',zh:'半岛君',b:'jelly',c:'#55efc4',g:'岬',m:'o'},
+ 'B-b':{ja:'サンミャクキング',zh:'山脉国王',b:'beast',c:'#8d6e63',g:'山',boss:1},
+ 'C-m':{ja:'ユキグニン',zh:'雪国小幽灵',b:'ghost',c:'#e3f2fd',g:'雪',m:'smile'},
+ 'C-b':{ja:'ボンチノヌシ',zh:'盆地之主',b:'cube',c:'#e1b12c',g:'盆',boss:1},
+ 'D-m':{ja:'コメコメ',zh:'米米',b:'blob',c:'#fff8dc',g:'米',m:'smile'},
+ 'D-b':{ja:'ゴミノヤマ',zh:'垃圾山怪',b:'crab',c:'#a4b0be',g:'♻',boss:1},
+ 'rv':{ja:'マイゴフクロウ',zh:'迷路猫头鹰',b:'owl',c:'#9c88ff',g:'？',boss:1,weak:1}};
+
+/* ===== game layer: original monsters (SVG) ===== */
+const GMON=(()=>{
+const K='#1d2440';
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(a<0?v*(1+a):v+(255-v)*a));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const st=`stroke="${K}" stroke-width="4" stroke-linejoin="round"`;
+const B={
+ blob:(c,d,l)=>({s:`<path d="M14,102 C8,72 24,36 60,34 C96,36 112,72 106,102 C98,110 22,110 14,102Z" fill="${c}" ${st}/><ellipse cx="38" cy="52" rx="10" ry="6" fill="#fff" opacity=".45"/>`,top:36,gy:52,ey:72,my:90,es:28}),
+ ghost:(c,d,l)=>({s:`<path d="M22,66 C12,70 9,80 15,88 M98,66 C108,70 111,80 105,88" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M22,106 V58 C22,30 40,16 60,16 C80,16 98,30 98,58 V106 L88,97 L78,106 L69,97 L60,106 L51,97 L42,106 L32,97Z" fill="${c}" ${st}/><ellipse cx="40" cy="34" rx="9" ry="5" fill="#fff" opacity=".45"/>`,top:18,gy:36,ey:60,my:82,es:26}),
+ block:(c,d,l)=>({s:`<rect x="7" y="56" width="18" height="32" rx="7" fill="${d}" ${st}/><rect x="95" y="56" width="18" height="32" rx="7" fill="${d}" ${st}/><rect x="31" y="95" width="20" height="15" rx="4" fill="${d}" ${st}/><rect x="69" y="95" width="20" height="15" rx="4" fill="${d}" ${st}/><rect x="22" y="28" width="76" height="72" rx="12" fill="${c}" ${st}/><path d="M32,40 l8,10 l-4,8 M88,86 l-8,-6 l2,-8" stroke="${d}" stroke-width="3" fill="none"/>`,top:30,gy:46,ey:66,my:86,es:28}),
+ wing:(c,d,l)=>({s:`<path d="M34,58 L4,34 L12,58 L0,72 L22,72 L30,82Z M86,58 L116,34 L108,58 L120,72 L98,72 L90,82Z" fill="${d}" ${st}/><path d="M40,42 L42,20 L56,36Z M80,42 L78,20 L64,36Z" fill="${c}" ${st}/><ellipse cx="60" cy="68" rx="32" ry="34" fill="${c}" ${st}/><path d="M48,101 v7 M72,101 v7" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,gy:50,ey:68,my:88,es:26}),
+ beast:(c,d,l)=>({s:`<path d="M92,90 C114,86 114,58 102,52" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M92,90 C114,86 114,58 102,52" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M30,50 L30,14 L54,36Z M90,50 L90,14 L66,36Z" fill="${c}" ${st}/><path d="M35,40 L35,26 L45,35Z M85,40 L85,26 L75,35Z" fill="${d}"/><ellipse cx="42" cy="106" rx="12" ry="7" fill="${d}" ${st}/><ellipse cx="78" cy="106" rx="12" ry="7" fill="${d}" ${st}/><circle cx="60" cy="68" r="38" fill="${c}" ${st}/><ellipse cx="60" cy="88" rx="17" ry="11" fill="#fff" opacity=".5"/>`,top:32,gy:48,ey:68,my:90,es:28}),
+ cube:(c,d,l)=>({s:`<path d="M26,46 L44,28 L96,28 L78,46Z" fill="${l}" ${st}/><path d="M78,46 L96,28 L96,86 L78,104Z" fill="${d}" ${st}/><rect x="26" y="46" width="52" height="58" fill="${c}" ${st}/><path d="M34,104 v6 M70,104 v6" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,cx:52,gx:61,gy:37,gr:9,ey:66,my:88,es:22}),
+ jelly:(c,d,l)=>({s:[30,45,60,75,90].map(x=>`<path d="M${x},72 C${x-7},84 ${x+7},94 ${x},108" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M${x},72 C${x-7},84 ${x+7},94 ${x},108" fill="none" stroke="${d}" stroke-width="3.5" stroke-linecap="round"/>`).join('')+`<path d="M14,76 C14,18 106,18 106,76 C90,84 30,84 14,76Z" fill="${c}" ${st}/><ellipse cx="38" cy="44" rx="9" ry="5" fill="#fff" opacity=".45"/>`,top:34,gy:47,gr:10,ey:62,er:7,my:73,es:34}),
+ crab:(c,d,l)=>({s:`<path d="M30,78 L12,92 M32,86 L16,104 M90,78 L108,92 M88,86 L104,104" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M36,64 L22,44 M84,64 L98,44 M50,56 L46,30 M70,56 L74,30" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M8,40 C4,24 24,18 30,32 L22,38 L28,44 C22,52 10,50 8,40Z M112,40 C116,24 96,18 90,32 L98,38 L92,44 C98,52 110,50 112,40Z" fill="${c}" ${st}/><ellipse cx="60" cy="72" rx="34" ry="24" fill="${c}" ${st}/>`,top:16,gy:66,gr:10,eyes:[[46,26],[74,26]],er:7,my:86}),
+ robo:(c,d,l)=>({s:`<path d="M60,24 V9" stroke="${K}" stroke-width="4"/><circle cx="60" cy="8" r="5" fill="#ff5a3c" stroke="${K}" stroke-width="3"/><rect x="14" y="74" width="22" height="11" rx="5" fill="${d}" ${st}/><rect x="84" y="74" width="22" height="11" rx="5" fill="${d}" ${st}/><rect x="34" y="68" width="52" height="40" rx="8" fill="${d}" ${st}/><circle cx="22" cy="46" r="6" fill="${d}" ${st}/><circle cx="98" cy="46" r="6" fill="${d}" ${st}/><rect x="26" y="22" width="68" height="48" rx="10" fill="${c}" ${st}/>`,top:14,gy:89,gr:10,ey:42,er:8,my:59,es:26,mouth:'grill'}),
+ serp:(c,d,l)=>({s:`<ellipse cx="60" cy="101" rx="45" ry="11" fill="${d}" ${st}/><ellipse cx="60" cy="87" rx="37" ry="11" fill="${c}" ${st}/><path d="M44,84 C40,62 44,48 60,44 C76,48 80,62 76,84Z" fill="${c}" ${st}/><path d="M60,62 v10 l-5,6 M60,72 l5,6" fill="none" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="42" rx="30" ry="22" fill="${c}" ${st}/>`,top:22,gy:88,gr:9,ey:38,es:26,er:8,my:53}),
+ owl:(c,d,l)=>({s:`<path d="M32,40 L26,12 L48,32Z M88,40 L94,12 L72,32Z" fill="${d}" ${st}/><ellipse cx="26" cy="72" rx="10" ry="24" fill="${d}" ${st}/><ellipse cx="94" cy="72" rx="10" ry="24" fill="${d}" ${st}/><ellipse cx="60" cy="68" rx="34" ry="40" fill="${c}" ${st}/><ellipse cx="60" cy="88" rx="20" ry="16" fill="#fff" opacity=".5"/><path d="M48,106 v5 M72,106 v5" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,gy:89,gr:10,ey:56,er:11,es:30,mouth:'beak',my:70})
+};
+const eye=(x,y,r,boss,side)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="${(x+r*.22).toFixed(1)}" cy="${(y+r*.15).toFixed(1)}" r="${(r*.48).toFixed(1)}" fill="${K}"/><circle cx="${(x+r*.05).toFixed(1)}" cy="${(y-r*.18).toFixed(1)}" r="${(r*.17).toFixed(1)}" fill="#fff"/>`+
+ (boss?`<path d="${side<0?`M${x-r-2},${y-r-5} L${x+r},${y-r+2}`:side>0?`M${x-r},${y-r+2} L${x+r+2},${y-r-5}`:`M${x-r},${y-r-2} L${x+r},${y-r-2}`}" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`:'');
+const mouth=(k,x,y,c)=>({
+ smile:`<path d="M${x-10},${y} Q${x},${y+9} ${x+10},${y}" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+ o:`<ellipse cx="${x}" cy="${y+2}" rx="5.5" ry="6.5" fill="${K}"/>`,
+ zig:`<path d="M${x-12},${y+2} l6,-4 l6,4 l6,-4 l6,4" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ teeth:`<path d="M${x-14},${y-3} H${x+14} Q${x+12},${y+11} ${x},${y+12} Q${x-12},${y+11} ${x-14},${y-3}Z" fill="${K}"/><path d="M${x-11},${y-3} L${x-7},${y+4} L${x-3},${y-3}Z M${x+3},${y-3} L${x+7},${y+4} L${x+11},${y-3}Z" fill="#fff"/>`,
+ grill:`<rect x="${x-15}" y="${y-5}" width="30" height="11" rx="3" fill="${K}"/><path d="M${x-7},${y-5} v11 M${x},${y-5} v11 M${x+7},${y-5} v11" stroke="${c}" stroke-width="2"/>`,
+ beak:`<path d="M${x-7},${y-4} L${x+7},${y-4} L${x},${y+7}Z" fill="#ffb627" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`}[k]||'');
+/* m = {b,c,g,e,m,boss} */
+function svg(m,sz,cls){if(!m)return'';const c=m.c,d=shade(c,-.28),l=shade(c,.35),A=B[m.b](c,d,l),cx=A.cx||60,boss=!!m.boss,
+ er=A.er||((m.e||2)==1?11:8);let ex=A.eyes;
+ if(!ex){const n=m.e||2,es=A.es||26;ex=n==1?[[cx,A.ey]]:n==2?[[cx-es/2,A.ey],[cx+es/2,A.ey]]:[[cx-es*.8,A.ey],[cx,A.ey-3],[cx+es*.8,A.ey]]}
+ const r=(m.e==3?er*.8:m.e==1?er*1.3:er);
+ const gx=A.gx||cx,gy=A.gy,gr=A.gr||11,g=String(m.g||''),fs=g.length>=2?(gr<10?8:10):(gr<10?11:15);
+ const mk=A.mouth||(boss?'teeth':m.m||'smile');
+ return `<svg viewBox="0 -12 120 132" width="${sz}" height="${sz}" ${cls?`class="${cls}"`:''} aria-hidden="true" focusable="false"><ellipse cx="60" cy="114" rx="40" ry="5" fill="${K}" opacity=".18"/>${A.s}`+
+ (g?`<circle cx="${gx}" cy="${gy}" r="${gr}" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="${gx}" y="${(gy+fs*.36).toFixed(1)}" font-size="${fs}" text-anchor="middle" font-weight="800" fill="${K}" style="font-family:inherit">${g}</text>`:'')+
+ ex.map(([x,y],i)=>eye(x,y,r,boss,ex.length==1?0:i==0?-1:i==ex.length-1?1:0)).join('')+mouth(mk,cx,A.my,c)+
+ (boss?(T=>`<path d="M${cx-17},${T+4} L${cx-19},${T-12} L${cx-9},${T-4} L${cx},${T-17} L${cx+9},${T-4} L${cx+19},${T-12} L${cx+17},${T+4}Z" fill="#ffc531" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle cx="${cx}" cy="${T-3}" r="3" fill="#ff5a3c"/>`)(A.top-6):'')+`</svg>`}
+return {svg};
+})();
+
+const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会'};
+let H={s:{}};try{const x=JSON.parse(localStorage.getItem('quest-hero-v1')||'null');if(x&&x.s)H=x}catch(e){}
+const need=L=>80+40*L;let x=0,L=1;for(const k in H.s)x+=H.s[k].exp||0;while(x>=need(L)){x-=need(L);L++}
+const got=k=>Object.keys(RS[k]).filter(id=>H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);
+let G=0,N=0;for(const k in RS){const g=got(k).length,n=Object.keys(RS[k]).length;G+=g;N+=n;document.getElementById('n-'+k).textContent=`図鑑 ${g}/${n}`}
+document.getElementById('hero').innerHTML=`<div class="hero"><span class="lv">Lv.<b>${L}</b></span><div class="xw"><div class="xt">ゆうしゃ・勇者　EXP ${x} / ${need(L)}</div><div class="bar"><i style="width:${x/need(L)*100}%"></i></div></div></div>`;
+document.querySelector('#dex summary').textContent=`モンスター図鑑・怪物图鉴　${G} / ${N}`;
+document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
+}
+</script>
 </body></html>
