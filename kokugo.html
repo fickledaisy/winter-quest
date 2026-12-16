@@ -160,12 +160,38 @@ footer{padding-block:20px 40px;color:var(--mut);font-size:14px}
 .wl .wld{margin-top:8px;font-size:15px;line-height:1.7}
 .wl .wld s{color:var(--ac)}
 .wl .ck.x{background:var(--ac)}
+.hrow{margin:0 0 10px}
+.homeb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.homeb svg{width:20px;height:20px;flex:none;fill:currentColor}
+.homeb:focus-visible,.qhbox a:focus-visible,.qhbox button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.qhov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.5)}
+.qhbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.qhbox h2{margin:0 0 12px;font-size:22px;text-align:center}
+.qhbox a{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:16px 20px;border-radius:16px;font-size:22px;font-weight:800;text-decoration:none;color:#fff}
+.qhbox a small{font-size:14px;font-weight:700;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
+.qh-sansu{background:#e76f51}.qh-kokugo{background:#2a9d8f}.qh-rika{background:#457b9d}.qh-shakai{background:#8e6c8a}
+.qhbox .qhx{display:block;width:100%;min-height:44px;margin-top:6px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="app"><p class="band">よみこみ中…</p></div>
 <div id="toast" hidden role="status"></div>
 <div id="party" hidden></div>
+<script>
+window.QH_CFG={home:'index.html',links:[]};
+window.QH={
+ L(l,ja,zh){return l==='zh'?zh:l==='ja'?ja:ja+'・'+zh},
+ ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>',
+ btn(l,cur){const t=this.L(l,'ホームへもどる','返回主页'),c=QH_CFG;
+  return c.home?`<div class="hrow"><a class="homeb" href="${c.home}">${this.ic}${t}</a></div>`
+   :`<div class="hrow"><button class="homeb" type="button" onclick="QH.open('${l}','${cur}',this)">${this.ic}${t}</button></div>`},
+ open(l,cur,from){const ov=document.createElement('div');ov.className='qhov';
+  const close=()=>{ov.remove();document.removeEventListener('keydown',esc);from&&from.focus()},esc=e=>{if(e.key==='Escape')close()};
+  ov.innerHTML=`<div class="qhbox" role="dialog" aria-modal="true" aria-labelledby="qht"><h2 id="qht">${this.L(l,'教科をえらぼう','选科目')}</h2>${QH_CFG.links.map(([k,n,u])=>`<a class="qh-${k}" href="${u}"${k===cur?' aria-current="page"':''}><span>${n}</span>${k===cur?`<small>${this.L(l,'いまここ','当前')}</small>`:''}</a>`).join('')}<button class="qhx" type="button">${this.L(l,'とじる','关闭')}</button></div>`;
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.qhx'))close();else{const a=e.target.closest('a[aria-current]');if(a){e.preventDefault();close()}}});
+  document.addEventListener('keydown',esc);document.body.appendChild(ov);ov.querySelector('a,button').focus()}
+};
+</script>
 <script>
 {
 // ---------- 国語 data ----------
@@ -551,7 +577,7 @@ function home(){
   const cards=S.map((s,i)=>{const n=s.qs.filter(q=>has(q.id)&&st.r[q.id].ok).length,rv=mainDone(s)?rvQueue(s).length:0,pc=Math.round(100*n/s.qs.length);const cls=['dc',s.part==='午後'?'pm':'',sDone(s)?'done':'',!unlocked(i)?'lk':'',i===c?'cur':''].join(' ');
     return `<button class="${cls}" data-s="${i}"><b>${s.day} ${s.part}</b><span class="t">${tl(s.ttl)}</span><span>${sDone(s)?lab('クリア！','完成！')+` ⭐${firstN(s)}/${s.qs.length}`:!unlocked(i)?'🔒 '+lab('前をクリアするとひらく','完成前一段才开'):n+' / '+s.qs.length+(n?` ・⭐${firstN(s)}`:'')+(rv?` ・${lab('リベンジ','再挑战')} ${rv}`:'')}</span><span class="bar"><i style="width:${sDone(s)?100:pc}%"></i></span></button>`}).join('');
   const allWrong=Object.keys(st.r).filter(id=>QI[id]&&inPile(st.r[id]));const everN=evIds().length;const lm=st.mock[st.mock.length-1];
-  $('#app').innerHTML=`<header class="band"><div class="wrap" id="home"><div class="top"><div><h1>国語クエスト</h1><p class="sub">${lab('ことばの森のすごろく：12/23は一日で、漢字・ことば・記述のまちがいを直そう','语言森林闯关：12/23一天，把汉字、词语语法和记述题的错补上')}</p></div>${langSw()}</div><div class="hero">${route()}</div></div></header>
+  $('#app').innerHTML=`<header class="band"><div class="wrap" id="home">${QH.btn(st.lang,'kokugo')}<div class="top"><div><h1>国語クエスト</h1><p class="sub">${lab('ことばの森のすごろく：12/23は一日で、漢字・ことば・記述のまちがいを直そう','语言森林闯关：12/23一天，把汉字、词语语法和记述题的错补上')}</p></div>${langSw()}</div><div class="hero">${route()}</div></div></header>
   <main class="band"><div class="wrap"><div class="days">${cards}</div>
   <div class="xtra"><button class="xb" id="rev" ${allWrong.length?'':'disabled'}><b>${lab('まちがえた問題をもう一度','错题再练')}（${allWrong.length}）</b><span>${lab('一度でもまちがえた問題・書けなかった漢字を、まぜて出すよ。','把错过的题和没写对的汉字打乱再做一遍。')}</span></button><button class="xb" id="wl" ${everN?'':'disabled'}><b>📋 ${lab('まちがえた記録','错题记录')}（${everN}）</b><span>${lab('一度でもまちがえた問題と、えらんだ答え・正しい答えのリスト。ぜんぶまとめて、もう一度練習できるよ。','所有错过的题，连同选过的错答案和正确答案。可以一键全部重练。')}</span></button><button class="xb" id="cat"><b>📚 ${lab('分野別まとめ（13分野）','按类别整理（13类）')}</b><span>${lab('1年分のまちがいを分野ごとにまとめたよ。大事なことの整理と、分野ごとのれんしゅう。','把一年的错题按类别整理好了：要点整理和按类别集中练习。')}</span></button><button class="xb" id="mk" ${mockOK()?'':'disabled'}><b>⏱ ${lab('本番れんしゅう（10問・5分）','模拟测验（10题・5分钟）')}</b><span>${mockOK()?lab('ヒントなし・1回勝負。テストと同じように、時間を見ながら解こう。','没有提示，只能答一次。像考试一样看着时间做。')+(lm?`　${lab('前回','上次')} ${lm.ok}/${lm.n}・${fmt(lm.ms)}`:''):lab('1回分クリアするとひらくよ','完成一段就能开')}</span></button></div>
   ${logHtml()}</div></main><footer class="band"><div class="wrap">${lab('問題は、国語の問題用紙と答案用紙（2/21〜12/13の組分けテスト・カリキュラムテスト21回）でまちがえた問題をもとに、ことばや文を少し変えて作った練習問題です。','题目是根据国语的问题用纸和答题纸（2/21～12/13的21次组分测验和课程测验）里做错的题，稍微改了词语和句子出的练习题。')}</div></footer>`;

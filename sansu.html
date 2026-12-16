@@ -174,11 +174,23 @@ body.padon{padding-bottom:150px}
 @keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:.2}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.q{font-size:18px}input.a{width:96px}#pad button{min-height:50px}}
+.hrow{margin:0 0 10px}
+.homeb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.homeb svg{width:20px;height:20px;flex:none;fill:currentColor}
+.homeb:focus-visible,.qhbox a:focus-visible,.qhbox button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.qhov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.5)}
+.qhbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.qhbox h2{margin:0 0 12px;font-size:22px;text-align:center}
+.qhbox a{display:flex;justify-content:space-between;align-items:center;margin:10px 0;padding:16px 20px;border-radius:16px;font-size:22px;font-weight:800;text-decoration:none;color:#fff}
+.qhbox a small{font-size:14px;font-weight:700;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
+.qh-sansu{background:#e76f51}.qh-kokugo{background:#2a9d8f}.qh-rika{background:#457b9d}.qh-shakai{background:#8e6c8a}
+.qhbox .qhx{display:block;width:100%;min-height:44px;margin-top:6px;border:2px solid var(--line);border-radius:14px;background:none;color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <div id="home">
 <header class="band"><div class="wrap">
+ <div id="hb"></div>
  <div class="top"><h1>算数クエスト</h1>
   <div class="lang" role="group" aria-label="language">
    <button id="m-mix" data-m="mix">問題 日本語＋讲解 中文</button><button id="m-zh" data-m="zh">全部中文</button><button id="m-ja" data-m="ja">ぜんぶ日本語</button>
@@ -196,6 +208,21 @@ body.padon{padding-bottom:150px}
 <div id="pad" hidden></div>
 <div id="toast" hidden role="status"></div>
 <div id="party" hidden><div class="pbox" id="pbox"></div></div>
+<script>
+window.QH_CFG={home:'index.html',links:[]};
+window.QH={
+ L(l,ja,zh){return l==='zh'?zh:l==='ja'?ja:ja+'・'+zh},
+ ic:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>',
+ btn(l,cur){const t=this.L(l,'ホームへもどる','返回主页'),c=QH_CFG;
+  return c.home?`<div class="hrow"><a class="homeb" href="${c.home}">${this.ic}${t}</a></div>`
+   :`<div class="hrow"><button class="homeb" type="button" onclick="QH.open('${l}','${cur}',this)">${this.ic}${t}</button></div>`},
+ open(l,cur,from){const ov=document.createElement('div');ov.className='qhov';
+  const close=()=>{ov.remove();document.removeEventListener('keydown',esc);from&&from.focus()},esc=e=>{if(e.key==='Escape')close()};
+  ov.innerHTML=`<div class="qhbox" role="dialog" aria-modal="true" aria-labelledby="qht"><h2 id="qht">${this.L(l,'教科をえらぼう','选科目')}</h2>${QH_CFG.links.map(([k,n,u])=>`<a class="qh-${k}" href="${u}"${k===cur?' aria-current="page"':''}><span>${n}</span>${k===cur?`<small>${this.L(l,'いまここ','当前')}</small>`:''}</a>`).join('')}<button class="qhx" type="button">${this.L(l,'とじる','关闭')}</button></div>`;
+  ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.qhx'))close();else{const a=e.target.closest('a[aria-current]');if(a){e.preventDefault();close()}}});
+  document.addEventListener('keydown',esc);document.body.appendChild(ov);ov.querySelector('a,button').focus()}
+};
+</script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -1740,6 +1767,7 @@ function drawMap(){
 }
 function home(){
  const u=U();document.documentElement.lang=S.m=='zh'?'zh-CN':'ja';
+ document.getElementById('hb').innerHTML=QH.btn(S.m,'sansu');
  document.getElementById('sub').textContent=u.sub+' '+u.paper;
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.m));
  drawMap();
