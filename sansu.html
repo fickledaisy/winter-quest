@@ -80,7 +80,7 @@ details.log summary{font-weight:700;min-height:44px;display:flex;align-items:cen
 .dh{position:sticky;top:0;z-index:5;background:var(--hero);padding-top:10px;padding-bottom:12px}
 .dh .row{display:flex;gap:12px;align-items:center}
 .back{border:0;background:var(--bg);border-radius:14px;min-height:48px;padding:0 16px;font-weight:700;flex:none}
-.dh h2{margin:0;font-size:clamp(20px,3.2vw,28px);line-height:1.15;flex:1}
+.dh h2{margin:0;font-size:clamp(20px,3.2vw,28px);line-height:1.15;flex:1;text-wrap:balance}
 .dh .pg{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700}
 .dh .bar{flex:1;height:14px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
 h3{font-size:24px;margin:30px 0 12px;font-weight:800}
@@ -149,8 +149,11 @@ input.a.bad{border-color:var(--ac)}
 .pb.shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .mx{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;margin:0 2px}
-.fr{display:inline-flex;flex-direction:column;text-align:center;font-size:.82em;line-height:1.1}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-size:.88em;line-height:1.1}
 .fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.q .fr{font-size:1em}
+.fin input::placeholder{font-size:12px;color:#9aa1b5;font-weight:400}
+.ci{font-size:1.35em;line-height:1}
 .bx{display:inline-block;width:1.1em;height:1.1em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em;margin:0 2px}
 .next{display:flex;justify-content:center;padding:20px 0 60px}
 .next button{border:0;background:var(--ac);color:#fff;border-radius:16px;min-height:56px;padding:0 28px;font-weight:800;font-size:19px}
@@ -211,19 +214,19 @@ const RA=(x,y,dx,dy,s=11)=>`<path d="M${x+dx*s},${y} L${x+dx*s},${y+dy*s} L${x},
 const F={
  rd:()=>sv(260,200,`<circle cx="130" cy="100" r="80" fill="var(--f3)" class="ln"/>${dot(130,100)}${t(120,124,'O')}
   ${L(130,100,210,100)}${t(170,92,'半径','text-anchor="middle" fill="var(--ac)"')}
-  ${L(50,100,130,100,'dsh')}${t(90,92,'+半径','text-anchor="middle" class="s"')}
+  ${L(50,100,130,100,'dsh')}${t(90,92,'半径','text-anchor="middle" fill="var(--ac)"')}
   ${t(130,196,'直径 ＝ 半径 × 2','text-anchor="middle"')}`),
  circle8:(ex)=>sv(260,230,`<circle cx="130" cy="110" r="90" fill="var(--f3)" class="ln"/>${dot(130,110)}${t(116,134,'O')}
   ${L(130,110,220,110)}${dot(220,110)}${t(175,100,'8cm','text-anchor="middle"')}
   ${ex?L(40,110,130,110,'dsh')+t(85,100,'8cm','text-anchor="middle" fill="var(--ac)"')+t(130,224,'直径 16cm','text-anchor="middle" fill="var(--ac)"'):''}`),
  half10:()=>sv(260,150,`<path d="M30,120 A100,100 0 0 1 230,120 Z" fill="var(--f3)" class="ln"/>${t(130,142,'10cm','text-anchor="middle"')}`),
  quarter5:(ex)=>sv(240,230,`<path d="M40,200 L190,200 A150,150 0 0 0 40,50 Z" fill="var(--f3)" class="ln"/>${RA(40,200,1,-1)}
-  ${t(115,222,'5cm','text-anchor="middle"')}${t(14,130,'5cm')}
+  ${t(115,222,'5cm','text-anchor="middle"')}${t(34,130,'5cm','text-anchor="end"')}
   ${ex?t(150,100,'10×3.14÷4','fill="var(--ac)"'):''}`),
  tri30:(ex)=>sv(240,ex?250:210,`<path d="M30,170 L210,170 L133.9,110 Z" fill="var(--f1)" class="ln"/>
   <path d="M62,170 A32,32 0 0 0 57.7,154" class="ln" stroke-width="2"/>${t(66,162,'30°','class="s"')}
-  ${t(18,178,'B')}${t(214,178,'C')}${t(128,100,'A')}${t(64,132,'8cm')}${t(82,192,'12cm','text-anchor="middle"')}
-  ${ex?`${L(133.9,110,133.9,230,'dsh')}${L(30,170,133.9,230,'dsh')}${RA(133.9,170,-1,-1,9)}${t(140,148,'4cm','fill="var(--ac)"')}${t(140,244,'A′')}${t(150,206,'8cm','class="s"')}`:''}`),
+  ${t(18,178,'B')}${t(214,178,'C')}${t(128,100,'A')}${t(64,132,'8cm')}${t(ex?178:82,ex?192:192,'12cm','text-anchor="middle"')}
+  ${ex?`${L(133.9,110,133.9,230,'dsh')}${L(30,170,133.9,230,'dsh')}${RA(133.9,170,-1,-1,9)}${t(140,148,'4cm','fill="var(--ac)"')}${t(140,244,'A′')}${t(140,214,'8cm','class="s"')}`:''}`),
  iso30:(ex)=>sv(230,210,`<path d="M20,170 L190,170 L167.2,85 Z" fill="var(--f1)" class="ln"/>
   <path d="M52,170 A32,32 0 0 0 47.7,154" class="ln" stroke-width="2"/>${t(56,162,'30°','class="s"')}
   ${t(6,178,'A')}${t(192,184,'C')}${t(168,76,'B')}${t(70,112,'10cm')}${t(105,192,'10cm','text-anchor="middle"')}
@@ -233,20 +236,20 @@ const F={
   <path d="M20,200 L128,200 L56,128 L20,128 Z" fill="var(--f1)" class="ln"/>
   ${L(20,200,120,145,'dsh')}${L(120,145,228,145,'dsh')}${L(120,145,120,73,'dsh')}
   ${t(28,148,'3cm','class="s"')}${t(74,220,'9cm','text-anchor="middle"')}${t(98,194,'45°','class="s"')}${t(184,186,'15cm')}`),
- trap2:()=>sv(260,230,`<path d="M20,200 L164,200 L68,104 L20,104 Z" fill="var(--f1)" class="ln"/>
+ trap2:()=>sv(260,160,`<g transform="translate(0,-70)"><path d="M20,200 L164,200 L68,104 L20,104 Z" fill="var(--f1)" class="ln"/>
   <path d="M68,104 L68,200 L164,200 Z" fill="var(--f2)" stroke="none"/><path d="M20,200 L164,200 L68,104 L20,104 Z" class="ln"/>
   ${L(68,104,68,200,'dsh')}${RA(68,200,1,-1,9)}${t(36,122,'3cm','class="s"')}${t(92,220,'9cm','text-anchor="middle"')}
-  ${t(74,160,'6','fill="var(--ac)"')}${t(108,192,'6','fill="var(--ac)"')}${t(140,192,'45°','class="s"')}
-  ${t(20,90,'高さ = 9−3 = 6cm','fill="var(--ac)" class="s"')}`),
+  ${t(74,160,'6','fill="var(--ac)"')}${t(96,194,'6','fill="var(--ac)"')}<path d="M146,200 A18,18 0 0 0 151.3,187.3" class="ln" stroke-width="2"/>${t(122,196,'45°','class="s"')}
+  ${t(20,90,'高さ = 9−3 = 6cm','fill="var(--ac)" class="s"')}</g>`),
  cyl:(r,h)=>sv(270,240,`<path d="M40,50 L40,190 A70,18 0 0 0 180,190 L180,50" fill="var(--f3)" class="ln"/>
   <path d="M40,190 A70,18 0 0 1 180,190" class="ln dsh"/>
   <ellipse cx="110" cy="50" rx="70" ry="18" fill="var(--f1)" class="ln"/>${dot(110,50)}${L(110,50,180,50)}
   ${t(145,26,r+'cm','text-anchor="middle"')}${L(205,50,205,190)}${L(198,50,212,50)}${L(198,190,212,190)}${t(214,126,h+'cm')}`),
  net:(c,h)=>sv(300,270,`<circle cx="110" cy="42" r="34" fill="var(--f1)" class="ln"/><rect x="20" y="76" width="260" height="90" fill="var(--f3)" class="ln"/>
   <circle cx="110" cy="200" r="34" fill="var(--f1)" class="ln"/>${t(150,66,'底面','class="s"')}${t(150,224,'底面','class="s"')}
-  ${t(150,116,'側面（長方形）','text-anchor="middle"')}${t(150,150,'横 ＝ 円周 ＝ '+c,'text-anchor="middle" fill="var(--ac)" class="s"')}${t(240,190,'縦 '+h+'cm','class="s"')}`,'w'),
+  ${t(150,116,'側面（長方形）','text-anchor="middle"')}${t(150,150,'横 ＝ 円周 ＝ '+c,'text-anchor="middle" fill="var(--ac)" class="s"')}${t(272,128,'縦 '+h+'cm','text-anchor="end" class="s"')}`,'w'),
  eqhalf:()=>sv(260,240,`<path d="M30,180 L230,180 L130,7 Z" fill="var(--f3)" class="ln dsh"/><path d="M130,180 L230,180 L130,7 Z" fill="var(--f1)" class="ln"/>
-  ${RA(130,180,1,-1,10)}${t(206,172,'60°','class="s"')}${t(136,46,'30°','class="s"')}${t(190,90,'a','text-anchor="middle"')}${t(180,200,'a÷2','text-anchor="middle" fill="var(--ac)"')}
+  ${RA(130,180,1,-1,10)}${t(188,170,'60°','class="s"')}${t(133,70,'30°','class="s"')}${t(190,90,'a','text-anchor="middle"')}${t(180,200,'a÷2','text-anchor="middle" fill="var(--ac)"')}
   ${t(130,226,'30°の向かいの辺 ＝ 斜めの辺の半分','text-anchor="middle" class="s"')}`,'w'),
  dog:(ex)=>{const S=`<path d="M92,20 L92,124 L196,124 Z" fill="var(--f2)" class="ln"/>${RA(92,124,1,-1,10)}`;
   const R=ex?`<path d="M40,124 A104,104 0 0 0 248,124 Z" fill="var(--f3)" class="ln"/>
@@ -280,7 +283,7 @@ const F={
   ${[[30,'74点'],[170,'76.5点'],[330,'79.5点']].map(([x,s])=>dot(x,70,6)+t(x,52,s,'text-anchor="middle" class="s"')).join('')}
   ${t(100,92,'2.5','text-anchor="middle" fill="var(--ac)"')}${t(250,92,'3','text-anchor="middle" fill="var(--ac)"')}
   <rect x="12" y="104" width="36" height="28" rx="6" fill="var(--f3)" class="ln"/>${t(30,124,'36人','text-anchor="middle" class="s"')}
-  <rect x="312" y="104" width="36" height="28" rx="6" fill="var(--f3)" class="ln"/>${t(330,124,'□人','text-anchor="middle" class="s"')}
+  <rect x="312" y="104" width="36" height="28" rx="6" fill="var(--f3)" class="ln"/>${t(330,124,'？人','text-anchor="middle" class="s"')}
   ${t(180,140,'人数の比 ＝ きょりの逆比','text-anchor="middle" class="s"')}`,'w'),
  seg:(n,d,plus,lab)=>{let s='';const w=300/d;for(let i=0;i<d;i++)s+=`<rect x="${30+i*w}" y="50" width="${w}" height="30" fill="${i<n?'var(--f1)':'var(--f3)'}" class="ln" stroke-width="2"/>`;
   return sv(360,140,`${t(30,38,lab[0],'class="s"')}${s}<path d="M30,92 h${n*w+30}" class="ln"/><rect x="${30+n*w}" y="86" width="30" height="12" fill="var(--ac)"/>
@@ -294,8 +297,8 @@ const DAYS=[
 {d:'月',date:'12/21',c:{zh:'计算：小数点・带分数・逆算',ja:'計算：小数点・帯分数・逆算'},
  learn:[
  {h:{zh:'小数乘法：先当整数算，再数小数位',ja:'小数のかけ算：整数で計算してから小数点をうつ'},
-  b:{zh:`<div class="flow"><span>15.6 × 7.8</span><span>156 × 78 = 12168</span><span>小数位 1 + 1 = 2 位</span><span class="hl">121.68</span></div><p>算完<b class="hl2">一定估一下</b>：16 × 8 ≈ 128，答案应该在 120 多。12.168 一看就太小了。</p>`,
-     ja:`<div class="flow"><span>15.6 × 7.8</span><span>156 × 78 = 12168</span><span>小数点以下 1 + 1 = 2けた</span><span class="hl">121.68</span></div><p>計算したら<b class="hl2">かならず見積もり</b>：16 × 8 ≒ 128。答えは120くらいのはず。12.168 は小さすぎ！</p>`}},
+  b:{zh:`<div class="flow"><span>15.6 × 7.8</span><span>156 × 78 = 12168</span><span>小数位 1 + 1 = 2 位</span><span class="hl">121.68</span></div><p>算完<b class="hl2">一定估一下</b>：16 × 8 = 128，所以答案应该在 120 左右。12.168 一看就太小了。</p>`,
+     ja:`<div class="flow"><span>15.6 × 7.8</span><span>156 × 78 = 12168</span><span>小数点以下 1 + 1 = 2けた</span><span class="hl">121.68</span></div><p>計算したら<b class="hl2">かならず見積もり</b>：16 × 8 ＝ 128。だから答えは 120 くらいのはず。12.168 は小さすぎ！</p>`}},
  {h:{zh:'带分数减法：通分以后不够减，就借 1',ja:'帯分数のひき算：通分してひけなければ1をくり下げる'},
   b:{zh:`<div class="flow"><span>${fr(3,1,4)} − ${fr(1,2,3)}</span><span>${fr(3,3,12)} − ${fr(1,8,12)}</span><span>${fr(2,15,12)} − ${fr(1,8,12)}</span><span class="hl">${fr(1,7,12)}</span></div><p>3/12 减不了 8/12，从整数 3 借 1，1 = 12/12，分子变成 15。<b class="hl2">先通分，再看够不够减。</b></p>`,
      ja:`<div class="flow"><span>${fr(3,1,4)} − ${fr(1,2,3)}</span><span>${fr(3,3,12)} − ${fr(1,8,12)}</span><span>${fr(2,15,12)} − ${fr(1,8,12)}</span><span class="hl">${fr(1,7,12)}</span></div><p>3/12 から 8/12 はひけないので、整数の3から1をかりる。1 = 12/12 なので分子は15。<b class="hl2">通分してから、ひけるか確認。</b></p>`}},
@@ -303,12 +306,12 @@ const DAYS=[
   b:{zh:`<div class="flow"><span>(${B} − ${fr(1,1,4)}) × 4 = 7</span><span>÷4 → ${B} − ${fr(1,1,4)} = ${fr(0,7,4)}</span><span class="hl">+${fr(1,1,4)} → ${B} = 3</span></div><p>＋ 变 −，× 变 ÷。<b class="hl2">如果 ${B} 是减数</b>：减数 = 被减数 − 差。</p>`,
      ja:`<div class="flow"><span>(${B} − ${fr(1,1,4)}) × 4 = 7</span><span>÷4 → ${B} − ${fr(1,1,4)} = ${fr(0,7,4)}</span><span class="hl">+${fr(1,1,4)} → ${B} = 3</span></div><p>＋は−に、×は÷にしてもどす。<b class="hl2">${B} がひく数のとき</b>：ひく数 ＝ ひかれる数 − 答え。</p>`}}],
  ex:[
- {q:'2.35 × 4.2',s:{zh:'235 × 42 = 9870，小数位 2 + 1 = 3 位 → 9.870 = <b>9.87</b>。估算 2 × 4 = 8 左右，对。',ja:'235 × 42 = 9870、小数点以下 2 + 1 = 3けた → 9.870 = <b>9.87</b>。見積もり 2 × 4 ≒ 8、OK。'}},
+ {q:'2.35 × 4.2',s:{zh:'235 × 42 = 9870，小数位 2 + 1 = 3 位 → 9.870 = <b>9.87</b>。估算 2 × 4 = 8 左右，对。',ja:'235 × 42 = 9870、小数点以下 2 + 1 = 3けた → 9.870 = <b>9.87</b>。見積もり 2 × 4 ＝ 8 くらい、OK。'}},
  {q:`${fr(5,1,6)} − ${fr(2,3,4)}`,s:{zh:`通分到 12：${fr(5,2,12)} − ${fr(2,9,12)}。2 减不了 9，借 1：${fr(4,14,12)} − ${fr(2,9,12)} = <b>${fr(2,5,12)}</b>。`,ja:`12で通分：${fr(5,2,12)} − ${fr(2,9,12)}。2から9はひけないので1くり下げ：${fr(4,14,12)} − ${fr(2,9,12)} = <b>${fr(2,5,12)}</b>。`}},
  {q:`(${B} − ${fr(1,1,4)}) × 4 = 7`,s:{zh:`最后做的是 ×4，先 ÷4：${B} − ${fr(1,1,4)} = ${fr(1,3,4)}，再 + ${fr(1,1,4)}：${B} = <b>3</b>。`,ja:`最後の計算は ×4 なので、まず ÷4：${B} − ${fr(1,1,4)} = ${fr(1,3,4)}。次に + ${fr(1,1,4)}：${B} = <b>3</b>。`}}],
  ps:[
  {st:1,q:'15.6 × 7.8',f:[{t:'n',a:121.68}],
-  h:{zh:'上次你写了 12.168。先算 156 × 78，再数：15.6 有 1 位小数，7.8 有 1 位，一共几位？最后用 16 × 8 ≈ 128 检查。',ja:'前は 12.168 と書いたね。156 × 78 を計算してから、小数点以下のけた数を数えよう。15.6 は1けた、7.8 も1けた。合計は？ 最後に 16 × 8 ≒ 128 で確認。'},
+  h:{zh:'上次你写了 12.168。先算 156 × 78，再数：15.6 有 1 位小数，7.8 有 1 位，一共几位？最后用 16 × 8 = 128（大概的大小）检查。',ja:'前は 12.168 と書いたね。156 × 78 を計算してから、小数点以下のけた数を数えよう。15.6 は1けた、7.8 も1けた。合計は？ 最後に 16 × 8 ＝ 128（だいたいの大きさ）で確認。'},
   e:{zh:'156 × 78 = 12168。小数位 1 + 1 = 2 位 → <b>121.68</b>。估算 128，接近，对。',ja:'156 × 78 = 12168。小数点以下 1 + 1 = 2けた → <b>121.68</b>。見積もり 128 に近いのでOK。'}},
  {q:'0.48 × 2.5',f:[{t:'n',a:1.2}],
   h:{zh:'48 × 25 先算。0.48 有 2 位，2.5 有 1 位，一共 3 位。末尾的 0 可以去掉。',ja:'まず 48 × 25。0.48 は2けた、2.5 は1けたで、合計3けた。最後の0は消してOK。'},
@@ -317,7 +320,7 @@ const DAYS=[
   h:{zh:'拆开算：3.14 × 10 + 3.14 × 6。',ja:'分けて計算：3.14 × 10 + 3.14 × 6。'},
   e:{zh:'31.4 + 18.84 = <b>50.24</b>。3.14 × 16 = 50.24 图形题常用，记住它。',ja:'31.4 + 18.84 = <b>50.24</b>。3.14 × 16 = 50.24 は図形でよく出るので覚えよう。'}},
  {q:'4.6 × 0.35',f:[{t:'n',a:1.61}],
-  h:{zh:'46 × 35 先算，小数位 1 + 2 = 3 位。估算：5 × 0.35 大约 1.75。',ja:'46 × 35 を計算、小数点以下 1 + 2 = 3けた。見積もり：5 × 0.35 ≒ 1.75。'},
+  h:{zh:'46 × 35 先算，小数位 1 + 2 = 3 位。估算：把 4.6 看成 5，5 × 0.35 = 1.75，答案在 1.75 左右。',ja:'46 × 35 を計算、小数点以下 1 + 2 = 3けた。見積もり：4.6 を 5 と見ると 5 × 0.35 ＝ 1.75 くらい。'},
   e:{zh:'46 × 35 = 1610 → 3 位 → 1.610 = <b>1.61</b>。',ja:'46 × 35 = 1610 → 3けた → 1.610 = <b>1.61</b>。'}},
  {st:1,q:`${fr(3,1,4)} − ${fr(1,2,3)}`,f:[{t:'f',a:[1,7,12]}],
   h:{zh:'上次你写了 1 3/4。先通分：1/4 = 3/12，2/3 = 8/12。3/12 够不够减 8/12？不够就从 3 借 1。',ja:'前は 1 3/4 と書いたね。まず通分：1/4 = 3/12、2/3 = 8/12。3/12 から 8/12 はひける？ ひけなければ3から1をかりる。'},
@@ -343,7 +346,7 @@ const DAYS=[
  {h:{zh:'时间是 60 进位：0.6 分 ≠ 6 秒',ja:'時間は60で1くり上がり：0.6分は6秒じゃない'},
   b:{zh:`${F.minline()}<p>小数的分换成秒：<b class="hl2">× 60</b>。0.6 分 = 0.6 × 60 = 36 秒。</p>`,ja:`${F.minline()}<p>小数の分を秒にするには <b class="hl2">× 60</b>。0.6分 = 0.6 × 60 = 36秒。</p>`}},
  {h:{zh:'秒换成分：÷ 60',ja:'秒を分にするには ÷ 60'},
-  b:{zh:'<div class="flow"><span>12 秒</span><span>12 ÷ 60 = 0.2 分</span></div><p>4 分 30 秒 = 4.5 分（不是 4.3 分！）</p>',ja:'<div class="flow"><span>12秒</span><span>12 ÷ 60 = 0.2分</span></div><p>4分30秒 = 4.5分（4.3分ではない！）</p>'}},
+  b:{zh:'<div class="flow"><span>12 秒</span><span>→ 12 ÷ 60 = 0.2 分</span></div><p>4 分 30 秒 = 4.5 分（不是 4.3 分！）</p>',ja:'<div class="flow"><span>12秒</span><span>→ 12 ÷ 60 = 0.2分</span></div><p>4分30秒 = 4.5分（4.3分ではない！）</p>'}},
  {h:{zh:'速度换算的链条，单位先统一',ja:'速さの単位換算は、まず単位をそろえる'},
   b:{zh:'<div class="flow"><span>秒速</span>×60<span>分速</span>×60<span>时速（m）</span>÷1000<span class="hl">时速（km）</span></div><p>km 和 m 混在一起时，先全部换成 m。</p>',ja:'<div class="flow"><span>秒速</span>×60<span>分速</span>×60<span>時速（m）</span>÷1000<span class="hl">時速（km）</span></div><p>kmとmがまざっていたら、先にぜんぶmにそろえる。</p>'}}],
  ex:[
@@ -499,13 +502,13 @@ const F2={
   ${L(140,40,190.3,100)}${L(190.3,100,86.4,160)}${dot(140,40)}${dot(86.4,160)}${dot(190.3,100)}
   <path d="M168,40 A28,28 0 0 1 158,61.4" class="ln" stroke-width="2"/>${t(170,62,'50°','class="s"')}
   <path d="M118,160 A32,32 0 0 0 114,144" class="ln" stroke-width="2"/>${t(122,152,'30°','class="s"')}
-  ${ex?'':t(204,106,'x','fill="var(--ac)"')}
-  ${ex?`${L(190.3,100,320,100,'dsh')}${t(246,92,'50°','class="s" fill="var(--ac)"')}${t(246,124,'30°','class="s" fill="var(--ac)"')}${t(300,116,'x','fill="var(--ac)"')}`:''}`,'w'),
+  <path d="M178.7,86.2 A18,18 0 0 0 174.7,109" fill="none" stroke="var(--ac)" stroke-width="3"/>${ex?'':t(160,107,'ア','text-anchor="middle" fill="var(--ac)"')}
+  ${ex?`${L(190.3,100,40,100,'dsh')}${t(146,93,'50°','text-anchor="middle" class="s" fill="var(--ac)"')}${t(146,118,'30°','text-anchor="middle" class="s" fill="var(--ac)"')}`:''}`,'w'),
  outh:()=>sv(320,220,`<path d="M130,170 L274,170 L70,50 Z" fill="var(--f1)" class="ln"/>${L(70,50,70,170,'dsh')}${L(70,170,130,170,'dsh')}${RA(70,170,1,-1,10)}
   ${t(202,194,'6cm','text-anchor="middle"')}${t(26,116,'5cm','fill="var(--ac)"')}${t(66,42,'A','text-anchor="end"')}${t(130,194,'B','text-anchor="middle"')}${t(282,176,'C')}`),
  trap3:()=>sv(360,170,`<path d="M40,140 L190,140 L150,50 L90,50 Z" fill="var(--f3)" class="ln"/>${L(90,50,90,140,'dsh')}${RA(90,140,1,-1,9)}
   ${t(120,40,'4cm','text-anchor="middle"')}${t(115,162,'10cm','text-anchor="middle"')}${t(96,100,'6cm','class="s"')}
-  <path d="M290,20 L340,85 L290,150 L240,85 Z" fill="var(--f1)" class="ln"/>${L(290,20,290,150,'dsh')}${L(240,85,340,85,'dsh')}${t(296,60,'12cm','class="s"')}${t(258,78,'8cm','class="s"')}`,'w'),
+  <path d="M290,20 L340,85 L290,150 L240,85 Z" fill="var(--f1)" class="ln"/>${L(290,20,290,150,'dsh')}${L(240,85,340,85,'dsh')}${t(290,167,'12cm','text-anchor="middle" class="s"')}${t(235,90,'8cm','text-anchor="end" class="s"')}`,'w'),
  circ3:()=>{const P=[[90,190],[250,200],[160,70]],r=55;let s='',fan='';
   P.forEach((p,i)=>{const a=P[(i+1)%3],b=P[(i+2)%3];const ang=q=>Math.atan2(q[1]-p[1],q[0]-p[0]);const a1=ang(a),a2=ang(b);
    const x1=p[0]+r*Math.cos(a1),y1=p[1]+r*Math.sin(a1),x2=p[0]+r*Math.cos(a2),y2=p[1]+r*Math.sin(a2);
@@ -513,8 +516,8 @@ const F2={
    s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="none" class="ln" stroke-width="2"/>`;
    fan+=`<path d="M${p[0]},${p[1]} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="var(--f2)"/>`});
   return sv(340,270,fan+s+`<path d="M90,190 L250,200 L160,70 Z" fill="none" class="ln"/>${P.map(p=>dot(p[0],p[1])).join('')}${L(90,190,90,245)}${t(96,228,'4cm','class="s"')}`,'w')},
- leaf:(ex)=>sv(260,250,`<rect x="30" y="20" width="200" height="200" fill="var(--f3)" class="ln"/><path d="M30,220 A200,200 0 0 1 230,20 A200,200 0 0 1 30,220 Z" fill="var(--f2)" class="ln"/>
-  ${t(130,244,'10cm','text-anchor="middle"')}${ex?`<path d="M30,220 L230,220 L230,20" fill="none" stroke="var(--ac)" stroke-width="4"/>${t(150,190,'おうぎ形 − 三角形','text-anchor="middle" class="s" fill="var(--ac)"')}`:''}`),
+ leaf:(ex)=>sv(260,ex?276:250,`<rect x="30" y="20" width="200" height="200" fill="var(--f3)" class="ln"/><path d="M30,220 A200,200 0 0 1 230,20 A200,200 0 0 1 30,220 Z" fill="var(--f2)" class="ln"/>
+  ${t(130,244,'10cm','text-anchor="middle"')}${ex?`<path d="M30,220 L230,220 L230,20" fill="none" stroke="var(--ac)" stroke-width="4"/>${t(130,270,'葉っぱの半分 ＝ 4分の1円 − 三角形','text-anchor="middle" class="s" fill="var(--ac)"')}`:''}`),
  bump:(ex)=>sv(260,300,`<path d="M50,270 A80,80 0 0 1 210,270 L210,110 A80,80 0 0 0 50,110 Z" fill="var(--f2)" class="ln"/>
   ${ex?`<path d="M50,110 A80,80 0 0 1 210,110" fill="none" class="ln dsh"/><rect x="50" y="110" width="160" height="160" fill="none" stroke="var(--ac)" stroke-width="3" stroke-dasharray="7 6"/>`:''}
   ${t(130,292,'8cm','text-anchor="middle"')}${t(214,196,'8cm')}`),
@@ -534,7 +537,7 @@ const F2={
  cube:()=>{const c=[[0,0,1],[1,0,2],[1,1,3],[1,2,4],[2,2,5],[2,3,6]];return sv(300,200,c.map(([r,k,n])=>`<rect x="${40+k*54}" y="${20+r*54}" width="54" height="54" fill="${n==1||n==3?'var(--f1)':'var(--f3)'}" class="ln" stroke-width="2"/>${t(67+k*54,54+r*54,n,'text-anchor="middle" style="font-size:22px"')}`).join(''))},
  lprism:()=>{const k=18,ox=54,oy=-36,X=x=>40+x*k,Y=y=>250-y*k;const P=(pts,o,f)=>`<path d="M${pts.map(([x,y,z])=>`${X(x)+z*ox/6},${Y(y)+z*oy/6}`).join(' L')} Z" fill="${f}" class="ln" stroke-width="2"/>`;
   return sv(330,280,P([[10,0,0],[10,5,0],[10,5,6],[10,0,6]],0,'var(--f2)')+P([[6,5,0],[10,5,0],[10,5,6],[6,5,6]],0,'var(--f1)')+P([[6,5,0],[6,8,0],[6,8,6],[6,5,6]],0,'var(--f2)')+P([[0,8,0],[6,8,0],[6,8,6],[0,8,6]],0,'var(--f1)')+
-   P([[0,0,0],[10,0,0],[10,5,0],[6,5,0],[6,8,0],[0,8,0]],0,'var(--f3)')+t(130,272,'10cm','text-anchor="middle"')+t(14,180,'8cm')+t(184,178,'4cm','class="s" text-anchor="middle"')+t(142,138,'3cm','class="s" text-anchor="end"')+t(270,262,'6cm','class="s"'))},
+   P([[0,0,0],[10,0,0],[10,5,0],[6,5,0],[6,8,0],[0,8,0]],0,'var(--f3)')+t(130,272,'10cm','text-anchor="middle"')+t(34,180,'8cm','text-anchor="end"')+t(184,178,'4cm','class="s" text-anchor="middle"')+t(142,138,'3cm','class="s" text-anchor="end"')+t(270,262,'6cm','class="s"'))},
  tank:()=>sv(300,200,`<path d="M40,60 L200,60 L260,30 L260,140 L200,170 L40,170 Z" fill="none" class="ln"/><path d="M40,60 L100,30 L260,30" class="ln"/><path d="M200,60 L200,170" class="ln"/>
   <path d="M40,138 L200,138 L260,108 L260,140 L200,170 L40,170 Z" fill="var(--sky)" opacity=".35"/>${t(120,190,'30cm','text-anchor="middle"')}${t(240,170,'20cm','class="s"')}`)
 };
@@ -554,7 +557,7 @@ const F3={
  ext:()=>sv(330,200,`<path d="M30,160 L220,160 L110,40 Z" fill="var(--f1)" class="ln"/>${L(220,160,310,160)}
   <path d="M58,160 A28,28 0 0 0 48.9,139.4" class="ln" stroke-width="2"/>${t(62,150,'48°','class="s"')}
   <path d="M110,68 A28,28 0 0 0 129,60.6" class="ln" stroke-width="2"/>${t(104,92,'67°','class="s"')}
-  <path d="M250,160 A30,30 0 0 0 199.7,137.9" class="ln" stroke="var(--ac)" stroke-width="3"/>${t(250,138,'x','fill="var(--ac)"')}`,'w'),
+  <path d="M250,160 A30,30 0 0 0 199.7,137.9" class="ln" stroke="var(--ac)" stroke-width="3"/>${t(250,138,'？','fill="var(--ac)"')}`,'w'),
  fan:(r,deg,ex)=>{const R=150,x0=40,y0=180,a=deg*Math.PI/180,x1=x0+R,x2=x0+R*Math.cos(a),y2=y0-R*Math.sin(a);
   return sv(240,210,`<path d="M${x0},${y0} L${x1},${y0} A${R},${R} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="var(--f1)" class="ln"/>
   ${ex?`<path d="M${x2.toFixed(1)},${y2.toFixed(1)} L${x0},${y0} L${x1},${y0}" fill="none" stroke="var(--ac)" stroke-width="5"/>`:''}
@@ -579,7 +582,7 @@ const F3={
  tprism:()=>{const k=16,ox=70,oy=-50;const F=[[0,0],[7,0],[5,4],[2,4]].map(([x,y])=>[30+x*k*1.4,200-y*k*1.4]);const pt=p=>p.join(',');const B=F.map(p=>[p[0]+ox,p[1]+oy]);
   return sv(330,240,`<path d="M${pt(F[1])} L${pt(B[1])} L${pt(B[2])} L${pt(F[2])} Z" fill="var(--f2)" class="ln" stroke-width="2"/><path d="M${pt(F[2])} L${pt(B[2])} L${pt(B[3])} L${pt(F[3])} Z" fill="var(--f3)" class="ln" stroke-width="2"/>
   <path d="M${F.map(pt).join(' L')} Z" fill="var(--f1)" class="ln"/><path d="M${pt(F[0])} L${pt(B[0])} L${pt(B[1])} M${pt(B[0])} L${pt(B[3])}" fill="none" class="ln dsh" stroke-width="2"/>${L(F[3][0],F[3][1],F[3][0],200,'dsh')}
-  ${t(79,192,'4cm','class="s"')}${t(108,222,'下底 7cm','text-anchor="middle" class="s"')}${t(70,106,'上底 3cm','text-anchor="end" class="s"')}${t(252,212,'10cm','class="s"')}${t(140,176,'底面','class="s" fill="var(--ac)"')}`,'w')},
+  ${t(78,195,'4cm','class="s"')}${t(108,222,'下底 7cm','text-anchor="middle" class="s"')}${t(70,106,'上底 3cm','text-anchor="end" class="s"')}${t(252,212,'10cm','class="s"')}${t(140,180,'底面','text-anchor="middle" class="s" fill="var(--ac)"')}`,'w')},
  netc:()=>{const c=[[0,0,1],[1,0,2],[1,1,3],[1,2,4],[2,2,5],[2,3,6]],col={1:'var(--f1)',5:'var(--f1)',2:'var(--f2)',4:'var(--f2)',3:'var(--f3)',6:'var(--f3)'};
   return sv(300,200,c.map(([r,k,n])=>`<rect x="${40+k*54}" y="${20+r*54}" width="54" height="54" fill="${col[n]}" class="ln" stroke-width="2"/>${t(67+k*54,54+r*54,n,'text-anchor="middle" style="font-size:22px"')}`).join('')+t(150,196,'同じ色が向かい合う','text-anchor="middle" class="s" fill="var(--ac)"'))},
  strip:()=>sv(380,140,`<rect x="20" y="40" width="84" height="56" fill="var(--f3)" class="ln"/><rect x="104" y="40" width="112" height="56" fill="var(--f3)" class="ln"/><rect x="216" y="40" width="140" height="56" fill="var(--f3)" class="ln"/>
@@ -619,8 +622,8 @@ const PMS=[
   b:{zh:`${F2.trees()}<p>直线两头都种：棵数 = 间隔 + 1。<br>围成一圈：棵数 = 间隔。<br>切绳子：切的次数 = 段数 − 1。</p>`,
      ja:`${F2.trees()}<p>まっすぐ・両はしに植える：本数 ＝ 間の数 ＋ 1。<br>池のまわり（1周）：本数 ＝ 間の数。<br>ひもを切る：切る回数 ＝ 本数 − 1。</p>`}},
  {h:{zh:'约数和倍数：同时出发用公倍数，平分用公约数',ja:'約数と倍数：同時発車は公倍数、等しく分けるのは公約数'},
-  b:{zh:`<p>12 分和 18 分一班的车再次同时出发：最小公倍数 <b class="hl2">36</b> 分后。<br>1 到 100 里 3 的倍数：100 ÷ 3 = 33 个。3 和 4 的公倍数是 12 的倍数，别数两遍。</p>`,
-     ja:`<p>12分おきと18分おきのバスがまた同時に出る：最小公倍数の <b class="hl2">36</b> 分後。<br>1〜100 の 3 の倍数：100 ÷ 3 = 33こ。3 と 4 の公倍数は 12 の倍数。2回数えないように。</p>`}}],
+  b:{zh:`<p>12 分和 18 分一班的车再次同时出发：最小公倍数 <b class="hl2">36</b> 分后。<br>1 到 100 里 3 的倍数：100 ÷ 3 = 33 余 1 → 33 个。3 和 4 的公倍数是 12 的倍数，别数两遍。</p>`,
+     ja:`<p>12分おきと18分おきのバスがまた同時に出る：最小公倍数の <b class="hl2">36</b> 分後。<br>1〜100 の 3 の倍数：100 ÷ 3 = 33 あまり 1 → 33こ。3 と 4 の公倍数は 12 の倍数。2回数えないように。</p>`}}],
  ex:[
  {q:{ja:'5, 9, 13, 17, … と並んでいます。30番目の数は？',zh:'5, 9, 13, 17, … 这样排下去。第 30 个数是多少？'},s:{zh:'差是 4。从第 1 个到第 30 个跳了 29 次：5 + 4 × 29 = <b>121</b>。',ja:'差は 4。1番目から30番目までは 29 回ふえる：5 + 4 × 29 = <b>121</b>。'}},
  {q:{ja:'長さ 60m の道の片側に、はしからはしまで 5m おきに旗を立てます。旗は何本？',zh:'60m 长的路的一边，从头到尾每隔 5m 插一面旗。一共几面？'},s:{zh:'间隔 60 ÷ 5 = 12 个，两头都插：12 + 1 = <b>13 面</b>。',ja:'間の数 60 ÷ 5 = 12、両はしに立てるので 12 + 1 = <b>13本</b>。'}}],
@@ -675,14 +678,14 @@ const PMS=[
   b:{zh:`<div class="flow"><span>0.36</span><span>= 36%</span><span class="hl">= 3割6分</span></div><p>小数 × 100 = 百分率。0.1 = 1 割，0.01 = 1 分，0.001 = 1 厘。<br>"打 2 割折"＝ 付原价的 1 − 0.2 = 0.8。</p>`,
      ja:`<div class="flow"><span>0.36</span><span>= 36%</span><span class="hl">= 3割6分</span></div><p>小数 × 100 ＝ 百分率。0.1 ＝ 1割、0.01 ＝ 1分、0.001 ＝ 1厘。<br>「2割引き」＝ 定価の 1 − 0.2 ＝ 0.8 をはらう。</p>`}},
  {h:{zh:'给来给去：给出去的一方少，收到的一方多',ja:'やりとり：わたした方は減って、もらった方はふえる'},
-  b:{zh:`<p>哥哥 1200 元、弟弟 600 元，差 600。哥哥给弟弟 x 元，差会缩小 <b class="hl2">2x</b>。要相等，2x = 600，x = 300。</p>`,
+  b:{zh:`<p>哥哥 1200 元、弟弟 600 元，差 600。哥哥给弟弟 □ 元，差会缩小 <b class="hl2">□ × 2</b>。要相等，□ × 2 = 600，□ = 300。</p>`,
      ja:`<p>兄 1200円、弟 600円で差は 600。兄が弟に □円わたすと、差は <b class="hl2">□ × 2</b> ちぢむ。等しくするには □ × 2 ＝ 600、□ ＝ 300。</p>`}}],
  ex:[
  {q:{ja:'0.625 を分数で表しなさい。',zh:'把 0.625 化成分数。'},s:{zh:`${fr(0,625,1000)}，分子分母都 ÷125 → <b>${fr(0,5,8)}</b>。`,ja:`${fr(0,625,1000)}、分子と分母を 125 でわる → <b>${fr(0,5,8)}</b>。`}},
  {q:{ja:'定価 1500円 の本を 3割引きで買いました。いくらはらいましたか。',zh:'定价 1500 元的书打 3 割折（减价 30%）买下。付了多少钱？'},s:{zh:'付原价的 1 − 0.3 = 0.7：1500 × 0.7 = <b>1050 元</b>。',ja:'定価の 1 − 0.3 ＝ 0.7 をはらう：1500 × 0.7 ＝ <b>1050円</b>。'}}],
  ps:[
  {st:1,q:{ja:'0.375 を分数で表しなさい。',zh:'把 0.375 化成分数。'},f:[{t:'f',a:[0,3,8]}],
-  h:{zh:'小数点后有 3 位，就写成 □/1000，再约分。375 和 1000 都能被 125 整除。',ja:'小数点以下3けたなので □/1000 にして約分。375 と 1000 はどちらも 125 でわれる。'},
+  h:{zh:'小数点后有 3 位，就写成分母是 1000 的分数，再约分。375 和 1000 都能被 125 整除。',ja:'小数点以下3けたなので、分母が 1000 の分数にして約分。375 と 1000 はどちらも 125 でわれる。'},
   e:{zh:`${fr(0,375,1000)} = <b>${fr(0,3,8)}</b>。`,ja:`${fr(0,375,1000)} ＝ <b>${fr(0,3,8)}</b>。`}},
  {q:`${fr(2,1,4)} ${'＝'} ?`,f:[{t:'n',a:2.25,l:{ja:'小数で',zh:'化成小数'}}],
   h:{zh:'整数 2 不动，只把 1/4 变成小数：1 ÷ 4。',ja:'整数の2はそのまま。1/4 だけ小数に：1 ÷ 4。'},
@@ -799,9 +802,9 @@ const PMS=[
  {fig:'dec',ef:'decx',q:{ja:'十角形の対角線は全部で何本？',zh:'十边形一共有几条对角线？'},f:[{t:'n',a:35,u:{ja:'本',zh:'条'}}],
   h:{zh:'一个顶点能连 10 − 3 条（自己和旁边两个不行）。每条被两个顶点各数一次，要 ÷2。',ja:'1つの頂点から 10 − 3 本（自分ととなり2つはダメ）。1本を両はしから2回数えるので ÷2。'},
   e:{zh:'10 × 7 ÷ 2 = <b>35 条</b>。',ja:'10 × 7 ÷ 2 ＝ <b>35本</b>。'}},
- {fig:'para',ef:'parax',q:{ja:'2本の直線は平行です。角 x は何度？',zh:'两条直线平行。角 x 是多少度？'},f:[{t:'n',a:80,u:'°'}],
-  h:{zh:'从 x 的顶点画一条和它们平行的线。',ja:'x の頂点を通る平行線をひいてみよう。'},
-  e:{zh:'上面一块 = 50°，下面一块 = 30° → x = <b>80°</b>。',ja:'上の部分 ＝ 50°、下の部分 ＝ 30° → x ＝ <b>80°</b>。'}},
+ {fig:'para',ef:'parax',q:{ja:'2本の直線は平行です。角アは何度？',zh:'两条直线平行。角ア是多少度？'},f:[{t:'n',a:80,u:'°'}],
+  h:{zh:'从角ア的顶点画一条和它们平行的线。',ja:'角アの頂点を通る平行線をひいてみよう。'},
+  e:{zh:'上面一块 = 50°，下面一块 = 30° → ア = <b>80°</b>。',ja:'上の部分 ＝ 50°、下の部分 ＝ 30° → ア ＝ <b>80°</b>。'}},
  {fig:'ext',q:{ja:'三角形の2つの角が 48° と 67° です。残りの角の外角は何度？',zh:'三角形的两个角是 48° 和 67°。第三个角的外角是多少度？'},f:[{t:'n',a:115,u:'°'}],
   h:{zh:'外角 = 不相邻的两个内角之和。不用先求第三个角。',ja:'外角 ＝ となりでない2つの内角の和。残りの角を先に出さなくてOK。'},
   e:{zh:'48 + 67 = <b>115°</b>。',ja:'48 ＋ 67 ＝ <b>115°</b>。'}},
@@ -943,17 +946,17 @@ window.claude?.hot?.snapshot?.(()=>S);
 const ql=()=>S.m=='zh'?'zh':'ja', el=()=>S.m=='ja'?'ja':'zh';
 /* inline fractions like 3 1/5 are drawn stacked */
 const FXs=t=>t.replace(/(\d+)\s?(?:と|又)\s?(\d+)\/(\d+)(?![\d\/])|(^|[^\d.,:\/])(\d+) (\d+)\/(\d+)(?![\d\/])|(^|[^\d.,:\/])(\d+)\/(\d+)(?![\d\/])/g,(_,a1,a2,a3,b0,b1,b2,b3,c0,c1,c2)=>a1!=null?fr(a1,a2,a3):b1!=null?b0+fr(b1,b2,b3):c0+fr('',c1,c2));
-const FX=h=>{h=String(h??'');if(!/\d\/\d/.test(h))return h;return h.split(/(<svg[\s\S]*?<\/svg>|<span class="mx"[\s\S]*?<\/span><\/span><\/span>|<[^>]+>)/).map((x,i)=>i%2?x:FXs(x)).join('')};
+const FX=h=>{h=String(h??'');if(!/\d\/\d|□/.test(h))return h;return h.split(/(<svg[\s\S]*?<\/svg>|<span class="mx"[\s\S]*?<\/span><\/span><\/span>|<[^>]+>)/).map((x,i)=>i%2?x:FXs(x).replace(/□/g,B)).join('')};
 const tr=x=>FX(x==null?'':typeof x=='string'?x:(x[el()]??x.ja));
 const tq=x=>FX(x==null?'':typeof x=='string'?x:(x[ql()]??x.ja));
-const UI={zh:{sub:'12/21（一）到 12/25（五）。上午清掉考试里的小尾巴，下午把四年级学过的单元全部过一遍。点地图上的一站开始。',learn:'今天要记住的',ex:'例题',ps:'练习',show:'看解法',hide:'收起',ck:'检查',hint:'提示',exp:'讲解',hintT:'提示',expT:'讲解',ok:'对了！',no:'还不对，再看看。',no2:'还不对。先看看提示吧。',form:'数值对了！最后一步：约分，或者化成带分数。',empty:'先把空格填上。',back:'地图',next:'去下一天',home:'回地图',tag:'再战题',clear:D=>`第 ${D.n} 天${D.pm?'下午':'上午'}通关！`,clr2:(a)=>`${a} 道题全部做对`,all:'十关全部通关！',done:'通关',whole:'整数',num:'分子',den:'分母',day:D=>`第 ${D.n} 天 ${D.date}（${'一二三四五'[D.n-1]}）${D.pm?'下午':'上午'}`,pm:'下午',lock:n=>`先把第 ${n} 题做对，这题才会打开`,lockD:D=>`要先做完「${UI.zh.day(D)}」哦`,nextLock:'这一关全部做对，才能去下一关',step:(k,n)=>`讲解（第 ${k} 步，共 ${n} 步）`,tip:'看完这一步，试着自己往下算。',now:'现在做到这里',
+const UI={zh:{sub:'12/21（一）到 12/25（五）。上午清掉考试里的小尾巴，下午把四年级学过的单元全部过一遍。点地图上的一站开始。',learn:'今天要记住的',ex:'例题',ps:'练习',show:'看解法',hide:'收起',ck:'检查',hint:'提示',exp:'讲解',hintT:'提示',expT:'讲解',ok:'对了！',no:'还不对，再看看。',no2:'还不对。先看看提示吧。',form:'数值对了！最后一步：约分，或者化成带分数。',formI:'数值对了！最后一步：化成整数。',empty:'先把空格填上。',back:'地图',next:'去下一天',home:'回地图',tag:'再战题',clear:D=>`第 ${D.n} 天${D.pm?'下午':'上午'}通关！`,clr2:(a)=>`${a} 道题全部做对`,all:'十关全部通关！',done:'通关',whole:'整数',num:'分子',den:'分母',day:D=>`第 ${D.n} 天 ${D.date}（${'一二三四五'[D.n-1]}）${D.pm?'下午':'上午'}`,pm:'下午',lock:n=>`先把第 ${n} 题做对，这题才会打开`,lockD:D=>`要先做完「${UI.zh.day(D)}」哦`,nextLock:'这一关全部做对，才能去下一关',step:(k,n)=>`讲解（第 ${k} 步，共 ${n} 步）`,tip:'看完这一步，试着自己往下算。',now:'现在做到这里',
  calc:'计算热身',calcS:b=>b?`5 道计算，看谁快。最快 ${b}`:'5 道计算，看谁快。组分考第一大题就是计算。',rv:'错题再练',rvS:n=>n?`${n} 道以前没一次做对的题，再做一遍`:'现在没有要再练的题',rvAll:m=>`错过的 ${m} 道题都重练过了，可以全部再练一遍`,wu:b=>`先做 5 道计算热身${b?`（最快 ${b}）`:''}`,
  again:'再来一组',calcT:'计算热身（5 题）',rvT:'错题再练',calcDone:(a,t)=>`5 题全部做对，用时 ${t}`,calcFirst:a=>`一次就对 ${a} / 5 题`,rvDone:'错题全部重新做对了！',rvLeft:n=>`这次一次做对 ${n} 题，没一次做对的下次还会出现`,
  first:(a,b)=>`一次就做对 ${a} / ${b} 题`,took:m=>`用了大约 ${m} 分钟`,from:(D,k)=>`第 ${D.n} 天${D.pm?'下午':'上午'} 第 ${k} 题`,
  paper:'准备好草稿纸和铅笔，算式写在纸上再填答案。',
  rd:'我看完了，做确认题',rdW:n=>`先认真看讲解（${n}）`,ckNo:'不对哦。再仔细看一遍上面的讲解，然后再答。',ckOk:'答对了！下一个知识点打开了。',ckAll:'讲解全部过关！例题和练习打开了。',lcLock:'先答对上一个知识点的确认题',passed:'✓ 确认题答对了',gate:'先看完上面的讲解，答对每个知识点的确认题，这里才会打开。',ckT:'确认题',
  dg:{x2:'想一想：是不是有一步该 ÷2，却没有除？',h2:'想一想：是不是不该 ÷2 的地方除了 2，或者少算了一部分？',p10:'数一数小数点的位置，再看看单位换算对不对。',u60:'检查单位：1 小时 = 60 分，1 分 = 60 秒。',u36:'时速和秒速：时速 ÷ 3.6 = 秒速，秒速 × 3.6 = 时速。',o1:'只差 1！两头算不算？要的是"间隔"还是"个数"？'}},
- ja:{sub:'12/21（月）〜12/25（金）。午前はテストの苦手を片づけ、午後は4年生で習った単元をぜんぶ復習。地図の駅をタップしてスタート。',learn:'きょうのポイント',ex:'例題',ps:'練習',show:'とき方を見る',hide:'とじる',ck:'答え合わせ',hint:'ヒント',exp:'解説',hintT:'ヒント',expT:'解説',ok:'正解！',no:'ちがうみたい。もう一度。',no2:'ちがうみたい。ヒントを見てみよう。',form:'大きさは合ってる！ 約分するか、帯分数になおそう。',empty:'空らんをうめよう。',back:'地図',next:'次の日へ',home:'地図にもどる',tag:'リベンジ',clear:D=>`${D.n}日目の${D.pm?'午後':'午前'}クリア！`,clr2:(a)=>`${a}問ぜんぶ正解`,all:'10ステージぜんぶクリア！',done:'クリア',whole:'整数',num:'分子',den:'分母',day:D=>`${D.n}日目 ${D.date}（${D.d}）${D.pm?'午後':'午前'}`,pm:'午後',lock:n=>`${n}問目が正解したら ひらくよ`,lockD:D=>`先に「${UI.ja.day(D)}」をクリアしよう`,nextLock:'ぜんぶ正解したら次へ進めるよ',step:(k,n)=>`解説（${k} / ${n}）`,tip:'ここまで見たら、続きは自分でやってみよう。',now:'いまここ',
+ ja:{sub:'12/21（月）〜12/25（金）。午前はテストの苦手を片づけ、午後は4年生で習った単元をぜんぶ復習。地図の駅をタップしてスタート。',learn:'きょうのポイント',ex:'例題',ps:'練習',show:'とき方を見る',hide:'とじる',ck:'答え合わせ',hint:'ヒント',exp:'解説',hintT:'ヒント',expT:'解説',ok:'正解！',no:'ちがうみたい。もう一度。',no2:'ちがうみたい。ヒントを見てみよう。',form:'大きさは合ってる！ 約分するか、帯分数になおそう。',formI:'大きさは合ってる！ 整数になおそう。',empty:'空らんをうめよう。',back:'地図',next:'次の日へ',home:'地図にもどる',tag:'リベンジ',clear:D=>`${D.n}日目の${D.pm?'午後':'午前'}クリア！`,clr2:(a)=>`${a}問ぜんぶ正解`,all:'10ステージぜんぶクリア！',done:'クリア',whole:'整数',num:'分子',den:'分母',day:D=>`${D.n}日目 ${D.date}（${D.d}）${D.pm?'午後':'午前'}`,pm:'午後',lock:n=>`${n}問目が正解したら ひらくよ`,lockD:D=>`先に「${UI.ja.day(D)}」をクリアしよう`,nextLock:'ぜんぶ正解したら次へ進めるよ',step:(k,n)=>`解説（${k} / ${n}）`,tip:'ここまで見たら、続きは自分でやってみよう。',now:'いまここ',
  calc:'計算ウォーミングアップ',calcS:b=>b?`5問の計算でタイムをきそおう。ベスト ${b}`:'5問の計算でタイムをきそおう。組分けテストの大問1は計算！',rv:'まちがい直し',rvAll:m=>`まちがえた ${m} 問はぜんぶ直したよ。もう一度ぜんぶやってみる？`,rvS:n=>n?`1回で正解できなかった ${n} 問をもう一度`:'いまは直す問題はないよ',wu:b=>`まず計算ウォーミングアップ 5問${b?`（ベスト ${b}）`:''}`,
  again:'もう1セット',calcT:'計算ウォーミングアップ（5問）',rvT:'まちがい直し',calcDone:(a,t)=>`5問ぜんぶ正解、タイム ${t}`,calcFirst:a=>`1回で正解 ${a} / 5問`,rvDone:'まちがい直し、ぜんぶ正解！',rvLeft:n=>`今回1回で正解 ${n} 問。まだの問題は次も出るよ`,
  first:(a,b)=>`1回で正解 ${a} / ${b} 問`,took:m=>`かかった時間 約 ${m} 分`,from:(D,k)=>`${D.n}日目${D.pm?'午後':'午前'} ${k}問目`,
@@ -990,7 +993,7 @@ const uFan=(r,deg,lab)=>{const R=100,th=deg*Math.PI/180,x2=R*Math.cos(th),y2=-R*
  return sv(Math.round(W),Math.round(H),`<g transform="translate(${f(-mx)},${f(-my)})"><path d="M0,0 L${R},0 A${R},${R} 0 ${lg} 0 ${f(x2)},${f(y2)} Z" fill="var(--f3)" class="ln"/><path d="M${R},0 A${R},${R} 0 ${lg} 0 ${f(x2)},${f(y2)}" fill="none" stroke="var(--ac)" stroke-width="5"/>${L(0,0,R,0)}${L(0,0,f(x2),f(y2))}${dot(0,0)}${t(R/2,22,r,'text-anchor="middle"')}${t(18,-10,deg+'°')}${lab?t(f(R*1.08*Math.cos(th/2)+8),f(-R*1.08*Math.sin(th/2)-4),lab,'fill="var(--ac)"'):''}</g>`)};
 const uCirc=r=>sv(240,200,`<circle cx="120" cy="100" r="80" fill="var(--f3)" class="ln"/>${dot(120,100)}${L(120,100,200,100)}${t(160,92,r,'text-anchor="middle"')}${t(112,122,'O')}`);
 const uL=(H,W)=>sv(310,210,`<g transform="translate(30,0)"><path d="M30,20 L150,20 L150,90 L250,90 L250,180 L30,180 Z" fill="var(--f3)" class="ln"/>${t(22,104,H,'text-anchor="end"')}${t(140,202,W,'text-anchor="middle"')}${L(150,20,250,20,'dsh')}${L(250,20,250,90,'dsh')}</g>`);
-const uCut=(a,b)=>sv(270,215,`<g transform="translate(30,4)"><path d="M30,20 L30,180 L190,180 Z" fill="var(--f3)" class="ln"/><path d="M30,116 L30,180 L94,180 Z" fill="var(--bg)" class="ln dsh"/>${RA(30,180,1,-1)}${t(22,104,a,'text-anchor="end"')}${t(120,202,a,'text-anchor="middle"')}${t(62,172,b,'font-size="13" text-anchor="middle"')}${t(22,20,'A','text-anchor="end"')}${t(22,192,'B','text-anchor="end"')}${t(198,192,'C')}</g>`);
+const uCut=(a,b)=>sv(270,215,`<g transform="translate(30,4)"><path d="M30,20 L30,180 L190,180 Z" fill="var(--f3)" class="ln"/><path d="M30,116 L30,180 L94,180 Z" fill="var(--bg)" class="ln dsh"/>${RA(30,180,1,-1)}${t(22,104,a,'text-anchor="end"')}${t(120,202,a,'text-anchor="middle"')}${t(62,198,b,'font-size="13" text-anchor="middle" fill="var(--ac)"')}${t(22,20,'A','text-anchor="end"')}${t(22,192,'B','text-anchor="end"')}${t(198,192,'C')}</g>`);
 const uStar=()=>{const P=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*4*Math.PI/5;P.push([120+90*Math.cos(a),126+90*Math.sin(a)])}
  const nm='アイウエオ';return sv(240,240,`<path d="M${P.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' L')} Z" fill="var(--f3)" class="ln" fill-rule="nonzero"/>${P.map((q,i)=>{const a=-Math.PI/2+i*4*Math.PI/5;return t((120+108*Math.cos(a)).toFixed(0),(132+108*Math.sin(a)).toFixed(0),nm[[0,2,4,1,3][i]],'text-anchor="middle" fill="var(--ac)"')}).join('')}`)};
 Object.assign(FIG,{u_trap:()=>uTrap('6cm','10cm','5cm'),u_trapX:()=>uTrap('8cm','14cm','7cm'),u_c5:()=>uCirc('5cm'),u_f72:()=>uFan('10cm',72,'弧'),u_f90:()=>uFan('6cm',90),u_f300:()=>uFan('6cm',300),u_L:()=>uL('18m','24m'),u_cut:()=>uCut('10cm','4cm'),u_star:uStar});
@@ -1040,7 +1043,7 @@ const UN=[
  {q:{ja:'3m² は何cm²？',zh:'3m² 是多少 cm²？'},f:[{t:'n',a:30000,u:'cm²'}],
   h:{zh:'1m² = 100cm × 100cm。',ja:'1m² ＝ 100cm × 100cm。'},
   e:{zh:'1m² = 10000cm²，3m² = <b>30000cm²</b>。',ja:'1m² ＝ 10000cm²、3m² ＝ <b>30000cm²</b>。'}},
- {q:{ja:'2100m の道のりを分速 250m で歩くと、何分何秒かかりますか。',zh:'2100m 的路，分速 250m，要走几分几秒？'},f:[{t:'n',a:8,l:{ja:'分',zh:'分'}},{t:'n',a:24,l:{ja:'秒',zh:'秒'}}],
+ {q:{ja:'2100m の道のりを分速 250m で歩くと、何分何秒かかりますか。',zh:'2100m 的路，分速 250m，要走几分几秒？'},f:[{t:'n',a:8,u:{ja:'分',zh:'分'}},{t:'n',a:24,u:{ja:'秒',zh:'秒'}}],
   h:{zh:'2100 ÷ 250 = 8.4 分。0.4 分是几秒？× 60。',ja:'2100 ÷ 250 ＝ 8.4分。0.4分は何秒？ × 60。'},
   e:{zh:'0.4 × 60 = 24 秒 → <b>8 分 24 秒</b>。',ja:'0.4 × 60 ＝ 24秒 → <b>8分24秒</b>。'}},
  {q:{ja:'5/8 を小数で表すと？',zh:'把 5/8 写成小数。'},f:[{t:'n',a:0.625}],
@@ -1052,7 +1055,7 @@ const UN=[
   M('10/17',77.0,'2 3/4 − 1 4/5 − 1/6（把 1/6 通分成了 5/60）','2 3/4 − 1 4/5 − 1/6（1/6 を 5/60 にした）','52/60','47/60'),
   M('9/12',42.7,'1/12 + 3/4（没有约分）','1/12 ＋ 3/4（約分していない）','10/12','5/6'),
   M('4/11',67.9,'把 11 17/8 化成假分数（88 + 17 算错）','11 17/8 を仮分数に（88 ＋ 17 をまちがえた）','106/8','105/8'),
-  M('10/4',51.9,'1/(4×5) + 1/(5×6) + 1/(6×7)','1/(4×5) ＋ 1/(5×6) ＋ 1/(6×7)','1/14','3/28'),
+  M('10/4',51.9,`${fr('',1,'4×5')} + ${fr('',1,'5×6')} + ${fr('',1,'6×7')}`,`${fr('',1,'4×5')} ＋ ${fr('',1,'5×6')} ＋ ${fr('',1,'6×7')}`,'1/14','3/28'),
   M('10/4',12.4,'答案没有约分','答えを約分しないまま書いた','8 2/12','')],
  learn:[
  {h:{zh:'通分：分母乘了几，分子也乘几',ja:'通分：分母に何をかけたか、分子にも同じだけ'},
@@ -1123,7 +1126,7 @@ const UN=[
   M('10/17',54.9,'比去年增加了 2/7，今年 189 人，去年几人？（乘了）','昨年の 2/7 だけ増えて 189人。昨年は？（かけてしまった）','243','147'),
   M('10/4',47.9,'饼干问题：答成了天数','クッキーの問題：日数を答えた','9','45')],
  learn:[
- {h:{zh:'A 的 B 分之 C = A × C/B',ja:'Aの B分のC ＝ A × C/B'},
+ {h:{zh:'A 的 B 分之 C = A ÷ B × C',ja:'Aの B分のC ＝ A ÷ B × C'},
   b:{zh:'<p>800 的 4/5：先 ÷ 5 得到一份 160，再 × 4 → <b class="hl2">640</b>。<br>估一估：4/5 接近 1，答案应该接近 800。</p>',ja:'<p>800 の 4/5：まず ÷ 5 で1つ分 160、× 4 → <b class="hl2">640</b>。<br>見積もり：4/5 は 1 に近いので、答えも 800 に近いはず。</p>'},
   ck:K('800 日元的 4/5 是多少？','800円の 4/5 は？',[['640 日元','640円'],['320 日元','320円'],['200 日元','200円'],['1000 日元','1000円']])},
  {h:{zh:'用掉以后剩下：1 − 用掉的部分',ja:'使った残り：1 − 使った割合'},
@@ -1147,8 +1150,8 @@ const UN=[
   h:{zh:'今年 = 去年的 1 + 3/5 = 8/5 倍。求原来的量用除法。答案应该比 240 小。',ja:'今年 ＝ 昨年の 1 ＋ 3/5 ＝ 8/5 倍。もとの量はわり算。答えは 240 より小さいはず。'},
   e:{zh:'240 ÷ 8/5 = 240 × 5/8 = <b>150 人</b>。',ja:'240 ÷ 8/5 ＝ 240 × 5/8 ＝ <b>150人</b>。'}},
  {q:{ja:'持っていたお金の 2/9 を使ったら、残りは 1400円になりました。はじめにいくら持っていましたか。',zh:'用掉带的钱的 2/9 以后，还剩 1400 日元。原来带了多少？'},f:[{t:'n',a:1800,u:{ja:'円',zh:'日元'}}],
-  h:{zh:'剩下的是原来的 7/9。7/9 倍是 1400 → 原来 = 1400 ÷ 7/9。',ja:'残りは、はじめの 7/9。7/9 倍が 1400 → はじめ ＝ 1400 ÷ 7/9。'},
-  e:{zh:'1400 ÷ 7/9 = 1400 × 9/7 = <b>1800 日元</b>。',ja:'1400 ÷ 7/9 ＝ 1400 × 9/7 ＝ <b>1800円</b>。'}},
+  h:{zh:'剩下的是原来的 7/9。7 份是 1400 → 1 份 = 1400 ÷ 7，原来是 9 份。',ja:'残りは、はじめの 7/9。7つ分が 1400 → 1つ分 ＝ 1400 ÷ 7、はじめは 9つ分。'},
+  e:{zh:'1400 ÷ 7 = 200，200 × 9 = <b>1800 日元</b>。',ja:'1400 ÷ 7 ＝ 200、200 × 9 ＝ <b>1800円</b>。'}},
  {q:{ja:'クッキーとあめが同じ数ずつあります。毎日クッキーを 4まい、あめを 1こ食べたら、クッキーがちょうどなくなったとき、あめが 24こ残っていました。はじめにクッキーは何まいありましたか。',zh:'饼干和糖一样多。每天吃 4 块饼干、1 颗糖。饼干正好吃完时，糖还剩 24 颗。原来有几块饼干？'},f:[{t:'n',a:32,u:{ja:'まい',zh:'块'}}],
   h:{zh:'每天差 3 个，差了 24 个 → 先求天数。但问的是饼干，不是天数！',ja:'1日に 3 こずつ差がつく。差が 24 こ → まず日数。でも聞かれているのはクッキー、日数ではない！'},
   e:{zh:'24 ÷ 3 = 8 天。饼干 4 × 8 = <b>32 块</b>。',ja:'24 ÷ 3 ＝ 8日。クッキー 4 × 8 ＝ <b>32まい</b>。'}}]},
@@ -1167,7 +1170,7 @@ const UN=[
   b:{zh:`${uCirc('8cm')}<p>题目给的是半径，就先 <b class="hl2">× 2</b> 变成直径：8 × 2 × 3.14 = 50.24。<br>画图时把半径和直径都标出来。</p>`,ja:`${uCirc('8cm')}<p>半径がわかっているときは、まず <b class="hl2">× 2</b> で直径に：8 × 2 × 3.14 ＝ 50.24。<br>図に半径と直径を書きこもう。</p>`},
   ck:K('半径 8cm 的圆，圆周的算式是？','半径 8cm の円の円周の式は？',['8 × 2 × 3.14','8 × 3.14','8 × 8 × 3.14','8 ÷ 2 × 3.14'])},
  {h:{zh:'扇形的周长 = 弧 + 2 条半径',ja:'おうぎ形のまわり ＝ 弧 ＋ 半径2本'},
-  b:{zh:`${uFan('6cm',300)}<p>橙色的弧 = 直径 × 3.14 × 圆心角/360。<br>周长还要<b class="hl2">加上 2 条半径</b>（黑色的两条直线）。</p>`,ja:`${uFan('6cm',300)}<p>オレンジの弧 ＝ 直径 × 3.14 × 中心角/360。<br>まわりの長さは、さらに<b class="hl2">半径2本</b>（黒い2本の直線）をたす。</p>`},
+  b:{zh:`${uFan('6cm',300)}<p>橙色的弧 = 直径 × 3.14 × 圆心角 ÷ 360。<br>周长还要<b class="hl2">加上 2 条半径</b>（黑色的两条直线）。</p>`,ja:`${uFan('6cm',300)}<p>オレンジの弧 ＝ 直径 × 3.14 × 中心角 ÷ 360。<br>まわりの長さは、さらに<b class="hl2">半径2本</b>（黒い2本の直線）をたす。</p>`},
   ck:K('扇形的周长包括哪些？','おうぎ形のまわりの長さに入るのは？',[['弧和 2 条半径','弧と半径2本'],['只有弧','弧だけ'],['弧和 1 条半径','弧と半径1本'],['弧和直径的 3.14 倍','弧と直径 × 3.14']])},
  {h:{zh:'L 形的周长：把凹进去的边移出去',ja:'L字形のまわり：へこんだ辺を外に動かす'},
   b:{zh:`${uL('18m','24m')}<p>凹进去的两条边，平移到外面（虚线），正好变成长方形的周长：<b class="hl2">(长 + 宽) × 2</b>。凹进去的大小不用知道。</p>`,ja:`${uL('18m','24m')}<p>へこんだ2本の辺を外に動かす（点線）と、長方形のまわりと同じ：<b class="hl2">（たて ＋ 横）× 2</b>。へこみの大きさは知らなくていい。</p>`},
@@ -1233,7 +1236,7 @@ const UN=[
   M('8/30',39.9,'四舍五入到千位是 35000 的整数范围','四捨五入して千の位までで 35000 になる整数のはんい','34500〜36499','34500〜35499')],
  learn:[
  {h:{zh:'星期：先算几天后，再 ÷ 7 看余数',ja:'曜日：何日後かを出して、÷ 7 のあまり'},
-  b:{zh:'<p>5/15 是星期日，5/25 是 25 − 15 = 10 天后。10 ÷ 7 = 1 余 <b class="hl2">3</b> → 星期日往后数 3 天 → 星期三。<br>跨月时要用这个月的天数（5 月有 31 天）。</p>',ja:'<p>5/15 が日曜、5/25 は 25 − 15 ＝ 10日後。10 ÷ 7 ＝ 1 あまり <b class="hl2">3</b> → 日曜から3つ進んで水曜。<br>月をまたぐときは、その月の日数（5月は31日）を使う。</p>'},
+  b:{zh:'<p>5月15日是星期日，5月25日是 25 − 15 = 10 天后。10 ÷ 7 = 1 余 <b class="hl2">3</b> → 星期日往后数 3 天 → 星期三。<br>跨月时要用这个月的天数（5 月有 31 天）。</p>',ja:'<p>5月15日が日曜、5月25日は 25 − 15 ＝ 10日後。10 ÷ 7 ＝ 1 あまり <b class="hl2">3</b> → 日曜から3つ進んで水曜。<br>月をまたぐときは、その月の日数（5月は31日）を使う。</p>'},
   ck:K('星期日的 10 天后是星期几？','日曜日の 10日後は何曜日？',[['星期三','水曜日'],['星期二','火曜日'],['星期四','木曜日'],['星期一','月曜日']])},
  {h:{zh:'周期：几组余几个',ja:'くり返し：何組とあまりいくつ'},
   b:{zh:'<p>2 3 1 4 3 1 一组 6 个，和 14。44 ÷ 6 = 7 组余 <b class="hl2">2</b> 个。<br>和 = 14 × 7 + 余下的 2 个（2 + 3）= 103。余数是「下一组开头的几个」。</p>',ja:'<p>2 3 1 4 3 1 は 6こで1組、和は 14。44 ÷ 6 ＝ 7組あまり <b class="hl2">2</b>こ。<br>和 ＝ 14 × 7 ＋ あまりの2こ（2 ＋ 3）＝ 103。あまりは「次の組のはじめの何こ」。</p>'},
@@ -1433,8 +1436,8 @@ SX['d3-5']=[['① AB ＋ CD ＝ 81 − 27 ＝ 54km','② 普通列車は1分で1
 SX['d3-6']=[['① 普通列車の A→B：24 ÷ 1.5 ＝ 16分 → 9時16分にB着','② B駅で1分止まる → 9時17分にB発','③ 特急が1分で進むきょり：108 ÷ 60 ＝ 1.8km','④ 特急の A→B：24 ÷ 1.8 ＝ 13 1/3分 ＝ 13分20秒','⑤ 特急がBを通るのは 9時17分より後：□分 ＋ 13分20秒 が17分より大きい。17分 − 13分20秒 ＝ 3分40秒 なので、□ は3分40秒より大きい → いちばん小さい □ は <b>4</b>','⑥ 普通列車のD着：9時 ＋ 56分 → 9時56分','⑦ 特急のD着（□ ＋ 45分）は 9時56分より前：56 − 45 ＝ 11 なので □ は 11 より小さい → いちばん大きい □ は <b>10</b>'],
  ['① 普通车 A→B：24 ÷ 1.5 = 16 分 → 9:16 到 B','② 在 B 站停 1 分 → 9:17 离开 B','③ 特急每分钟走：108 ÷ 60 = 1.8km','④ 特急 A→B：24 ÷ 1.8 = 13 1/3 分 = 13 分 20 秒','⑤ 特急过 B 要在 9:17 之后：□分 + 13 分 20 秒 要大于 17 分。17 分 − 13 分 20 秒 = 3 分 40 秒，□ 要大于 3 分 40 秒 → 最小 <b>4</b>','⑥ 普通车到 D：9 点 + 56 分 → 9:56','⑦ 特急到 D（□ + 45 分）要早于 9:56：56 − 45 = 11，□ 要小于 11 → 最大 <b>10</b>']];
 /* p3 */
-SX['p3#L0']={f:[['チョコ3 ＋ アメ1 ＝ 270 …㋐','チョコ4 ＋ アメ5 ＝ 470 …㋑','① ㋐の式全体を ×5（右の金額も×5）：チョコ15 ＋ アメ5 ＝ 1350','② アメが5こずつにそろったので、ひく：チョコ15 − チョコ4 ＝ チョコ11、1350 − 470 ＝ 880','!③ チョコ11 ＝ 880 → チョコ1 ＝ 880 ÷ 11 ＝ 80'],
- ['巧克力3 + 糖1 = 270 …㋐','巧克力4 + 糖5 = 470 …㋑','① ㋐整个式子 ×5（右边的钱也 ×5）：巧克力15 + 糖5 = 1350','② 糖都是 5 个了，相减：巧克力15 − 巧克力4 = 巧克力11，1350 − 470 = 880','!③ 巧克力11 = 880 → 巧克力1 = 880 ÷ 11 = 80']]};
+SX['p3#L0']={f:[['チョコ3 ＋ アメ1 ＝ 270 …<span class="ci">㋐</span>','チョコ4 ＋ アメ5 ＝ 470 …<span class="ci">㋑</span>','① <span class="ci">㋐</span>の式全体を ×5（右の金額も×5）：チョコ15 ＋ アメ5 ＝ 1350','② アメが5こずつにそろったので、ひく：チョコ15 − チョコ4 ＝ チョコ11、1350 − 470 ＝ 880','!③ チョコ11 ＝ 880 → チョコ1 ＝ 880 ÷ 11 ＝ 80'],
+ ['巧克力3 + 糖1 = 270 …<span class="ci">㋐</span>','巧克力4 + 糖5 = 470 …<span class="ci">㋑</span>','① <span class="ci">㋐</span>整个式子 ×5（右边的钱也 ×5）：巧克力15 + 糖5 = 1350','② 糖都是 5 个了，相减：巧克力15 − 巧克力4 = 巧克力11，1350 − 470 = 880','!③ 巧克力11 = 880 → 巧克力1 = 880 ÷ 11 = 80']]};
 SX['p3#L3']={f:[['37 × 8 ＋ 37 × 12','① どちらも 37 をかけている：37 × 8 ＋ 37 × 12 ＝ 37 ×（8 ＋ 12）','② かっこの中を先に：8 ＋ 12 ＝ 20','!③ 37 × 20 ＝ 740'],['37 × 8 + 37 × 12','① 都乘 37：37 × 8 + 37 × 12 = 37 ×（8 + 12）','② 先算括号：8 + 12 = 20','!③ 37 × 20 = 740']]};
 SX['p3#ex0']=[['① 3つの式を全部たす：(A＋B) ＋ (B＋C) ＋ (A＋C) ＝ 15 ＋ 17 ＋ 14 ＝ 46','② A、B、C が2回ずつ入っているので：A＋B＋C ＝ 46 ÷ 2 ＝ 23','③ A ＝ 23 − (B＋C) ＝ 23 − 17 ＝ <b>6</b>','④ B ＝ 23 − (A＋C) ＝ 23 − 14 ＝ <b>9</b>','⑤ C ＝ 23 − (A＋B) ＝ 23 − 15 ＝ <b>8</b>'],
  ['① 三个式子全加起来：(A+B) + (B+C) + (A+C) = 15 + 17 + 14 = 46','② A、B、C 各出现 2 次：A+B+C = 46 ÷ 2 = 23','③ A = 23 − (B+C) = 23 − 17 = <b>6</b>','④ B = 23 − (A+C) = 23 − 14 = <b>9</b>','⑤ C = 23 − (A+B) = 23 − 15 = <b>8</b>']];
@@ -1493,7 +1496,7 @@ SX['p4#ex1']=[['① 円周：10 × 2 × 3.14 ＝ 62.8cm','② 90° は1周（360
 SX['p4-1']=[['① 六角形の内角の和：180 ×（6 − 2）＝ 180 × 4 ＝ 720°','② 正六角形は6つの角が同じ：720 ÷ 6 ＝ <b>120°</b>'],['① 六边形内角和：180 ×（6 − 2）= 180 × 4 = 720°','② 正六边形 6 个角一样：720 ÷ 6 = <b>120°</b>']];
 SX['p4-2']=[['① 1つの頂点から対角線をひくと、三角形に分かれる：8 − 2 ＝ 6こ','② 三角形1つは180°：180 × 6 ＝ <b>1080°</b>'],['① 从一个顶点画对角线，分成三角形：8 − 2 = 6 个','② 每个三角形 180°：180 × 6 = <b>1080°</b>']];
 SX['p4-3']=[['① 1つの頂点からひける対角線：10 − 3 ＝ 7本（自分と、となりの2つにはひけない）','② 10この頂点から：10 × 7 ＝ 70本','③ 1本の対角線を両はしで2回数えているので：70 ÷ 2 ＝ <b>35本</b>'],['① 一个顶点能画的对角线：10 − 3 = 7 条（自己和相邻 2 个不行）','② 10 个顶点：10 × 7 = 70 条','③ 每条对角线两端各数了一次：70 ÷ 2 = <b>35 条</b>']];
-SX['p4-4']=[['① x の頂点を通って、2本の直線と平行な線をひく','② x は上と下の2つの角に分かれる','③ 上の角は 50°、下の角は 30°（どちらも錯角）','④ x ＝ 50 ＋ 30 ＝ <b>80°</b>'],['① 过 x 的顶点画一条和两条直线平行的线','② x 被分成上下两个角','③ 上面 50°，下面 30°（都是内错角）','④ x = 50 + 30 = <b>80°</b>']];
+SX['p4-4']=[['① 角アの頂点を通って、2本の直線と平行な線をひく','② 角アは上と下の2つの角に分かれる','③ 上の角は 50°、下の角は 30°（どちらも錯角）','④ ア ＝ 50 ＋ 30 ＝ <b>80°</b>'],['① 过角ア的顶点画一条和两条直线平行的线','② 角ア被分成上下两个角','③ 上面 50°，下面 30°（都是内错角）','④ ア = 50 + 30 = <b>80°</b>']];
 SX['p4-5']=[['① 外角 ＝ となりでない2つの内角の和','② 48 ＋ 67 ＝ <b>115°</b>','③ たしかめ：残りの角 180 − 115 ＝ 65°、その外角 180 − 65 ＝ 115° ⭕'],['① 外角 = 不相邻的两个内角之和','② 48 + 67 = <b>115°</b>','③ 验算：剩下的角 180 − 115 = 65°，它的外角 180 − 65 = 115° ⭕']];
 SX['p4-6']=[['① 底辺：BC ＝ 6cm','② 高さ：A から BC をのばした線までの 5cm（三角形の外にあってもよい）','③ 面積：6 × 5 ÷ 2 ＝ <b>15cm²</b>'],['① 底：BC = 6cm','② 高：从 A 到 BC 延长线的 5cm（在三角形外面也可以）','③ 面积：6 × 5 ÷ 2 = <b>15cm²</b>']];
 SX['p4-7']=[['① 台形：（上底 ＋ 下底）× 高さ ÷ 2','②（4 ＋ 10）× 6 ÷ 2 ＝ 14 × 6 ÷ 2 ＝ <b>42cm²</b>','③ ひし形：対角線 × 対角線 ÷ 2','④ 8 × 12 ÷ 2 ＝ <b>48cm²</b>'],['① 梯形：（上底 + 下底）× 高 ÷ 2','②（4 + 10）× 6 ÷ 2 = 14 × 6 ÷ 2 = <b>42cm²</b>','③ 菱形：对角线 × 对角线 ÷ 2','④ 8 × 12 ÷ 2 = <b>48cm²</b>']];
@@ -1594,7 +1597,7 @@ SX['u6-3']=[['① 外角 ＝ となりにない2つの内角の和','② 48 ＋ 
 SX['u6-4']=[['① 五角形は三角形 5 − 2 ＝ 3つに分けられる','② 角の和：180 × 3 ＝ 540°','③ 正五角形の1つの角：540 ÷ 5 ＝ <b>108°</b>'],['① 五边形能分成 5 − 2 = 3 个三角形','② 内角和：180 × 3 = 540°','③ 正五边形的一个角：540 ÷ 5 = <b>108°</b>']];
 SX['u6-5']=[['① 2つの先の角の和 ＝ 小さい三角形の外角（外角 ＝ となりにない2つの内角の和）','② こうして5つの先の角を、1つの三角形の3つの角に集められる','③ 三角形の3つの角の和なので <b>180°</b>（星形に多角形の公式は使わない）'],['① 两个尖角的和 = 小三角形的外角（外角 = 不相邻两个内角之和）','② 这样可以把 5 个尖角集中到一个三角形的 3 个角里','③ 三角形内角和是 <b>180°</b>（星形不能用多边形公式）']];
 /* u7 */
-SX['u7#L0']={p:['<div class="stp"><span>5/15 が日曜。5/25 は何曜日？</span><span>① 何日後：25 − 15 ＝ 10日後</span><span>② 1週間は7日：10 ÷ 7 ＝ 1 あまり 3</span><span class="hl">③ 日曜から3つ進む：月、火、水 → 水曜日</span></div><p>月をまたぐときは、その月の日数（5月は31日）を使う。</p>','<div class="stp"><span>5/15 是星期日，5/25 是星期几？</span><span>① 几天后：25 − 15 = 10 天后</span><span>② 一周 7 天：10 ÷ 7 = 1 余 3</span><span class="hl">③ 从星期日往后数 3 天：一、二、三 → 星期三</span></div><p>跨月的时候，要用这个月的天数（5 月有 31 天）。</p>']};
+SX['u7#L0']={p:['<div class="stp"><span>5月15日が日曜。5月25日は何曜日？</span><span>① 何日後：25 − 15 ＝ 10日後</span><span>② 1週間は7日：10 ÷ 7 ＝ 1 あまり 3</span><span class="hl">③ 日曜から3つ進む：月、火、水 → 水曜日</span></div><p>月をまたぐときは、その月の日数（5月は31日）を使う。</p>','<div class="stp"><span>5月15日是星期日，5月25日是星期几？</span><span>① 几天后：25 − 15 = 10 天后</span><span>② 一周 7 天：10 ÷ 7 = 1 余 3</span><span class="hl">③ 从星期日往后数 3 天：一、二、三 → 星期三</span></div><p>跨月的时候，要用这个月的天数（5 月有 31 天）。</p>']};
 SX['u7#L1']={p:['<div class="stp"><span>2 3 1 4 3 1 のくり返し、44こ目までの和</span><span>① 6こで1組。1組の和：2 ＋ 3 ＋ 1 ＋ 4 ＋ 3 ＋ 1 ＝ 14</span><span>② 44 ÷ 6 ＝ 7 あまり 2 → 7組と、次の組のはじめの2こ</span><span>③ 7組の和：14 × 7 ＝ 98</span><span class="hl">④ あまりの2こ（2 と 3）をたす：98 ＋ 2 ＋ 3 ＝ 103</span></div>','<div class="stp"><span>2 3 1 4 3 1 反复，前 44 个的和</span><span>① 6 个一组，一组的和：2 + 3 + 1 + 4 + 3 + 1 = 14</span><span>② 44 ÷ 6 = 7 余 2 → 7 组，加下一组开头 2 个</span><span>③ 7 组的和：14 × 7 = 98</span><span class="hl">④ 加上余下的 2 个（2 和 3）：98 + 2 + 3 = 103</span></div>']};
 SX['u7#L2']={p:['<div class="stp"><span>66本を一列に 12m おき（両はしにも立てる）</span><span>① 間の数 ＝ 本数 − 1：66 − 1 ＝ 65</span><span class="hl">② はしからはしまで：12 × 65 ＝ 780m</span></div><p>池のまわりのように一周するときは：間の数 ＝ 本数。</p>','<div class="stp"><span>66 根排成一列，每隔 12m（两端都有）</span><span>① 间隔数 = 根数 − 1：66 − 1 = 65</span><span class="hl">② 两端距离：12 × 65 = 780m</span></div><p>像池塘一圈那样围起来时：间隔数 = 根数。</p>']};
 SX['u7#ex0']=[['① 6こで1組。1組の和：2 ＋ 3 ＋ 1 ＋ 4 ＋ 3 ＋ 1 ＝ 14','② 44 ÷ 6 ＝ 7 あまり 2','③ 7組の和：14 × 7 ＝ 98','④ あまりの2こは次の組のはじめ（2 と 3）：98 ＋ 2 ＋ 3 ＝ <b>103</b>'],['① 6 个一组，一组的和：2 + 3 + 1 + 4 + 3 + 1 = 14','② 44 ÷ 6 = 7 余 2','③ 7 组的和：14 × 7 = 98','④ 余下 2 个是下一组开头（2 和 3）：98 + 2 + 3 = <b>103</b>']];
@@ -1605,7 +1608,7 @@ SX['u7-4']=[['① まっすぐで両はしにある：間の数 ＝ 40 − 1 ＝
 SX['u7-5']=[['① 一周するとき：間の数 ＝ 本数 ＝ 30','② 8 × 30 ＝ <b>240m</b>'],['① 围一圈：间隔数 = 根数 = 30','② 8 × 30 = <b>240m</b>']];
 SX['u7-6']=[['① 百の位までにするので、十の位を見る：0〜4 は切り捨て、5〜9 は切り上げ','② 2600 になるいちばん小さい数：2550（切り上げで 2600）','③ いちばん大きい数：2649（2650 だと 2700 になる）','④ 答え：<b>2550</b> 〜 <b>2649</b>'],['① 保留到百位，看十位：0〜4 舍去，5〜9 进位','② 变成 2600 的最小数：2550（进位成 2600）','③ 最大数：2649（2650 就变成 2700 了）','④ 答案：<b>2550</b> 〜 <b>2649</b>']];
 /* u8 */
-SX['u8#L0']={p:['<div class="stp"><span>800m を 12分で歩く。時速何km？</span><span>① 分速：800 ÷ 12 ＝ 200/3 m</span><span>② 時速（m）：分速 × 60 → 200/3 × 60 ＝ 4000m</span><span class="hl">③ km に：4000 ÷ 1000 ＝ 時速 4km</span></div>','<div class="stp"><span>800m 走 12 分，时速多少 km？</span><span>① 分速：800 ÷ 12 = 200/3 m</span><span>② 时速（m）：分速 × 60 → 200/3 × 60 = 4000m</span><span class="hl">③ 换成 km：4000 ÷ 1000 = 时速 4km</span></div>']};
+SX['u8#L0']={p:['<div class="stp"><span>800m を 12分で歩く。時速何km？</span><span>① 1時間 ＝ 60分。60分は12分の何倍：60 ÷ 12 ＝ 5倍</span><span>② 1時間に進む道のり：800 × 5 ＝ 4000m</span><span class="hl">③ km に：4000 ÷ 1000 ＝ 時速 4km</span></div>','<div class="stp"><span>800m 走 12 分，时速多少 km？</span><span>① 1 小时 = 60 分。60 分是 12 分的几倍：60 ÷ 12 = 5 倍</span><span>② 1 小时走的路：800 × 5 = 4000m</span><span class="hl">③ 换成 km：4000 ÷ 1000 = 时速 4km</span></div>']};
 SX['u8#L1']={p:['<div class="stp"><span>分速66m で 4分30秒</span><span>① 30秒を分に：30 ÷ 60 ＝ 0.5分 → 4分30秒 ＝ 4.5分（4.3分ではない）</span><span class="hl">② 66 × 4.5 ＝ 297m</span></div>','<div class="stp"><span>分速 66m 走 4 分 30 秒</span><span>① 30 秒换成分：30 ÷ 60 = 0.5 分 → 4 分 30 秒 = 4.5 分（不是 4.3 分）</span><span class="hl">② 66 × 4.5 = 297m</span></div>']};
 SX['u8#L2']={p:['<div class="stp"><span>チョコ3＋あめ1＝270、チョコ4＋あめ5＝470</span><span>① チョコをそろえる。上の式を × 4：チョコ12＋あめ4＝1080</span><span>② 下の式を × 3：チョコ12＋あめ15＝1410</span><span>③ ひくとチョコが消える：あめ 15 − 4 ＝ 11こで、1410 − 1080 ＝ 330円</span><span class="hl">④ あめ1こ：330 ÷ 11 ＝ 30円</span></div>','<div class="stp"><span>巧克力3+糖1=270，巧克力4+糖5=470</span><span>① 让巧克力一样多。上式 × 4：巧克力12+糖4=1080</span><span>② 下式 × 3：巧克力12+糖15=1410</span><span>③ 相减巧克力消掉：糖 15 − 4 = 11 个，1410 − 1080 = 330 日元</span><span class="hl">④ 糖 1 个：330 ÷ 11 = 30 日元</span></div>']};
 SX['u8#ex0']=[['① 1組の合計：70 × 30 ＝ 2100点','② 2組の合計：80 × 20 ＝ 1600点','③ 全体の合計：2100 ＋ 1600 ＝ 3700点','④ 人数：30 ＋ 20 ＝ 50人','⑤ 平均：3700 ÷ 50 ＝ <b>74点</b>（(70 ＋ 80) ÷ 2 ではない）'],['① 1 班合计：70 × 30 = 2100 分','② 2 班合计：80 × 20 = 1600 分','③ 全体合计：2100 + 1600 = 3700 分','④ 人数：30 + 20 = 50 人','⑤ 平均：3700 ÷ 50 = <b>74 分</b>（不是 (70 + 80) ÷ 2）']];
@@ -1782,7 +1785,7 @@ function parentLog(){
 /* ---------- day ---------- */
 function fieldHTML(p,f,i){
  const v=S.v[p.id]?.[i]||[], lab=f.l?`<span>${tr(f.l)}</span>`:'', un=f.u?`<span>${tr(f.u)}</span>`:'';
- const inp=(k,c,al)=>`<input class="a ${c}" id="in-${p.id}-${i}-${k}" data-p="${p.id}" data-i="${i}" data-k="${k}" inputmode="none" autocomplete="off" aria-label="${al}" value="${(v[k]||'').replace(/[^0-9.]/g,'')}">`;
+ const inp=(k,c,al)=>`<input class="a ${c}" id="in-${p.id}-${i}-${k}" data-p="${p.id}" data-i="${i}" data-k="${k}" inputmode="none" autocomplete="off" aria-label="${al}"${f.t=='f'?` placeholder="${al}"`:''} value="${(v[k]||'').replace(/[^0-9.]/g,'')}">`;
  const u=U();
  if(f.t=='f')return `<span class="fld">${lab}<span class="fin">${inp(0,'w',u.whole)}<span class="fr2">${inp(1,'w',u.num)}<i></i>${inp(2,'w',u.den)}</span></span>${un}</span>`;
  return `<span class="fld">${lab}${inp(0,'',f.u?tr(f.u):'answer')}${un}</span>`;
@@ -1854,7 +1857,7 @@ function check(pid){
   document.getElementById('nx').innerHTML=nextBtn(D);
   const[a,b]=prog(D);if(a==b){if(D.x=='calc'&&!(S.cl||[]).some(x=>x.n==S.cs.n)){S.cl=S.cl||[];S.cl.push({n:S.cs.n,t1:Date.now(),ms:Date.now()-S.cs.t0,first:D.ps.filter(q=>S.p[q.id]?.okFirst).length});if(S.cl.length>40)S.cl.shift();save()}setTimeout(()=>party(D),600)}return}
  if(!r.ok){const sv=p.f.map((f,i)=>{const v=S.v[pid]?.[i]||[];return f.t=='n'?(v[0]||'?'):`${v[0]||''} ${v[1]||''}/${v[2]||''}`.trim()}).join(' , ');r.w=r.w||[];if(r.w[r.w.length-1]!=sv){r.w.push(sv);if(r.w.length>6)r.w.shift()}}
- save();fb.classList.add('no');fb.textContent=res.includes('form')&&!res.includes('no')?u.form:(r.tries>=1&&!r.h?u.no2:u.no);
+ save();fb.classList.add('no');fb.textContent=res.includes('form')&&!res.includes('no')?(p.f.some((f,i)=>res[i]=='form'&&f.a[1]==0)?u.formI:u.form):(r.tries>=1&&!r.h?u.no2:u.no);
  {const m=diag(p,res);if(m){dg.textContent=m;dg.hidden=false;if(!r.ok){r.dg=r.dg||[];if(!r.dg.includes(m))r.dg.push(m);save()}}}
  if(!r.h)el.querySelector('.hb').classList.add('glow');if(r.tries>=2)el.querySelector('.eb').hidden=false;
  el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
