@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>理科クエスト</title>
+<meta name="claude:search" content="An interactive science review for a fourth grader, built for iPad, in four sessions over two days (morning and afternoon). A lab-themed route map shows the stations; each session has principle-first key-point cards with diagrams (springs, solubility, flames, circuits, moon phases, star movement, rivers), questions in a fixed order with step hints and feedback for each wrong choice, a retry round, a warm-up of earlier misses, a timed no-hint quiz, a kanji writing check, and a learning log for adults. Japanese questions with a Chinese/Japanese toggle.">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#16213e;--mut:#56607e;--hero:#bfe6ff;--sea:#d9f0ff;--card:#f3f6ff;--line:#d6dcf0;--ac:#ff5a3c;--ok:#16a34a;--sky:#2563eb;--yel:#ffd23f;--pale:#fff3b8;--ff:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#111a33;--ink:#eef1ff;--mut:#aab3d8;--hero:#173257;--sea:#14294a;--card:#1b2546;--line:#34406e;--ac:#ff7d61;--ok:#4ade80;--sky:#7ab4ff;--pale:#4b4220}}
+:root[data-theme=dark]{--bg:#111a33;--ink:#eef1ff;--mut:#aab3d8;--hero:#173257;--sea:#14294a;--card:#1b2546;--line:#34406e;--ac:#ff7d61;--ok:#4ade80;--sky:#7ab4ff;--pale:#4b4220}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--ff);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--hero);padding-top:18px;padding-bottom:10px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;font-weight:800}
+.sub{margin:8px 0 0;font-size:17px}
+.zh{color:var(--mut)}
+.lang{display:flex;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hero{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.jm{display:block;width:100%;height:auto;touch-action:manipulation}
+.jm text{font-family:var(--ff);fill:#16213e;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.jm .sea{fill:var(--sea)}
+.jm .dot{stroke:#fff;stroke-width:2}
+.jm .ins{fill:none;stroke:var(--mut);stroke-dasharray:5 4}
+.jm .inl{fill:var(--mut)!important;font-size:13px}
+.jm .rt{fill:none;stroke:var(--ac);stroke-width:5;stroke-dasharray:10 9;stroke-linecap:round}
+.jm .stp{cursor:pointer}
+.jm .stp circle{stroke:#fff;stroke-width:4}
+.jm .stp text{fill:#fff;font-weight:800}
+.jm .stl{fill:var(--ink)!important;font-weight:800;font-size:17px}
+.jm .lk{opacity:.45}
+.jm .hit{stroke:var(--ok);stroke-width:5}
+.jm .miss{stroke:var(--ac);stroke-width:5}
+#home .jm{max-height:62vh;margin:0 auto}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:20px}
+@media(min-width:900px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dc{border:0;text-align:left;background:var(--card);border-radius:18px;padding:16px;min-height:130px;display:flex;flex-direction:column;gap:6px}
+.dc b{font-size:22px;font-weight:800}
+.dc .t{font-size:15px;color:var(--mut);flex:1}
+.dc.pm{background:color-mix(in srgb,var(--sky) 14%,var(--card))}
+.dc.done{background:var(--ink);color:var(--bg)}.dc.done .t{color:inherit;opacity:.8}
+.dc.lk{opacity:.5}.dc.cur{outline:4px solid var(--ac);outline-offset:2px}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.xtra{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.xb{border:3px solid var(--ac);background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:84px}
+.xb b{font-size:20px;font-weight:800}.xb span{font-size:15px;color:var(--mut)}.xb[disabled]{opacity:.5}
+details.log{margin:20px 0 32px;background:var(--card);border-radius:18px;padding:14px 18px}
+details.log summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.log .scroll{overflow-x:auto}
+.log table{width:100%;border-collapse:collapse;font-size:15px}
+.log td,.log th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.log tr.sh td{background:color-mix(in srgb,var(--sky) 12%,transparent);font-weight:800}
+.log tr.stk td{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.log .stg{background:var(--ac);color:#fff;border-radius:8px;padding:0 7px;font-size:13px;font-weight:800;white-space:nowrap}
+.log .qs{color:var(--mut);font-size:13px}
+.log .now{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px}
+.log .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.log textarea{width:100%;min-height:140px;margin-top:10px;font:14px/1.5 monospace}
+.log .note{font-size:14px;color:var(--mut)}
+.tb{border:2px solid var(--ink);background:var(--bg);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700}
+.tb.red{border-color:var(--ac);color:var(--ac)}
+#unl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+/* session */
+.dh{position:sticky;top:0;z-index:5;background:var(--hero);padding-top:10px;padding-bottom:12px}
+.dh .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.back{border:0;background:var(--bg);border-radius:14px;min-height:48px;padding:0 16px;font-weight:700;flex:none}
+.dh h2{margin:0;font-size:clamp(20px,3.2vw,28px);line-height:1.15;flex:1}
+.dh .pg{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700}
+.dh .bar{flex:1;height:14px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+h3{font-size:24px;margin:30px 0 12px;font-weight:800}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.lc{background:var(--card);border-radius:18px;padding:16px 18px}
+.lc h4{margin:0 0 8px;font-size:19px;line-height:1.35}
+.lc p{margin:0 0 6px}
+.lc ul{margin:0;padding-left:1.2em}
+.lc svg{display:block;width:100%;height:auto;margin:6px 0 8px}
+.pb{background:var(--card);border-radius:20px;padding:16px 18px;margin:0 0 14px;scroll-margin-top:130px}
+.pb.cur{outline:4px solid var(--ac);outline-offset:2px;background:var(--bg);box-shadow:0 6px 24px color-mix(in srgb,var(--ink) 12%,transparent)}
+.pb.lk{opacity:.6;border:2px dashed var(--line);background:none;padding:12px 18px}
+.pb.sv{padding:10px 18px}
+.pb .hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.pb .no{background:var(--ink);color:var(--bg);border-radius:10px;padding:0 10px;font-weight:800}
+.src{background:var(--pale);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.rvt{background:var(--ac);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800}
+.q{font-size:20px;font-weight:700;line-height:1.5;margin:4px 0 10px}
+.fig{margin:6px 0 12px}
+.fig svg{display:block;width:100%;height:auto;max-width:720px}
+.fig .cap{font-size:13px;color:var(--mut)}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.ch{border:3px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 14px;min-height:56px;text-align:left;font-weight:700;font-size:17px;line-height:1.4}
+.ch.no{border-color:var(--ac);color:var(--ac);text-decoration:line-through}
+.ch.yes{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.ord{display:flex;flex-wrap:wrap;gap:10px}
+.ord .ch{flex:1 1 200px}
+.ord .ch[data-n]::before{content:attr(data-n);display:inline-block;background:var(--ok);color:#fff;border-radius:999px;min-width:26px;text-align:center;margin-right:8px}
+.picked{font-size:15px;color:var(--mut);margin:8px 0 0}
+.fb{font-weight:800;margin:10px 0 0;min-height:1.6em}
+.fb.ng{color:var(--ac)}.fb.ok{color:var(--ok)}
+.tools2{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.hint{background:var(--pale);border-radius:12px;padding:8px 12px;margin:8px 0 0;font-weight:700}
+.exp{background:color-mix(in srgb,var(--ok) 10%,var(--bg));border-radius:14px;padding:12px 14px;margin-top:10px}
+.exp p{margin:0 0 6px}
+.exp .zh{font-size:15px}
+.next{margin-top:12px}
+.next button,.go{border:0;background:var(--ac);color:#fff;border-radius:14px;min-height:52px;padding:0 22px;font-weight:800;font-size:18px}
+.sumv{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sumv .ck{color:var(--ok);font-weight:800}
+.sumv .qq{flex:1;font-weight:700}
+.pb.sv details summary{cursor:pointer;color:var(--mut);font-size:15px;min-height:36px;display:flex;align-items:center}
+.done-b{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;margin:20px 0}
+.done-b b{font-size:26px}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:700;max-width:92vw;text-align:center}
+#toast[hidden]{display:none}
+#party{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--ink) 55%,transparent);display:grid;place-items:center;overflow:hidden}
+#party[hidden]{display:none}
+#party .box{background:var(--bg);border-radius:24px;padding:28px;max-width:420px;width:88vw;text-align:center;position:relative;z-index:2}
+#party .box b{display:block;font-size:30px;line-height:1.2;margin-bottom:8px}
+.cf{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+footer{padding-block:20px 40px;color:var(--mut);font-size:14px}
+.kcover{background:var(--pale);border-radius:14px;padding:18px;text-align:center;font-weight:700;margin:10px 0}
+.kbox{border:3px dashed var(--ac);border-radius:16px;padding:12px 14px;margin-top:12px}
+.kbox p{margin:6px 0}
+.kans{font-size:34px;font-weight:800;margin:8px 0}
+.kans small{font-size:16px;font-weight:700;margin-left:8px}
+.tsum{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px}.tsum span{background:var(--card);border-radius:12px;padding:8px 14px;font-size:16px}.tsum b{font-size:22px}
+.cat{background:var(--card);border-radius:18px;margin:10px 0;overflow:hidden}
+.cat summary{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;padding:14px 16px;cursor:pointer;list-style:none}
+.cat summary::-webkit-details-marker{display:none}
+.cat .ci{font-size:26px}.cat .cn{font-weight:800;font-size:18px}.cat .cc{font-size:14px;color:var(--mut)}
+.cat summary .bar{grid-column:1/-1}
+.cat .cb{padding:0 16px 16px}.cat .how{font-weight:700}.cat ul{padding-left:1.2em;margin:8px 0}.cat li{margin:6px 0}
+.cqs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.cq{border:2px solid var(--mut);border-radius:999px;padding:2px 10px;font-size:14px}
+.cq.ok{border-color:var(--ok);color:var(--ok)}.cq.x{border-color:var(--ac);color:var(--ac)}
+.cst{margin-left:10px;font-size:14px;color:var(--mut)}
+.gnote{font-weight:700;margin:.4em 0 .8em}
+.gl.lk{padding:12px 16px;border-radius:14px;border:2px dashed var(--line);opacity:.6;margin:10px 0;font-weight:700}.gl.lk small{display:block;font-weight:500}
+.lc.gcur{border:3px solid #2563eb;margin:14px 0}.lc.gcur.back{border-color:var(--ac);box-shadow:0 0 0 5px rgba(255,90,60,.25)}
+details.lc.gdone{margin:10px 0;padding:12px 18px}details.lc.gdone summary{font-weight:800;font-size:18px;cursor:pointer}
+.ckb{border:3px dashed #2563eb;border-radius:18px;padding:14px 16px;margin:12px 0}.ckb.back{border-color:var(--ac)}.ckb.lk{opacity:.6}.ckt{font-weight:800;color:#2563eb}
+.lh{margin:16px 0 6px;font-size:17px}
+</style>
+</head>
+<body>
+<div id="app"><p class="band">よみこみ中…</p></div>
+<div id="toast" hidden role="status"></div>
+<div id="party" hidden></div>
+<script>
+{
+// ---------- 理科 figures ----------
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="${o.fs||14}" font-weight="${o.fw||700}" text-anchor="${o.a||'middle'}" fill="${o.c||'currentColor'}">${t}</text>`;
+const zig=(x1,y1,x2,y2,n=8,w=9)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,px=-uy,py=ux;const p=[[x1,y1]];const a=L*.12,b=L*.88;p.push([x1+ux*a,y1+uy*a]);for(let i=0;i<n;i++){const t=a+(b-a)*(i+.5)/n,g=i%2?-1:1;p.push([x1+ux*t+px*w*g,y1+uy*t+py*w*g])}p.push([x1+ux*b,y1+uy*b],[x2,y2]);return `<polyline points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="currentColor" stroke-width="2.5"/>`};
+const wt=(x,y,t)=>`<rect x="${x-24}" y="${y}" width="48" height="30" rx="5" fill="#8d99ae"/>${T(x,y+20,t,{c:'#fff',fw:800})}`;
+const springG=()=>{const X=g=>50+g*5.6,Y=c=>260-c*10;let s=`<svg viewBox="0 0 420 300" role="img" aria-label="ばねの長さのグラフ">`;
+  for(let g=0;g<=60;g+=10)s+=`<line x1="${X(g)}" y1="${Y(0)}" x2="${X(g)}" y2="${Y(24)}" stroke="currentColor" stroke-opacity=".15"/>`+T(X(g),280,g,{fs:13,fw:500});
+  for(let c=0;c<=24;c+=2)s+=`<line x1="${X(0)}" y1="${Y(c)}" x2="${X(60)}" y2="${Y(c)}" stroke="currentColor" stroke-opacity="${c%10?.1:.3}"/>`+(c%4===0?T(42,Y(c)+5,c,{fs:13,fw:500,a:'end'}):'');
+  s+=`<line x1="${X(0)}" y1="${Y(10)}" x2="${X(60)}" y2="${Y(22)}" stroke="#ff5a3c" stroke-width="4"/><line x1="${X(0)}" y1="${Y(14)}" x2="${X(60)}" y2="${Y(20)}" stroke="#2563eb" stroke-width="4"/>`;
+  s+=T(X(36),Y(20.4),'ばねA',{c:'#ff5a3c',fw:800})+T(X(50),Y(17.2),'ばねB',{c:'#2563eb',fw:800})+T(410,297,'おもりの重さ（g）',{a:'end',fs:13})+T(8,13,'ばねの長さ（cm）',{a:'start',fs:13});
+  return s+'</svg>'};
+const springWays=`<svg viewBox="0 0 650 270" role="img" aria-label="ばねのつなぎ方">
+<line x1="60" y1="20" x2="140" y2="20" stroke="currentColor" stroke-width="4"/>${zig(100,20,100,90)}${zig(100,95,100,165)}<circle cx="100" cy="92" r="3" fill="currentColor"/>${wt(100,168,'20g')}
+${T(100,225,'① 直列（たて）')}${T(100,246,'どちらも20gでのびる',{fs:12,fw:500})}
+<line x1="250" y1="20" x2="350" y2="20" stroke="currentColor" stroke-width="4"/>${zig(270,20,270,110)}${zig(330,20,330,110)}<rect x="255" y="110" width="90" height="6" fill="currentColor"/><line x1="300" y1="116" x2="300" y2="140" stroke="currentColor" stroke-width="2"/>${wt(300,140,'40g')}
+${T(300,225,'② 並列（よこ）')}${T(300,246,'1本に20gずつ',{fs:12,fw:500})}
+${zig(470,60,550,60)}<line x1="420" y1="60" x2="470" y2="60" stroke="currentColor" stroke-width="2"/><line x1="550" y1="60" x2="600" y2="60" stroke="currentColor" stroke-width="2"/><circle cx="420" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="600" cy="72" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="408" y1="72" x2="408" y2="130" stroke="currentColor" stroke-width="2"/><line x1="612" y1="72" x2="612" y2="130" stroke="currentColor" stroke-width="2"/>${wt(408,130,'20g')}${wt(612,130,'20g')}
+${T(510,225,'③ 両側に20gずつ')}${T(510,246,'20g分だけのびる',{fs:12,fw:500})}</svg>`;
+const solTable=()=>{const base=220,k=3,G=[['20℃',90],['40℃',250],['60℃',410]],sio=[36,36,37],my=[11,24,57];let s=`<svg viewBox="0 0 520 270" role="img" aria-label="100gの水にとける量">`+T(10,20,'100gの水にとける量（g）',{a:'start',fw:800,fs:15});
+  s+=`<rect x="300" y="8" width="16" height="16" fill="#4d96ff"/>`+T(322,21,'食塩',{a:'start',fs:13})+`<rect x="370" y="8" width="16" height="16" fill="#ff9f43"/>`+T(392,21,'ミョウバン',{a:'start',fs:13});
+  G.forEach((g,i)=>{const x=g[1];s+=`<rect x="${x-48}" y="${base-sio[i]*k}" width="42" height="${sio[i]*k}" fill="#4d96ff"/><rect x="${x+6}" y="${base-my[i]*k}" width="42" height="${my[i]*k}" fill="#ff9f43"/>`+T(x-27,base-sio[i]*k-6,sio[i],{fs:14,fw:800})+T(x+27,base-my[i]*k-6,my[i],{fs:14,fw:800})+T(x,base+22,g[0],{fw:800})});
+  return s+`<line x1="30" y1="${base}" x2="500" y2="${base}" stroke="currentColor"/>`+T(260,262,'教科書によく出る、おおよその値',{fs:12,fw:500})+'</svg>'};
+const plate=`<svg viewBox="0 0 340 250" role="img" aria-label="切れこみのある金属の板"><rect x="20" y="20" width="300" height="200" rx="6" fill="#c3c9d4"/><rect x="165" y="14" width="10" height="156" style="fill:var(--card)"/>
+<path d="M50 50 m-10 12 q10 -30 10 -34 q10 14 10 34 q-10 10 -20 0z" fill="#ff5a3c"/>${T(50,82,'熱する',{fs:12,c:'#16213e'})}
+<circle cx="205" cy="50" r="7" fill="#16213e"/>${T(222,55,'ア',{c:'#16213e',fw:800,fs:18,a:'start'})}<circle cx="50" cy="195" r="7" fill="#16213e"/>${T(66,200,'イ',{c:'#16213e',fw:800,fs:18,a:'start'})}<circle cx="295" cy="50" r="7" fill="#16213e"/>${T(290,82,'ウ',{c:'#16213e',fw:800,fs:18})}${T(170,240,'まん中に、上から切れこみがある',{fs:12,fw:500})}</svg>`;
+const flasks=`<svg viewBox="0 0 400 230" role="img" aria-label="水の体積の変化"><rect x="20" y="120" width="160" height="90" rx="10" fill="#ffb38a" opacity=".7"/><rect x="220" y="120" width="160" height="90" rx="10" fill="#9fd3ff" opacity=".8"/>
+<circle cx="100" cy="160" r="40" fill="#bfe6ff" stroke="currentColor" stroke-width="2.5"/><rect x="94" y="30" width="12" height="96" fill="none" stroke="currentColor" stroke-width="2"/><rect x="96" y="50" width="8" height="76" fill="#4d96ff"/><line x1="86" y1="80" x2="114" y2="80" stroke="#ff5a3c" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="300" cy="160" r="40" fill="#bfe6ff" stroke="currentColor" stroke-width="2.5"/><rect x="294" y="30" width="12" height="96" fill="none" stroke="currentColor" stroke-width="2"/><rect x="296" y="100" width="8" height="26" fill="#4d96ff"/><line x1="286" y1="80" x2="314" y2="80" stroke="#ff5a3c" stroke-width="2" stroke-dasharray="3 3"/>
+${T(140,58,'上がる↑',{a:'start',c:'#ff5a3c',fw:800})}${T(340,108,'下がる↓',{a:'start',c:'#2563eb',fw:800})}${T(100,226,'湯につける',{fs:13})}${T(300,226,'氷水につける',{fs:13})}${T(200,20,'点線＝はじめの水面',{fs:12,fw:500})}</svg>`;
+// combustion & gases
+const flame=`<svg viewBox="0 0 470 300" role="img" aria-label="ろうそくのほのお"><rect x="130" y="200" width="40" height="90" rx="4" fill="#f4f1e8" stroke="currentColor" stroke-opacity=".4"/>
+<path d="M150 40 C195 110,192 185,150 198 C108 185,105 110,150 40Z" fill="#ffe8b0" stroke="#ff9f43" stroke-width="2"/><path d="M150 85 C178 135,176 180,150 190 C124 180,122 135,150 85Z" fill="#ffd23f"/><path d="M150 150 C162 168,160 184,150 190 C140 184,138 168,150 150Z" fill="#7fb2ff"/><line x1="150" y1="190" x2="150" y2="204" stroke="#333" stroke-width="3"/>
+<line x1="186" y1="100" x2="236" y2="80" stroke="currentColor"/>${T(240,78,'外炎：いちばん熱い',{a:'start',fs:13})}<line x1="168" y1="130" x2="236" y2="130" stroke="currentColor"/>${T(240,135,'内炎：いちばん明るい',{a:'start',fs:13})}<line x1="156" y1="172" x2="236" y2="180" stroke="currentColor"/>${T(240,185,'炎心：ろうの気体',{a:'start',fs:13})}</svg>`;
+const jar=(x,lid,gap)=>{const y0=gap?190:200;let s=`<path d="M${x-40} ${y0} L${x-40} 70 Q${x-40} 50 ${x-22} 50 L${x+22} 50 Q${x+40} 50 ${x+40} 70 L${x+40} ${y0}" fill="#e8f6ff" fill-opacity=".5" stroke="currentColor" stroke-width="2.5"/>`;
+  if(lid)s+=`<rect x="${x-28}" y="42" width="56" height="8" fill="#8d99ae"/>`;if(gap)s+=`<rect x="${x-46}" y="190" width="14" height="12" fill="#8d99ae"/><rect x="${x+32}" y="190" width="14" height="12" fill="#8d99ae"/><path d="M${x-62} 186 L${x-44} 186" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar)"/><path d="M${x} 40 L${x} 20" stroke="#2563eb" stroke-width="2.5" marker-end="url(#ar)"/>`;
+  return s+`<rect x="${x-6}" y="150" width="12" height="40" fill="#f4f1e8" stroke="currentColor" stroke-opacity=".4"/><path d="M${x} 126 C${x+9} 138,${x+8} 148,${x} 150 C${x-8} 148,${x-9} 138,${x} 126Z" fill="#ffb347"/>`};
+const jars=`<svg viewBox="0 0 480 240" role="img" aria-label="集気びんの中のろうそく"><defs><marker id="ar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563eb"/></marker></defs><line x1="10" y1="202" x2="470" y2="202" stroke="currentColor" stroke-width="2"/>${jar(80,true,false)}${jar(240,false,false)}${jar(400,false,true)}${T(80,228,'ア ふたあり',{fw:800})}${T(240,228,'イ ふたなし',{fw:800})}${T(400,228,'ウ ふたなし・下にすき間',{fw:800,fs:13})}</svg>`;
+const gasKit=`<svg viewBox="0 0 500 250" role="img" aria-label="酸素のつくり方と水上置換"><path d="M60 230 L100 130 L100 90 L130 90 L130 130 L170 230Z" fill="#e8f6ff" fill-opacity=".6" stroke="currentColor" stroke-width="2.5"/><path d="M78 230 L92 200 L138 200 L152 230Z" fill="#bfe6ff"/><ellipse cx="115" cy="222" rx="26" ry="6" fill="#333"/>
+<path d="M105 40 L125 40 L118 60 L118 200" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M126 100 L126 80 L250 80 L330 80 L330 200 L350 200" fill="none" stroke="currentColor" stroke-width="3"/>
+<rect x="260" y="140" width="220" height="90" rx="6" fill="#bfe6ff" stroke="currentColor" stroke-width="2"/><rect x="350" y="70" width="60" height="140" rx="6" fill="#9fd3ff" stroke="currentColor" stroke-width="2.5"/><rect x="352" y="72" width="56" height="40" fill="#fff" fill-opacity=".7"/>${[[358,190],[366,170],[374,150],[368,130]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="#2563eb"/>`).join('')}
+${T(160,34,'オキシドール',{a:'start',fs:13})}${T(170,246,'二酸化マンガン',{fs:13})}${T(470,60,'集気びん',{a:'end',fs:13})}${T(470,245,'水そう',{a:'end',fs:13})}${T(420,104,'酸素がたまる',{a:'start',fs:12})}</svg>`;
+const mono=`<svg viewBox="0 0 460 170" role="img" aria-label="モノコード"><rect x="20" y="80" width="400" height="50" rx="6" fill="#d9b382" stroke="currentColor" stroke-width="2"/><line x1="40" y1="74" x2="420" y2="74" stroke="currentColor" stroke-width="2.5"/><path d="M200 80 L212 62 L224 80Z" fill="#8d99ae"/><circle cx="420" cy="74" r="6" fill="#8d99ae"/><line x1="426" y1="74" x2="426" y2="130" stroke="currentColor" stroke-width="2"/>${wt(426,130,'おもり')}
+${T(212,52,'ことじ',{fs:13})}${T(120,60,'はじく所',{fs:13})}${T(220,160,'弦が短い・細い・強くはる → 高い音',{fs:13})}</svg>`;
+const cell=(x,y)=>`<rect x="${x-11}" y="${y-18}" width="22" height="36" rx="3" fill="#3a3f4b"/><rect x="${x-5}" y="${y-23}" width="10" height="6" fill="#c0c6d0"/>${T(x,y+5,'+',{c:'#fff',fs:13,fw:800})}`;
+const bulb=(x,y)=>`<circle cx="${x}" cy="${y}" r="12" fill="#ffd23f" stroke="currentColor" stroke-width="2"/><path d="M${x-5} ${y-5}l10 10M${x+5} ${y-5}l-10 10" stroke="#8a6d00" stroke-width="1.5"/>`;
+const circ=()=>{let s=`<svg viewBox="0 0 640 200" role="img" aria-label="4つの回路">`;const L=['ア','イ','ウ','エ'];for(let i=0;i<4;i++){const o=i*160,a=o+20,b=o+140;s+=`<rect x="${a}" y="30" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2.5"/>`;
+  if(i===0)s+=cell(a,65)+cell(a,118)+bulb(b,90);
+  if(i===1)s+=`<line x1="${o+60}" y1="30" x2="${o+60}" y2="150" stroke="currentColor" stroke-width="2.5"/>`+cell(a,90)+cell(o+60,90)+bulb(b,90);
+  if(i===2)s+=cell(a,90)+bulb(o+62,30)+bulb(o+105,30);
+  if(i===3)s+=`<line x1="${o+95}" y1="30" x2="${o+95}" y2="150" stroke="currentColor" stroke-width="2.5"/>`+cell(a,90)+bulb(o+95,90)+bulb(b,90);
+  s+=T(o+80,186,L[i],{fs:20,fw:800})}return s+'</svg>'};
+// sky
+const sunTop=`<svg viewBox="0 0 360 310" role="img" aria-label="かげの向き（上から見た図）"><circle cx="180" cy="160" r="120" fill="none" stroke="currentColor" stroke-opacity=".25"/>${T(180,30,'北',{fw:800,fs:18})}${T(180,302,'南',{fw:800,fs:18})}${T(345,166,'東',{fw:800,fs:18})}${T(15,166,'西',{fw:800,fs:18})}
+${[[262,248,'9時'],[180,275,'12時'],[98,248,'15時']].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#ffd23f"/>`+T(p[0],p[1]+5,p[2],{fs:10,c:'#16213e',fw:800})).join('')}
+<line x1="180" y1="160" x2="120" y2="100" stroke="#56607e" stroke-width="6" stroke-linecap="round"/><line x1="180" y1="160" x2="180" y2="88" stroke="#56607e" stroke-width="6" stroke-linecap="round"/><line x1="180" y1="160" x2="240" y2="100" stroke="#56607e" stroke-width="6" stroke-linecap="round"/><circle cx="180" cy="160" r="7" fill="#ff5a3c"/>
+${T(104,96,'9時',{fs:11,a:'end'})}${T(180,80,'12時',{fs:11})}${T(256,96,'15時',{fs:11,a:'start'})}${T(196,185,'棒',{fs:12,a:'start'})}</svg>`;
+const moonI=(cx,cy,r,k)=>{let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#3a3f4b"/>`;if(k==='cr')s+=`<path d="M${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx} ${cy+r} A${r*.6} ${r} 0 0 0 ${cx} ${cy-r}Z" fill="#ffd23f"/>`;if(k==='fq')s+=`<path d="M${cx} ${cy-r} A${r} ${r} 0 0 1 ${cx} ${cy+r}Z" fill="#ffd23f"/>`;if(k==='full')s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#ffd23f"/>`;if(k==='lq')s+=`<path d="M${cx} ${cy-r} A${r} ${r} 0 0 0 ${cx} ${cy+r}Z" fill="#ffd23f"/>`;return s};
+const moons=`<svg viewBox="0 0 560 200" role="img" aria-label="月の形と見える時刻">${[['new','新月','見えない',''],['cr','三日月','夕方','西の空'],['fq','上弦の月','夕方','南の空'],['full','満月','夕方','東から出る'],['lq','下弦の月','明け方','南の空']].map((m,i)=>{const x=60+i*110;return moonI(x,60,34,m[0])+T(x,124,m[1],{fw:800})+T(x,150,m[2],{fs:13,fw:500})+T(x,172,m[3],{fs:13,fw:500})}).join('')}${T(280,196,'右から光る→だんだん満ちる。光っている側に太陽がある。',{fs:12,fw:500})}</svg>`;
+const northSky=`<svg viewBox="0 0 360 290" role="img" aria-label="北の空の星の動き"><line x1="10" y1="262" x2="350" y2="262" stroke="currentColor" stroke-width="2"/>${T(180,284,'北',{fw:800,fs:16})}<circle cx="180" cy="150" r="96" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 5"/>
+<path d="M180 150 m0 -10 l3 7 7 0 -6 5 2 8 -6 -4 -6 4 2 -8 -6 -5 7 0z" fill="#ffd23f" stroke="currentColor" stroke-width=".6"/>${T(180,178,'北極星',{fs:12})}
+${[[0,'午後8時'],[30,'午後10時'],[60,'午前0時']].map(p=>{const a=p[0]*Math.PI/180,x=180-96*Math.sin(a),y=150-96*Math.cos(a);return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#ff5a3c"/>`+T((x+(p[0]?-12:0)).toFixed(1),(y-14).toFixed(1),p[1],{fs:12,a:p[0]?'end':'middle'})}).join('')}
+<path d="M215 68 A96 96 0 0 0 170 55" fill="none" stroke="#ff5a3c" stroke-width="2" marker-end="url(#ar2)"/><defs><marker id="ar2" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff5a3c"/></marker></defs>${T(292,40,'1時間に15°',{fs:13})}${T(292,58,'反時計回り',{fs:13})}</svg>`;
+const triangle=`<svg viewBox="0 0 380 270" role="img" aria-label="夏の大三角"><path d="M150 20 Q210 140 240 260" stroke="#c9d6ff" stroke-width="40" fill="none" opacity=".35"/><path d="M250 60 L110 85 L195 220Z" fill="none" stroke="#ffd23f" stroke-width="2" stroke-dasharray="6 5"/>
+${[[250,60,'ベガ','こと座'],[110,85,'デネブ','はくちょう座'],[195,220,'アルタイル','わし座']].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff" stroke="#16213e"/>`+T(p[0],p[1]-16,p[2],{fw:800})+T(p[0],p[1]+26,'（'+p[3]+'）',{fs:12,fw:500})).join('')}${T(300,250,'天の川',{fs:13,fw:500})}</svg>`;
+const mirror=`<svg viewBox="0 0 360 220" role="img" aria-label="鏡ではね返る光"><line x1="40" y1="180" x2="320" y2="180" stroke="currentColor" stroke-width="4"/>${Array.from({length:14},(_,i)=>`<line x1="${48+i*20}" y1="182" x2="${38+i*20}" y2="198" stroke="currentColor" stroke-opacity=".5"/>`).join('')}<line x1="180" y1="50" x2="180" y2="180" stroke="currentColor" stroke-dasharray="5 5" stroke-opacity=".5"/>
+<line x1="60" y1="60" x2="180" y2="180" stroke="#ff5a3c" stroke-width="3"/><line x1="180" y1="180" x2="300" y2="60" stroke="#ff5a3c" stroke-width="3"/><path d="M150 180 A30 30 0 0 1 159 159" fill="none" stroke="currentColor"/><path d="M201 159 A30 30 0 0 1 210 180" fill="none" stroke="currentColor"/>${T(120,172,'○',{fs:13})}${T(240,172,'○',{fs:13})}${T(180,34,'入る角＝はね返る角',{fs:13})}${T(180,214,'鏡',{fs:13})}</svg>`;
+// living things & earth
+const insect=`<svg viewBox="0 0 380 210" role="img" aria-label="こん虫のからだ"><ellipse cx="160" cy="70" rx="60" ry="22" fill="#bfe6ff" opacity=".8" transform="rotate(-20 160 70)"/><ellipse cx="185" cy="78" rx="55" ry="18" fill="#bfe6ff" opacity=".6" transform="rotate(-8 185 78)"/>
+<path d="M120 104 L96 150 M135 108 L130 162 M150 108 L176 158" stroke="currentColor" stroke-width="3" fill="none"/>
+<circle cx="72" cy="100" r="20" fill="#7a5c3e"/><ellipse cx="135" cy="100" rx="30" ry="20" fill="#9b7653"/><ellipse cx="235" cy="102" rx="70" ry="26" fill="#b8916a"/><path d="M60 86 Q40 50 20 44 M68 84 Q60 46 44 30" stroke="currentColor" stroke-width="2" fill="none"/>
+${T(72,190,'頭',{fw:800})}${T(135,190,'むね',{fw:800})}${T(240,190,'はら',{fw:800})}${T(270,40,'あし6本・はね4枚',{fs:13})}${T(270,58,'どちらも「むね」から',{fs:13})}</svg>`;
+const flower=`<svg viewBox="-40 0 400 270" role="img" aria-label="花のつくり"><path d="M160 250 L160 190" stroke="#3a9d4a" stroke-width="6"/><path d="M160 196 Q120 190 112 160 Q140 170 160 186 Q180 170 208 160 Q200 190 160 196Z" fill="#3a9d4a"/>
+<path d="M160 180 Q90 160 80 90 Q130 110 160 170Z" fill="#ff9fb8"/><path d="M160 180 Q230 160 240 90 Q190 110 160 170Z" fill="#ff9fb8"/>
+<ellipse cx="160" cy="166" rx="12" ry="14" fill="#7cc47f"/><line x1="160" y1="152" x2="160" y2="90" stroke="#7cc47f" stroke-width="5"/><circle cx="160" cy="88" r="6" fill="#7cc47f"/><path d="M146 170 L130 104 M174 170 L190 104" stroke="#c9a227" stroke-width="2.5"/><ellipse cx="130" cy="100" rx="7" ry="5" fill="#ffd23f"/><ellipse cx="190" cy="100" rx="7" ry="5" fill="#ffd23f"/>
+<line x1="166" y1="88" x2="250" y2="40" stroke="currentColor"/>${T(254,40,'めしべ',{a:'start',fs:13})}<line x1="124" y1="98" x2="60" y2="40" stroke="currentColor"/>${T(56,36,'おしべ',{a:'end',fs:13})}<line x1="172" y1="166" x2="250" y2="150" stroke="currentColor"/>${T(254,146,'めしべのもと',{a:'start',fs:13})}${T(254,164,'→ 実になる',{a:'start',fs:13})}<line x1="200" y1="170" x2="250" y2="200" stroke="currentColor"/>${T(254,206,'がく',{a:'start',fs:13})}<line x1="90" y1="110" x2="40" y2="130" stroke="currentColor"/>${T(36,134,'花びら',{a:'end',fs:13})}</svg>`;
+const river=`<svg viewBox="0 0 480 260" role="img" aria-label="川の曲がっているところの断面"><path d="M20 40 L70 40 L80 190 L250 168 Q360 120 460 82 L460 250 L20 250Z" fill="#c9a66b"/><path d="M72 80 L80 190 L250 168 Q300 146 350 120 L350 80Z" fill="#4d96ff" opacity=".75"/>${[[270,158],[300,146],[330,132],[285,152],[316,138]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="#8d99ae"/>`).join('')}
+${T(30,30,'外側',{a:'start',fw:800})}${T(460,70,'内側',{a:'end',fw:800})}${T(100,215,'流れが速い→けずられて深い・がけ',{a:'start',fs:13,c:'#16213e'})}${T(450,238,'流れがおそい→石や砂がたまる（川原）',{a:'end',fs:13,c:'#16213e'})}</svg>`;
+const tempG=`<svg viewBox="0 0 440 250" role="img" aria-label="晴れの日とくもりの日の気温">${[6,8,10,12,14,16,18].map((h,i)=>`<line x1="${50+i*60}" y1="30" x2="${50+i*60}" y2="210" stroke="currentColor" stroke-opacity=".12"/>`+T(50+i*60,228,h+'時',{fs:12,fw:500})).join('')}${[10,15,20,25].map(t=>{const y=210-(t-5)*8;return `<line x1="50" y1="${y}" x2="410" y2="${y}" stroke="currentColor" stroke-opacity=".12"/>`+T(42,y+4,t,{fs:12,fw:500,a:'end'})}).join('')}
+<polyline points="${[[6,9],[8,11],[10,15],[12,19],[14,22],[16,20],[18,16]].map(p=>`${50+(p[0]-6)*30},${210-(p[1]-5)*8}`).join(' ')}" fill="none" stroke="#ff5a3c" stroke-width="3.5"/><polyline points="${[[6,13],[8,13.5],[10,14],[12,15],[14,15.5],[16,15],[18,14]].map(p=>`${50+(p[0]-6)*30},${210-(p[1]-5)*8}`).join(' ')}" fill="none" stroke="#2563eb" stroke-width="3.5"/>
+${T(290,60,'晴れ',{c:'#ff5a3c',fw:800})}${T(380,140,'くもり',{c:'#2563eb',fw:800})}${T(8,20,'気温（℃）',{a:'start',fs:12})}<circle cx="290" cy="74" r="5" fill="#ff5a3c"/>${T(290,248,'晴れの日は午後2時ごろがいちばん高い',{fs:12,fw:500})}</svg>`;
+const magnet=`<svg viewBox="0 0 460 150" role="img" aria-label="じしゃくを切ると"><rect x="20" y="20" width="120" height="40" fill="#ff5a3c"/><rect x="140" y="20" width="120" height="40" fill="#2563eb"/>${T(80,47,'N',{c:'#fff',fw:800,fs:20})}${T(200,47,'S',{c:'#fff',fw:800,fs:20})}<line x1="140" y1="10" x2="140" y2="70" stroke="currentColor" stroke-dasharray="4 4"/>${T(300,46,'まん中で切ると',{a:'start',fs:13})}
+<rect x="20" y="96" width="60" height="40" fill="#ff5a3c"/><rect x="80" y="96" width="60" height="40" fill="#2563eb"/><rect x="170" y="96" width="60" height="40" fill="#ff5a3c"/><rect x="230" y="96" width="60" height="40" fill="#2563eb"/>${T(50,123,'N',{c:'#fff',fw:800,fs:18})}${T(110,123,'S',{c:'#fff',fw:800,fs:18})}${T(200,123,'N',{c:'#fff',fw:800,fs:18})}${T(260,123,'S',{c:'#fff',fw:800,fs:18})}${T(300,122,'→ 2本のじしゃくになる',{a:'start',fs:13})}</svg>`;
+// home route map
+const sprG=(a0,ka,b0,kb,mG,sG,mC,sC)=>{const X=g=>55+g*(340/mG),Y=c=>260-c*(235/mC);let s=`<svg viewBox="0 0 420 300" role="img" aria-label="ばねAとばねBのグラフ">`;
+  for(let g=0;g<=mG;g+=sG)s+=`<line x1="${X(g)}" y1="${Y(0)}" x2="${X(g)}" y2="${Y(mC)}" stroke="currentColor" stroke-opacity=".15"/>`+T(X(g),280,g,{fs:12,fw:500});
+  for(let c=0;c<=mC;c+=sC)s+=`<line x1="${X(0)}" y1="${Y(c)}" x2="${X(mG)}" y2="${Y(c)}" stroke="currentColor" stroke-opacity=".18"/>`+T(47,Y(c)+5,c,{fs:12,fw:500,a:'end'});
+  const ea=Math.min(mG,(mC-a0)/ka),eb=Math.min(mG,(mC-b0)/kb);
+  s+=`<line x1="${X(0)}" y1="${Y(a0)}" x2="${X(ea)}" y2="${Y(a0+ka*ea)}" stroke="#ff5a3c" stroke-width="4"/><line x1="${X(0)}" y1="${Y(b0)}" x2="${X(eb)}" y2="${Y(b0+kb*eb)}" stroke="#2563eb" stroke-width="4"/>`;
+  const aUp=a0+ka*ea>=b0+kb*eb;s+=T(X(ea)-4,Y(a0+ka*ea)+(aUp?-8:22),'ばねA',{c:'#ff5a3c',fw:800,a:'end'})+T(X(eb)-4,Y(b0+kb*eb)+(aUp?22:-8),'ばねB',{c:'#2563eb',fw:800,a:'end'})+T(410,297,'おもりの重さ（g）',{a:'end',fs:13})+T(8,13,'ばねの長さ（cm）',{a:'start',fs:13});
+  return s+'</svg>'};
+const sprG1=()=>sprG(10,.1,6,.2,70,10,20,2);
+const sprG2=()=>sprG(12,.2,20,.1,120,20,40,4);
+const sprHand=`<svg viewBox="0 0 420 250" role="img" aria-label="手でおもりをささえる">
+<line x1="40" y1="20" x2="380" y2="20" stroke="currentColor" stroke-width="4"/>${zig(110,20,110,150)}${wt(110,152,'60g')}${T(110,215,'① 手をはなす',{fs:13})}${T(110,236,'ばねAは24cm',{fs:12,fw:500})}
+${zig(300,20,300,130)}${wt(300,132,'60g')}<path d="M262 186 Q300 138 338 186 L338 204 L262 204Z" fill="#ffd9b3" stroke="currentColor" stroke-width="2"/><path d="M300 164 l0 -0" stroke="currentColor"/>${T(300,232,'② 手で下からささえる',{fs:13})}
+<line x1="350" y1="150" x2="350" y2="130" stroke="#ff5a3c" stroke-width="2"/><path d="M344 136 L350 128 L356 136" fill="none" stroke="#ff5a3c" stroke-width="2"/>${T(360,145,'4cm',{a:'start',c:'#ff5a3c',fs:13})}${T(360,162,'ちぢんだ',{a:'start',c:'#ff5a3c',fs:12,fw:500})}</svg>`;
+const solTbl=()=>{const tC=['0℃','20℃','40℃','60℃','80℃','100℃'],ho=[3,5,9,15,24,38],sh=[35.5,36,36.5,37,38,39];let s=`<svg viewBox="0 0 520 170" role="img" aria-label="水100gにとける量の表">`;
+  const x0=10,w0=110,cw=66,rh=40;[['水の温度',tC],['ホウ酸',ho.map(v=>v+'g')],['食塩',sh.map(v=>v+'g')]].forEach((r,i)=>{const y=20+i*rh;s+=`<rect x="${x0}" y="${y}" width="${w0}" height="${rh}" fill="${i?'#fff3d6':'#e8eefc'}" stroke="currentColor" stroke-opacity=".4"/>`+T(x0+w0/2,y+26,r[0],{fs:14,c:'#16213e'});r[1].forEach((v,j)=>{s+=`<rect x="${x0+w0+j*cw}" y="${y}" width="${cw}" height="${rh}" fill="${i?'none':'#e8eefc'}" stroke="currentColor" stroke-opacity=".4"/>`+T(x0+w0+j*cw+cw/2,y+26,v,{fs:14,fw:i?500:700,c:i?'currentColor':'#16213e'})})});
+  return s+T(260,160,'水100gにとける量',{fs:13,fw:500})+'</svg>'};
+const moonOrbit=`<svg viewBox="0 0 440 300" role="img" aria-label="地球のまわりの月の位置"><defs><marker id="ar3" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb000"/></marker></defs>
+${[60,110,160,210,260].map(y=>`<line x1="8" y1="${y}" x2="62" y2="${y}" stroke="#ffb000" stroke-width="3" marker-end="url(#ar3)"/>`).join('')}${T(36,40,'太陽の光',{fs:13,c:'#e08a00'})}
+<circle cx="250" cy="160" r="105" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-dasharray="5 5"/><circle cx="250" cy="160" r="30" fill="#4d96ff"/><path d="M250 130 A30 30 0 0 1 250 190Z" fill="#1f3c88"/>${T(250,165,'地球',{fs:13,c:'#fff'})}
+${[[145,160,'A'],[250,265,'B'],[355,160,'C'],[250,55,'D']].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="#3a3f4b"/><path d="M${p[0]} ${p[1]-14} A14 14 0 0 0 ${p[0]} ${p[1]+14}Z" fill="#ffd23f"/>`+T(p[0]+(p[0]>300?28:p[0]<200?-28:26),p[1]+(p[1]>200?6:p[1]<100?6:6),p[2],{fw:800,fs:18})).join('')}
+<path d="M155 204 A105 105 0 0 0 206 255" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar3)"/>${T(390,290,'北極の上から見た図',{fs:12,fw:500,a:'end'})}</svg>`;
+const pinhole=`<svg viewBox="0 0 480 220" role="img" aria-label="ピンホールカメラ">
+<path d="M60 150 L60 70 L45 70 L60 45 L75 70 L60 70" fill="#3a9d4a" stroke="#3a9d4a" stroke-width="6" stroke-linejoin="round"/><rect x="54" y="150" width="12" height="20" fill="#8b5a2b"/>
+<rect x="230" y="40" width="10" height="64" fill="currentColor"/><rect x="230" y="116" width="10" height="64" fill="currentColor"/>${T(235,200,'小さな穴',{fs:13})}
+<line x1="60" y1="45" x2="400" y2="168" stroke="#ff5a3c" stroke-width="2"/><line x1="60" y1="170" x2="400" y2="50" stroke="#2563eb" stroke-width="2"/>
+<rect x="400" y="30" width="8" height="160" fill="#c9d6ff" stroke="currentColor"/>${T(404,22,'スクリーン',{fs:13})}
+<g transform="translate(380 110) rotate(180)"><path d="M0 50 L0 -20 L-12 -20 L0 -46 L12 -20 L0 -20" fill="#3a9d4a" stroke="#3a9d4a" stroke-width="5" stroke-linejoin="round"/></g>${T(60,200,'もの',{fs:13})}${T(340,200,'像（さかさま）',{fs:13})}</svg>`;
+function route(){const pos=[[120,250],[300,120],[480,250],[640,110]];const ic=['🧪','🔥','⭐','🌱'];let s=`<svg class="jm" viewBox="0 0 760 360" role="img" aria-label="理科ラボのすごろく"><rect x="0" y="0" width="760" height="360" rx="22" fill="var(--sea)"/><path d="M0 300 Q190 250 380 300 T760 290 L760 360 L0 360Z" fill="#90be6d" opacity=".55"/>`;
+  s+=`<path class="rt" d="M40 320 Q60 260 120 250 Q220 230 300 120 Q360 60 420 160 Q450 240 480 250 Q560 270 600 170 Q620 120 640 110 Q690 90 720 40"/>`;
+  s+=`<text x="40" y="340" font-size="16" style="fill:var(--ink)">スタート</text><text x="720" y="28" font-size="22">🏁</text>`;
+  s+=S.map((x,i)=>{const [cx,cy]=pos[i],ok=sDone(x),lk=!unlocked(i);return `<g class="stp${lk?' lk':''}" data-s="${i}"><circle cx="${cx}" cy="${cy}" r="34" fill="${ok?'#16a34a':'#ff5a3c'}"/><text x="${cx}" y="${cy}" font-size="26">${ok?'✓':ic[i]}</text><text class="stl" x="${cx}" y="${cy+56}">${x.day} ${x.part}</text><text x="${cx}" y="${cy+76}" font-size="14" style="fill:var(--mut)">${x.ttl.ja}</text></g>`}).join('');
+  return s+'</svg>'}
+
+const Q=(id,t,src,q,ch,a,hj,hz,ej,ez,fig)=>({id,t,src,q,ch,a,h:{ja:hj.split('|'),zh:hz.split('|')},e:{ja:ej,zh:ez},fig});
+const MAP='map';
+const S=[
+{id:'A',day:'12/22',part:'午前',ttl:{ja:'ばね・もののとけ方・温度と体積',zh:'弹簧・溶解・温度和体积'},
+learn:[
+ {t:{ja:'ばね：「のび」と「長さ」を分けて考える',zh:'弹簧：把"伸长量"和"总长度"分开想'},b:{ja:'のびは、おもりの重さに比例する。ばねの長さ＝もとの長さ＋のび。グラフでは、0gのところの長さが「もとの長さ」。「10gで何cm」か「1gで何cm」かを先に出すと、計算がまちがえにくい。',zh:'伸长量和重物的重量成正比。弹簧总长＝原长＋伸长量。图上0g那一点的长度就是"原长"。先算出"每10g伸几cm"或"每1g伸几cm"，就不容易算错。'},svg:sprG1},
+ {t:{ja:'2本のばねが同じ長さになるとき',zh:'两根弹簧一样长的时候'},b:{ja:'0gのときの長さの差が、おもりをふやすごとに少しずつちぢまる。差÷（1gあたりにちぢまる長さ）で、同じ長さになる重さが出る。ばねA（12cm・1gで0.2cm）とばねB（20cm・1gで0.1cm）なら、差8cmが1gで0.1cmずつちぢまり、80gでどちらも28cm。',zh:'0g时的长度差，每加一点重量就缩小一点。差÷（每1g缩小的长度），就是一样长时的重量。弹簧A（12cm・每1g伸0.2cm）和弹簧B（20cm・每1g伸0.1cm）：差8cm每1g缩小0.1cm，80g时两根都是28cm。'},svg:sprG2},
+ {t:{ja:'手でおもりをささえると',zh:'用手托住重物时'},b:{ja:'手が下からおもりをささえると、ばねにかかる重さはその分へる。ばねがちぢんだ長さから、手がささえた重さがわかる。同じ4cmちぢんでも、のびにくいばねほど、手がささえる重さは大きい。',zh:'手从下面托住重物，弹簧受的重量就少了那么多。从弹簧缩短的长度，可以算出手托住的重量。同样缩短4cm，越不容易伸长的弹簧，手托的重量越大。'},svg:()=>sprHand},
+ {t:{ja:'とけ方：表は「100gの水」が基準',zh:'溶解：表格都是以"100g水"为标准'},b:{ja:'水が2倍なら、とける量も2倍。全部とかすのに必要な水は「100g×（とかしたい量÷100gにとける量）」。水を蒸発させたら、残った水の量でとける量を計算し直す。出てくるつぶ＝とかした量−その温度でとける量。',zh:'水变成2倍，能溶的量也变成2倍。全部溶掉需要的水＝"100g×（想溶的量÷100g水能溶的量）"。蒸发掉一部分水后，要用剩下的水重新算能溶的量。析出的颗粒＝溶进去的量－那个温度能溶的量。'},svg:solTbl},
+ {t:{ja:'けっしょうの形と取り出し方',zh:'晶体的形状和取出方法'},b:{ja:'ホウ酸はうすい六角形の板、食塩はさいころのような立方体、ミョウバンは正八面体。ホウ酸やミョウバンは、冷やすと取り出せる。食塩は冷やしてもほとんど出ないので、水を蒸発させる。2つまぜてとかしても、それぞれ別々に計算してよい。',zh:'硼酸是薄薄的六角形板，食盐是像骰子的立方体，明矾是正八面体。硼酸和明矾冷却就能析出。食盐冷却几乎不析出，所以要把水蒸发掉。两种东西混在一起溶，也可以分别计算。'}},
+ {t:{ja:'温度と体積・熱の伝わり方',zh:'温度和体积・热的传递'},b:{ja:'温めると体積がふえ、冷やすとへる。ふえ方は空気がいちばん大きく、次が水、金属はとても小さい。金属の中では、アルミニウム＞銅＞鉄の順によくのびる。金属は熱したところから順に、近い所から熱が伝わる。水や空気は、温まった部分が上へ動いて全体が温まる。',zh:'加热体积变大，冷却体积变小。变化最大的是空气，其次是水，金属很小。金属之中，按铝＞铜＞铁的顺序伸长得多。金属从加热的地方开始，按距离由近到远传热。水和空气是热的部分往上走，整体慢慢变热。'},svg:()=>flasks},
+ {t:{ja:'水のすがたの変化',zh:'水的三态变化'},b:{ja:'水は100℃くらいでふっとうし、中から出る大きなあわは水蒸気（目に見えない気体）。湯気は水蒸気が冷えてできた小さな水のつぶなので、目に見える。水は0℃でこおり、こおると体積が約1.1倍にふえるが、重さは変わらない。',zh:'水大约100℃沸腾，从里面冒出的大气泡是水蒸气（看不见的气体）。"湯気"是水蒸气冷却后变成的小水滴，所以看得见。水在0℃结冰，结冰后体积约变成1.1倍，但重量不变。'}}
+ ,{t:{ja:"★★2回以上まちがえた所",zh:"★★错了2次以上的地方"},b:{ja:"ばねの問題では、のびだけを出して、もとの長さをたし忘れるまちがいが何回もあった。とけ方は「水100gあたり」にそろえてから計算する（2回まちがえた）。水はこおると体積がふえ、液体のときがいちばん小さい（2回まちがえた）。湯気は液体、ふっとうのあわは水蒸気（気体）。",zh:"弹簧题好几次只算了伸长量，忘了加原长。溶解题先换算成\"每100g水\"再算（错了2次）。水结冰体积变大，液体时最小（错了2次）。\"湯気\"是液体，沸腾的气泡是水蒸气（气体）。"}}
+],qs:[
+ Q('A1','mc','10/30カリテ8・9 ばね','グラフのばねAに70gのおもりをつるすと、ばねの長さは何cm？',['17cm','24cm','7cm','14cm'],0,'0gのときのばねAの長さ（もとの長さ）をグラフで読もう。|10gで何cmのびる？70gなら？|長さ＝もとの長さ＋のび。','先从图上读0g时弹簧A的长度（原长）。|每10g伸长几cm？70g呢？|总长＝原长＋伸长量。','ばねAのもとの長さは10cmで、10gごとに1cmのびる。70gでは7cmのびる。長さは10＋7＝17cm。','弹簧A原长10cm，每10g伸长1cm。70g就伸长7cm。总长是10＋7＝17cm。',sprG1),
+ Q('A2','mc','10/30カリテ8・9 ばね','グラフのばねBの長さを17cmにするには、何gのおもりをつるせばよい？',['55g','25g','85g','110g'],0,'17cmは「長さ」。まず「のび」は何cm？|ばねBのもとの長さは6cm。|ばねBは10gで2cmのびる。のびを2でわって10倍。','17cm是"总长度"。先算伸长了几cm。|弹簧B原长6cm。|弹簧B每10g伸2cm，伸长量÷2再×10。','ばねBのもとの長さは6cmなので、のびは17−6＝11cm。10gで2cmのびるので、11÷2＝5.5、5.5×10＝55g。','弹簧B原长6cm，伸长量是17－6＝11cm。每10g伸2cm，11÷2＝5.5，5.5×10＝55g。',sprG1),
+ Q('A3','mc','10/30カリテ8・9 ばね 思考','ばねAとばねBに同じ重さのおもりをつるす。2本の長さが同じになるのは、おもりが何gのとき？',['40g','20g','60g','4g'],0,'グラフの2本の線が交わるところをさがそう。|0gでは、AとBの長さの差は何cm？|10gふえるごとに、差は何cmちぢまる？','在图上找两条线相交的地方。|0g时A和B长度差几cm？|每多10g，差距缩小几cm？','0gでは、Aの方が4cm長い。10gごとにAは1cm、Bは2cmのびるので、差は1cmずつちぢまる。4cmちぢむのは40gのときで、どちらも14cmになる。','0g时A比B长4cm。每10g A伸1cm、B伸2cm，差距每次缩小1cm。缩小4cm要40g，两根都是14cm。',sprG1),
+ Q('A4','mc','11/08組分け7 ばね 問4','グラフのばねA（もとの長さ12cm、1gで0.2cmのびる）に120gのおもりをつるすと、長さは何cm？',['36cm','24cm','32cm','14.4cm'],0,'1gで0.2cmのびるなら、120gでは？|それは「のび」。|長さ＝もとの長さ＋のび。','每1g伸0.2cm，120g呢？|这是"伸长量"。|总长＝原长＋伸长量。','のびは0.2×120＝24cm。長さは12＋24＝36cm。','伸长量是0.2×120＝24cm。总长是12＋24＝36cm。',sprG2),
+ Q('A5','mc','11/08組分け7 ばね 問4','ばねB（もとの長さ20cm、1gで0.1cmのびる）の長さを30cmにするには、何gのおもりをつるせばよい？',['100g','300g','10g','50g'],0,'まず、のびは何cm？|1gで0.1cmなら、1cmのびるのは何g？|のび×10g。','先算伸长几cm。|每1g伸0.1cm，伸1cm要几g？|伸长量×10g。','のびは30−20＝10cm。1cmのびるのに10gいるので、10×10＝100g。','伸长量是30－20＝10cm。伸1cm要10g，所以10×10＝100g。',sprG2),
+ Q('A6','mc','11/08組分け7 ばね 問5','ばねAとばねBに同じ重さのおもりをつるす。2本の長さが同じになるのは何gのときで、そのときの長さは何cm？',['80g・28cm','90g・32cm','80g・36cm','40g・20cm'],0,'0gでは、どちらが何cm長い？|1gふえるごとに、差は何cmちぢまる？|8cmの差がなくなる重さを出して、そのときの長さを計算しよう。','0g时哪根长、长几cm？|每多1g，差距缩小几cm？|算出差8cm消失的重量，再算那时的长度。','0gでは、Bの方が8cm長い。1gごとにAは0.2cm、Bは0.1cmのびるので、差は0.1cmずつちぢまる。8÷0.1＝80gで同じになり、長さは12＋0.2×80＝28cm。','0g时B比A长8cm。每1g A伸0.2cm、B伸0.1cm，差距每次缩小0.1cm。8÷0.1＝80g时一样长，长度是12＋0.2×80＝28cm。',sprG2),
+ Q('A7','mc','11/08組分け7 ばね 問6','図のように、ばねA（1gで0.2cmのびる）に60gのおもりをつるし、下から手でそっとささえたら、ばねが4cmちぢんだ。手がささえている重さは何g？',['20g','40g','4g','56g'],0,'ばねが4cmちぢんだのは、ばねにかかる重さがへったから。|ばねAは何gで4cmのびる？|手がささえた分だけ、ばねにかかる重さがへる。','弹簧缩短4cm，是因为它受的重量变少了。|弹簧A要几g才伸4cm？|手托住多少，弹簧受的重量就少多少。','ばねAは1gで0.2cmのびるので、4cmは4÷0.2＝20g分。手が20gをささえ、ばねには40gがかかっている。ばねB（1gで0.1cm）なら4cmは40g分なので、同じ4cmでも手がささえる重さは大きくなる。','弹簧A每1g伸0.2cm，4cm相当于4÷0.2＝20g。手托住20g，弹簧受40g。如果是弹簧B（每1g伸0.1cm），4cm相当于40g，同样缩4cm，手托的重量更大。',()=>sprHand),
+ Q('A8','mc','11/08組分け7 もののとけ方（2つまぜた液）','60℃の水200gに、ホウ酸22gと食塩48gを入れると、全部とけた。この液から水を100g蒸発させ、20℃まで冷やした。ホウ酸のつぶは何g出てくる？（表を使おう）',['17g','13g','5g','22g'],0,'水を100g蒸発させると、残る水は何g？|20℃の水100gには、ホウ酸は何gとける？|出てくる量＝とかした量−とけられる量。','蒸发掉100g水，还剩几g水？|20℃时100g水能溶多少硼酸？|析出量＝溶进去的量－能溶的量。','残る水は100g。20℃の水100gにとけるホウ酸は5gなので、22−5＝17gがつぶになって出てくる。','剩下的水是100g。20℃时100g水能溶5g硼酸，所以22－5＝17g会析出。',solTbl),
+ Q('A9','mc','11/08組分け7 もののとけ方（2つまぜた液）','60℃の水200gにホウ酸22gと食塩48gをとかした液から、水を100g蒸発させて20℃まで冷やした。食塩のつぶは何g出てくる？（表を使おう）',['12g','0g','37g','24g'],0,'食塩は、ホウ酸とは別々に考えてよい。|20℃の水100gには、食塩は何gとける？|48gのうち、とけきれない分は？','食盐可以和硼酸分开考虑。|20℃时100g水能溶多少食盐？|48g里溶不下的有多少？','水よう液に2つのものがとけていても、それぞれ別々にとける量を考える。20℃の水100gにとける食塩は36gなので、48−36＝12gが出てくる。','溶液里溶有两种东西时，也分别考虑各自能溶的量。20℃时100g水能溶36g食盐，所以48－36＝12g会析出。',solTbl),
+ Q('A10','mc','12/13組分け8 もののとけ方','20℃の水300gにホウ酸50gを入れたら、とけ残りが出た。20℃のまま全部とかすには、水をあと何gふやせばよい？（表を使おう）',['700g','1000g','140g','35g'],0,'20℃の水100gにとけるホウ酸は何g？|50gを全部とかすには、水が何gいる？|今ある300gとの差が「ふやす水」。','20℃时100g水能溶多少硼酸？|要把50g全溶掉，需要几g水？|和现有的300g的差，就是要加的水。','20℃の水100gにはホウ酸が5gとける。50gとかすには、水が100×（50÷5）＝1000gいる。今300gあるので、あと1000−300＝700gふやす。','20℃时100g水能溶5g硼酸。要溶50g，需要水100×（50÷5）＝1000g。现在有300g，所以还要加1000－300＝700g。',solTbl),
+ Q('A11','mc','11/08組分け7 けっしょうの形','ホウ酸のけっしょうの形はどれ？',['うすい六角形の板のような形','さいころのような立方体','ピラミッドを2つ合わせた正八面体','細長い針のような形'],0,'食塩はさいころ、ミョウバンはピラミッド2つの形。|ホウ酸は、うすくて平べったい。','食盐像骰子，明矾像两个金字塔合在一起。|硼酸是又薄又扁的。','ホウ酸のけっしょうは、うすい六角形の板のような形。食塩は立方体、ミョウバンは正八面体。','硼酸的晶体像薄薄的六角形板。食盐是立方体，明矾是正八面体。'),
+ Q('A12','mc','11/08組分け7 けっしょうの形','食塩のけっしょうの形はどれ？',['さいころのような立方体','うすい六角形の板のような形','ピラミッドを2つ合わせた正八面体','丸いつぶ'],0,'ホウ酸は六角形の板、ミョウバンはピラミッド2つの形。|食塩をルーペで見ると、四角い。','硼酸是六角形板，明矾是两个金字塔。|用放大镜看食盐，是方方的。','食塩のけっしょうは、さいころのような立方体。ホウ酸はうすい六角形の板、ミョウバンは正八面体。','食盐晶体像骰子一样是立方体。硼酸是薄六角形板，明矾是正八面体。'),
+ Q('A13','order','8/30組分け5 金属のふくらみ方','同じ長さの金属の棒を、同じように温めた。のびが大きい順にならべよう。',['アルミニウム','銅','鉄'],0,'金属の中でも、ふえ方にちがいがある。|アルミニウムが、いちばんよくのびる。','金属之间膨胀程度也有差别。|铝伸长得最多。','のびの大きさは、アルミニウム＞銅＞鉄。どれも空気や水よりは、ずっと小さい。','伸长程度：铝＞铜＞铁。它们都比空气和水小得多。'),
+ Q('A14','mc','水と温度変化（06/06カリテ Q3・Q10）','水をいっぱいに入れたフラスコにガラス管をさし、フラスコを湯につけた。ガラス管の中の水面はどうなる？',['上がる','下がる','変わらない','あわが出て、水がなくなる'],0,'温めると、水の体積はどうなる？|ふえた分の水は、どこへ行く？','加热后水的体积怎样变？|多出来的水往哪里去？','温めると水の体積がふえる。ふえた分がガラス管の中を上がるので、水面が上がる。','加热水的体积变大。多出来的部分沿玻璃管往上走，所以水面上升。'),
+ Q('A15','order','金属と温度変化 理解（06/06カリテ Q7・08/30組分け Q5）','図の金属の板の左上を熱した。板にぬったろうがとけるのが早い順にならべよう。',['イ','ア','ウ'],0,'熱は金属の中を、熱した所から近い順に伝わる。|切れこみは「通れない」。熱は切れこみのはしを回って進む。|指で、板の上だけを通ってなぞってみよう。','热在金属里从加热点按距离由近到远传。|切口"过不去"，热要绕过切口的下端。|用手指只在金属板上描一描路线。','熱は板の中を近い所から順に伝わる。イはまっすぐ下で近い。アは直線では近そうだが、切れこみの下を回るので遠い。ウはさらにその先。','热在板里由近到远传。イ在正下方，很近。ア看起来直线很近，但要绕过切口下面，其实很远。ウ还要更远。',()=>plate),
+ Q('A16','mc','熱の伝わり方（06/06カリテ Q11）','試験管の水を早く全体まで温めるには、試験管のどこを熱するとよい？',['底の近く','水面の近く','まん中','どこを熱しても同じ'],0,'温まった水は、上と下のどちらへ動く？|下を温めると、温かい水が上へ、冷たい水が下へ回る。','变热的水往上还是往下走？|加热底部，热水上升、冷水下降，循环起来。','温まった水は軽くなって上へ動き、冷たい水が下へ来る。底を熱するとこの動きで全体が温まる。水面の近くを熱すると、上だけ熱くなって下は冷たいまま。','变热的水变轻往上走，冷水下来。加热底部，这样循环整体都会变热。加热水面附近，只有上面热，下面还是凉的。'),
+ Q('A17','mc','水の変化 理解（05/09組分け Q20・Q21・06/13組分け Q4）','水を熱し続けると、100℃くらいで中から大きなあわがさかんに出てくる。このあわの正体は？',['水蒸気','空気','湯気','酸素'],0,'このとき、水はどんどんへっていく。水はどこへ行った？|湯気は目に見える。あわの中は見えない。','这时水越来越少，水去哪了？|"湯気"看得见，气泡里面是空的看不见。','ふっとうのあわは、水が気体になった水蒸気。水蒸気は目に見えない。湯気は水蒸気が冷えてできた小さな水のつぶ（液体）なので見える。','沸腾的气泡是水变成气体的水蒸气。水蒸气是看不见的。"湯気"是水蒸气冷却后的小水滴（液体），所以看得见。'),
+ Q('A18','mc','水のすがたと空気（06/06カリテ Q14・05/09組分け Q21）','水を冷やして、全部こおらせた。正しいのはどれ？',['体積はふえ、重さは変わらない','体積も重さもふえる','体積はへり、重さは変わらない','体積も重さも変わらない'],0,'冬に水道管がこおって破れるのはなぜ？|水のつぶの数はふえたかな？','冬天水管冻裂是为什么？|水的颗粒数变多了吗？','水はこおると、体積が約1.1倍にふえる。でも水の量そのものは同じなので、重さは変わらない。','水结冰后体积约变成1.1倍。但水本身的量没变，所以重量不变。'),
+ Q('A19','mc',"水の変化 知識（06/13組分け 1問4 正答率40%）","やかんの口から出る白い湯気。湯気は、固体・液体・気体のどれ？",["液体（小さな水のつぶ）", "気体（水蒸気）", "固体（氷のつぶ）", "空気"],0,"目に見えるかどうかがヒント。|水蒸気は目に見えない。","看不看得见是线索。|水蒸气是看不见的。","湯気は、水蒸気が空気で冷やされてできた小さな水のつぶなので液体。目に見えるのは液体だから。やかんの口のすぐ近くは、まだ水蒸気なので何も見えない。","\"湯気\"是水蒸气被空气冷却变成的小水滴，所以是液体。看得见是因为它是液体。壶嘴紧挨着的地方还是水蒸气，所以什么也看不见。"),
+ Q('A20','mc',"空気と温度変化 思考（06/13組分け 5問4 正答率10%）","同じ大きさの容器に、20℃の空気と50℃の空気をそれぞれいっぱいに入れた。重いのはどちら？",["20℃の空気", "50℃の空気", "同じ重さ", "くらべられない"],0,"空気は温めると体積がふえる。|同じ容器なら、空気がたくさんつまっているのはどっち？","空气加热后体积变大。|同样的容器，装进去空气更多的是哪个？","空気は温めると体積がふえる。だから同じ体積でくらべると、温かい空気のほうが軽い。熱気球が浮かぶのもこのため。","空气加热后体积变大。所以同样体积比较时，热空气更轻。热气球能飘起来也是这个原因。"),
+ Q('A21','mc',"空気と重さ（06/06カリテ 2問4）","てんびんの左右に、空気をつめたスプレー缶をのせてつり合わせた。右の缶だけ空気をぬいて、もとの場所にもどすと？",["右が上がる", "左が上がる", "つり合ったまま", "ずっとゆれ続ける"],0,"空気にも重さがある。|空気がぬけた缶は、軽くなる？重くなる？","空气也有重量。|放了气的罐子变轻还是变重？","空気にも重さがある。空気をぬいた右の缶は軽くなるので、右が上がる。1Lの空気の重さは約1.2gくらい。","空气也有重量。放了气的右边罐子变轻，所以右边上升。1升空气大约重1.2克左右。"),
+ Q('A22','mc',"空気や水と力（06/06カリテ 2問1）","同じ注射器を2本用意し、Aには空気を20mL、Bには10mL入れた。同じ力でピストンをおすと、大きく動くのはどっち？",["A（空気が多い）", "B（空気が少ない）", "同じだけ動く", "どちらも動かない"],0,"空気はおしちぢめられる。|同じ力なら、どちらも同じ割合でちぢむ。","空气可以被压缩。|同样的力，两边按同样的比例缩小。","空気はおすとちぢむ。同じ力なら、どちらも同じ割合でちぢむので、もとの空気が多いAのほうが大きく動く。水はおしてもちぢまない。","空气受压会缩小。同样的力两边按同样比例缩小，所以原来空气多的A移动得更多。水压了也不会缩小。"),
+ Q('A23','mc',"温度と体積（07/18組分け 1問4）","同じ体積の80℃の水と80℃の空気を、どちらも20℃まで冷やした。冷やしたあと、体積が大きいのは？",["水", "空気", "同じ", "くらべられない"],0,"温度による体積の変わり方は、空気＞水＞金属。|大きくちぢむのはどっち？","温度引起的体积变化：空气＞水＞金属。|缩得多的是哪个？","冷やすと、空気は水よりずっと大きくちぢむ。だから、もとが同じ体積なら、冷やしたあとは水のほうが大きい。体積の変わり方は、空気＞水＞金属の順。","冷却时空气比水缩小得多。所以原来体积一样的话，冷却后水的体积更大。体积变化的大小顺序是空气＞水＞金属。"),
+ Q('A24','mc',"水と温度変化（06/06カリテ 1問3）","ビーカーの水を底から熱した。しばらくして、水面の近くと底の近くの温度をはかった。高いのは？",["水面の近く", "底の近く", "どちらも同じ", "はかるたびにちがう"],0,"温まった水は、上へ動く。|熱するのは底でも、温かい水はどこにたまる？","变热的水会往上走。|虽然加热的是底部，热水聚在哪里？","温められた水は軽くなって上へ動き、上の冷たい水が下へ動く。これを対流という。だから、底を熱しても、先に温かくなるのは水面の近く。","被加热的水变轻往上走，上面的冷水往下走。这叫对流。所以虽然加热底部，先变热的是水面附近。"),
+ Q('A25','mc',"★★水→氷の体積（05/09組分け 4問4・4問5、06/06カリテ Q14）","細い管に水を入れて水面に印をつけ、全部こおらせた。水面は印とくらべてどうなる？",["印より高くなる", "印より低くなる", "印と同じ", "管がこわれるので見えない"],0,"水はこおると体積が約1.1倍。|重さが同じとき、体積がいちばん小さいのは液体（水）のとき。","水结冰后体积约变1.1倍。|重量相同时，体积最小的是液体（水）的时候。","水はこおると体積がふえるので、水面は印より高くなる。重さが同じとき、水は液体のときに体積がいちばん小さい。ほかの多くのものと逆なので、よく出る。","水结冰后体积变大，所以水面比记号高。重量相同时，水在液体时体积最小。这和其他很多物质相反，所以常考。")
+]},
+{id:'B',day:'12/22',part:'午後',ttl:{ja:'燃え方・気体・音・電気・じしゃく',zh:'燃烧・气体・声音・电路・磁铁'},
+learn:[
+ {t:{ja:'ものが燃える3つの条件',zh:'燃烧的三个条件'},b:{ja:'①燃えるもの、②新しい空気（酸素）、③燃えるのに必要な温度。1つでもなくなると火は消える。集気びんでは、下にすき間があると新しい空気が下から入り、上から出ていくので、よく燃え続ける。',zh:'①可燃物，②新鲜空气（氧气），③达到燃烧需要的温度。少了一个火就灭。集气瓶下面有缝隙时，新鲜空气从下面进、从上面出，就能一直烧下去。'},svg:()=>jars},
+ {t:{ja:'ほのおのつくりと炭素',zh:'火焰的结构和碳'},b:{ja:'外炎は空気とよくふれるので、いちばん温度が高い。内炎はろうの中の炭素のつぶ（すす）が熱されてかがやくので、いちばん明るい（灰ではない）。炎心はろうが気体になった所で温度が低く、ガラス管を入れると、ろうの気体が冷えた白いけむりが出てくる。ろうには炭素がふくまれているので、燃えると二酸化炭素ができる。',zh:'外焰和空气接触最多，温度最高。内焰里蜡中的碳粒（煤烟）被烧得发光，所以最亮（不是灰）。焰心是蜡变成气体的地方，温度低，插进玻璃管会冒出蜡蒸气冷却后的白烟。蜡里含有碳，所以燃烧后会生成二氧化碳。'},svg:()=>flame},
+ {t:{ja:'燃えたあとの空気',zh:'燃烧后的空气'},b:{ja:'空気は、ちっ素が約78%、酸素が約21%。ろうそくが燃えると、酸素が少しへり（約17%）、二酸化炭素がふえる。酸素は全部なくなるわけではない。ちっ素はふえもへりもしない。',zh:'空气中氮气约78%，氧气约21%。蜡烛燃烧后氧气少一点（约17%），二氧化碳增加。氧气并没有全部用完。氮气不增也不减。'}},
+ {t:{ja:'気体のつくり方と集め方',zh:'气体的制法和收集法'},b:{ja:'酸素＝二酸化マンガン＋オキシドール。二酸化マンガンは酸素を出しやすくするだけで、自分は変化しないので、あわが止まったらオキシドールを足す。ろうと管の先は液の中まで長く入れ、気体が出る管は短くする。二酸化炭素＝石灰石＋うすい塩酸、水素＝あえん＋うすい塩酸。はじめに出てくる気体は、装置の中の空気がまざっているので集めない。',zh:'氧气＝二氧化锰＋双氧水。二氧化锰只是让氧气更容易产生，自己不变化，所以气泡停了要加双氧水。漏斗管的下端要伸到液体里，出气的管子要短。二氧化碳＝石灰石＋稀盐酸，氢气＝锌＋稀盐酸。最开始出来的气体混着装置里的空气，不收集。'},svg:()=>gasKit},
+ {t:{ja:'音はものの「ふるえ」',zh:'声音是物体的"振动"'},b:{ja:'音は、ものがふるえて出る。空気・水・金属は音を伝えるが、空気をぬくと音は小さくなり、真空では伝わらない。空気中の音の速さは1秒に約340mで、はね返った音（こだま）は行って帰ってくるので、きょりは半分になる。弦が短い・細い・強くはっていると高い音、太くて長いといちばん低い音。',zh:'声音是物体振动产生的。空气、水、金属都能传声，抽掉空气声音会变小，真空里传不了。空气中声音每秒约走340m，回声是去了又回来，所以距离要减半。弦短、细、绷得紧，声音高；又粗又长，声音最低。'},svg:()=>mono},
+ {t:{ja:'かん電池と豆電球のつなぎ方',zh:'电池和小灯泡的连接'},b:{ja:'電池を直列にすると、豆電球は明るくなるが、電池は早くなくなる。電池を並列にすると、明るさは1個のときと同じで、長持ちする。豆電球を直列にすると暗くなり、1個はずすともう1個も消える。豆電球を並列にすると、1個のときと同じ明るさで、1個はずしてもう1個はつく。',zh:'电池串联，灯泡更亮，但电池用得快。电池并联，亮度和一个电池一样，但更耐用。灯泡串联会变暗，拿掉一个另一个也灭。灯泡并联，亮度和一个灯泡时一样，拿掉一个另一个还亮。'},svg:circ}
+ ,{t:{ja:"★★まちがえた所（豆電球・じしゃく）",zh:"★★错过的地方（灯泡・磁铁）"},b:{ja:"口金は金属なので電気を通す（2回まちがえた）。電気を通さないのは、ガラスと口金の先の黒い部分。じしゃくの外の力はN極からS極へ向かう。針をこすると、こすり終わりのはしは、こすった極と反対の極になる。銅は赤かっ色、電熱線はニクロム。",zh:"灯口是金属，能导电（错了2次）。不导电的是玻璃和灯口尖端的黑色部分。磁铁外面的力从N极指向S极。摩擦缝衣针时，最后离开的一端变成与磁极相反的极。铜是红褐色，电热线是镍铬。"}}
+],qs:[
+ Q('B1','mc','12/05カリテ13・14 ほのお','ろうそくのほのおで、いちばん明るい部分はどこ？また、明るいのはなぜ？',['内炎・炭素のつぶが熱されてかがやくから','外炎・空気とよくふれるから','内炎・灰が熱されてかがやくから','炎心・ろうの気体が集まっているから'],0,'いちばん「熱い」所と、いちばん「明るい」所はちがう。|ほのおにガラス板を入れると、黒いすすがつく。すすの正体は？','"最热"的地方和"最亮"的地方不一样。|把玻璃板伸进火焰，会沾上黑色的煤烟。煤烟是什么？','いちばん明るいのは内炎。ろうの中の炭素のつぶ（すす）が熱されてかがやくから。灰ではないので注意しよう。','最亮的是内焰。因为蜡里的碳粒（煤烟）被烧得发光。注意不是灰。',()=>flame),
+ Q('B2','mc','燃え方 理解（12/13組分け Q28 正答率30%）','図のア〜ウのびんの中で、ろうそくがいちばん長く燃え続けるのはどれ？',['ア','イ','ウ','どれも同じ'],2,'燃え続けるには、新しい空気が入ってこないといけない。|空気が「入る口」と「出る口」の両方があるのはどれ？','要一直燃烧，必须有新鲜空气进来。|哪个瓶子既有"进口"又有"出口"？','ウは下のすき間から新しい空気が入り、温められた空気が上から出ていく。空気が入れかわり続けるので、いちばん長く燃える。','ウ从下面缝隙进新鲜空气，热空气从上面出去。空气不断更换，所以烧得最久。',()=>jars),
+ Q('B3','mc','12/05カリテ13・14 ほのお','ろうそくのほのおにガラス管を入れたら、管の先から白いけむりが出てきた。ガラス管のもう一方のはしは、ほのおのどこに入っていた？',['炎心','内炎','外炎','ほのおの外'],0,'白いけむりは、ろうの気体が冷えたもの。|ろうが気体のまま、まだ燃えていない所はどこ？','白烟是蜡蒸气冷却后变成的。|蜡还是气体、还没燃烧的地方是哪里？','炎心には、ろうがとけて気体になったものが、まだ燃えずにある。それがガラス管を通って冷え、白いけむりになる。内炎に入れると、黒いすすがつく。','焰心里有熔化后变成气体、还没燃烧的蜡。它通过玻璃管冷却，就变成白烟。插到内焰会沾上黑色煤烟。',()=>flame),
+ Q('B4','mc','12/13組分け8 ろうそくの燃え方','ろうそくが燃えると二酸化炭素ができる。これは、ろうに何がふくまれているから？',['炭素','二酸化炭素','酸素','灰'],0,'二酸化炭素は、ある物が空気中の酸素と結びついてできる。|すすの正体と同じもの。','二氧化碳是某种物质和空气中的氧气结合产生的。|和煤烟是同一种东西。','ろうには炭素がふくまれていて、燃えると空気中の酸素と結びついて二酸化炭素になる。ろうの中に二酸化炭素がそのまま入っているのではない。','蜡里含有碳，燃烧时和空气中的氧气结合变成二氧化碳。并不是蜡里本来就装着二氧化碳。'),
+ Q('B5','mc','気体のつくり方（11/21カリテ Q20・12/13組分け Q8）','酸素をつくるときに使う組み合わせはどれ？',['二酸化マンガン＋オキシドール','石灰石＋うすい塩酸','あえん＋うすい塩酸','食塩＋水'],0,'石灰石（貝がら）と塩酸で出るのは、石灰水をにごらせる気体。|あえんと塩酸で出るのは、いちばん軽い気体。','石灰石和盐酸产生的气体会让石灰水变浑。|锌和盐酸产生的是最轻的气体。','酸素は、二酸化マンガンにオキシドール（うすい過酸化水素水）を加えてつくる。','氧气是把双氧水（稀过氧化氢溶液）加到二氧化锰上制成的。'),
+ Q('B6','mc','11/21カリテ11・12 酸素のつくり方','二酸化マンガンにオキシドールを加えて酸素を集めていたら、あわが出なくなった。もう一度酸素を出すには、何を加えればよい？',['オキシドール','二酸化マンガン','水','石灰石'],0,'酸素は、どちらから出てきている？|二酸化マンガンは、実験のあとも量が変わらない。','氧气是从哪一个里出来的？|二氧化锰在实验后量不变。','酸素はオキシドールから出てくる。二酸化マンガンは酸素を出しやすくするだけで、変化しない。あわが止まったのはオキシドールがなくなったからなので、オキシドールを足す。','氧气是从双氧水里出来的。二氧化锰只是让氧气更容易产生，自己不变化。气泡停了是因为双氧水用完了，所以要加双氧水。'),
+ Q('B7','mc','12/13組分け8 酸素のつくり方の装置','三角フラスコで酸素をつくる装置で、正しい管の長さはどれ？',['ろうと管は液の中まで長く、気体が出る管は短く','ろうと管は短く、気体が出る管は液の中まで長く','どちらの管も液の中まで長く','どちらの管も短く'],0,'ろうと管の先が液から出ていると、出てきた気体はどこからにげる？|気体が出る管が液の中にあると、気体の代わりに何がおし出される？','漏斗管下端如果在液面上方，产生的气体会从哪里跑掉？|出气管如果插在液体里，被压出去的会是什么？','ろうと管の先が液の中にないと、気体がろうと管からにげてしまう。気体が出る管が液の中にあると、気体ではなく液がおし出される。だから、ろうと管は長く、気体が出る管は短くする。','漏斗管下端不在液体里，气体会从漏斗管跑掉。出气管插在液体里，被压出去的是液体而不是气体。所以漏斗管要长，出气管要短。'),
+ Q('B8','mc','気体の集め方 理解（12/13組分け Q8）','気体を集めるとき、はじめに出てくるあわを集めないのはなぜ？',['装置の中にあった空気がまざっているから','はじめの気体はとても熱いから','はじめの気体は水にとけるから','はじめは二酸化マンガンが出てくるから'],0,'実験の前、フラスコやガラス管の中には何が入っていた？','实验前，烧瓶和玻璃管里面装着什么？','はじめは、フラスコや管の中にあった空気が先におし出されてくる。それを集めると、酸素に空気がまざってしまう。','一开始被挤出来的是烧瓶和管子里原来的空气。收集了的话，氧气里就混进空气了。'),
+ Q('B9','mc','11/21カリテ11・12 身の回りの気体','植物が日光を受けて、でんぷんをつくるときにとり入れる気体はどれ？',['二酸化炭素','酸素','ちっ素','水素'],0,'でんぷんをつくるはたらきを「光合成」という。|光合成でとり入れる気体と、出す気体は反対。','制造淀粉的作用叫"光合作用"。|光合作用吸收的气体和放出的气体正好相反。','光合成では、二酸化炭素と水を使って、でんぷんをつくり、酸素を出す。酸素をとり入れて二酸化炭素を出すのは呼吸。','光合作用用二氧化碳和水制造淀粉，并放出氧气。吸进氧气、放出二氧化碳的是呼吸。'),
+ Q('B10','mc','身の回りの気体（11/21カリテ Q6・12/13組分け Q8）','あえんにうすい塩酸を加えて出る気体の性質はどれ？',['火を近づけるとポンと音を立てて燃え、いちばん軽い','ものが燃えるのを助ける','石灰水を白くにごらせる','空気より重い'],0,'あえん＋塩酸で出るのは水素。|水素は「自分が燃える」気体。','锌＋盐酸产生的是氢气。|氢气是"自己会燃烧"的气体。','あえんにうすい塩酸を加えると水素が出る。水素は気体の中でいちばん軽く、火を近づけるとポンと音を立てて燃え、水ができる。','锌加稀盐酸产生氢气。氢气是最轻的气体，靠近火会"砰"地燃烧，生成水。'),
+ Q('B11','mc','12/05カリテ13・14 水のすがた','フラスコの水をふっとうさせ、火を止めてすぐにゴム管をピンチコックでとじた。このとき、水面より上の部分にあるのは主に何？',['水蒸気','真空（何もない）','空気だけ','酸素'],0,'ふっとうしている間、水面の上にはどんどん何が出ていた？|その気体が、フラスコの中の空気をおし出している。','沸腾时水面上方不断冒出的是什么？|这种气体把烧瓶里的空气挤出去了。','ふっとうで出た水蒸気が、中の空気をおし出している。だから、とじた直後に水面の上をうめているのは水蒸気。冷えると水蒸気が水にもどり、中の気体がへる。','沸腾产生的水蒸气把里面的空气挤出去了。所以刚夹紧时，水面上方充满的是水蒸气。冷却后水蒸气变回水，里面的气体就变少了。'),
+ Q('B12','mc','12/05カリテ13・14 音の伝わり方','鳴っているベルを入れた容器から、ポンプで空気をぬいていく。ベルの音はどうなる？',['だんだん小さくなり、ほとんど聞こえなくなる','だんだん大きくなる','変わらない','だんだん高くなる'],0,'音は、何がふるえて耳まで伝わる？|空気がへると、伝えるものがへる。','声音是靠什么振动传到耳朵的？|空气变少，传声的东西就少了。','音は空気のふるえとして伝わる。空気をぬいていくと音はだんだん小さくなり、空気がほとんどなくなると、ほとんど聞こえなくなる。ベル自体は鳴り続けている。','声音靠空气的振动传播。抽掉空气，声音越来越小，空气几乎没有时，几乎听不见。铃本身一直在响。'),
+ Q('B13','mc','12/13組分け8 音の速さ','がけに向かって手をたたいたら、2秒後にはね返った音が聞こえた。がけまでのきょりは何m？（音は1秒に340m進む）',['340m','680m','170m','150m'],0,'2秒で音は何m進んだ？|音は、がけまで行って、また帰ってきた。','2秒钟声音走了几m？|声音到悬崖又回来了。','2秒で音は340×2＝680m進む。これは行きと帰りの合計なので、がけまでは半分の340m。','2秒钟声音走340×2＝680m。这是去和回的总和，所以到悬崖是一半，340m。'),
+ Q('B14','mc','12/05カリテ13・14 モノコード','モノコードで、いちばん低い音が出るのはどの弦？（はり方の強さは同じ）',['太くて長い弦','細くて短い弦','太くて短い弦','細くて長い弦'],0,'短い・細いと、高い音になる。|その反対をそろえると？','又短又细，声音就高。|把相反的条件凑在一起呢？','弦は、長いほど、太いほど、ゆっくりふるえて低い音になる。だから、太くて長い弦がいちばん低い。','弦越长、越粗，振动越慢，声音越低。所以又粗又长的弦最低。',()=>mono),
+ Q('B15','mc','豆電球と回路 理解（10/04組分け Q32 正答率10%・Q23）','図のア〜エで、豆電球1個がいちばん明るくつくのはどれ？',['ア','イ','ウ','エ'],0,'電池2個を直列にすると、豆電球に流れる電流が大きくなる。|電池を並列にしても、明るさは1個のときと同じ。','两个电池串联，流过灯泡的电流变大。|电池并联，亮度和一个电池时一样。','アは電池2個が直列なので、電流が大きく、いちばん明るい。イ（電池並列）とエ（豆電球並列）は1個のときと同じ。ウ（豆電球直列）は暗い。','ア是两个电池串联，电流大，最亮。イ（电池并联）和エ（灯泡并联）和一个时一样亮。ウ（灯泡串联）比较暗。',circ),
+ Q('B16','mc','回路 理解（10/04組分け Q23 正答率20%）','図のウ（豆電球2個を直列）で、豆電球を1個ソケットからはずすと、もう1個はどうなる？',['消える','明るくなる','変わらない','暗くなる'],0,'直列は、電気の通り道が1本だけ。|1か所が切れると、輪はつながっている？','串联只有一条电流通路。|断了一处，电路还连着吗？','直列は電気の通り道が1本なので、1か所切れると全体に電流が流れなくなり、もう1個も消える。並列なら、もう1個の道が残るのでつく。','串联只有一条通路，断一处整个电路就没有电流了，另一个也会灭。并联的话另一条路还在，所以还亮。',circ),
+ Q('B17','mc','豆電球とかん電池（10/04組分け Q21・09/26カリテ Q4）','図のア〜エで、電池がいちばん長持ちするのはどれ？',['ア','イ','ウ','エ'],1,'電池2個を並列にすると、2個で仕事を分け合う。|エは豆電球2個分の電流が、電池1個から出ている。','两个电池并联，两个一起分担工作。|エ里一个电池要供两个灯泡的电流。','イは電池2個が並列で、1個のときと同じ明るさの電流を2個で分け合うので、いちばん長持ちする。アは電流が大きく、エは電池1個から豆電球2個分の電流が出るので、早くなくなる。','イ是两个电池并联，同样的电流由两个电池分担，最耐用。ア电流大，エ一个电池要供两个灯泡，都用得快。',circ),
+ Q('B18','mc','豆電球とかん電池 知識（09/26カリテ Q1）','電池の＋極と－極を、豆電球を通さずに導線で直接つなぐと、どうなる？',['大きな電流が流れて導線が熱くなり、危ない','電気が流れない','電池が長持ちする','豆電球がないので何も起こらない'],0,'これを「ショート回路」という。|豆電球がない分、電気はどうなる？','这叫"短路"。|没有灯泡挡着，电流会怎样？','＋極と－極を直接つなぐ（ショート回路）と、とても大きな電流が流れて導線や電池が熱くなり、危険。ぜったいにしない。','正负极直接连起来（短路），会流过很大电流，导线和电池发热，很危险。千万不要这样做。'),
+ Q('B19','mc',"★★豆電球のつくり（09/26カリテ 1問1・10/04組分け 3問1）","豆電球で、電気を通さない部分はどれ？",["口金と先の間の黒い部分", "口金（ねじの部分）", "フィラメント", "導入線"],0,"金属は電気を通す。|口金は金属でできている。","金属能导电。|灯口（螺纹部分）是金属做的。","口金は金属なので電気を通す。電気を通さないのは、ガラスと、口金と先の間の黒い部分（絶縁体）。口金を通さないと考えるまちがいを2回した。","灯口是金属，能导电。不导电的是玻璃和灯口与尖端之间的黑色部分（绝缘体）。\"灯口不导电\"这个错误错了2次。"),
+ Q('B20','mc',"豆電球のつくり（09/26カリテ 1問1）","豆電球で、電気が流れると光る部分の名前は？",["フィラメント", "導入線", "口金", "ガラス球"],0,"細いまきまきの線。|図で答えるときは、番号をよく見よう。","细细的螺旋状的线。|用图回答时，要看清编号。","光るのは、細い金属の線をまいたフィラメント。導入線は、フィラメントに電気を運ぶ線。テストでは名前は合っていたのに、図の番号を読みまちがえて×になった。","发光的是细金属线绕成的灯丝。导入线是给灯丝送电的线。考试时名字写对了，但图的编号看错了被判错。"),
+ Q('B21','mc',"回路（10/04組分け 4問4）","豆電球2個をへい列につないだ回路で、豆電球を1個はずすと、もう1個は？",["ついたまま（明るさも変わらない）", "消える", "明るくなる", "暗くなる"],0,"へい列は、道が2本ある。|1本の道が切れても、もう1本は？","并联有两条路。|一条路断了，另一条呢？","へい列つなぎは、それぞれの豆電球に別の道がある。1個はずしても、もう1個の道はつながったままなので、同じ明るさでつく。直列つなぎなら、1個はずすと全部消える。","并联时每个灯泡有各自的路。拿掉一个，另一个的路还是通的，所以亮度不变地亮着。如果是串联，拿掉一个就全灭。"),
+ Q('B22','mc',"じしゃく（05/09組分け 1問4）","棒じしゃくを東西に置いた（西のはしがN極、東のはしがS極）。じしゃくのまん中の真上に方位じしんを置くと、方位じしんのN極がさす向きは？",["東", "西", "北", "南"],0,"じしゃくの外では、力はN極からS極へ向かう。|方位じしんのN極は、じしゃくのS極に引かれる。","磁铁外面，磁力从N极指向S极。|指南针的N极被磁铁的S极吸引。","じしゃくの外では、力の向きはN極からS極へ。まん中の真上では、方位じしんのN極はS極のある東をさす。近くのじしゃくの力は、地球のじしゃくの力より強い。","磁铁外面磁力方向是从N极到S极。在中间正上方，指南针的N极指向S极所在的东边。附近磁铁的力比地球磁力强。"),
+ Q('B23','mc',"じしゃく（02/21カリテ 2問2）","ぬい針を、棒じしゃくの極Yで、針の頭から先に向かって同じ向きに何回もこすった。針先がN極になったとき、Yは何極？",["S極", "N極", "どちらでもない", "こするたびに変わる"],0,"こすり終わりのはしは、こすった極と反対の極になる。|N極とS極は引き合う。","最后摩擦离开的那一端，会变成和磁极相反的极。|N极和S极互相吸引。","こすり終わりのはしは、こすった極と反対の極になる。針先がN極なら、こすったYはS極。N極とS極は引き合うので、反対の極ができると覚えよう。","最后离开的一端会变成与摩擦磁极相反的极。针尖是N极，那么摩擦用的Y是S极。N和S相吸，记住会形成相反的极。"),
+ Q('B24','mc',"金属と熱（06/06カリテ 1問10・1問7）","電熱線に使われている金属は？",["ニクロム", "真ちゅう", "銅", "アルミニウム"],0,"電気を通しにくく、熱くなりやすい金属。|真ちゅうは銅とあえんをまぜた金色の金属。","不太导电、容易发热的金属。|黄铜是铜和锌混合的金色金属。","電熱線にはニクロムが使われる。ニクロムは電気を通しにくく、電気を流すと熱くなる。真ちゅうは楽器などに使われる金色の金属で、銅は赤かっ色。","电热线用的是镍铬合金。镍铬不太导电，通电就会变热。黄铜是用在乐器等上面的金色金属，铜是红褐色。"),
+ Q('B25','mc',"回路（10/04組分け 4問4）","かん電池2個をへい列につないで豆電球をつけた。電池を1個はずすと、豆電球は？",["ついたまま（明るさも同じ）", "消える", "明るくなる", "暗くなる"],0,"へい列の電池の明るさは、電池1個のときと同じ。|残った電池の道はつながっている？","并联电池时亮度和1节电池一样。|剩下那节电池的路还通吗？","かん電池をへい列につなぐと、明るさは電池1個のときと同じで、長もちする。1個はずしても、残りの電池で同じ明るさでつく。直列につなぐと明るくなるが、1個はずすと消える。","电池并联时亮度和1节一样，但更持久。拿掉一节，剩下的电池还能让它同样亮。串联会更亮，但拿掉一节就灭了。")
+]},
+{id:'C',day:'12/25',part:'午前',ttl:{ja:'太陽・月・星・光',zh:'太阳・月亮・星星・光'},
+learn:[
+ {t:{ja:'太陽とかげ：かげは太陽の反対側',zh:'太阳和影子：影子在太阳的反方向'},b:{ja:'太陽は東からのぼり、南の空を通って、西にしずむ。南の空でいちばん高くなることを南中といい、正午ごろ。かげは太陽の反対側にできるので、西→北→東の順に動き、南中のときは真北に向いていちばん短い。',zh:'太阳从东边升起，经过南边的天空，在西边落下。太阳在南方最高叫"南中"，大约中午。影子在太阳的反方向，按西→北→东移动，南中时朝正北而且最短。'},svg:()=>sunTop},
+ {t:{ja:'季節で変わる太陽の通り道',zh:'不同季节太阳的路线'},b:{ja:'春分・秋分は、真東からのぼって真西にしずむ。夏至のころは真東より北よりからのぼり、南中の高さがいちばん高く、昼が長い。冬至のころは真東より南よりからのぼり、南中の高さがいちばん低い。',zh:'春分、秋分，太阳从正东升起、正西落下。夏至前后从正东偏北升起，南中最高，白天最长。冬至前后从正东偏南升起，南中最低。'}},
+ {t:{ja:'月の位置と形',zh:'月亮的位置和形状'},b:{ja:'月は自分では光らず、太陽の光をはね返して光るので、光っている側に太陽がある。北極の上から見ると、月は地球のまわりを反時計回りに回る。太陽の光が左から来る図では、太陽側（左）が新月、そこから反時計回りに、下が上弦の月、右が満月、上が下弦の月。上弦の月（右半分が光る）は、夕方に南の空に見える。同じ時刻に見ると、月は毎日少しずつ東へずれる。',zh:'月亮自己不发光，是反射太阳光，所以亮的一边有太阳。从北极上方看，月亮绕地球逆时针转。太阳光从左边照来的图里，太阳一侧（左）是新月，从那里逆时针转，下面是上弦月，右边是满月，上面是下弦月。上弦月（右半边亮）傍晚出现在南边天空。每天同一时间看，月亮每天都往东偏一点。'},svg:()=>moonOrbit},
+ {t:{ja:'星の動き：北は反時計回り',zh:'星星的移动：北边逆时针转'},b:{ja:'北の空の星は、北極星を中心に、1時間に15°ずつ反時計回りに動く。これは、地球が西から東へ自転しているから。同じ時刻に見ると、星は1か月に30°ずつ反時計回りにずれる（公転のため）。「何か月前の何時」は、月の分と時刻の分を別々に回して合わせる（前の月にもどるときは時計回り）。北極星は、こぐま座の星。南の空の星は、東から西へ（左から右へ）動く。',zh:'北方的星星以北极星为中心，每小时逆时针转15°。这是因为地球自西向东自转。每天同一时间看，星星每个月逆时针偏30°（因为公转）。"几个月前的几点"，要把月份部分和时刻部分分开转再合起来（往前推月份时是顺时针）。北极星属于小熊座。南方的星星从东往西（从左往右）移动。'},svg:()=>northSky},
+ {t:{ja:'夏の大三角・冬の大三角',zh:'夏季大三角・冬季大三角'},b:{ja:'夏の大三角は、こと座のベガ、わし座のアルタイル、はくちょう座のデネブ。冬の大三角は、オリオン座のベテルギウス（赤）、おおいぬ座のシリウス（白くいちばん明るい）、こいぬ座のプロキオン。さそり座のアンタレスは夏の赤い1等星。',zh:'夏季大三角：天琴座织女星（ベガ）、天鹰座牛郎星（アルタイル）、天鹅座天津四（デネブ）。冬季大三角：猎户座参宿四（红）、大犬座天狼星（白色、最亮）、小犬座南河三。天蝎座心宿二（アンタレス）是夏天的红色一等星。'},svg:()=>triangle},
+ {t:{ja:'星座早見ばんの使い方',zh:'星座盘的用法'},b:{ja:'月日の目もりと時刻の目もりを合わせる。見たい方角の文字を下にして、頭の上にかざす。空を見上げて使うので、東と西が地図と反対になっている。北極星は、回転の中心のくぎの所。',zh:'把日期刻度和时刻刻度对齐。想看哪个方向，就把那个方向的字朝下，举到头顶上。因为是抬头看天用的，所以东和西跟地图是反的。北极星在转轴钉子的位置。'}},
+ {t:{ja:'ピンホールカメラと光の直進',zh:'针孔相机和光的直线传播'},b:{ja:'光はまっすぐ進むので、小さな穴を通った光で、スクリーンに上下左右さかさまの像ができる。スクリーンを穴から遠ざけると像は大きくなるが、同じ量の光が広がるので暗くなる。鏡に当たった光は、入ってきた角度と同じ角度ではね返る。',zh:'光沿直线前进，所以穿过小孔的光在屏幕上形成上下左右颠倒的像。屏幕离小孔越远，像越大，但同样多的光摊开了，所以变暗。光照到镜子上，以和入射相同的角度反射回去。'},svg:()=>pinhole}
+ ,{t:{ja:"★★くり返しまちがえた所（星）",zh:"★★反复错的地方（星星）"},b:{ja:"北の空の星は、北極星を中心に反時計回り（4回まちがえた）。1時間で15°、1か月で30°動く。南の空の星は東から西へ動く。同じ時刻なら、東の空には次の季節の星座が見える。アルタイルはわし座、リゲルはオリオン座の右下。",zh:"北方天空的星星以北极星为中心逆时针转（错了4次）。每小时15°，每月30°。南方天空的星星从东往西移动。同一时刻，东方天空是下一季的星座。牛郎星属于天鹰座，参宿七在猎户座右下方。"}}
+],qs:[
+ Q('C1','mc','太陽の動き（04/11カリテ Q18・Q20）','太陽が南中したとき、地面に立てた棒のかげは、どの方位にできる？',['北','南','東','西'],0,'かげは、太陽の反対側にできる。|南中のとき、太陽はどの方位？','影子在太阳的反方向。|南中时太阳在哪个方向？','南中のとき、太陽は真南にある。かげは反対側の真北にでき、1日でいちばん短い。','南中时太阳在正南。影子在反方向正北，是一天里最短的。'),
+ Q('C2','mc','太陽の動き 理解（04/11カリテ Q18 正答率30%）','午前9時ごろ、棒のかげはどの方位にできる？',['北西','南東','北東','南西'],0,'午前9時ごろ、太陽は東と南の間（南東）にある。|かげはその正反対。','上午9点左右，太阳在东和南之间（东南）。|影子在正相反的方向。','午前9時ごろの太陽は南東の空。かげはその反対の北西にできる。','上午9点左右太阳在东南。影子在它的反方向，西北。'),
+ Q('C3','order','太陽の動き 理解（04/11カリテ Q20 正答率30%）','朝から夕方まで、棒のかげの先が動く順にならべよう。',['西','北','東'],0,'朝、太陽は東にある。かげは？|太陽が東→南→西と動くと、かげは反対側を動く。','早上太阳在东边，影子在哪？|太阳东→南→西移动，影子在对面移动。','朝は太陽が東にあるのでかげは西。正午は北、夕方は太陽が西なのでかげは東。かげは西→北→東と動く。','早上太阳在东，影子在西。中午影子在北，傍晚太阳在西，影子在东。影子按西→北→东移动。'),
+ Q('C4','mc','太陽の動き 知識（06/13組分け Q3 正答率20%）','夏至のころの太陽の通り道として、正しいものはどれ？',['真東より北よりからのぼり、南中の高さが高い','真東からのぼり、真西にしずむ','真東より南よりからのぼり、南中の高さが低い','北の空を通る'],0,'夏は昼が長い。通り道は長い？短い？|真東から出るのは、春分と秋分。','夏天白天长，太阳路线长还是短？|从正东升起的是春分和秋分。','夏至のころは、真東より北よりからのぼって真西より北よりにしずむ。通り道が長いので昼が長く、南中の高さもいちばん高い。冬至はその反対。','夏至前后太阳从正东偏北升起，从正西偏北落下。路线长所以白天长，南中也最高。冬至正好相反。'),
+ Q('C5','mc','11/21カリテ11・12 月の位置','図は、北極の上から見た地球と月の位置。太陽の光は左から来ている。上弦の月が見えるのは、月がA〜Dのどこにあるとき？',['B','D','A','C'],0,'太陽側（A）にあるときは、光っていない面が地球を向く＝新月。|月は図の矢印の向き（反時計回り）に回る。新月の次に来るのは？|新月→上弦→満月→下弦の順。','在太阳一侧（A）时，暗面朝着地球＝新月。|月亮按图中箭头方向（逆时针）转。新月之后是哪里？|新月→上弦→满月→下弦。','Aは新月で、反時計回りに進んでBが上弦の月、Cが満月、Dが下弦の月。Dは上弦ととりちがえやすいので、新月から回る向きで考えよう。','A是新月，按逆时针走，B是上弦月，C是满月，D是下弦月。D很容易和上弦搞混，要从新月开始按转动方向想。',()=>moonOrbit),
+ Q('C6','mc','月の動き 理解（11/21カリテ Q13 正答率50%）','満月が東の空からのぼってくるのは、何時ごろ？',['夕方6時ごろ','正午ごろ','真夜中の12時ごろ','明け方6時ごろ'],0,'満月は、地球をはさんで太陽の反対側にある。|太陽がしずむころ、反対側から出てくる。','满月在地球另一侧，正对着太阳。|太阳落山时，它从对面升起。','満月は太陽の反対側にあるので、太陽が西にしずむ夕方6時ごろに東からのぼり、真夜中に南中し、明け方に西にしずむ。','满月在太阳的正对面，所以傍晚6点左右太阳西落时从东边升起，半夜南中，清晨西落。'),
+ Q('C7','mc','11/21カリテ11・12 月の動き','同じ場所・同じ時刻に月を見ると、次の日の月の位置はどうなっている？',['東の方へずれている','西の方へずれている','同じ位置','北の方へずれている'],0,'月がのぼる時刻は、毎日約50分ずつおそくなる。|のぼるのがおそいと、同じ時刻にはまだ東よりにいる。','月亮升起的时间每天晚约50分钟。|升得晚，同一时刻就还在偏东的位置。','月は毎日約50分ずつおそくのぼる。だから同じ時刻に見ると、前の日より東の方にずれて見える。','月亮每天约晚50分钟升起。所以同一时刻看，会比前一天偏东。'),
+ Q('C8','mc','8/30組分け5 北極星','北極星は、何という星座の星？',['こぐま座','こいぬ座','おおぐま座','カシオペヤ座'],0,'名前がにている星座に注意。|北斗七星はおおぐま座。北極星は「小さいくま」。','注意名字相似的星座。|北斗七星属于大熊座。北极星属于"小熊"。','北極星は、こぐま座のしっぽの先にある星。こいぬ座は冬の大三角のプロキオンがある星座で、別のもの。','北极星在小熊座尾巴的尖上。小犬座是冬季大三角里南河三所在的星座，是另一个。'),
+ Q('C9','mc','星の集まり（07/18組分け Q11・Q12）','デネブは、何という星座の星？',['はくちょう座','こと座','わし座','さそり座'],0,'夏の大三角の3つの星と星座をセットで。|ベガ＝こと座、アルタイル＝わし座。','把夏季大三角的三颗星和星座成套记。|ベガ＝天琴座，アルタイル＝天鹰座。','デネブは、はくちょう座のしっぽの1等星。ベガはこと座、アルタイルはわし座。','天津四（デネブ）是天鹅座尾巴上的一等星。织女星是天琴座，牛郎星是天鹰座。'),
+ Q('C10','mc','星の集まり 思考（07/18組分け Q12 正答率30%）','冬の大三角の星で、白っぽく、全天でいちばん明るい星は？',['シリウス','ベテルギウス','プロキオン','ベガ'],0,'ベテルギウスは赤い星。|おおいぬ座の星。','参宿四（ベテルギウス）是红色的。|是大犬座的星。','冬の大三角は、ベテルギウス（オリオン座・赤）、シリウス（おおいぬ座・白・いちばん明るい）、プロキオン（こいぬ座）。','冬季大三角：参宿四（猎户座，红色）、天狼星（大犬座，白色，最亮）、南河三（小犬座）。'),
+ Q('C11','mc','星座の動き（07/11カリテ Q13・Q14）','南の空の星は、時間がたつとどちらへ動く？',['左（東）から右（西）へ','右（西）から左（東）へ','下から真上へまっすぐ','動かない'],0,'星も太陽と同じように、東からのぼって西へしずむ。|南を向いて立つと、東は左、西は右。','星星和太阳一样，东升西落。|面朝南站，东在左，西在右。','星は東からのぼり、南の空を通って西へしずむ。南を向くと東は左、西は右なので、左から右へ動いて見える。','星星东升、经过南方、西落。面朝南时东在左、西在右，所以看起来从左往右动。'),
+ Q('C12','mc','8/30組分け5 北の空の星の動き','北の空の星は、北極星を中心にどう動く？',['1時間に15°、反時計回り','1時間に15°、時計回り','1時間に30°、反時計回り','1時間に1°、反時計回り'],0,'1日（24時間）でほぼ1回転（360°）。1時間では？|北を向いて見ると、時計の針と反対向きに回る。','一天（24小时）大约转一圈（360°），一小时呢？|面朝北看，和时钟指针方向相反。','北の空の星は、北極星を中心に24時間で約1回転するので、1時間に360÷24＝15°。向きは反時計回り。','北方的星星绕北极星24小时约转一圈，每小时360÷24＝15°。方向是逆时针。'),
+ Q('C13','mc','8/30組分け5 北の空の星の動き','午後8時に、北極星の真上にあった星がある。午前0時には、この星はどこにある？',['真上から反時計回りに60°の所','真上から時計回りに60°の所','真上から反時計回りに30°の所','北極星の真下'],0,'午後8時から午前0時まで、何時間？|1時間に15°だから、何度動く？向きは？','晚上8点到半夜0点是几小时？|每小时15°，一共转几度？什么方向？','午後8時から午前0時までは4時間。15×4＝60°、反時計回りに動く。','晚8点到0点是4小时。15×4＝60°，逆时针方向。'),
+ Q('C14','mc','8/30組分け5 北の空の星（月ごとのずれ）','毎日、同じ時刻に同じ星を見る。1か月後、その星はどう見える？',['約30°西へずれている','約30°東へずれている','約15°西へずれている','同じ位置にある'],0,'星は、同じ時刻に見ると1日に約1°ずつ西へずれる。|1か月はおよそ30日。','同一时刻看，星星每天约向西偏1°。|一个月大约30天。','星は毎日約4分ずつ早くのぼるので、同じ時刻に見ると1日に約1°西へずれる。1か月で約30°西へずれる。','星星每天约早4分钟升起，同一时刻看每天往西偏约1°。一个月约往西偏30°。'),
+ Q('C15','mc','8/30組分け5 星が動いて見えるわけ','北の空の星が、北極星を中心に反時計回りに動いて見えるのはなぜ？',['地球が西から東へ自転しているから','地球が東から西へ自転しているから','北極星がまわりの星を引っぱって回しているから','地球が太陽のまわりを公転しているから'],0,'星が動いて見えるのは、星ではなく地球が動いているから。|1日（24時間）で1回りする動きは、自転と公転のどっち？|太陽が東からのぼるのと同じ理由。','星星看起来在动，是因为动的是地球而不是星星。|一天（24小时）转一圈的是自转还是公转？|和太阳东升是同一个原因。','地球が西から東へ1日に1回自転しているので、星は反対に東から西へ、北の空では反時計回りに動いて見える。1年で1回りする公転は、同じ時刻の星が月ごとにずれる理由。','地球每天自西向东自转一圈，所以星星看起来反过来自东向西转，在北方天空就是逆时针转。一年转一圈的公转，是同一时刻星星每月偏移的原因。'),
+ Q('C16','mc','8/30組分け5 北の空の星（月と時刻）','5月5日の午後8時に、北極星の真上に見えた星がある。2月5日の午後11時には、この星はどこに見える？',['真上から時計回りに45°の所','真上から反時計回りに45°の所','真上から時計回りに135°の所','真上から反時計回りに135°の所'],0,'月の分と時刻の分を、別々に考えよう。|同じ時刻なら、1か月で30°反時計回り。3か月「前」なら、どっち向きに何度？|1時間で15°反時計回り。3時間後なら？','月份的部分和时刻的部分分开想。|同一时刻，每过一个月逆时针转30°。3个月"前"呢，往哪个方向转几度？|每小时逆时针转15°。3小时后呢？','2月5日は5月5日の3か月前なので、同じ午後8時なら時計回りに30×3＝90°の所にある。そこから午後11時まで3時間たつと、反時計回りに15×3＝45°もどる。合わせて、真上から時計回りに45°の所に見える。','2月5日是5月5日的3个月前，同样晚上8点时，星星在顺时针30×3＝90°的位置。从那里到晚上11点过了3小时，又逆时针转回15×3＝45°。合起来，在正上方顺时针45°的位置。'),
+ Q('C17','mc','8/30組分け5 ピンホールカメラ','ピンホールカメラのスクリーンに、景色が上下左右さかさまにうつる。そのわけは？',['光がまっすぐ進むから','光が鏡ではね返るから','光が穴を通るときに曲がるから','スクリーンが裏返しだから'],0,'図で、ものの上のはしから出た光は、穴を通ってスクリーンのどこに当たる？|光は曲がらずに進む。','图中，物体上端发出的光穿过小孔，照到屏幕哪里？|光不会拐弯。','光はまっすぐ進むので、ものの上から出た光は穴を通ってスクリーンの下に、下から出た光は上に当たる。だから、さかさまの像ができる。','光沿直线前进，物体上端的光穿过小孔照到屏幕下方，下端的光照到上方。所以形成倒立的像。',()=>pinhole),
+ Q('C18','mc','8/30組分け5 ピンホールカメラ','ピンホールカメラで、スクリーンを穴から遠ざけた。像はどうなる？',['大きく、暗くなる','小さく、暗くなる','大きく、明るくなる','小さく、明るくなる'],0,'図の光の線を、もっと先までのばしてみよう。線の間は広がる？せまくなる？|穴から入る光の量は同じ。それが広い面に広がると？','把图里的光线再延长一点，线之间的距离变宽还是变窄？|从小孔进来的光的量不变，摊到更大的面上会怎样？','光は穴から広がりながら進むので、スクリーンを遠ざけると像は大きくなる。穴から入る光の量は変わらないので、広がった分だけ暗くなる。','光从小孔散开前进，屏幕离远了像就变大。从小孔进来的光量不变，摊开了就变暗。',()=>pinhole),
+ Q('C19','mc',"星座の季節（07/18組分け 2問1）","南の空の高い所に、午後10時ごろオリオン座が見えた。何月ごろ？",["1月", "10月", "4月", "7月"],0,"オリオン座は冬の代表的な星座。|10月はまだ秋。","猎户座是冬季代表星座。|10月还是秋天。","オリオン座は冬の星座で、1月ごろの午後10時に南の空に高く見える。こいぬ座やおおいぬ座もいっしょに見える。10月はまだ秋なので、南には秋の星座が見える。","猎户座是冬季星座，1月左右晚上10点在南方天空高处。小犬座、大犬座也一起能看到。10月还是秋天，南方天空看到的是秋季星座。"),
+ Q('C20','mc',"星座の季節（07/18組分け 2問4）","春の夜、南の空に春の星座が見えた。同じ時刻に、東の空に見えるのはどの季節の星座？",["夏の星座", "冬の星座", "秋の星座", "春の星座"],0,"星は東からのぼって西へしずむ。|東からのぼってくるのは、次の季節の星座。","星星从东边升起，往西落下。|从东边升起来的是下一个季节的星座。","同じ時刻なら、南の空にはその季節の星座、東の空には次の季節の星座、西の空には前の季節の星座が見える。半年後の夏なら、南にわし座、東に秋のペガスス座、西に春のうしかい座。テストではここを空らんにした。","同一时刻，南方是当季星座，东方是下一季星座，西方是上一季星座。半年后的夏天，南方是天鹰座，东方是秋季的飞马座，西方是春季的牧夫座。考试时这里空着没写。"),
+ Q('C21','mc',"星の名前（06/27カリテ 1問7）","夏の大三角の星アルタイルは、どの星座の星？",["わし座", "はくちょう座", "こと座", "さそり座"],0,"夏の大三角：ベガ・デネブ・アルタイル。|はくちょう座の星はデネブ。","夏季大三角：织女星、天津四、牛郎星。|天鹅座的星是天津四。","アルタイルはわし座、ベガはこと座、デネブははくちょう座の星。この3つで夏の大三角になる。アルタイルは七夕のひこ星、ベガはおりひめ星。","牛郎星属于天鹰座，织女星属于天琴座，天津四属于天鹅座。这三颗组成夏季大三角。牛郎星就是七夕的牛郎，织女星是织女。",()=>triangle),
+ Q('C22','mc',"★★星の名前（06/27カリテ 3問2・3問3）","冬の南の空。オリオン座の右下にある、青白い1等星は？",["リゲル", "シリウス", "ベテルギウス", "プロキオン"],0,"シリウスはおおいぬ座で、オリオン座の左下。|オリオン座の左上の赤い星はベテルギウス。","天狼星属于大犬座，在猎户座左下方。|猎户座左上的红星是参宿四。","オリオン座の右下の青白い星はリゲル、左上の赤い星はベテルギウス。冬の大三角は、ベテルギウス・シリウス・プロキオンの3つ。リゲルは冬の大三角に入らないので注意。","猎户座右下方的青白色星是参宿七，左上方的红星是参宿四。冬季大三角是参宿四、天狼星、南河三这三颗。参宿七不在冬季大三角里，要注意。"),
+ Q('C23','mc',"★★北の空の星（07/18組分け 5問4・07/11カリテ 2問4）","北の空のある星が、今夜の午後11時に見えた位置。2か月前の夜は、同じ位置に何時に見えた？",["午前3時", "午後7時", "午前1時", "午後9時"],0,"1か月たつと、同じ位置に来る時刻は2時間早くなる。|2か月前は、それより前＝おそい時刻。","每过1个月，到达同一位置的时刻提前2小时。|2个月前是提前之前＝更晚的时刻。","星は1か月で30°動くので、同じ位置に来る時刻は1か月で2時間早くなる。2か月前は、同じ位置に来るのが4時間おそかった。午後11時の4時間後で、午前3時。","星星每月移动30°，所以到达同一位置的时刻每月提前2小时。2个月前到达同一位置要晚4小时。晚上11点再过4小时，是凌晨3点。"),
+ Q('C24','mc',"太陽の動き（04/11カリテ 3問5）","東京で太陽が真南に来た（南中した）とき、西にある福岡では、太陽はどこにある？",["まだ南より東", "もう南より西", "ちょうど真南", "まだのぼっていない"],0,"太陽は東からのぼる。|東にある地点ほど、先に南中する。","太阳从东边升起。|越靠东的地方越早到正南。","太陽は東から西へ動くので、東にある地点ほど早く南中する。福岡は東京より西にあるので、南中がおそい。東京で南中したとき、福岡ではまだ南より東にある。","太阳从东往西移动，越东的地方越早到正南。福冈在东京西边，到正南的时间晚。东京太阳正南时，福冈的太阳还在正南偏东。"),
+ Q('C25','mc',"光の進み方（05/09組分け 5問2）","日光（平行な光）を円ばんに当て、うしろのかべに影をうつした。円ばんをかべに近づけると、影の大きさは？",["変わらない", "大きくなる", "小さくなる", "消える"],0,"日光は、ほぼ平行に進む。|電灯の光（広がる光）とはちがう。","阳光几乎是平行前进的。|和电灯的光（发散的光）不一样。","日光は平行に進むので、円ばんを動かしても影の大きさは変わらない。電灯のように光が広がる場合は、物を光に近づけるほど影が大きくなる。光が平行か、広がるかで答えが変わる。","阳光平行前进，所以移动圆板影子大小也不变。像电灯那样光发散时，物体越靠近光源影子越大。答案取决于光是平行还是发散。")
+]},
+{id:'D',day:'12/25',part:'午後',ttl:{ja:'こん虫・植物・流水・天気・じしゃく',zh:'昆虫・植物・流水・天气・磁铁'},
+learn:[
+ {t:{ja:'こん虫のからだ',zh:'昆虫的身体'},b:{ja:'こん虫のからだは、頭・むね・はらの3つに分かれる。あしは6本で、はね（ふつう4枚）といっしょに、どちらもむねについている。クモ（あし8本）やダンゴムシは、こん虫ではない。',zh:'昆虫的身体分成头、胸、腹三部分。脚有6条，和翅膀（一般4片）一样，都长在胸部。蜘蛛（8条腿）和鼠妇都不是昆虫。'},svg:()=>insect},
+ {t:{ja:'育ち方：さなぎになる？ならない？',zh:'成长：变不变蛹？'},b:{ja:'卵→幼虫→さなぎ→成虫と育つのは、チョウ・カブトムシ・テントウムシ・ハチなど（完全変態）。さなぎにならないのは、バッタ・トンボ・セミ・カマキリ・コオロギなど（不完全変態）。モンシロチョウはキャベツやアブラナの葉に卵をうみ、さなぎで冬をこす。',zh:'按卵→幼虫→蛹→成虫成长的有蝴蝶、独角仙、瓢虫、蜜蜂等（完全变态）。不变蛹的有蝗虫、蜻蜓、蝉、螳螂、蟋蟀等（不完全变态）。菜粉蝶在卷心菜、油菜叶上产卵，以蛹过冬。'}},
+ {t:{ja:'花のつくりと発芽',zh:'花的结构和发芽'},b:{ja:'花は、外側から、がく・花びら・おしべ・めしべ。おしべの花粉がめしべの先につくと（受粉）、めしべのもとが実になる。発芽に必要なのは、水・空気・適当な温度の3つ（日光と肥料はいらない）。インゲンマメは、子葉にたくわえたでんぷんを使って発芽する。イネ・トウモロコシ・チューリップなどの単子葉類は、子葉が1枚で、葉のすじがまっすぐならぶ（平行脈）。',zh:'花从外到里是萼片、花瓣、雄蕊、雌蕊。雄蕊的花粉沾到雌蕊顶端（授粉），雌蕊根部就长成果实。发芽需要水、空气、适宜温度三样（不需要阳光和肥料）。菜豆用子叶里储存的淀粉来发芽。水稻、玉米、郁金香等单子叶植物子叶1片，叶脉平行排列（平行脉）。'},svg:()=>flower},
+ {t:{ja:'葉のはたらき：光合成・呼吸・蒸散',zh:'叶的作用：光合作用・呼吸・蒸腾'},b:{ja:'葉に日光が当たると、二酸化炭素と水からでんぷんができ、酸素が出る（光合成）。でんぷんはヨウ素液で青むらさき色になる。根から吸った水は、おもに葉から水蒸気になって出ていく（蒸散）。蒸散は、根から水を吸い上げる助けになり、植物の温度が上がりすぎるのもふせぐ。生きるためのエネルギーをつくるのは呼吸で、酸素を使って二酸化炭素を出す。',zh:'叶子晒到阳光，用二氧化碳和水制造淀粉并放出氧气（光合作用）。淀粉遇碘液变成蓝紫色。根吸上来的水主要从叶子变成水蒸气散出去（蒸腾作用）。蒸腾作用帮助根往上吸水，也能防止植物温度过高。制造生存所需能量的是呼吸，用氧气、放出二氧化碳。'}},
+ {t:{ja:'季節の生き物',zh:'季节和生物'},b:{ja:'カッコウやツバメは、春に南の国から来て子育てをし、秋に帰っていく夏鳥。ウグイスやスズメは、1年中日本にいる。春の七草は、セリ・ナズナ・ゴギョウ・ハコベラ・ホトケノザ・スズナ（カブ）・スズシロ（ダイコン）。',zh:'大杜鹃和燕子春天从南方飞来育雏，秋天回去，是夏候鸟。树莺和麻雀一年到头都在日本。春之七草是：水芹、荠菜、鼠曲草、繁缕、宝盖草、スズナ（芜菁）、スズシロ（白萝卜）。'}},
+ {t:{ja:'流れる水のはたらき',zh:'流水的作用'},b:{ja:'流れる水には、けずる（しん食）、運ぶ（運ぱん）、積もらせる（たい積）の3つのはたらきがある。流れが速い所ではけずる・運ぶが大きく、おそい所では積もらせるが大きい。川の曲がった所では、外側が速く深くけずられてがけになり、内側はおそく石や砂がたまる。下流の石は、運ばれるうちにぶつかり合って、小さく丸くなる。つぶが小さいどろほどしずむのがおそいので、水の中では上に積もり、海では河口から遠くまで運ばれる。',zh:'流水有三种作用：侵蚀（削）、搬运（运）、堆积（积）。水流快的地方削和运的作用大，慢的地方堆积作用大。河流弯曲处，外侧水流快，被削得深，形成陡崖；内侧水流慢，石头和沙子堆积。下游的石头在搬运中互相碰撞，变得又小又圆。颗粒越小的泥沉得越慢，所以在水里积在上层，在海里被运到离河口更远的地方。'},svg:()=>river},
+ {t:{ja:'天気と気温・じしゃく',zh:'天气和气温・磁铁'},b:{ja:'気温は、地面から1.2〜1.5mの高さで、風通しのよい日かげではかる。晴れの日は気温の変化が大きく、午後2時ごろがいちばん高い。くもりや雨の日は変化が小さい。じしゃくにつくのは鉄など（アルミや銅はつかない）で、じしゃくを切ると、それぞれにN極とS極ができる。',zh:'气温要在离地1.2～1.5m高、通风的背阴处测量。晴天气温变化大，下午2点左右最高。阴天、雨天变化小。能被磁铁吸住的是铁等（铝和铜不行），磁铁切开后，每一段都有N极和S极。'},svg:()=>tempG}
+ ,{t:{ja:"★★くり返しまちがえた所（生き物・植物・流れる水）",zh:"★★反复错的地方（生物・植物・流水）"},b:{ja:"夏鳥と冬鳥を3回まちがえた。夏鳥はツバメ・カッコウ、冬鳥はハクチョウ・マガモ。単子葉と双子葉も3回まちがえた。さなぎがある（完全変態）のはカブトムシ・チョウ・カ、ないのはバッタ・トンボ・セミ（2回まちがえた）。小さいつぶほど遠くまで運ばれる（2回まちがえた）。",zh:"夏候鸟和冬候鸟错了3次。夏候鸟是燕子、杜鹃，冬候鸟是天鹅、绿头鸭。单子叶和双子叶也错了3次。有蛹（完全变态）的是独角仙、蝴蝶、蚊子，没有蛹的是蝗虫、蜻蜓、蝉（错了2次）。颗粒越小，被冲得越远（错了2次）。"}}
+],qs:[
+ Q('D1','mc','いろいろなこん虫（02/21カリテ Q6・Q18・03/14組分け Q3）','こん虫のあしは、からだのどこについている？',['むね','頭','はら','むねとはらに3本ずつ'],0,'からだは頭・むね・はらの3つ。|あしもはねも、同じ所についている。','身体分头、胸、腹三部分。|脚和翅膀长在同一个地方。','こん虫のあし6本とはねは、すべてむねについている。はらには、あしはない。','昆虫的6条腿和翅膀都长在胸部。腹部没有腿。'),
+ Q('D2','mc','いろいろなこん虫（02/21カリテ Q18・05/09組分け Q3）','こん虫ではないものはどれ？',['クモ','トンボ','アリ','セミ'],0,'「ではないもの」をえらぶ問題。|あしの数を思い出そう。','这题选"不是"的。|想想腿的数量。','クモはあしが8本で、からだも2つに分かれているので、こん虫ではない。','蜘蛛有8条腿，身体分两部分，所以不是昆虫。'),
+ Q('D3','mc','モンシロチョウの育ち方・動物のふえ方（02/21カリテ Q8・03/14組分け Q6・07/11カリテ Q6・Q10）','さなぎにならないこん虫はどれ？',['バッタ','モンシロチョウ','カブトムシ','テントウムシ'],0,'「ならないもの」をえらぶ問題。|バッタの子どもは、親とにた形をしている。','这题选"不变蛹"的。|蝗虫的幼虫长得和成虫很像。','バッタは卵→幼虫→成虫と育ち、さなぎにならない（不完全変態）。チョウ・カブトムシ・テントウムシはさなぎになる。','蝗虫按卵→幼虫→成虫成长，不变蛹（不完全变态）。蝴蝶、独角仙、瓢虫都会变蛹。'),
+ Q('D4','order','モンシロチョウの育ち方（03/14組分け Q6 正答率40%）','モンシロチョウが育つ順にならべよう。',['卵','幼虫','さなぎ','成虫'],0,'青虫は何の時期？|さなぎの中で、からだがチョウにつくりかえられる。','青虫是哪个阶段？|在蛹里身体变成蝴蝶的样子。','モンシロチョウは、卵→幼虫（青虫）→さなぎ→成虫と育つ。キャベツなどの葉に卵をうみ、さなぎで冬をこす。','菜粉蝶按卵→幼虫（青虫）→蛹→成虫成长。在卷心菜等叶子上产卵，以蛹过冬。'),
+ Q('D5','mc','11/08組分け7 季節と動物','秋になると、南の国へわたっていく鳥はどれ？',['カッコウ','ウグイス','スズメ','カラス'],0,'春にやって来て、日本で子育てをする鳥を「夏鳥」という。|夏鳥は、秋には南の国へ帰る。','春天飞来、在日本育雏的鸟叫"夏候鸟"。|夏候鸟秋天会回南方。','カッコウは夏鳥で、春に南の国から来て、秋に帰っていく。ウグイス・スズメ・カラスは1年中日本にいる。','大杜鹃是夏候鸟，春天从南方飞来，秋天回去。树莺、麻雀、乌鸦一年到头都在日本。'),
+ Q('D6','mc','8/30組分け5 単子葉類','単子葉類ではないものはどれ？',['ヒマワリ','チューリップ','イネ','トウモロコシ'],0,'「ではないもの」をえらぶ問題。|単子葉類は、子葉が1枚で、葉のすじがまっすぐならぶ（平行脈）。|チューリップの葉を思い出そう。','这题选"不是"的。|单子叶植物子叶1片，叶脉平行排列。|想想郁金香的叶子。','ヒマワリは子葉が2枚の双子葉類。イネ・トウモロコシ・チューリップは、どれも子葉が1枚で平行脈の単子葉類。','向日葵子叶2片，是双子叶植物。水稻、玉米、郁金香都是子叶1片、平行脉的单子叶植物。'),
+ Q('D7','mc','植物のつくりとはたらき（05/23カリテ Q18・Q19・08/30組分け Q19・Q22）','インゲンマメの種子を切って、子葉にヨウ素液をつけると何色になる？そこにふくまれているものは？',['青むらさき色・でんぷん','赤色・でんぷん','青むらさき色・水','変わらない・何もない'],0,'ヨウ素液は、何があると色が変わる薬？|子葉は、発芽のための養分の倉庫。','碘液遇到什么会变色？|子叶是储存发芽养分的仓库。','子葉にはでんぷんがたくわえられていて、ヨウ素液で青むらさき色になる。発芽のときに、このでんぷんを使う。','子叶里储存着淀粉，遇碘液变蓝紫色。发芽时就用这些淀粉。'),
+ Q('D8','mc','8/30組分け5 春の七草','春の七草の「スズシロ」は、今の何という野菜？',['ダイコン','カブ','ハクサイ','ネギ'],0,'七草には「スズナ」と「スズシロ」があって、まぎらわしい。|スズ「シロ」＝白くて長い根。','七草里有"スズナ"和"スズシロ"，容易搞混。|スズ"シロ"＝又白又长的根。','スズシロはダイコン、スズナはカブ。名前がにているので、白いダイコン＝スズ「シロ」と覚えよう。','スズシロ是白萝卜，スズナ是芜菁。名字相似，记成白萝卜＝スズ"シロ"。'),
+ Q('D9','mc','植物のつくりとはたらき 理解（08/30組分け Q19・Q22 正答率30%）','日光に当てた葉と、アルミはくでおおって日光に当てなかった葉を、ヨウ素液にひたした。青むらさき色になったのは日光に当てた葉だけだった。このことからわかるのは？',['葉に日光が当たると、でんぷんができる','葉はアルミはくをきらう','どの葉にもでんぷんがある','でんぷんは根でつくられる'],0,'2つの葉のちがいは、日光が当たったかどうかだけ。|青むらさき色は、でんぷんがあるしるし。','两片叶子唯一的区别是有没有晒到阳光。|蓝紫色是有淀粉的标志。','ちがいは日光だけなので、日光が当たった葉だけにでんぷんができたとわかる。条件を1つだけ変えてくらべるのが、実験のこつ。','唯一的区别是阳光，所以说明只有晒到阳光的叶子产生了淀粉。只改变一个条件来比较，是做实验的诀窍。'),
+ Q('D10','mc','8/30組分け5 蒸散','葉から水が水蒸気になって出ていく「蒸散」のはたらきとして、正しいものはどれ？',['根から水を吸い上げる助けになる','生きるためのエネルギーをつくる','日光を使ってでんぷんをつくる','花粉を遠くへ運ぶ'],0,'葉から水が出ていくと、くきの中の水はどうなる？|エネルギーをつくるのは「呼吸」、でんぷんをつくるのは「光合成」。','叶子把水散出去，茎里的水会怎样？|制造能量的是"呼吸"，制造淀粉的是"光合作用"。','葉から水が出ていくと、その分、根から水が吸い上げられる。蒸散には、植物の温度が上がりすぎるのをふせぐはたらきもある。エネルギーをつくるのは呼吸、でんぷんをつくるのは光合成。','叶子散出多少水，根就往上吸多少水。蒸腾作用还能防止植物温度过高。制造能量的是呼吸，制造淀粉的是光合作用。'),
+ Q('D11','mc','季節と植物（04/11カリテ Q2・Q3・10/04組分け Q1・Q2・Q6）','タンポポは、冬をどんなすがたですごす？',['葉を地面にはりつくように広げて','種子だけになって','さなぎになって','葉を全部落とした木になって'],0,'このすがたを「ロゼット」という。|地面の近くは、風が当たりにくく少しあたたかい。','这个样子叫"莲座状（ロゼット）"。|贴近地面风吹不到，稍微暖和些。','タンポポは、葉を地面に広げたロゼットで冬をこす。風をさけ、日光をたくさん受けられる。春になると、くきをのばして花をさかせる。','蒲公英以叶子贴地展开的莲座状过冬。可以避风，又能多晒太阳。到了春天就伸出茎开花。'),
+ Q('D12','mc','8/30組分け5 川の曲がった所','川が曲がっている所で、石や砂が積もって川原ができるのは、内側と外側のどちら？',['内側','外側','内側と外側に同じくらい','川のまん中'],0,'流れがおそい所では、積もらせるはたらきが大きい。|カーブでは、外側の方が速く流れる。','水流慢的地方，堆积作用大。|弯道处，外侧流得更快。','曲がった所では、外側の流れが速く、けずられてがけになる。内側は流れがおそいので、石や砂が積もって川原になる。','弯曲处外侧水流快，被侵蚀成陡崖。内侧水流慢，石头和沙子堆积成河滩。'),
+ Q('D13','mc','10/30カリテ8・9 水のはたらき','土と水をペットボトルに入れてよくふり、しばらく置いた。いちばん上に積もるのはどれ？',['どろ','れき','砂','3つがまざって積もる'],0,'つぶが大きい・重いものほど、早くしずむ。|いちばん最後までしずまないのは、いちばん小さいつぶ。','颗粒越大越重，沉得越快。|最后才沉下去的是最小的颗粒。','つぶが大きいれきが先にしずんで下に積もり、その上に砂、いちばん上につぶの小さいどろが積もる。小さいつぶほど、しずむのがおそいから。','颗粒大的砾石先沉，积在最下面，上面是沙，最上面是颗粒最小的泥。因为颗粒越小沉得越慢。'),
+ Q('D14','mc','11/08組分け7 水のはたらき','川の水が海に流れこむ所で、河口からいちばん遠くまで運ばれて積もるのはどれ？',['どろ','れき','砂','どれも河口のすぐ近く'],0,'小さいつぶほど、しずむのがおそい。|しずむのがおそいと、その間に遠くまで運ばれる。','颗粒越小，沉得越慢。|沉得慢，这期间就被运得更远。','れきは河口の近くですぐしずみ、砂はその先、どろはしずむのがおそいので、いちばん遠くの沖まで運ばれて積もる。','砾石在河口附近很快沉下，沙在更远处，泥沉得慢，被运到最远的海里才堆积。'),
+ Q('D15','mc','季節と天気（03/07カリテ Q7・Q8・Q17・03/14組分け Q10）','気温の正しいはかり方はどれ？',['地面から1.2〜1.5mの高さの、風通しのよい日かげではかる','地面に温度計を置いて、日なたではかる','2mより高い所の、日なたではかる','風が当たらない、しめきった部屋ではかる'],0,'温度計に直接日光が当たると、空気より温度計の方が温まってしまう。|百葉箱の高さを思い出そう。','温度计直接被太阳晒，温度计会比空气还热。|想想百叶箱有多高。','気温は、地面から1.2〜1.5mの高さで、風通しのよい日かげではかる。百葉箱は、この条件に合うように作られている。','气温要在离地1.2～1.5m高、通风的背阴处测。百叶箱就是按这个条件做的。'),
+ Q('D16','mc','季節と天気 理解（03/14組分け Q10 正答率40%）','晴れた日に、気温がいちばん高くなるのは何時ごろ？',['午後2時ごろ','正午ごろ','午前10時ごろ','午後5時ごろ'],0,'太陽がいちばん高いのは正午ごろ。|日光はまず地面をあたため、その地面が空気をあたためる。時間がかかる。','太阳最高是中午左右。|阳光先晒热地面，地面再把空气烤热，需要时间。','太陽がいちばん高いのは正午ごろだが、日光が地面をあたため、地面が空気をあたためるまでに時間がかかる。だから気温は午後2時ごろがいちばん高い。','太阳最高是中午，但阳光晒热地面、地面再加热空气需要时间。所以气温在下午2点左右最高。'),
+ Q('D17','mc','じしゃく（05/09組分け Q4・02/21カリテ Q14）','じしゃくにつくものはどれ？',['鉄のくぎ','アルミニウムのかん','10円玉（銅）','ガラスのコップ'],0,'金属なら全部つく、というわけではない。|つくのは鉄など、ごく一部の金属。','不是所有金属都能被吸住。|能吸住的只有铁等少数金属。','じしゃくにつくのは鉄など。アルミニウムや銅は金属だけれど、じしゃくにはつかない。','能被磁铁吸住的是铁等。铝和铜虽然是金属，但吸不住。'),
+ Q('D18','mc','じしゃく 理解（02/21カリテ Q14 正答率50%）','棒じしゃくをまん中で2つに切った。どうなる？',['それぞれにN極とS極ができ、2本のじしゃくになる','N極だけのじしゃくと、S極だけのじしゃくになる','じしゃくの力がなくなる','切り口どうしは、しりぞけ合う'],0,'じしゃくは、どんなに小さく切っても、両はしに極ができる。|切り口どうしを近づけると、N極とS極は？','磁铁再怎么切，两端都会有极。|切口靠近时，N极和S极会怎样？','じしゃくを切ると、切り口にも新しい極ができて、それぞれN極とS極をもつじしゃくになる。もとはくっついていた切り口どうしは、N極とS極なので引き合う。','磁铁切开后切口处出现新的极，每段都有N极和S极。原来连在一起的两个切口是N和S，所以互相吸引。'),
+ Q('D19','mc',"★★渡り鳥（10/04組分け 1問6・04/11カリテ 1問5・11/08組分け）","秋に北の国から日本へやってくる冬鳥の組み合わせは？",["ハクチョウ・マガモ", "ツバメ・カッコウ", "ウグイス・ハクチョウ", "スズメ・マガモ"],0,"冬鳥＝冬を日本ですごし、春に北へ帰る。|ツバメやカッコウは夏鳥、ウグイスやスズメは一年中いる鳥。","冬候鸟＝在日本过冬，春天回北方。|燕子、杜鹃是夏候鸟，树莺、麻雀是全年都在的鸟。","冬鳥は、秋に北の国から来て冬をすごす鳥で、ハクチョウ・マガモ・ツグミなど。夏鳥は、春に南の国から来てたまごを産む鳥で、ツバメ・カッコウなど。ウグイスやスズメは一年中日本にいる。","冬候鸟秋天从北方来日本过冬，有天鹅、绿头鸭、斑鸫等。夏候鸟春天从南方来产卵，有燕子、杜鹃等。树莺和麻雀全年都在日本。"),
+ Q('D20','mc',"こん虫の目（03/14組分け 1問2）","バッタの目で、ものの形や色を見分けるのはどれ？",["複眼", "単眼", "触角", "口"],0,"小さな目がたくさん集まった大きな目。|単眼は明るさを感じる。","由很多小眼睛组成的大眼睛。|单眼感受明暗。","複眼は小さな目がたくさん集まった大きな目で、形や色を見分ける。単眼は小さな目で、明るさや暗さを感じる。触角はにおいを感じる。","复眼由很多小眼睛组成，用来分辨形状和颜色。单眼是小眼睛，感受明暗。触角感受气味。"),
+ Q('D21','mc',"モンシロチョウ（02/21カリテ 1問6）","モンシロチョウがたまごを産む植物の組み合わせは？",["キャベツ・ダイコン", "クワ・キャベツ", "ミカン・サンショウ", "ダイコン・クワ"],0,"幼虫が食べる葉にたまごを産む。|クワはカイコ、ミカンはアゲハのえさ。","在幼虫要吃的叶子上产卵。|桑叶是蚕的食物，橘子叶是凤蝶的食物。","モンシロチョウは、幼虫のえさになるアブラナ科の葉（キャベツ・ダイコン・アブラナ）にたまごを産む。クワはカイコ、ミカンやサンショウはアゲハのえさ。幼虫はさなぎになるまでに4回脱皮する。","菜粉蝶在幼虫吃的十字花科叶子（卷心菜、萝卜、油菜）上产卵。桑叶是蚕的食物，橘子叶和花椒叶是凤蝶的食物。幼虫变蛹前要蜕皮4次。"),
+ Q('D22','mc',"★★単子葉・双子葉（07/18組分け 1問3・06/13組分け 3問3）","双子葉類の植物の組み合わせは？",["アサガオ・ホウセンカ", "イネ・ツユクサ", "アサガオ・イネ", "トウモロコシ・ホウセンカ"],0,"単子葉類：イネ・トウモロコシ・ツユクサ・ユリ。|双子葉類は、葉脈があみの目、根は主根と側根。","单子叶：稻、玉米、鸭跖草、百合。|双子叶植物叶脉是网状，根是主根和侧根。","双子葉類は子葉が2枚で、葉脈はあみの目、根は主根と側根、くきの中の管は輪の形にならぶ。アサガオ・ホウセンカ・ヒマワリなど。単子葉類は子葉が1枚で、イネ・トウモロコシ・ツユクサ・ユリなど。","双子叶植物有2片子叶，叶脉网状，根是主根和侧根，茎里的管子排成环状。有牵牛花、凤仙花、向日葵等。单子叶植物有1片子叶，有稻、玉米、鸭跖草、百合等。"),
+ Q('D23','mc',"植物の育ち方（06/13組分け 2問1）","球根でふやさない植物はどれ？",["アジサイ", "チューリップ", "スイセン", "ユリ"],0,"球根は、土の中で養分をたくわえた部分。|アジサイは木。","球根是在土里储存养分的部分。|绣球是树。","チューリップ・スイセン・ユリは、秋に球根を植えてふやす。アジサイは木で、さし木などでふやす。春に種をまくのはキュウリやアサガオ。","郁金香、水仙、百合是秋天种球根来繁殖。绣球是树，用扦插等方法繁殖。春天播种的是黄瓜、牵牛花。"),
+ Q('D24','mc',"★★流れる水（05/09組分け 3問2・03/14組分け）","川の曲がっている所。深くて流れが速いのはどちら？",["曲がりの外側", "曲がりの内側", "まん中", "どこも同じ"],0,"外側は流れが速く、けずられる。|内側には、石や砂がたまって川原ができる。","外侧水流快，被冲刷。|内侧堆积石头沙子，形成河滩。","曲がっている所の外側は流れが速く、しん食がさかんで深くなり、がけができる。内側は流れがおそく、たい積がさかんで浅くなり、川原ができる。","弯道外侧水流快，侵蚀强，变深，形成崖壁。内侧水流慢，堆积强，变浅，形成河滩。",()=>river),
+ Q('D25','mc',"季節と天気（03/07カリテ 1問7）","最高気温が32℃の日を何という？",["真夏日", "夏日", "猛暑日", "熱帯夜"],0,"25℃以上・30℃以上・35℃以上で名前が変わる。|32℃は30℃以上で35℃より低い。","25℃以上、30℃以上、35℃以上叫法不同。|32℃是30℃以上、低于35℃。","最高気温が25℃以上の日は夏日、30℃以上は真夏日、35℃以上は猛暑日。32℃は真夏日。熱帯夜は、夜の最低気温が25℃以上の夜。","最高气温25℃以上叫夏日，30℃以上叫真夏日，35℃以上叫猛暑日。32℃是真夏日。热带夜是夜间最低气温25℃以上的夜晚。"),
+ Q('D26','mc',"こん虫の食べ物（07/11カリテ 1問3）","カブトムシの幼虫は、何を食べて育つ？",["腐葉土", "木のしる（樹液）", "ほかの虫", "花のみつ"],0,"幼虫は土の中にいる。|樹液を食べるのは成虫。","幼虫在土里。|吃树液的是成虫。","カブトムシの幼虫は土の中で腐葉土を食べて育つ。成虫になると、クヌギなどの樹液をなめる。幼虫と成虫で食べ物がちがうので注意。","独角仙幼虫在土里吃腐叶土长大。变成成虫后舔食麻栎等树的树液。幼虫和成虫吃的东西不一样，要注意。")
+]}
+];
+
+const WF={
+ A1:{1:['24cmは、10gで2cmのびると考えたときの長さ。ばねAは10gで1cmだよ。','24cm是按每10g伸2cm算出来的。弹簧A每10g只伸1cm。'],2:['7cmは「のび」だけ。もとの長さ10cmをたそう。','7cm只是伸长量，要加上原长10cm。'],3:['14cmになるのは40gのとき。70gでもう一度。','14cm是挂40g时的长度，用70g再算一次。']},
+ A2:{1:['25gでは、ばねBは6＋5＝11cm。17cmにはとどかないよ。','挂25g时弹簧B是6＋5＝11cm，还不到17cm。'],2:['17cmを全部「のび」と考えたよ。もとの長さ6cmを先に引こう。','把17cm全当成伸长量了，先减掉原长6cm。'],3:['のびの11cmを、1cm＝10gで計算したよ。ばねBは10gで2cmのびるので、2でわろう。','把伸长11cm按1cm＝10g算了。弹簧B每10g伸2cm，要除以2。']},
+ A3:{1:['20gでは、Aは12cm、Bは10cm。まだ同じではないよ。','20g时A是12cm、B是10cm，还不一样。'],2:['60gでは、Aが16cm、Bが18cm。もう追いこしているよ。','60g时A是16cm、B是18cm，已经超过了。'],3:['4は「長さの差（cm）」。重さにするには、10gで1cmちぢまることを使おう。','4是\'长度差（cm）\'。要换成重量，用每10g缩小1cm来算。']},
+ A4:{1:['24cmは「のび」だけ。もとの長さ12cmをたそう。','24cm只是伸长量，要加上原长12cm。'],2:['32cmは、ばねBに120gをつるしたときの長さ。ばねAの線を見よう。','32cm是弹簧B挂120g时的长度，看弹簧A那条线。'],3:['12×1.2をしたのかな？のびは重さに比例するけど、長さは比例しないよ。','是不是算了12×1.2？伸长量和重量成正比，总长度不成正比。']},
+ A5:{1:['30cmを全部「のび」にしてしまったよ。もとの長さ20cmを先に引こう。','把30cm全当成伸长量了，先减掉原长20cm。'],2:['10gでは1cmしかのびないよ。のびは10cm。','10g只伸1cm，要伸10cm哦。'],3:['50gでは、のびは5cmで長さ25cm。','50g时伸5cm，长度25cm。']},
+ A6:{1:['90gでは、Aは30cm、Bは29cm。もう追いこしているよ。','90g时A是30cm、B是29cm，已经超过了。'],2:['80gは合っているけど、長さは0.2×80＝16cmを、もとの長さ12cmにたそう。','80g对了，长度要用0.2×80＝16cm加上原长12cm。'],3:['40gでは、Aは20cm、Bは24cm。まだ同じではないよ。','40g时A是20cm、B是24cm，还不一样。']},
+ A7:{1:['40gは、ばねにかかっている重さ。手がささえているのは残りの分だよ。','40g是弹簧受的重量，手托的是剩下的部分。'],2:['4は「ちぢんだ長さ（cm）」。重さにするには、1gで0.2cmを使おう。','4是\'缩短的长度（cm）\'。要换成重量，用每1g伸0.2cm来算。'],3:['60gから4を引いたのかな？cmとgはそのまま引けないよ。','是不是60减4？cm和g不能直接相减。']},
+ A8:{1:['13gは、40℃の水100gで計算した答え。冷やした20℃で計算しよう。','13g是按40℃、100g水算的，要按冷却后的20℃算。'],2:['5gは「とけられる量」。出てくるのは、とけきれない分だよ。','5g是\'能溶的量\'，析出的是溶不下的部分。'],3:['20℃の水100gにも、ホウ酸は5gとけるよ。','20℃的100g水也能溶5g硼酸。']},
+ A9:{1:['水が200gのままなら0gだけど、100g蒸発させたよ。残りの水100gで計算しよう。','如果水还是200g就是0g，但已经蒸发了100g，用剩下的100g水算。'],2:['37gは、60℃の水100gにとける食塩の量。出てくる量を聞いているよ。','37g是60℃时100g水能溶的食盐量，这里问的是析出量。'],3:['48gを半分にしたのかな？20℃の水100gには36gとけるよ。','是不是把48g减半了？20℃时100g水能溶36g。']},
+ A10:{1:['1000gは「全部で必要な水」。もう300gあるので、ふやす分は？','1000g是\'总共需要的水\'，已经有300g了，还要加多少？'],2:['ホウ酸は20℃の水100gに5gしかとけないよ。表をもう一度。','20℃时100g水只能溶5g硼酸，再看一下表。'],3:['35gは「とけ残りの量」。聞いているのは水の量だよ。','35g是\'没溶掉的量\'，问的是水的量。']},
+ A11:{1:['さいころの形は食塩だよ。','骰子形状的是食盐。'],2:['ピラミッドを2つ合わせた形はミョウバンだよ。','两个金字塔合起来的形状是明矾。'],3:['針のような形ではないよ。ホウ酸は平べったい板。','不是针状的，硼酸是扁平的板。']},
+ A12:{1:['六角形の板はホウ酸だよ。','六角形的板是硼酸。'],2:['正八面体はミョウバンだよ。','正八面体是明矾。'],3:['けっしょうには、決まった形の角があるよ。','晶体都有固定形状的棱角。']},
+ B1:{1:['外炎はいちばん「熱い」所。いちばん「明るい」所は別だよ。','外焰是\'最热\'的地方，\'最亮\'的是另一处。'],2:['内炎は合っているけど、かがやいているのは灰ではなく炭素（すす）。','内焰对了，但发光的不是灰，是碳（煤烟）。'],3:['炎心は、ろうの気体がまだ燃えていない所で、暗くて温度も低いよ。','焰心是蜡蒸气还没燃烧的地方，又暗温度又低。']},
+ B3:{1:['内炎にガラス管を入れると、黒いすすがつくよ。白いけむりは、燃える前のろうの気体。','玻璃管插进内焰会沾上黑色煤烟。白烟是燃烧前的蜡蒸气。'],2:['外炎では、ろうの気体はよく燃えてしまっているよ。','外焰里蜡蒸气已经充分燃烧掉了。'],3:['ほのおの外には、ろうの気体はほとんどないよ。','火焰外面几乎没有蜡蒸气。']},
+ B4:{1:['ろうの中に二酸化炭素が入っているのではないよ。燃えて酸素と結びついてできる。','蜡里并没有装着二氧化碳，是燃烧时和氧气结合产生的。'],2:['酸素は、空気中からとり入れているもの。ろうにふくまれているのは別のもの。','氧气是从空气里来的，蜡里含有的是另一种东西。'],3:['ろうそくは燃えても灰がほとんど残らないよ。すすの正体を思い出そう。','蜡烛烧完几乎不留灰。想想煤烟是什么。']},
+ B6:{1:['二酸化マンガンは、実験のあとも量が変わらない。足しても酸素はふえないよ。','二氧化锰实验后量不变，加了也不会多出氧气。'],2:['水を足しても、酸素のもとはふえないよ。','加水也不会增加产生氧气的原料。'],3:['石灰石は、二酸化炭素をつくるときに使うもの。','石灰石是制取二氧化碳用的。']},
+ B7:{1:['気体が出る管を液の中まで入れると、気体ではなく液がおし出されてしまうよ。','出气管插进液体里，被压出去的就是液体而不是气体。'],2:['気体が出る管が液の中にあると、液がおし出されてしまうよ。','出气管在液体里，液体会被压出去。'],3:['ろうと管が短いと、気体がろうと管からにげてしまうよ。','漏斗管太短，气体会从漏斗管跑掉。']},
+ B9:{1:['酸素は、光合成で「出す」気体。とり入れるのは反対の気体だよ。','氧气是光合作用\'放出\'的气体，吸收的是相反的那个。'],2:['ちっ素は、光合成には使われないよ。','氮气不参与光合作用。'],3:['水素は、光合成には関係ないよ。','氢气和光合作用无关。']},
+ B11:{1:['何もない（真空）のではなく、ふっとうで出た水蒸気がつまっているよ。','不是什么都没有（真空），而是充满了沸腾产生的水蒸气。'],2:['空気は、水蒸気におし出されているよ。','空气被水蒸气挤出去了。'],3:['酸素だけがたまることはないよ。','不会只剩下氧气。']},
+ B12:{1:['空気がへると、音を伝えるものがへるので、大きくはならないよ。','空气变少，传声的东西就少了，不会变大。'],2:['音を伝える空気がへるので、聞こえ方は変わるよ。','传声的空气变少，听到的声音会变化。'],3:['音の高さはベルのふるえ方で決まるので、変わらないよ。小さくなるだけ。','音高由铃的振动决定，不会变，只是变小。']},
+ B13:{1:['680mは、行きと帰りの合計。がけまでは半分だよ。','680m是去和回的总和，到悬崖是一半。'],2:['170mだと、往復で340m、1秒で聞こえるはず。','如果是170m，往返340m，1秒就能听到。'],3:['音は1秒に340m進むよ。150mではないよ。','声音每秒走340m，不是150m。']},
+ B14:{1:['細くて短い弦は、いちばん高い音になるよ。','又细又短的弦声音最高。'],2:['太いのは低くなるけど、短いと高くなってしまうよ。','粗会变低，但短会变高。'],3:['長いのは低くなるけど、細いと高くなってしまうよ。','长会变低，但细会变高。']},
+ C5:{1:['Dは下弦の月。新月のAから、矢印の向きに回ってみよう。','D是下弦月。从新月A开始，沿箭头方向转一转。'],2:['Aは太陽と同じ側なので新月。光っている面が地球から見えないよ。','A和太阳在同一侧，是新月，地球看不到亮面。'],3:['Cは太陽の反対側なので満月。','C在太阳对面，是满月。']},
+ C8:{1:['こいぬ座は、冬の大三角のプロキオンがある星座。北極星は「くま」の方だよ。','小犬座是冬季大三角南河三所在的星座，北极星在\'熊\'那边。'],2:['おおぐま座には北斗七星がある。北極星は小さい方のくまだよ。','大熊座里有北斗七星，北极星是小的那只熊。'],3:['カシオペヤ座は、北極星をさがす手がかりになる星座。北極星そのものはこぐま座。','仙后座是找北极星的线索，北极星本身在小熊座。']},
+ C15:{1:['東から西へ自転すると、星は西から東へ動いて見えてしまうよ。太陽が東からのぼることを思い出そう。','如果自东向西自转，星星看起来就会从西往东动了。想想太阳从东边升起。'],2:['北極星が回しているのではないよ。動いているのは地球の方。','不是北极星在转它们，动的是地球。'],3:['公転は1年で1回り。1時間に15°の動きは、1日で1回りする自転が理由。','公转一年转一圈。每小时15°的移动是一天转一圈的自转造成的。']},
+ C16:{1:['向きが逆だよ。2月は5月より前なので、月の分は時計回りに90°。','方向反了。2月在5月之前，月份部分要顺时针转90°。'],2:['時刻の分の向きをまちがえたよ。時間がたつと、北の空の星は反時計回りに動く。','时刻部分方向错了。时间往后，北方天空的星星是逆时针转的。'],3:['月の分の向きをまちがえたよ。前の月にもどるときは時計回り。','月份部分方向错了。往前推月份时要顺时针转。']},
+ C17:{1:['ピンホールカメラには鏡はないよ。光がまっすぐ進むことで説明できる。','针孔相机里没有镜子，用光沿直线前进就能解释。'],2:['光は曲がらないよ。まっすぐ進むから、穴で上と下が入れかわる。','光不会拐弯。正因为直线前进，上下在小孔处交换。'],3:['スクリーンは関係ないよ。光の進み方を考えよう。','和屏幕无关，想想光是怎么前进的。']},
+ C18:{1:['暗くなるのは合っているけど、光は穴から広がって進むので、遠いほど像は大きいよ。','变暗是对的，但光从小孔散开前进，越远像越大。'],2:['大きくなるのは合っているけど、同じ光が広い面に広がるので暗くなるよ。','变大是对的，但同样的光摊到更大的面上，所以变暗。'],3:['遠ざけると、像は大きくなるよ。光の線をのばしてみよう。','离远了像会变大，把光线延长看看。']},
+ D5:{1:['ウグイスは1年中日本にいる鳥。春によく鳴くので目立つけど、わたりはしないよ。','树莺一年到头都在日本。春天叫得多很显眼，但不迁徙。'],2:['スズメは1年中、町にいる鳥だよ。','麻雀一年到头都在城里。'],3:['カラスも1年中日本にいる鳥だよ。','乌鸦也是一年到头都在日本的鸟。']},
+ D8:{1:['カブは「スズナ」。スズ「シロ」は白くて長いダイコンだよ。','芜菁是\'スズナ\'。スズ\'シロ\'是又白又长的白萝卜。'],2:['ハクサイは、春の七草には入っていないよ。','白菜不在春之七草里。'],3:['ネギも、春の七草には入っていないよ。','葱也不在春之七草里。']},
+ D10:{1:['エネルギーをつくるのは「呼吸」。酸素を使って二酸化炭素を出すはたらきだよ。','制造能量的是\'呼吸\'，是用氧气、放出二氧化碳的作用。'],2:['でんぷんをつくるのは「光合成」。蒸散は水が出ていくはたらき。','制造淀粉的是\'光合作用\'。蒸腾是水散出去的作用。'],3:['花粉を運ぶのは、虫や風。蒸散とは関係ないよ。','运送花粉的是虫子或风，和蒸腾无关。']},
+ D12:{1:['外側は流れが速いので、けずられてがけになる方だよ。','外侧水流快，是被削成陡崖的一边。'],2:['内側と外側で流れの速さがちがうので、積もり方もちがうよ。','内外侧水流速度不同，堆积也不同。'],3:['川のまん中ではなく、流れがおそい岸の方に積もるよ。','不是河中央，是在水流慢的岸边堆积。']},
+ D13:{1:['れきはつぶが大きいので、いちばん早くしずんで、いちばん下に積もるよ。','砾石颗粒大，沉得最快，积在最下面。'],2:['砂はまん中。どろはもっと小さいので、さらに上だよ。','沙在中间。泥更小，在更上面。'],3:['しずむ速さがちがうので、つぶの大きさごとに分かれて積もるよ。','下沉速度不同，所以会按颗粒大小分层堆积。']},
+ D14:{1:['れきは大きくて重いので、河口のすぐ近くでしずむよ。','砾石又大又重，在河口附近就沉下了。'],2:['砂はれきより遠いけど、どろの方がもっと遠くまで運ばれるよ。','沙比砾石远，但泥被运得更远。'],3:['つぶの大きさで、しずむまでのきょりがちがうよ。','颗粒大小不同，沉下去之前走的距离也不同。']},
+ A14:{1:['冷やすと下がるよ。湯は温める方。','冷却才会下降，热水是加热。']},
+ A16:{1:['水面の近くを熱すると、上だけが熱くなって、下は冷たいままだよ。','加热水面附近，只有上面热，下面还是凉的。'],3:['温まった水は上へ動く。だから熱する場所で差が出るよ。','热水往上走，所以加热位置不同结果就不同。']},
+ A17:{1:['はじめに出る小さなあわは、とけていた空気。100℃の大きなあわはちがうよ。','一开始冒出的小气泡是溶在水里的空气，100℃的大气泡不是。'],2:['湯気は目に見える水のつぶ（液体）。あわの中は見えない気体だよ。','"湯気"是看得见的小水滴（液体），气泡里是看不见的气体。']},
+ A18:{1:['重さはふえないよ。水の量は同じ。','重量不会增加，水的量没变。'],2:['氷は水にうくよね。体積がふえて、同じ体積では軽くなったから。','冰会浮在水上，因为体积变大了。']},
+ B2:{0:['ふたをすると、新しい空気が入らないので早く消えるよ。','盖上盖子，新鲜空气进不来，很快就灭。'],1:['上だけ開いていると、空気の入れかわりが少ないよ。','只有上面开口，空气交换很少。']},
+ B5:{1:['石灰石と塩酸で出るのは二酸化炭素。','石灰石和盐酸产生的是二氧化碳。'],2:['あえんと塩酸で出るのは水素。','锌和盐酸产生的是氢气。']},
+ B8:{1:['温度は関係ないよ。装置の中に、はじめから何が入っていた？','和温度无关。装置里一开始装着什么？']},
+ B10:{1:['ものが燃えるのを助けるのは酸素。','助燃的是氧气。'],2:['石灰水をにごらせるのは二酸化炭素。','让石灰水变浑的是二氧化碳。']},
+ B15:{1:['電池を並列にしても、明るさは1個のときと同じだよ。','电池并联，亮度和一个电池时一样。'],2:['豆電球を直列にすると、1個のときより暗くなるよ。','灯泡串联，比一个时暗。'],3:['豆電球を並列にすると、それぞれ1個のときと同じ明るさだよ。','灯泡并联，每个都和一个时一样亮。']},
+ B16:{2:['直列は通り道が1本。1か所切れたら、電気は流れないよ。','串联只有一条路，断一处电就不流了。'],3:['直列は通り道が1本。1か所切れたら、電気は流れないよ。','串联只有一条路，断一处电就不流了。']},
+ B17:{0:['電池を直列にすると明るいけれど、電池は早くなくなるよ。','电池串联更亮，但用得快。'],3:['電池1個で豆電球2個分の電流を出しているので、早くなくなるよ。','一个电池要供两个灯泡，用得快。']},
+ B18:{1:['導線は電気をよく通す。豆電球がないと、もっとたくさん流れるよ。','导线导电很好，没有灯泡挡着会流得更多。']},
+ C1:{1:['それは太陽がある方位。かげは反対側だよ。','那是太阳的方向，影子在反方向。']},
+ C2:{1:['それは太陽がある方位。かげは反対側だよ。','那是太阳的方向，影子在反方向。'],2:['午前9時の太陽は南東。その反対は？','上午9点太阳在东南，反方向是？']},
+ C4:{1:['真東からのぼって真西にしずむのは、春分と秋分だよ。','从正东升起、正西落下的是春分和秋分。'],2:['それは冬至のころの太陽。','那是冬至前后的太阳。']},
+ C6:{2:['真夜中は、満月が南中するころ。のぼるのはもっと前。','半夜是满月南中的时候，升起要更早。'],3:['明け方は、満月が西にしずむころ。','清晨是满月西落的时候。']},
+ C7:{1:['月がのぼるのは毎日おそくなる。おくれて出てくると、同じ時刻にはまだ東よりにいるよ。','月亮每天升得越来越晚，同一时刻它还偏东。']},
+ C9:{1:['こと座の1等星はベガ。','天琴座的一等星是织女星（ベガ）。'],2:['わし座の1等星はアルタイル。','天鹰座的一等星是牛郎星（アルタイル）。']},
+ C10:{1:['ベテルギウスは赤い星だよ。','参宿四是红色的星。'],3:['ベガは夏の大三角の星だよ。','织女星是夏季大三角的星。']},
+ C11:{1:['南を向くと、東は左。星は東からのぼるよ。','面朝南时东在左边，星星从东边升起。']},
+ C12:{1:['北の空を見ると、時計の針と反対向きに回るよ。','看北边天空，和时钟指针方向相反。'],2:['30°は2時間分。1時間では？','30°是2小时的量，1小时呢？'],3:['1°は、毎日同じ時刻に見たときのずれ。1時間の動きとはちがうよ。','1°是每天同一时刻看时的偏移，和1小时的移动不同。']},
+ C13:{1:['北の空は反時計回りだよ。','北边天空是逆时针转。'],2:['8時から0時までは4時間。15×4は？','8点到0点是4小时，15×4是多少？']},
+ C14:{1:['星は東からのぼって西へ動く。ずれるのも西の方だよ。','星星东升西移，偏移方向也是西。'],2:['1日に約1°だから、30日では？','每天约1°，30天呢？']},
+ D1:{1:['頭には目・触角・口があるよ。あしはない。','头上有眼睛、触角、嘴，没有脚。'],2:['はらには、あしはついていないよ。','腹部没有脚。']},
+ D3:{1:['モンシロチョウはさなぎになるよ。','菜粉蝶会变蛹。'],2:['カブトムシは土の中でさなぎになるよ。','独角仙在土里变蛹。'],3:['テントウムシもさなぎになるよ。','瓢虫也会变蛹。']},
+ D7:{2:['ヨウ素液は、でんぷんに反応する薬だよ。','碘液是遇淀粉变色的试剂。']},
+ D9:{2:['日光に当てなかった葉は、色が変わらなかったよ。','没晒阳光的叶子没变色。']},
+ D15:{1:['日なたでは温度計に直接日光が当たって、高く出てしまうよ。','在阳光下温度计被直晒，读数会偏高。']},
+ D16:{1:['正午は太陽がいちばん高いとき。気温はそのあと少しおくれて高くなるよ。','中午是太阳最高的时候，气温要晚一点才最高。']},
+ D17:{1:['アルミニウムは金属だけど、じしゃくにはつかないよ。','铝是金属，但吸不住。'],2:['銅は金属だけど、じしゃくにはつかないよ。','铜是金属，但吸不住。']},
+ D18:{1:['どんなに小さく切っても、N極とS極はセットでできるよ。','磁铁切得再小，N极和S极也总是成对出现。'],3:['切り口はN極とS極なので、引き合うよ。','切口是N极和S极，会互相吸引。']},
+ A19:{1:["水蒸気は目に見えない気体。湯気は見えるので、気体ではないよ。","水蒸气是看不见的气体。\"湯気\"看得见，所以不是气体。"],2:["こおっているわけではないよ。湯気はあたたかい。","并没有结冰哦，\"湯気\"是热的。"],3:["空気は目に見えない。白く見えるのは水のつぶ。","空气看不见，白色的是水滴。"]},
+ A20:{1:["温かい空気はふくらむので、同じ体積なら軽いよ。","热空气会膨胀，同样体积反而更轻。"],2:["テストではこれをえらんだよ。温度で体積が変わるので、同じ容器なら重さはちがう。","考试时选了这个。温度改变体积，同样的容器重量就不一样。"],3:["どちらも同じ容器いっぱいなので、くらべられるよ。","两个都装满同样的容器，可以比较。"]},
+ A21:{1:["テストではこれをえらんだよ。空気がぬけて軽くなったのは右の缶。","考试时选了这个。放气变轻的是右边的罐子。"],2:["空気にも重さがあるので、つり合いはくずれるよ。","空气也有重量，平衡会被打破。"],3:["しばらくすると止まって、軽いほうが上がるよ。","过一会儿就停下，轻的那边上去。"]},
+ A22:{1:["テストではこれをえらんだよ。同じ割合でちぢむなら、もとが多いほうが動く長さは長い。","考试时选了这个。按同样比例缩小的话，原来多的移动距离更长。"],2:["同じ割合でちぢむので、動く長さは同じにならないよ。","按同样比例缩小，移动的长度不会一样。"],3:["空気はおすとちぢむので、ピストンは動くよ。","空气受压会缩小，活塞会动。"]},
+ A23:{1:["空気のほうが大きくちぢむので、冷やしたあとは小さくなるよ。","空气缩得更多，冷却后反而更小。"],2:["空気と水では、ちぢみ方がちがうよ。","空气和水的收缩程度不一样。"],3:["もとの体積が同じなので、くらべられるよ。","原来体积一样，可以比较。"]},
+ A24:{1:["テストではこれをえらんだよ。温まった水はすぐ上へ動くので、底にはとどまらない。","考试时选了这个。热水马上往上走，不会留在底部。"],2:["水は動いて温まるので、場所で温度がちがうよ。","水是边流动边变热的，不同位置温度不同。"],3:["温まった水が上にたまるので、いつも上のほうが高いよ。","热水聚在上面，所以总是上面温度高。"]},
+ A25:{1:["テストではこれをえらんだよ。水はこおるとふえる。ここは2回まちがえた所。","考试时选了这个。水结冰会变大，这里错了2次。"],2:["こおると体積はふえるよ。","结冰后体积会变大。"],3:["細い管ならこわれずに、水面が上がるのが見えるよ。","细管不会破，可以看到水面升高。"]},
+ B19:{1:["テストで2回これをえらんだよ。口金は金属なので電気を通す。","考试时2次选了这个。灯口是金属，能导电。"],2:["フィラメントは電気が通って光る所。","灯丝是通电发光的地方。"],3:["導入線はフィラメントに電気を運ぶ線。","导入线是给灯丝送电的线。"]},
+ B20:{1:["テストではこの番号を書いたよ。導入線は電気を運ぶ線で、光らない。","考试时写了这个编号。导入线是送电的线，不发光。"],2:["口金は電気を通すが、光らない。","灯口导电，但不发光。"],3:["ガラス球は中を守るカバー。","玻璃泡是保护里面的罩子。"]},
+ B21:{1:["消えるのは直列つなぎのとき。","会灭的是串联的时候。"],2:["へい列の豆電球は、それぞれ電池1個分の明るさ。1個はずしても変わらないよ。","并联的每个灯泡都是1节电池的亮度，拿掉一个也不变。"],3:["もう1個の道は前と同じなので、暗くもならないよ。","另一条路和之前一样，不会变暗。"]},
+ B22:{1:["西のはしはN極。N極どうしはしりぞけ合うよ。","西端是N极，N和N互相排斥。"],2:["テストではこれをえらんだよ。近くにじしゃくがあると、その力のほうが強い。","考试时选了这个。附近有磁铁时，它的力更强。"],3:["南をさすのは方位じしんのS極のほう。","指南的是指南针的S极那头。"]},
+ B23:{1:["テストではこれをえらんだよ。こすった極と同じではなく、反対の極ができる。","考试时选了这个。形成的不是相同的极，而是相反的极。"],2:["同じ向きにこすると、ちゃんと極ができるよ。","同一方向摩擦，就会形成磁极。"],3:["同じ向きにこすれば、毎回同じになるよ。","同一方向摩擦，每次结果都一样。"]},
+ B24:{1:["テストではこれを書いたよ。真ちゅうは楽器などに使う金色の金属。","考试时写了这个。黄铜是用在乐器等上的金色金属。"],2:["銅は電気をよく通すので、導線に使うよ。","铜导电好，用在导线上。"],3:["アルミニウムははくやかんに使う、軽い金属。","铝是做铝箔、水壶的轻金属。"]},
+ B25:{1:["消えるのは直列のとき。へい列なら残りの電池でつくよ。","会灭的是串联。并联的话剩下的电池还能让它亮。"],2:["電池を外して明るくなることはないよ。","拿掉电池不会变亮。"],3:["へい列の明るさは、もともと電池1個分。だから変わらない。","并联的亮度本来就是1节电池的，所以不变。"]},
+ C19:{1:["テストではこれをえらんだよ。10月の南の空は、まだ秋の星座。","考试时选了这个。10月南方天空还是秋季星座。"],2:["4月の夜には、オリオン座は西の空にしずんでいくよ。","4月夜里猎户座正往西边落下去。"],3:["7月は夏。南の空にはさそり座が見えるよ。","7月是夏天，南方天空是天蝎座。"]},
+ C20:{1:["冬の星座は、春の夜には西の空にしずんでいくよ。","冬季星座在春天夜里往西边落。"],2:["秋の星座は、春の夜には見えにくい。季節の順番は春→夏→秋→冬。","秋季星座春天夜里很难看到。季节顺序是春→夏→秋→冬。"],3:["南に見えるのが今の季節。東は次の季節。","南边是当季，东边是下一季。"]},
+ C21:{1:["テストではこれをえらんだよ。はくちょう座の星はデネブ。","考试时选了这个。天鹅座的星是天津四。"],2:["こと座の星はベガ（おりひめ星）。","天琴座的星是织女星。"],3:["さそり座の赤い星はアンタレス。","天蝎座的红星是心宿二。"]},
+ C22:{1:["テストではこれをえらんだよ。シリウスはおおいぬ座で、オリオン座の左下。","考试时选了这个。天狼星属于大犬座，在猎户座左下方。"],2:["ベテルギウスは左上の赤い星。","参宿四是左上的红星。"],3:["プロキオンはこいぬ座の星。","南河三是小犬座的星。"]},
+ C23:{1:["これは2か月後の時刻。向きが逆だよ。","这是2个月后的时刻，方向反了。"],2:["2時間だけずらしたよ。2か月なら4時間。","只错开了2小时。2个月是4小时。"],3:["これは1か月後の時刻。","这是1个月后的时刻。"]},
+ C24:{1:["西の地点は南中がおそいので、まだ南に来ていないよ。","西边的地方到正南晚，还没到正南。"],2:["ちょうど真南になるのは、東京と同じ経度（南北の同じ線）の地点だけ。","正好在正南的，只有和东京同一经度（南北同一条线）的地方。"],3:["昼の12時ごろなので、のぼっているよ。","是中午12点左右，太阳已经升起来了。"]},
+ C25:{1:["テストではこれをえらんだよ。光が広がるときの考え方。日光は平行。","考试时选了这个。那是光发散时的想法，阳光是平行的。"],2:["平行な光なので、小さくもならないよ。","光是平行的，也不会变小。"],3:["光をさえぎっているので、影はできるよ。","挡住了光，就会有影子。"]},
+ D19:{1:["ツバメ・カッコウは春に南から来る夏鳥。夏鳥と冬鳥は3回まちがえた所。","燕子、杜鹃是春天从南方来的夏候鸟。夏候鸟和冬候鸟错了3次。"],2:["テストではウグイスをえらんだよ。ウグイスは一年中日本にいる鳥。","考试时选了树莺。树莺是全年都在日本的鸟。"],3:["スズメは一年中いる鳥。","麻雀是全年都在的鸟。"]},
+ D20:{1:["テストではこれをえらんだよ。単眼は明るさだけを感じる小さな目。","考试时选了这个。单眼是只感受明暗的小眼睛。"],2:["触角はにおいを感じる所。","触角是感受气味的地方。"],3:["口は食べる所。","嘴是吃东西的地方。"]},
+ D21:{1:["テストではクワをえらんだよ。クワはカイコのえさ。","考试时选了桑叶。桑叶是蚕的食物。"],2:["ミカン・サンショウはアゲハのえさ。","橘子叶、花椒叶是凤蝶的食物。"],3:["クワはカイコのえさ。モンシロチョウはアブラナのなかま。","桑叶是蚕的食物。菜粉蝶要的是油菜一类。"]},
+ D22:{1:["テストではこれをえらんだよ。イネ・ツユクサは単子葉。逆にしてしまった。","考试时选了这个。稻和鸭跖草是单子叶，弄反了。"],2:["イネは単子葉。","稻是单子叶。"],3:["トウモロコシは単子葉。","玉米是单子叶。"]},
+ D24:{1:["内側は流れがおそく、たい積して浅くなるよ。","内侧水流慢，会堆积变浅。"],2:["曲がっている所では、外側と内側で流れの速さがちがうよ。","弯道处内外两侧流速不同。"],3:["外側と内側で、深さがちがうよ。","外侧和内侧深浅不同。"]},
+ D25:{1:["テストではこれをえらんだよ。夏日は25℃以上。30℃以上は真夏日。","考试时选了这个。夏日是25℃以上，30℃以上是真夏日。"],2:["猛暑日は35℃以上。","猛暑日是35℃以上。"],3:["熱帯夜は、夜の最低気温のこと。","热带夜说的是夜里的最低气温。"]},
+ D26:{1:["テストではこれをえらんだよ。樹液をなめるのは成虫。","考试时选了这个。舔树液的是成虫。"],2:["カブトムシは虫を食べないよ。","独角仙不吃虫子。"],3:["花のみつをすうのはチョウやハチ。","吸花蜜的是蝴蝶和蜜蜂。"]}
+};
+const NEG=new Set(['D2','D3','D6','D23']);
+const wfMsg=(q,c)=>NEG.has(q.id)?lab('「〜ではないもの」をえらぶ問題だよ。問題文の「ない」に〇をつけてから、もう一度！','这题要选"不是"的那个。先把题目里的"ない"圈出来，再试一次！'):WF[q.id]&&WF[q.id][c]?lab(WF[q.id][c][0],WF[q.id][c][1]):'';
+const WR={A17:['水蒸気','すいじょうき'],B1:['内炎','ないえん'],B4:['炭素','たんそ'],B11:['水蒸気','すいじょうき'],C5:['上弦の月','じょうげんのつき'],C17:['光の直進','ひかりのちょくしん'],D10:['蒸散','じょうさん'],D17:['鉄','てつ']};
+
+// ---------- knowledge-point gates (explanation card → check → practice) ----------
+const GATE={"A": [{"c": 0, "qs": ["A1", "A2", "A4", "A5"], "ck": [{"q": "ばねの長さを出す式はどれ？", "ch": ["もとの長さ＋のび", "のび−もとの長さ", "のびだけ", "もとの長さ×のび"]}, {"q": "もとの長さ10cm、10gで2cmのびるばね。30gをつるすと、のびは何cm？", "ch": ["6cm", "16cm", "3cm", "30cm"]}]}, {"c": 1, "qs": ["A3", "A6"], "ck": [{"q": "ばねA（12cm・1gで0.2cmのびる）とばねB（20cm・1gで0.1cmのびる）。同じ重さをつるすと、長さの差は1gごとに何cmちぢまる？", "ch": ["0.1cm", "0.2cm", "0.3cm", "8cm"]}]}, {"c": 2, "qs": ["A7"], "ck": [{"q": "つるしたおもりを、下から手でそっとささえた。ばねにかかる重さはどうなる？", "ch": ["手がささえた分だけへる", "手がささえた分だけふえる", "変わらない", "いつも0になる"]}]}, {"c": 3, "qs": ["A8", "A9", "A10"], "ck": [{"q": "表の「とける量」は、何gの水にとける量？", "ch": ["100g", "1g", "10g", "1000g"]}, {"q": "ある温度の水100gにホウ酸が5gとける。同じ温度の水200gなら、何gとける？", "ch": ["10g", "5g", "2.5g", "205g"]}]}, {"c": 4, "qs": ["A11", "A12"], "ck": [{"q": "とかした食塩を、水よう液から取り出すには？", "ch": ["水を蒸発させる", "冷やす", "かきまぜる", "ふたをする"]}]}, {"c": 5, "qs": ["A13", "A14", "A15", "A16", "A20", "A21", "A22", "A23", "A24"], "ck": [{"q": "温めたとき、体積がいちばん大きくふえるのは？", "ch": ["空気", "水", "鉄", "銅"]}, {"q": "水を下から熱すると、温まった水はどう動く？", "ch": ["上へ動く", "下へ動く", "動かない", "横にだけ動く"]}], "add": {"ja": "空気にも重さがあり、温めると同じ体積では軽くなる。空気はおすとちぢむが、水はおしてもちぢまない。", "zh": "空气也有重量，加热后同样体积会变轻。空气压了会缩小，水压了也不会缩小。"}}, {"c": 6, "qs": ["A17", "A18", "A19"], "ck": [{"q": "湯気は何？", "ch": ["水蒸気が冷えてできた小さな水のつぶ", "目に見えない水蒸気", "空気", "けむり"]}]}, {"c": 7, "qs": ["A25"], "ck": [{"q": "水がこおると、体積と重さはどうなる？", "ch": ["体積はふえ、重さは変わらない", "体積も重さもへる", "体積はへり、重さはふえる", "どちらも変わらない"]}, {"q": "ばねの長さを答えるとき、たし忘れやすいのは？", "ch": ["もとの長さ", "のび", "おもりの重さ", "ばねの本数"]}]}], "B": [{"c": 0, "qs": ["B2"], "ck": [{"q": "集気びんの中で、ろうそくがいちばんよく燃え続けるのは？", "ch": ["ふたがなく、下にすき間があるびん", "ふたをしたびん", "ふたがなく、下にすき間がないびん", "ふたをして、下にすき間があるびん"]}]}, {"c": 1, "qs": ["B1", "B3", "B4"], "ck": [{"q": "ほのおで、いちばん温度が高いのは？", "ch": ["外炎", "内炎", "炎心", "しんの根もと"]}, {"q": "内炎がいちばん明るいわけは？", "ch": ["炭素のつぶが熱されてかがやくから", "灰が燃えているから", "酸素がいちばん多いから", "水蒸気が光るから"]}]}, {"c": 2, "qs": [], "ck": [{"q": "ろうそくが燃えたあとの空気で、正しいのは？", "ch": ["酸素が少しへり、二酸化炭素がふえる", "酸素が全部なくなる", "ちっ素がへる", "二酸化炭素がへる"]}]}, {"c": 3, "qs": ["B5", "B6", "B7", "B8", "B9", "B10", "B11"], "ck": [{"q": "二酸化マンガンにオキシドールを加えて酸素をつくる。二酸化マンガンはどうなる？", "ch": ["自分は変化しない", "全部なくなる", "酸素に変わる", "水にとけてなくなる"]}, {"q": "あえんにうすい塩酸を加えると出る気体は？", "ch": ["水素", "酸素", "二酸化炭素", "ちっ素"]}]}, {"c": 4, "qs": ["B12", "B13", "B14"], "ck": [{"q": "空気をぬいて真空にすると、音はどうなる？", "ch": ["伝わらなくなる", "大きくなる", "高くなる", "変わらない"]}, {"q": "がけに向かって声を出し、2秒後にこだまが聞こえた。がけまでのきょりの出し方は？", "ch": ["340×2÷2", "340×2", "340÷2", "340×4"]}]}, {"c": 5, "qs": ["B15", "B16", "B17", "B18", "B21", "B25"], "ck": [{"q": "豆電球2個を直列につなぎ、1個はずすと、もう1個は？", "ch": ["消える", "ついたまま", "明るくなる", "点めつする"]}, {"q": "かん電池2個を並列につなぐと、豆電球の明るさは？", "ch": ["電池1個のときと同じ", "2倍になる", "暗くなる", "つかない"]}]}, {"c": 6, "qs": ["B19", "B20", "B22", "B23", "B24"], "ck": [{"q": "豆電球の口金は、電気を通す？", "ch": ["通す（金属だから）", "通さない", "ときどき通す", "ガラスなので通さない"]}, {"q": "じしゃくの外で、力はどちらへ向かう？", "ch": ["N極からS極へ", "S極からN極へ", "まん中から両はしへ", "向きはない"]}]}], "C": [{"c": 0, "qs": ["C1", "C2", "C3", "C24"], "ck": [{"q": "太陽が南の空でいちばん高くなる（南中する）のは、何時ごろ？", "ch": ["正午ごろ", "午前9時ごろ", "午後3時ごろ", "夕方6時ごろ"]}, {"q": "東京と大阪（東京より西）では、どちらが先に南中する？", "ch": ["東京", "大阪", "同時", "日によって変わる"]}], "add": {"ja": "太陽は東から西へ動くので、東にある地点ほど早く南中する。", "zh": "太阳从东往西移动，所以越靠东的地方越早到正南。"}}, {"c": 1, "qs": ["C4"], "ck": [{"q": "南中の高さがいちばん高いのは、いつごろ？", "ch": ["夏至", "冬至", "春分", "秋分"]}]}, {"c": 2, "qs": ["C5", "C6", "C7"], "ck": [{"q": "月が光って見えるのはなぜ？", "ch": ["太陽の光をはね返しているから", "自分で光っているから", "地球の光をはね返すから", "星の光を集めるから"]}, {"q": "上弦の月は、どちら側が光っている？", "ch": ["右半分", "左半分", "全部", "光っていない"]}]}, {"c": 3, "qs": ["C11", "C12", "C13", "C14", "C15", "C16", "C23"], "ck": [{"q": "北の空の星は、1時間に何度、どちら向きに動く？", "ch": ["15°・反時計回り", "15°・時計回り", "30°・反時計回り", "1°・時計回り"]}, {"q": "同じ時刻に見ると、星は1か月に何度ずれる？", "ch": ["30°", "15°", "1°", "60°"]}]}, {"c": 4, "qs": ["C9", "C10", "C21", "C22"], "ck": [{"q": "ベガは、何座の星？", "ch": ["こと座", "わし座", "はくちょう座", "さそり座"]}, {"q": "冬の大三角で、白くていちばん明るい星は？", "ch": ["シリウス", "ベテルギウス", "プロキオン", "リゲル"]}]}, {"c": 5, "qs": ["C8"], "ck": [{"q": "星座早見ばんで、回転の中心にある星は？", "ch": ["北極星", "シリウス", "ベガ", "アンタレス"]}]}, {"c": 6, "qs": ["C17", "C18", "C25"], "ck": [{"q": "鏡に当たった光は、どうはね返る？", "ch": ["入ってきた角度と同じ角度で", "いつも真上へ", "来た方へまっすぐもどる", "はね返らない"]}, {"q": "ピンホールカメラのスクリーンを、穴に近づけた。像はどうなる？", "ch": ["小さく、明るくなる", "大きく、暗くなる", "大きく、明るくなる", "変わらない"]}], "add": {"ja": "日光は平行に進むので、物を動かしても影の大きさは変わらない。", "zh": "阳光平行前进，所以移动物体影子大小也不变。"}}, {"c": 7, "qs": ["C19", "C20"], "ck": [{"q": "南の空の星は、どちらへ動く？", "ch": ["東から西へ", "西から東へ", "北から南へ", "動かない"]}, {"q": "同じ時刻に、東の空に見えるのはどの季節の星座？", "ch": ["次の季節の星座", "前の季節の星座", "今の季節の星座", "いつも同じ星座"]}]}], "D": [{"c": 0, "qs": ["D1", "D2", "D20"], "ck": [{"q": "こん虫のからだは、いくつに分かれる？", "ch": ["3つ（頭・むね・はら）", "2つ", "4つ", "6つ"]}, {"q": "ものの形や色を見分ける目は？", "ch": ["複眼", "単眼", "触角", "口"]}], "add": {"ja": "目には、形や色を見分ける複眼と、明るさを感じる単眼がある。", "zh": "眼睛有分辨形状和颜色的复眼，以及感受明暗的单眼。"}}, {"c": 1, "qs": ["D3", "D4", "D21", "D26"], "ck": [{"q": "さなぎになるこん虫はどれ？", "ch": ["カブトムシ", "バッタ", "トンボ", "セミ"]}, {"q": "カブトムシの幼虫が食べるものは？", "ch": ["腐葉土", "樹液", "花のみつ", "ほかの虫"]}], "add": {"ja": "カブトムシの幼虫は土の中で腐葉土を食べて育ち、成虫は樹液をなめる。", "zh": "独角仙幼虫在土里吃腐叶土长大，成虫舔树液。"}}, {"c": 2, "qs": ["D6", "D7", "D22", "D23"], "ck": [{"q": "発芽に必要な3つの条件は？", "ch": ["水・空気・適当な温度", "水・日光・肥料", "日光・空気・土", "肥料・水・日光"]}, {"q": "イネやトウモロコシのように、子葉が1枚のなかまは？", "ch": ["単子葉類", "双子葉類", "こん虫", "シダ植物"]}], "add": {"ja": "アサガオやホウセンカは子葉が2枚の双子葉類。チューリップやスイセンは球根でふやす。", "zh": "牵牛花、凤仙花是有2片子叶的双子叶植物。郁金香、水仙用球根繁殖。"}}, {"c": 3, "qs": ["D9", "D10"], "ck": [{"q": "でんぷんにヨウ素液をつけると、何色になる？", "ch": ["青むらさき色", "赤色", "黄色", "緑色"]}, {"q": "葉から水が水蒸気になって出ていくことを何という？", "ch": ["蒸散", "光合成", "呼吸", "発芽"]}]}, {"c": 4, "qs": ["D5", "D8", "D11", "D19"], "ck": [{"q": "ツバメやカッコウは、何という鳥？", "ch": ["夏鳥", "冬鳥", "一年中いる鳥", "外国にしかいない鳥"]}, {"q": "ハクチョウやマガモは、何という鳥？", "ch": ["冬鳥", "夏鳥", "一年中いる鳥", "わたりをしない鳥"]}], "add": {"ja": "ハクチョウやマガモは、秋に北の国から来て冬をすごす冬鳥。タンポポは、冬は葉を地面に広げてすごす。", "zh": "天鹅、绿头鸭是秋天从北方来过冬的冬候鸟。蒲公英冬天把叶子贴着地面展开过冬。"}}, {"c": 5, "qs": ["D12", "D13", "D14", "D24"], "ck": [{"q": "流れる水が、石や砂を積もらせるはたらきを何という？", "ch": ["たい積", "しん食", "運ぱん", "蒸発"]}, {"q": "水の中で、いちばん遠くまで運ばれるのは？", "ch": ["小さいつぶ（どろ）", "大きい石", "砂", "どれも同じ"]}]}, {"c": 6, "qs": ["D15", "D16", "D17", "D18", "D25"], "ck": [{"q": "気温は、地面から何mくらいの高さではかる？", "ch": ["1.2〜1.5m", "0.2〜0.5m", "3m", "地面すれすれ"]}, {"q": "じしゃくにつくのはどれ？", "ch": ["鉄", "アルミニウム", "銅", "ガラス"]}], "add": {"ja": "最高気温が25℃以上の日は夏日、30℃以上は真夏日、35℃以上は猛暑日。", "zh": "最高气温25℃以上叫夏日，30℃以上叫真夏日，35℃以上叫猛暑日。"}}, {"c": 7, "qs": [], "ck": [{"q": "さなぎにならないこん虫はどれ？", "ch": ["バッタ", "カブトムシ", "モンシロチョウ", "カ"]}, {"q": "秋に北の国から来る冬鳥はどれ？", "ch": ["ハクチョウ", "ツバメ", "カッコウ", "ウグイス"]}]}]};
+S.forEach(s=>{const g=GATE[s.id];g.forEach(x=>{if(x.add){const L=s.learn[x.c];L.b={ja:L.b.ja+x.add.ja,zh:L.b.zh+x.add.zh}}});const m={};s.qs.forEach(q=>m[q.id]=q);s.qs=g.flatMap(x=>x.qs.map(id=>m[id]))});
+
+// ---------- state ----------
+const KEY='quest-rika-v1';
+let st={lang:'mix',r:{},rvQ:{},skip:false,wu:{},mock:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&typeof s==='object')st=Object.assign(st,s)}catch(e){}
+if(!st.wu||typeof st.wu!=='object')st.wu={};if(!st.ck||typeof st.ck!=='object')st.ck={};if(!Array.isArray(st.mock))st.mock=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const R=id=>st.r[id]||(st.r[id]={w:0,h:0,ok:false,first:null,acc:0,ex:false,hw:false,rv:0,rvOk:false,rvw:0});
+const has=id=>!!st.r[id];
+const QI={};S.forEach((s,si)=>s.qs.forEach((q,i)=>{QI[q.id]={s,si,i,q}}));
+const mainDone=s=>s.qs.every(q=>has(q.id)&&st.r[q.id].ok)&&GATE[s.id].every((g,gi)=>ckPass(s,gi));
+const needRv=s=>s.qs.filter(q=>has(q.id)&&st.r[q.id].first===false&&!st.r[q.id].rvOk);
+function rvQueue(s){if(!mainDone(s))return[];let q=st.rvQ[s.id];const need=needRv(s).map(q=>q.id);if(!q){q=need;}q=q.filter(id=>need.includes(id));need.forEach(id=>{if(!q.includes(id))q.push(id)});st.rvQ[s.id]=q;return q}
+const sDone=s=>mainDone(s)&&rvQueue(s).length===0;
+const unlocked=i=>i===0||st.skip||sDone(S[i-1]);
+const stuck=r=>r.w>=3||r.ex||r.hw||r.acc>8*60000||r.rvw>=2||(r.kxn||0)>=2||(r.mx||0)>=2;
+const inPile=r=>r.first===false||!!r.kx||!!r.again;
+const needK=(q,mode,r)=>!!WR[q.id]&&(mode==='main'||((mode==='rv'||mode==='rev')&&r.kx));
+const firstN=s=>s.qs.filter(q=>has(q.id)&&st.r[q.id].first===true).length;
+const sTime=s=>s.qs.reduce((a,q)=>a+(has(q.id)?st.r[q.id].acc:0),0);
+const mockOK=()=>S.some(mainDone);
+let mkT=null;const stopClk=()=>{if(mkT){clearInterval(mkT);mkT=null}};
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const ui={};let view={v:'home'};let timer={id:null,t:0};
+function flush(){if(timer.id&&timer.t){const r=R(timer.id);r.acc+=Math.min(Date.now()-timer.t,20*60000);timer.t=0;save()}}
+function track(id){if(timer.id!==id){flush();timer={id,t:Date.now()}}else if(!timer.t)timer.t=Date.now()}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();else if(timer.id)timer.t=Date.now()});
+function seed(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353);return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
+const FIX=new Set(['B2','B15','B16','B17','C3','D4']);
+function order(q){const ix=q.ch.map((_,i)=>i),rn=seed(q.id);if(FIX.has(q.id))return ix;for(let i=ix.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}if(q.t==='order'&&ix.every((v,i)=>v===i))ix.reverse();return ix}
+const steps=s=>s.split('。').filter(x=>x.trim()).map(x=>x+'。');
+function bi(o){const L=st.lang;if(L==='ja')return steps(o.ja).map(x=>`<p>${x}</p>`).join('');if(L==='zh')return steps(o.zh).map(x=>`<p>${x}</p>`).join('');const a=steps(o.ja),b=steps(o.zh);if(a.length>1&&a.length===b.length)return a.map((x,i)=>`<p>${x}</p><p class="zh">${b[i]}</p>`).join('');return a.map(x=>`<p>${x}</p>`).join('')+`<p class="zh">${o.zh}</p>`}
+const tl=o=>st.lang==='zh'?o.zh:st.lang==='ja'?o.ja:`${o.ja}<br><span class="zh" style="font-size:.7em">${o.zh}</span>`;
+const lab=(ja,zh)=>st.lang==='zh'?zh:st.lang==='ja'?ja:`${ja}・${zh}`;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,2200)}
+const fmt=ms=>{const s=Math.round(ms/1000);return s<60?s+'秒':Math.floor(s/60)+'分'+(s%60)+'秒'};
+const figOf=q=>q.fig?(typeof q.fig==='function'?q.fig():q.fig):'';
+// ---------- home ----------
+function stopsSvg(){const pos=[[632,590],[92,712],[430,420],[618,104]];const lpos=[[632,640],[92,660],[430,370],[560,104]];return S.map((s,i)=>{const [x,y]=pos[i],ok=sDone(s),lk=!unlocked(i);return `<g class="stp${lk?' lk':''}" data-s="${i}"><circle cx="${x}" cy="${y}" r="26" fill="${ok?'#16a34a':'#ff5a3c'}"/><text x="${x}" y="${y}" font-size="22">${ok?'✓':i+1}</text><text class="stl" x="${lpos[i][0]}" y="${lpos[i][1]}">${s.day} ${s.part}</text></g>`}).join('')}
+function curS(){for(let i=0;i<S.length;i++)if(!sDone(S[i]))return i;return -1}
+function home(){
+  stopClk();flush();timer={id:null,t:0};view={v:'home'};
+  const c=curS();
+  const cards=S.map((s,i)=>{const n=s.qs.filter(q=>has(q.id)&&st.r[q.id].ok).length,rv=mainDone(s)?rvQueue(s).length:0,pc=Math.round(100*n/s.qs.length);const cls=['dc',s.part==='午後'?'pm':'',sDone(s)?'done':'',!unlocked(i)?'lk':'',i===c?'cur':''].join(' ');
+    return `<button class="${cls}" data-s="${i}"><b>${s.day} ${s.part}</b><span class="t">${tl(s.ttl)}</span><span>${sDone(s)?lab('クリア！','完成！')+` ⭐${firstN(s)}/${s.qs.length}`:!unlocked(i)?'🔒 '+lab('前をクリアするとひらく','完成前一段才开'):n+' / '+s.qs.length+(n?` ・⭐${firstN(s)}`:'')+(rv?` ・${lab('リベンジ','再挑战')} ${rv}`:'')}</span><span class="bar"><i style="width:${sDone(s)?100:pc}%"></i></span></button>`}).join('');
+  const allWrong=wrongIds();const lm=st.mock[st.mock.length-1];
+  $('#app').innerHTML=`<header class="band"><div class="wrap" id="home"><div class="top"><div><h1>理科クエスト</h1><p class="sub">${lab('理科ラボすごろく：4年生の理科、まちがえた所を「なぜ？」から直そう','理科实验室闯关：把四年级理科错过的地方从“为什么”开始补上')}</p></div>${langSw()}</div><div class="hero">${route()}</div></div></header>
+  <main class="band"><div class="wrap"><div class="days">${cards}</div>
+  <div class="xtra"><button class="xb" id="rev" ${allWrong.length?'':'disabled'}><b>${lab('まちがえた問題をもう一度','错题再练')}（${allWrong.length}）</b><span>${lab('一度でもまちがえた問題・書けなかった漢字を、まぜて出すよ。','把错过的题和没写对的汉字打乱再做一遍。')}</span></button><button class="xb" id="cat"><b>📚 ${lab('分野別まとめ（13分野）','按单元整理（13个）')}</b><span>${lab('1年分のまちがいを分野ごとにまとめたよ。大事なことの整理と、分野ごとのれんしゅう。','把一年的错题按单元整理好了：要点整理和按单元集中练习。')}</span></button><button class="xb" id="mk" ${mockOK()?'':'disabled'}><b>⏱ ${lab('本番れんしゅう（10問・5分）','模拟测验（10题・5分钟）')}</b><span>${mockOK()?lab('ヒントなし・1回勝負。テストと同じように、時間を見ながら解こう。','没有提示，只能答一次。像考试一样看着时间做。')+(lm?`　${lab('前回','上次')} ${lm.ok}/${lm.n}・${fmt(lm.ms)}`:''):lab('1回分クリアするとひらくよ','完成一段就能开')}</span></button></div>
+  ${logHtml()}</div></main><footer class="band"><div class="wrap">${lab('問題は、答案用紙（2/21〜12/13の組分けテスト・カリキュラムテスト21回）でまちがえた問題をもとに、数字や言い方を少し変えて作った練習問題です。','题目是根据答题纸（2/21～12/13的21次组分测验和课程测验）里做错的题，稍微改了数字和说法出的练习题。')}</div></footer>`;
+  bindLang();
+  document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.s;if(!unlocked(i)){toast(lab('前の回をクリアするとひらくよ','先完成前一段才能开'));return}openS(i)}));
+  $('#rev')?.addEventListener('click',()=>{ui.revTitle=null;ui.revFrom=null;openRev()});$('#cat')?.addEventListener('click',()=>openCat());
+  $('#mk')?.addEventListener('click',()=>openMock());
+  bindLog();
+}
+function langSw(){return `<div class="lang" role="group" aria-label="言語">${[['mix','中日'],['zh','中文'],['ja','日本語']].map(l=>`<button data-l="${l[0]}" aria-pressed="${st.lang===l[0]}">${l[1]}</button>`).join('')}</div>`}
+function bindLang(){document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{st.lang=b.dataset.l;save();rerender()}))}
+function rerender(){const y=window.scrollY;if(view.v==='home')home();else if(view.v==='s')openS(view.i,true);else if(view.v==='mock')openMock(true);else if(view.v==='cat')openCat(true);else openRev(true);window.scrollTo(0,y)}
+// ---------- log ----------
+function logRows(){const out=[];S.forEach(s=>{const rows=s.qs.filter(q=>has(q.id)&&(st.r[q.id].w||st.r[q.id].ok||st.r[q.id].h));if(!rows.length)return;out.push({sh:true,s});rows.forEach(q=>out.push({s,q,r:st.r[q.id]}))});return out}
+const zp=p=>p==='午前'?'上午':'下午';
+const extra=r=>(r.kx?' ・汉字没写对':r.ko?' ・汉字写对':'')+(r.wuw?' ・热身错'+r.wuw:'')+(r.mx?' ・模拟错'+r.mx:'');
+const mockLine=()=>st.mock.length?'模拟测验：'+st.mock.slice(-5).map(m=>`${new Date(m.at).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})} ${m.ok}/${m.n}（${fmt(m.ms)}）`).join('，'):'';
+function nowLine(){const c=curS();if(c<0)return '4段全部完成。';const s=S[c];{const g=curGate(s);if(g>=0&&!ckPass(s,g))return `现在：${s.day} ${zp(s.part)}　讲解卡「${s.learn[GATE[s.id][g].c].t.zh}」的确认题`}if(!mainDone(s)){const q=s.qs.find(q=>!(has(q.id)&&st.r[q.id].ok));return `现在：${s.day} ${zp(s.part)}　第${q.id.slice(1)}题「${q.q}」`}return `现在：${s.day} ${zp(s.part)}　再挑战还剩 ${rvQueue(s).length} 题`}
+function logHtml(){const rows=logRows(),stk=rows.filter(x=>x.r&&stuck(x.r)).length;
+  const tb=rows.map(x=>x.sh?`<tr class="sh"><td colspan="6">${x.s.day} ${zp(x.s.part)}　${x.s.ttl.zh}</td></tr>`:`<tr class="${stuck(x.r)?'stk':''}"><td>${QI[x.q.id].i+1}</td><td>${x.q.q}<div class="qs">${x.q.src}</div></td><td>${x.r.ok?(x.r.first?'一次就对':'做对了'):'还没做对'}${x.r.rvOk?' ・再挑战过关':''}${extra(x.r)}</td><td>${x.r.hist?`答了${x.r.hist.length}次<br>`:''}错${x.r.w}${x.r.rvw?' (再练错'+x.r.rvw+')':''}</td><td>${x.r.h?'提示'+x.r.h:''}${x.r.ex?' 先看了解说':''}</td><td>${x.r.acc?fmt(x.r.acc):''}${stuck(x.r)?' <span class="stg">卡住</span>':''}</td></tr>`).join('');
+  return `<details class="log" id="log"><summary>学习记录（给大人看）${stk?`　<span class="stg" style="background:var(--ac);color:#fff;border-radius:8px;padding:0 8px">卡住 ${stk}</span>`:''}</summary>
+  <div class="now">${nowLine()}</div>${wrongHtml()}${ckHtml()}<h4 class="lh">每一题的记录</h4>${mockLine()?`<p class="note">${mockLine()}</p>`:''}
+  <p class="note">红色＝卡住（错3次以上、用了提示后还错、没做对就看了解说、一题超过8分钟、再练又错2次、汉字2次没写对、或模拟测验错2次）。汉字是他自己对着答案打⭕❌，大人可以偶尔看一眼本子。</p>
+  ${rows.length?`<div class="scroll"><table><thead><tr><th>题</th><th>题目</th><th>结果</th><th>错</th><th>提示</th><th>用时</th></tr></thead><tbody>${tb}</tbody></table></div>`:'<p>还没有记录。</p>'}
+  <div class="tools"><button class="tb" id="cpy">复制记录</button><button class="tb" id="unl">${st.skip?'按住2秒：恢复按顺序做':'按住2秒：允许跳着做'}</button><button class="tb red" id="clr">清空全部记录</button></div>
+  <textarea id="cpt" hidden readonly></textarea>
+  <p class="note">记录只存在这台 iPad 的这个浏览器里，不会自动发给任何人。换设备、换浏览器或清除网站数据后，记录就没有了。要给别人看，请用"复制记录"。</p></details>`}
+function logText(){let t=`理科クエスト 学习记录（复制时间 ${new Date().toLocaleString('ja-JP')}）\n${nowLine()}\n${mockLine()?mockLine()+'\n':''}`;for(const x of logRows()){if(x.sh){t+=`\n【${x.s.day} ${zp(x.s.part)} ${x.s.ttl.zh}】\n`;continue}const r=x.r;t+=`${stuck(r)?'⚠卡住 ':''}${x.q.id} ${x.q.q}｜${r.ok?(r.first?'一次就对':'做对了'):'还没做对'}${extra(r)}｜错${r.w}${r.rvw?'（再练错'+r.rvw+'）':''}｜提示${r.h}${r.ex?'｜先看了解说':''}｜${fmt(r.acc)}｜${x.q.src}\n`}return t}
+function bindLog(){
+  $('#allw')?.addEventListener('click',()=>{revQ=wrongIds();const rn=seed('a'+Date.now());revQ.sort(()=>rn()-.5);ui.revTitle={ja:'まちがえたことがある問題をぜんぶ',zh:'所有错过的题'};ui.revFrom=null;openRev()});
+  $('#cpy')?.addEventListener('click',()=>{const t=logText(),ta=$('#cpt');const show=()=>{ta.hidden=false;ta.value=t;ta.select();toast('请长按文本框全选复制')};try{navigator.clipboard.writeText(t).then(()=>toast('已复制'),show)}catch(e){show()}});
+  const u=$('#unl');if(u){let k;const start=e=>{e.preventDefault();u.textContent='继续按住…';k=setTimeout(()=>{st.skip=!st.skip;save();toast(st.skip?'现在可以跳着做':'恢复按顺序做');rerender();setTimeout(()=>{const l=$('#log');if(l)l.open=true},0)},2000)};const stop=()=>{clearTimeout(k);u.textContent=st.skip?'按住2秒：恢复按顺序做':'按住2秒：允许跳着做'};u.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>u.addEventListener(ev,stop))}
+  const c=$('#clr');if(c){let armed=0;c.addEventListener('click',()=>{if(Date.now()-armed<4000){st={lang:st.lang,r:{},rvQ:{},skip:false,wu:{},mock:[],ck:{}};revQ=[];for(const k in ui)delete ui[k];save();toast('已清空');home();return}armed=Date.now();c.textContent='4秒内再按一次就全部清空'})}
+}
+// ---------- session ----------
+function openS(i,keep){
+  stopClk();view={v:'s',i};const s=S[i];mkWu(i);const wq=st.skip?[]:(st.wu[s.id]?.q||[]);
+  const done=s.qs.filter(q=>has(q.id)&&st.r[q.id].ok).length;const rq=rvQueue(s);const cg=curGate(s);
+  let h=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" id="bk">← ${lab('地図','地图')}</button><h2>${s.day} ${s.part}　${tl(s.ttl)}</h2>${langSw()}</div><div class="pg"><span>${done}/${s.qs.length}</span><span class="bar"><i style="width:${100*done/s.qs.length}%"></i></span>${rq.length?`<span class="rvt">${lab('リベンジ','再挑战')} ${rq.length}</span>`:''}</div></div></div><main class="band"><div class="wrap">`;
+  if(wq.length){h+=`<h3>${lab('ウォームアップ：前の回の問題','热身：前几段的题')}</h3><p>${lab('前にやった問題を、思い出して解こう。1回で正解すると消えるよ。のこり','先回忆一下前面做过的题。一次答对就消掉。还剩')} ${wq.length}</p>`;h+=card(QI[wq[0]].q,0,'wu')}
+  h+=`<h3>${lab('カードを読む → 確認 → 練習','读卡片 → 确认题 → 练习')}</h3><p class="gnote">${lab('📖 カードを読んで、確認問題に正解すると、その所の練習問題がひらくよ。まちがえたら、カードを読みなおそう。','📖 读完讲解卡、答对确认题，才会打开这部分的练习题。答错了就回去重读卡片。')}</p>`;
+  const pend=s.qs.some(q=>ui['main:'+q.id]?.okNow);const first=s.qs.findIndex(q=>!(has(q.id)&&st.r[q.id].ok));let k=0,ckCur=false;
+  GATE[s.id].forEach((g,gi)=>{const L=s.learn[g.c],qs=g.qs.map(id=>QI[id].q),k0=k;k+=qs.length;
+    if(!st.skip&&cg>=0&&gi>cg){h+=`<div class="gl lk">🔒 ${tl(L.t)}<small>${lab('前の所が終わるとひらくよ','前面完成后打开')}</small></div>`;return}
+    const pass=ckPass(s,gi),cardH=`${L.svg?L.svg():''}${bi(L.b)}`,uk=ui['ck:'+ckKey(s,gi)];
+    if(gi===cg&&!st.skip)h+=`<div class="lc gcur${uk&&uk.back?' back':''}" id="g-${gi}"><h4>📖 ${tl(L.t)}</h4>${cardH}</div>`;
+    else h+=`<details class="lc gdone" id="g-${gi}"><summary>${pass?'✓':'📖'} ${tl(L.t)}</summary>${cardH}</details>`;
+    if(!pass){ckCur=!pend&&!wq.length;h+=ckBlock(s,gi,!!wq.length,pend);qs.forEach((q,j)=>{const r=st.r[q.id];if(r&&r.ok)h+=solvedCard(q,k0+j)});const left=qs.filter(q=>!(has(q.id)&&st.r[q.id].ok)).length;if(left)h+=`<div class="pb lk"><div class="lkm">🔒 ${lab(`確認問題に正解すると、練習問題（${left}問）がひらくよ`,`答对确认题后，打开练习题（${left}题）`)}</div></div>`;return}
+    qs.forEach((q,j)=>{const kk=k0+j,r=st.r[q.id];if(r&&r.ok&&ui['main:'+q.id]?.okNow)h+=card(q,kk,'main');else if(r&&r.ok)h+=solvedCard(q,kk);else if(st.skip||(kk===first&&!pend&&!wq.length))h+=card(q,kk,'main');else h+=`<div class="pb lk"><div class="lkm">🔒 ${kk+1}　${wq.length&&kk===first?lab('ウォームアップが終わるとひらくよ','热身做完就打开'):lab('前の問題に正解するとひらくよ','前一题答对才会打开')}</div></div>`})});
+  if(mainDone(s)&&!pend){if(rq.length){h+=`<h3>${lab('リベンジ：まちがえた問題を、1回で正解しよう','再挑战：错过的题要一次答对')}</h3><p>${lab('1回でまちがえずに正解すると、リストから消えるよ。まちがえたら、うしろにまわってもう一度出てくる。','一次答对才会消掉；答错就排到后面再出现。')}</p>`;h+=card(QI[rq[0]].q,QI[rq[0]].i,'rv')}
+    else h+=`<div class="done-b"><b>${s.day} ${s.part} ${lab('クリア！','完成！')}</b><p>${lab('まちがえた問題も、ぜんぶ1回で正解できたよ。','错过的题也都一次答对了。')}</p><p>${statLine(s)}</p><button class="go" id="gh">${lab('地図にもどる','回地图')}</button></div>`}
+  h+='</div></main>';
+  $('#app').innerHTML=h;bindLang();$('#bk').onclick=home;$('#gh')?.addEventListener('click',home);bindCards();bindCk(s);
+  if(!keep){const t=ckCur?document.querySelector('.gcur'):document.querySelector('.pb.cur');if(ui._scroll&&t)t.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0);ui._scroll=false}
+}
+function solvedCard(q,k){const r=st.r[q.id];return `<div class="pb sv"><div class="sumv"><span class="ck">✓ ${k+1}</span><span class="qq">${q.q}</span>${r.first?'':`<span class="src">${lab('リベンジ対象','要再挑战')}</span>`}</div><details><summary>${lab('説明をもう一度見る','再看解说')}</summary><div class="exp">${bi(q.e)}</div></details></div>`}
+function card(q,k,mode){
+  const key=mode+':'+q.id,u=ui[key]||(ui[key]={hn:0,seq:[],sel:[],msg:'',exp:false,okNow:false,aw:0});
+  const r=R(q.id),kp=u.okNow&&needK(q,mode,r)&&!u.kd,hide=kp&&!u.kr,MK=mode==='mock',dn=u.okNow||u.mkWrong;if(mode==='main'&&!r.ok&&!st.skip)track(q.id);
+  let h=`<div class="pb cur" id="c-${q.id}" data-k="${key}"><div class="hd"><span class="no">${mode==='main'?k+1:MK?k+1:'↻'}</span>${MK?'':`<span class="src">${lab('前に×','之前错')}：${q.src}</span>`}${mode!=='main'?`<span class="rvt">${mode==='rv'?lab('リベンジ','再挑战'):mode==='wu'?lab('ウォームアップ','热身'):MK?lab('本番','模拟'):lab('もう一度','再练')}</span>`:''}</div><div class="q">${q.q}</div>`;
+  if(hide){h+=`<div class="kcover">${lab('（答えは、いったんかくしたよ）','（答案先藏起来了）')}</div>`}
+  else if(q.t===MAP){h+=`<div class="fig">${jmap({hit:u.okNow?q.a.find(a=>a===u.tap):u.mkWrong?q.a[0]:null,miss:u.okNow?null:u.tap})}<p class="cap">${lab('点をタップ（色は地方）','点圆点（颜色＝地方）')}</p></div>`}
+  else{const f=figOf(q);if(f)h+=`<div class="fig">${f}</div>`;
+    const ix=order(q);
+    if(q.t==='order'){h+=`<div class="ord">${ix.map(i=>{const n=u.seq.indexOf(i);return `<button class="ch${n>=0?' yes':''}" data-o="${i}" ${n>=0?`data-n="${n+1}"`:''} ${dn?'disabled':''}>${q.ch[i]}</button>`}).join('')}</div>`}
+    else h+=`<div class="chs">${ix.map(i=>`<button class="ch${u.sel.includes(i)?' no':''}${dn&&i===q.a?' yes':''}" data-c="${i}" ${dn||u.sel.includes(i)?'disabled':''}>${q.ch[i]}</button>`).join('')}</div>`}
+  h+=`<div class="fb ${u.okNow?'ok':u.msg?'ng':''}" aria-live="polite">${u.okNow?lab('せいかい！','答对了！'):u.msg}</div>`;
+  if(MK)return h+'</div>';
+  for(let n=0;n<u.hn;n++)h+=`<div class="hint">💡 ${st.lang==='zh'?q.h.zh[n]:q.h.ja[n]}${st.lang==='mix'?`<br><span class="zh">${q.h.zh[n]}</span>`:''}</div>`;
+  if(!u.okNow){h+=`<div class="tools2">${u.hn<q.h.ja.length?`<button class="tb" data-a="hint">💡 ${lab('ヒント','提示')} ${u.hn+1}/${q.h.ja.length}</button>`:''}${u.aw>=2&&!u.exp?`<button class="tb" data-a="exp">${lab('説明を見る','看解说')}</button>`:''}</div>`;if(u.exp)h+=`<div class="exp">${bi(q.e)}<p><b>${lab('説明を読んだら、もう一度答えよう。','看完解说再答一次。')}</b></p></div>`}
+  else if(kp){const w=WR[q.id];h+=`<div class="kbox"><b>✏️ ${lab('答えを漢字で、ノートに書いてみよう。','把答案用汉字写在本子上。')}</b><p>${lab('テストでは漢字で書かないと×になることがあるよ。画面を見ないで書いてね。','考试里不写汉字可能会被判错。不看屏幕自己写。')}</p>`+(u.kr?`<div class="kans">${w[0]}<small>（${w[1]}）</small></div><p>${lab('くらべてみよう。1画でもちがったら❌だよ。','对一对，有一笔不对就选❌。')}</p><div class="tools2"><button class="tb" data-a="ko">⭕ ${lab('書けた','写对了')}</button><button class="tb" data-a="kx">❌ ${lab('まちがえた・書けなかった','写错了/没写出来')}</button></div>`:`<div class="next"><button data-a="kr">${lab('書けた！答えを見る','写好了，看答案')}</button></div>`)+'</div>'}
+  else{h+=`<div class="exp">${bi(q.e)}</div><div class="next"><button data-a="next">${lab('つぎへ →','下一题 →')}</button></div>`}
+  return h+'</div>';
+}
+function bindCards(){document.querySelectorAll('.pb.cur').forEach(el=>{const key=el.dataset.k,[mode,id]=key.split(':'),q=QI[id].q,u=ui[key];
+  el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c;ui._pick=q.ch[c];answer(q,mode,c===q.a,()=>u.sel.push(c),c===q.a?'':wfMsg(q,c))}));
+  el.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.o;if(u.seq.includes(i))return;if(i===u.seq.length){u.seq.push(i);if(u.seq.length===q.ch.length)answer(q,mode,true);else redraw()}else{const got=u.seq.length;u.seq=[];ui._pick=(got+1)+'番目で×';answer(q,mode,false,()=>{},lab(`${got+1}番目がちがうよ。さいしょからやり直そう。`,`第${got+1}步不对，从头再来。`))}}));
+  const svg=el.querySelector('.jm');if(svg&&q.t===MAP&&!u.okNow&&!u.mkWrong)svg.addEventListener('click',ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const m=svg.getScreenCTM();if(!m)return;const p=pt.matrixTransform(m.inverse());let best=null,bd=1e9;for(const n in XY){const [x,y]=XY[n],d=Math.hypot(x-p.x,y-p.y)-(n==='北海道'?18:0);if(d<bd){bd=d;best=n}}if(bd>34)return;u.tap=best;const ok=q.a.includes(best);answer(q,mode,ok,()=>{},ok?'':lab(`それは${full(best)}だよ。`,`那是${full(best)}。`))});
+  el.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{const a=b.dataset.a;const r=R(id);
+    if(a==='hint'){u.hn++;if(mode==='main'&&!r.ok)r.h++;save();redraw()}
+    else if(a==='exp'){u.exp=true;if(mode==='main'&&!r.ok)r.ex=true;save();redraw()}
+    else if(a==='kr'){u.kr=true;redraw()}
+    else if(a==='ko'||a==='kx'){u.kd=true;if(a==='ko'){r.ko=(r.ko||0)+1;r.kx=false}else{r.kx=true;r.kxn=(r.kxn||0)+1}save();if(a==='kx')toast(lab('あとで「もう一度」に出てくるよ','之后会在错题再练里再出现'));redraw()}
+    else if(a==='next'){nextAfter(q,mode,key)}}));
+});}
+let redraw=()=>{};
+// ---------- gates: explanation card → check → practice; answer log ----------
+const ckKey=(s,gi)=>s.id+'-'+gi;
+const ckPass=(s,gi)=>st.skip||!!(st.ck[ckKey(s,gi)]&&st.ck[ckKey(s,gi)].ok);
+function curGate(s){const G=GATE[s.id];for(let gi=0;gi<G.length;gi++){if(!ckPass(s,gi)||!G[gi].qs.every(id=>has(id)&&st.r[id].ok))return gi}return -1}
+const everW=r=>inPile(r)||r.w>0||(r.rvw||0)>0||(r.wuw||0)>0||(r.mx||0)>0;
+function wrongIds(){const o=[];S.forEach(s=>s.qs.forEach(q=>{const r=st.r[q.id];if(r&&everW(r))o.push(q.id)}));return o}
+function logA(r,m,ok,c){(r.hist||(r.hist=[])).push(ok?{t:Date.now(),m,ok}:{t:Date.now(),m,ok,c:c||''});if(r.hist.length>40)r.hist.splice(0,r.hist.length-40);if(!ok&&c){r.wc=r.wc||[];if(!r.wc.includes(c))r.wc.push(c)}}
+function ckBlock(s,gi,wu,pend){const key=ckKey(s,gi),g=GATE[s.id][gi],u=ui['ck:'+key]||(ui['ck:'+key]={k:0,n:0,back:false,until:0});
+  if(wu)return `<div class="ckb lk">🔒 ${lab('ウォームアップが終わると、確認問題が出るよ','热身做完后出确认题')}</div>`;
+  if(pend)return '';
+  if(u.back)return `<div class="ckb back"><b>${lab('おしい！上のカードを、もう一度よく読もう。','差一点！把上面的卡片再仔细读一遍。')}</b><p>${lab('読みおわったら、ボタンをおして、もう一度答えよう。','读完后按按钮，再答一次。')}</p><button class="go" id="ckr" ${Date.now()<u.until?'disabled':''}>${lab('読んだ！もう一度答える','读完了，再答一次')}</button></div>`;
+  const c=g.ck[u.k],rn=seed(key+':'+u.k+':'+u.n),ix=c.ch.map((_,i)=>i);for(let i=ix.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}
+  return `<div class="ckb" data-ck="${key}" data-gi="${gi}"><div class="hd"><span class="ckt">✅ ${lab('カードの確認','卡片确认题')} ${u.k+1}/${g.ck.length}</span></div><div class="q">${c.q}</div><div class="chs">${ix.map(i=>`<button class="ch" data-ci="${i}">${c.ch[i]}</button>`).join('')}</div></div>`}
+function bindCk(s){document.querySelectorAll('[data-ck]').forEach(el=>{const key=el.dataset.ck,gi=+el.dataset.gi,g=GATE[s.id][gi],u=ui['ck:'+key];
+  el.querySelectorAll('[data-ci]').forEach(b=>b.addEventListener('click',()=>{if(u.busy)return;const i=+b.dataset.ci,c=g.ck[u.k],ok=i===0,rec=st.ck[key]||(st.ck[key]={ok:false,w:0,h:[]});
+    rec.h.push(ok?{t:Date.now(),k:u.k,ok}:{t:Date.now(),k:u.k,ok,c:c.ch[i]});if(rec.h.length>40)rec.h.splice(0,rec.h.length-40);
+    if(ok){if(u.k+1<g.ck.length){u.k++;save();toast(lab('せいかい！つぎの確認へ','答对了！下一道确认题'));redraw()}else{rec.ok=true;rec.at=Date.now();delete ui['ck:'+key];save();toast(lab('せいかい！練習問題がひらいたよ','答对了！练习题打开了'));ui._scroll=true;openS(view.i)}}
+    else{rec.w++;u.back=true;u.n++;u.until=Date.now()+8000;save();redraw();setTimeout(()=>{const t=$('#g-'+gi);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})},60)}}))});
+  const b=$('#ckr');if(b){const u=Object.keys(ui).filter(k=>k.startsWith('ck:')).map(k=>ui[k]).find(x=>x.back);if(b.disabled&&u)setTimeout(()=>{const bb=$('#ckr');if(bb)bb.disabled=false},Math.max(0,u.until-Date.now())+50);b.addEventListener('click',()=>{if(u)u.back=false;redraw()})}}
+function wrongHtml(){const ids=wrongIds();if(!ids.length)return `<h4 class="lh">错过的题</h4><p class="note">还没有错过的题。</p>`;
+  return `<h4 class="lh">错过的题（${ids.length}题）</h4><p class="note">只要错过一次就会一直留在这里，之后改对了也不会消失。"选错的答案"从这次更新后开始记。</p><div class="scroll"><table><thead><tr><th>题</th><th>题目</th><th>错几次</th><th>选错的答案</th><th>现在</th></tr></thead><tbody>${ids.map(id=>{const {s,q}=QI[id],r=st.r[id],n=r.w+(r.rvw||0)+(r.wuw||0)+(r.mx||0);return `<tr><td>${s.day} ${zp(s.part)} 第${QI[id].i+1}题</td><td>${q.q}<div class="qs">${q.src}</div></td><td>${n}</td><td>${(r.wc||[]).join('／')||'—'}</td><td>${!r.ok?'还没做对':r.again?'做对过，热身或模拟又错':'已改对'}</td></tr>`}).join('')}</tbody></table></div><div class="tools"><button class="tb" id="allw">让他把这${ids.length}题全部再练一遍</button></div>`}
+function ckHtml(){let rows='';S.forEach(s=>GATE[s.id].forEach((g,gi)=>{const rec=st.ck[ckKey(s,gi)];if(!rec)return;const wc=[...new Set(rec.h.filter(x=>!x.ok).map(x=>x.c))];rows+=`<tr class="${rec.w>=2?'stk':''}"><td>${s.day} ${zp(s.part)}</td><td>${s.learn[g.c].t.zh}</td><td>${rec.ok?'通过':'还没通过'}</td><td>${rec.w?`答错${rec.w}次，每次都回去重读讲解卡`:'一次就对'}${wc.length?`<div class="qs">选错：${wc.join('／')}</div>`:''}</td></tr>`}));
+  return `<h4 class="lh">讲解卡确认题</h4><p class="note">每张讲解卡后面有1～2道确认题，答对才打开那部分练习；答错要回去重读卡片。</p>${rows?`<div class="scroll"><table><thead><tr><th>段</th><th>讲解卡</th><th>结果</th><th>错</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">还没有答过确认题。</p>'}`}
+function gateText(){let t='\n【错过的题】\n';const ids=wrongIds();if(!ids.length)t+='没有\n';ids.forEach(id=>{const {s,q}=QI[id],r=st.r[id];t+=`${s.day} ${zp(s.part)} ${id} ${q.q}｜错${r.w+(r.rvw||0)+(r.wuw||0)+(r.mx||0)}次｜选错：${(r.wc||[]).join('／')||'—'}｜${r.ok?'已改对':'还没做对'}\n`});
+  t+='\n【讲解卡确认题】\n';S.forEach(s=>GATE[s.id].forEach((g,gi)=>{const rec=st.ck[ckKey(s,gi)];if(rec)t+=`${s.day} ${zp(s.part)} ${s.learn[g.c].t.zh}｜${rec.ok?'通过':'还没通过'}｜错${rec.w}次\n`}));return t}
+function answer(q,mode,ok,onWrong,msg){const key=mode+':'+q.id,u=ui[key],r=R(q.id);if(!(mode==='mock'&&(mk.busy||u.okNow||u.mkWrong))&&!u.okNow)logA(r,mode,ok,ui._pick);ui._pick=null;
+  if(mode==='mock'){if(mk.busy||u.okNow||u.mkWrong)return;mk.busy=true;mk.res.push({id:q.id,ok});if(ok){u.okNow=true;u.msg=''}else{onWrong&&onWrong();u.mkWrong=true;r.mx=(r.mx||0)+1;r.again=true;u.msg=lab(`ざんねん。正解は「${ansText(q)}」`,`不对，正确答案是「${ansText(q)}」`)}save();redraw();setTimeout(()=>{mk.busy=false;delete ui[key];mk.i++;if(view.v==='mock')openMock(true)},ok?600:1600);return}
+  if(ok){u.okNow=true;u.msg='';if(mode==='main'&&!r.ok){track(q.id);flush();timer={id:null,t:0};r.ok=true;r.first=r.w===0}
+    if(mode==='rv'){r.rv++;u.rvPass=u.aw===0}
+    if(mode==='rev'){r.rv++;u.rvPass=u.aw===0}
+    if(mode==='wu'){u.wuPass=u.aw===0;if(u.wuPass)r.wuOk=(r.wuOk||0)+1}
+    save();toast(['すごい！','その調子！','せいかい！','ナイス！'][Math.floor(Math.random()*4)]);redraw();}
+  else{onWrong&&onWrong();u.aw++;if(mode==='main'){r.w++;if(u.hn>0)r.hw=true}else if(mode==='wu'){r.wuw=(r.wuw||0)+1;r.again=true}else r.rvw++;
+    u.msg=msg||lab('ちがうよ。ヒントを見てもう一度！','不对哦，看看提示再试一次！');save();redraw()}
+}
+function nextAfter(q,mode,key){const u=ui[key],r=R(q.id);delete ui[key];
+  if(mode==='main'){ui._scroll=true;const {si}=QI[q.id];openS(si);const s=S[si];if(sDone(s))party(s);else if(mainDone(s)&&rvQueue(s).length&&!ui._rvToast){ui._rvToast=true;toast(lab('つぎはリベンジ！','接下来是再挑战！'))}return}
+  if(mode==='rv'){const {s,si}=QI[q.id];const qq=rvQueue(s);qq.splice(qq.indexOf(q.id),1);if(u.rvPass){r.rvOk=true}else qq.push(q.id);st.rvQ[s.id]=qq;save();ui._scroll=true;openS(si);if(sDone(s))party(s);return}
+  if(mode==='rev'){const i=revQ.indexOf(q.id);revQ.splice(i,1);if(!u.rvPass)revQ.push(q.id);else r.again=false;save();ui._scroll=true;openRev()}
+  if(mode==='wu'){const s=S[view.i],w=st.wu[s.id];w.q.shift();w.f=w.f||{};if(!u.wuPass){w.f[q.id]=(w.f[q.id]||0)+1;if(w.f[q.id]<2)w.q.push(q.id)}save();if(!w.q.length)toast(lab('ウォームアップ完了！','热身完成！'));ui._scroll=true;openS(view.i)}
+}
+function party(s){const p=$('#party');let c='';const cols=['#ff5a3c','#ffd23f','#16a34a','#2563eb','#c99bff'];for(let i=0;i<60;i++)c+=`<i class="cf" style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`;
+  p.innerHTML=c+`<div class="box"><b>${s.day} ${s.part}<br>${lab('クリア！','完成！')}</b><p>${lab('まちがえた問題も、1回で正解できたね。','错过的题也一次答对了！')}</p><p>${statLine(s)}</p><button class="go" id="pc">${lab('地図にもどる','回地图')}</button></div>`;p.hidden=false;$('#pc').onclick=()=>{p.hidden=true;home()}}
+// ---------- 分野別まとめ (all 21 tests, 120 wrong answers) ----------
+const CAT=[
+{ic:'🌱',n:{ja:'植物のつくりと育ち方・葉のはたらき',zh:'植物的结构与生长・叶的作用'},c:17,tn:6,
+ how:{ja:'いちばん多い分野。単子葉と双子葉のとりちがえを3回した。種や子葉の形、ヨウ素液の色、アルミはくでおおった部分など、実験の結果をおぼえていない問題も多い。',zh:'错得最多的单元。单子叶和双子叶搞反了3次。种子和子叶的形状、碘液的颜色、用铝箔盖住的部分等，记不住实验结果的题也很多。'},
+ p:[['単子葉（イネ・トウモロコシ・ツユクサ・ユリ）は子葉1枚・葉脈が平行・根はひげ根。双子葉はその反対。','单子叶（稻、玉米、鸭跖草、百合）：1片子叶、叶脉平行、须根。双子叶正相反。'],['でんぷん＋ヨウ素液＝青むらさき色。日光が当たらない部分（アルミはく）にはでんぷんができない。','淀粉＋碘液＝蓝紫色。照不到阳光的部分（铝箔）不会产生淀粉。'],['葉は日光で二酸化炭素と水からでんぷんをつくり（光合成）、気こうから水を出す（蒸散）。','叶子用阳光把二氧化碳和水变成淀粉（光合作用），从气孔放出水（蒸腾）。'],['アサガオの種は黒いくさび形、ヘチマは平たいだ円形。ウリ科はカボチャ・スイカ・ヘチマ・ヒョウタン。','牵牛花种子是黑色楔形，丝瓜是扁平椭圆形。葫芦科有南瓜、西瓜、丝瓜、葫芦。']],
+ q:['D6','D22','D7','D9','D10','B9','D23']},
+{ic:'🍂',n:{ja:'季節の生き物（春・夏・秋・冬）',zh:'四季的生物'},c:16,tn:7,
+ how:{ja:'夏鳥と冬鳥を3回まちがえた。ほかにも、木か草か、常緑樹か落葉樹か、昼に活動するか夜か、など「どちらのなかまか」をとりちがえる問題が多い。',zh:'夏候鸟和冬候鸟错了3次。此外，是树还是草、常绿还是落叶、白天活动还是夜里活动，这类"属于哪一类"搞混的题也很多。'},
+ p:[['夏鳥（春に南から来てたまごを産む）＝ツバメ・カッコウ。冬鳥（秋に北から来る）＝ハクチョウ・マガモ。ウグイス・スズメは一年中いる。','夏候鸟（春天从南方来产卵）＝燕子、杜鹃。冬候鸟（秋天从北方来）＝天鹅、绿头鸭。树莺、麻雀全年都在。'],['ススキやタンポポは種が風で運ばれる。ナンテンなどの赤い実は鳥に食べられて運ばれる。','芒草、蒲公英的种子靠风传播。南天竹等的红果子靠鸟吃了传播。'],['一年中緑の葉の木（常緑樹）はスギ・ツバキ・マツ。ケヤキ・サクラは秋に葉を落とす。','全年绿叶的树（常绿树）有杉树、山茶、松树。榉树、樱花秋天落叶。'],['春の前線は南から北へ、秋のススキやもみじの前線は北から南へ（すずしい所から）進む。','春天的花信线从南往北，秋天的芒草、红叶线从北往南（从凉快的地方开始）。']],
+ q:['D19','D5','D8','D11']},
+{ic:'⭐',n:{ja:'星の動きと星座早見',zh:'星星的运动和星座盘'},c:13,tn:4,
+ how:{ja:'北の空の星が回る向きを、4回のテストでくり返しまちがえた。1時間15°・1か月30°の計算で、時刻と月を逆にすることも多い。',zh:'北方天空星星转动的方向，在4次考试里反复出错。用每小时15°、每月30°计算时，也常把时刻和月份弄反。'},
+ p:[['北の空の星は、北極星を中心に反時計回り。南の空の星は東→西へ動く。','北方天空的星星以北极星为中心逆时针转。南方天空的星星从东往西移动。'],['1時間で15°、1か月（同じ時刻）で30°。45°なら3時間、90°なら6時間か3か月。','每小时15°，每月（同一时刻）30°。45°是3小时，90°是6小时或3个月。'],['1か月後は、同じ位置に来る時刻が2時間早い。1か月前なら2時間おそい。','1个月后，到达同一位置的时刻早2小时。1个月前就晚2小时。'],['星座早見のまん中は北極星（こぐま座）。北極星は北の空でほとんど動かない。','星座盘中心是北极星（小熊座）。北极星在北方天空几乎不动。']],
+ q:['C12','C13','C14','C16','C23','C15','C11','C8']},
+{ic:'🌡',n:{ja:'温度と体積・水のすがた・熱',zh:'温度与体积・水的三态・热'},c:13,tn:6,
+ how:{ja:'「水はこおると体積がふえる」を2回まちがえた。空気にも重さがあること、湯気が液体であること、温まった水が上へ動くことなど、ふだんの感覚とちがう所でまちがえている。',zh:'"水结冰体积变大"错了2次。空气也有重量、"湯気"是液体、热水往上走等，和平时感觉不一样的地方容易错。'},
+ p:[['温度で体積が変わる大きさは、空気＞水＞金属。金属ではアルミニウム＞銅＞鉄。','温度引起的体积变化：空气＞水＞金属。金属里铝＞铜＞铁。'],['水はこおると体積が約1.1倍にふえる。重さは変わらない。','水结冰体积约变1.1倍，重量不变。'],['湯気は液体（小さな水のつぶ）。ふっとうのあわと水蒸気は気体で、目に見えない。','"湯気"是液体（小水滴）。沸腾的气泡和水蒸气是气体，看不见。'],['水や空気は、温まった所が上へ動いて全体が温まる（対流）。金属は熱した所から順に伝わる。','水和空气是变热的部分往上走，整体变热（对流）。金属是从加热的地方依次传开。']],
+ q:['A25','A18','A19','A17','A20','A21','A22','A23','A24','A13','A14','A15','A16','B24']},
+{ic:'🌊',n:{ja:'流れる水・天気',zh:'流水・天气'},c:10,tn:6,
+ how:{ja:'「小さいつぶほど遠くまで運ばれる」を2回まちがえた。川の曲がっている所の外側と内側、気温のはかり方や真夏日の決まりなど、きまりをおぼえていれば取れる問題で落としている。',zh:'"颗粒越小冲得越远"错了2次。河流弯道外侧和内侧、气温测量方法、真夏日的规定等，只要记住规则就能拿分的题丢了。'},
+ p:[['小さいつぶ（どろ）ほど遠くまで運ばれ、海の深い所にしずむ。大きい石は川の近くにたまる。','颗粒越小（泥）冲得越远，沉到海的深处。大石头堆在靠近河的地方。'],['曲がっている所の外側は流れが速く深い（がけ）。内側は流れがおそく浅い（川原）。','弯道外侧水流快、深（崖壁）。内侧水流慢、浅（河滩）。'],['気温は、風通しのよい日かげで、地面から1.2〜1.5mの高さではかる。','气温要在通风好的背阴处、离地面1.2～1.5米高的地方测。'],['夏日25℃以上、真夏日30℃以上、猛暑日35℃以上。高くなる順は、太陽の高さ→地面の温度→気温。','夏日25℃以上，真夏日30℃以上，猛暑日35℃以上。变高的顺序是太阳高度→地面温度→气温。']],
+ q:['D13','D14','D12','D24','D15','D16','D25']},
+{ic:'🪝',n:{ja:'ばね',zh:'弹簧'},c:8,tn:2,
+ how:{ja:'10/30と11/08の2回のテストで8問。のびだけを出して、もとの長さをたし忘れる。2本のばねをくらべる問題や、手でささえる問題でつまずいた。',zh:'10/30和11/08两次考试错了8题。只算伸长量，忘了加原长。比较两根弹簧的题、用手托住的题卡住了。'},
+ p:[['ばねの長さ＝もとの長さ＋のび。のびは、つるす重さに比例する。','弹簧长度＝原长＋伸长量。伸长量和挂的重量成正比。'],['まず「10gで何cmのびるか」を出してから計算する。','先算出"每10g伸长几cm"再算。'],['2本のばねが同じ長さになるのは、もとの長さの差を、のびの差でうめたとき。','两根弹簧长度相同，是原长的差被伸长量的差填平的时候。'],['手でささえると、ばねにかかる重さは、おもりの重さから手の力を引いた分。','用手托住时，弹簧受到的重量是砝码重量减去手的力。']],
+ q:['A1','A2','A3','A4','A5','A6','A7']},
+{ic:'🔦',n:{ja:'光と音',zh:'光和声音'},c:8,tn:4,
+ how:{ja:'ピンホールカメラで3問まちがえた。日光は平行、電灯の光は広がる、のちがいもまだあいまい。音では、真空では伝わらないことや、音の速さの計算でまちがえた。',zh:'针孔相机错了3题。阳光是平行的、电灯光是发散的，这个区别还模糊。声音方面，真空不传声、声速计算出错了。'},
+ p:[['ピンホールカメラの像は、上下左右が逆。光がまっすぐ進むから（光の直進）。','针孔相机的像上下左右都是反的，因为光沿直线传播（光的直进）。'],['日光は平行なので、物を動かしても影の大きさは変わらない。','阳光是平行的，移动物体影子大小也不变。'],['音は空気などがふるえて伝わるので、真空では伝わらない。空気中では1秒に約340m。','声音靠空气等振动传播，真空中不传。空气中每秒约340米。'],['弦を短く・細く・強くはると高い音になる。','弦越短、越细、绷得越紧，声音越高。']],
+ q:['C17','C18','C25','B12','B13','B14']},
+{ic:'🦋',n:{ja:'こん虫',zh:'昆虫'},c:7,tn:4,
+ how:{ja:'さなぎがあるかないか（完全変態）を2回まちがえた。複眼と単眼、幼虫と成虫の食べ物、たまごを産む植物など、からだやくらしのくわしい所でまちがえている。',zh:'有没有蛹（完全变态）错了2次。复眼和单眼、幼虫和成虫的食物、产卵的植物等，身体和生活的细节上出错。'},
+ p:[['さなぎがある＝カブトムシ・チョウ・ハチ・カ。ない＝バッタ・トンボ・セミ・カマキリ。','有蛹＝独角仙、蝴蝶、蜜蜂、蚊子。没有＝蝗虫、蜻蜓、蝉、螳螂。'],['複眼は形や色、単眼は明るさ、触角はにおいを感じる。あしは6本で、全部むねについている。','复眼看形状和颜色，单眼感受明暗，触角感受气味。6条腿全都长在胸部。'],['モンシロチョウはキャベツ・ダイコンにたまごを産み、幼虫は4回脱皮してさなぎになる。','菜粉蝶在卷心菜、萝卜上产卵，幼虫蜕皮4次后变蛹。'],['カブトムシの幼虫は腐葉土、成虫は樹液。カのさなぎはオニボウフラ。','独角仙幼虫吃腐叶土，成虫吃树液。蚊子的蛹叫"鬼孑孓"。']],
+ q:['D3','D2','D4','D1','D20','D21','D26']},
+{ic:'💡',n:{ja:'電気とじしゃく',zh:'电和磁铁'},c:7,tn:4,
+ how:{ja:'豆電球の口金を「電気を通さない」と2回まちがえた。回路では、へい列や直列で豆電球がどうなるかの読み取りでつまずいた。じしゃくは、まわりの力の向きと、こすってできる極。',zh:'把灯泡的灯口当成"不导电"错了2次。电路方面，读不懂并联、串联时灯泡会怎样。磁铁方面，周围磁力的方向和摩擦后形成的极。'},
+ p:[['口金は金属で電気を通す。通さないのはガラスと先の黒い部分。光るのはフィラメント。','灯口是金属，导电。不导电的是玻璃和尖端黑色部分。发光的是灯丝。'],['へい列は道が2本：1個はずしてももう一方はつく。直列は道が1本：1個はずすと全部消える。','并联有两条路：拿掉一个另一个还亮。串联只有一条路：拿掉一个全灭。'],['じしゃくの外の力はN極→S極。方位じしんのN極は、近くのS極のほうをさす。','磁铁外面的力是N极→S极。指南针的N极指向附近的S极。'],['じしゃくを切っても両はしに極ができる。こすり終わりのはしは、こすった極と反対の極。','磁铁切开两端也有极。摩擦最后离开的一端是相反的极。']],
+ q:['B19','B20','B21','B25','B15','B16','B17','B18','B22','B23','D17','D18']},
+{ic:'✨',n:{ja:'星座と星の名前',zh:'星座和星星的名字'},c:6,tn:2,
+ how:{ja:'星の名前と星座の組み合わせ（アルタイル、リゲル、冬の大三角）でまちがえた。季節と星座、東・南・西の星座の関係は空らんにした。',zh:'星星名字和星座的对应（牛郎星、参宿七、冬季大三角）出错。季节和星座、东南西三方星座的关系空着没写。'},
+ p:[['夏の大三角：ベガ（こと座）・デネブ（はくちょう座）・アルタイル（わし座）。','夏季大三角：织女星（天琴座）、天津四（天鹅座）、牛郎星（天鹰座）。'],['冬の大三角：ベテルギウス（オリオン座）・シリウス（おおいぬ座）・プロキオン（こいぬ座）。','冬季大三角：参宿四（猎户座）、天狼星（大犬座）、南河三（小犬座）。'],['オリオン座は冬。右下の青白い星がリゲル、左上の赤い星がベテルギウス。','猎户座是冬季星座。右下青白色的是参宿七，左上红色的是参宿四。'],['同じ時刻なら、南に今の季節、東に次の季節、西に前の季節の星座。','同一时刻，南方是当季，东方是下一季，西方是上一季的星座。']],
+ q:['C21','C22','C19','C20','C9','C10']},
+{ic:'🧂',n:{ja:'もののとけ方',zh:'物质的溶解'},c:5,tn:3,
+ how:{ja:'「あと何gの水がいるか」を2回まちがえた（1回は空らん）。水の量が100gでないときに、100gあたりにそろえずに計算している。',zh:'"还需要多少克水"错了2次（1次空着）。水不是100g时，没有先换成每100g就计算了。'},
+ p:[['表の数は「水100gにとける量」。水が200gなら2倍、50gなら半分。','表里的数是"100g水能溶解的量"。水200g就×2，50g就减半。'],['とけ残りをとかす水＝とけ残り÷（100gあたりの量）×100。','溶解剩余所需的水＝剩余量÷（每100g的量）×100。'],['食塩は温度を上げてもほとんどふえない。ホウ酸は温度で大きく変わる。','食盐升温后溶解量几乎不变。硼酸随温度变化很大。'],['食塩のつぶは立方体、ホウ酸は平たい六角形、ミョウバンは八面体。','食盐结晶是立方体，硼酸是扁平六边形，明矾是八面体。']],
+ q:['A10','A8','A9','A11','A12']},
+{ic:'🕯',n:{ja:'燃え方・気体',zh:'燃烧・气体'},c:5,tn:3,
+ how:{ja:'ほのおの内炎・炎心のとりちがえや、ろうにふくまれる炭素、酸素をつくる実験の道具でまちがえた。',zh:'火焰的内焰和焰心搞混，蜡里含的碳、制氧气实验的器材出错。'},
+ p:[['外炎は温度がいちばん高い。内炎は炭素のつぶがかがやいていちばん明るい。炎心は温度が低い。','外焰温度最高。内焰里碳颗粒发光，最亮。焰心温度低。'],['ろうには炭素がふくまれるので、燃えると二酸化炭素ができる。','蜡里含碳，燃烧后生成二氧化碳。'],['酸素は、二酸化マンガンにうすい過酸化水素水を加えてつくる。二酸化マンガンは変化しない。','氧气是在二氧化锰里加稀过氧化氢溶液制取的。二氧化锰本身不变。'],['最初に出てくるあわは、フラスコの中の空気なので集めない。','最先出来的气泡是烧瓶里原有的空气，不收集。']],
+ q:['B1','B3','B4','B2','B5','B6','B7','B8','B10','B11']},
+{ic:'☀️',n:{ja:'太陽と月',zh:'太阳和月亮'},c:5,tn:3,
+ how:{ja:'グラフや図を読む問題でまちがえた。福岡の南中、上弦の月の位置、次の日の月の位置など、東と西の向きを逆にしている。',zh:'读图表、读图的题出错。福冈的正南时刻、上弦月的位置、第二天月亮的位置等，东西方向弄反了。'},
+ p:[['太陽は東→南→西。東にある地点ほど早く南中する（福岡は東京よりおそい）。','太阳东→南→西。越靠东的地方越早到正南（福冈比东京晚）。'],['夏至は南中高度がいちばん高く、かげがいちばん短い。','夏至正午太阳最高，影子最短。'],['上弦の月は夕方南の空、右半分が光る。満月は夕方6時ごろ東からのぼる。','上弦月傍晚在南方天空，右半边亮。满月傍晚6点左右从东边升起。'],['同じ時刻に見る月は、次の日には約12°東にずれる（のぼる時刻が約50分おそくなる）。','同一时刻看月亮，第二天会往东偏约12°（升起时间晚约50分钟）。']],
+ q:['C24','C5','C7','C6','C1','C2','C3','C4']}
+];
+const TRAP=[
+{n:{ja:'同じまちがいを2回以上',zh:'同一个错误错了2次以上'},c:20,
+ t:{ja:'北の空の星の回る向き（4回）、夏鳥と冬鳥（3回）、単子葉と双子葉（3回）、口金、小さいつぶ、水→氷、とかす水の量、さなぎ（各2回）。ここを先に直すと点がいちばん上がる。',zh:'北方星星转动方向（4次）、夏候鸟和冬候鸟（3次）、单子叶和双子叶（3次）、灯口、小颗粒、水→冰、溶解所需水量、蛹（各2次）。先改掉这些，分数提高最多。'},
+ q:['C12','C13','C23','D19','D5','D22','D6','B19','D13','A25','A18','A10','D3']},
+{n:{ja:'1あたりにそろえる計算・換算',zh:'换算成"每1份"的计算'},c:16,
+ t:{ja:'ばね（10gで何cm）、とけ方（水100gあたり）、星（1時間15°・1か月30°）、音（1秒に340m）。まず「1あたり」を出してから計算しよう。',zh:'弹簧（每10g几cm）、溶解（每100g水）、星星（每小时15°、每月30°）、声音（每秒340m）。先算出"每1份"再计算。'},
+ q:['A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','C14','C16','C23','B13']},
+{n:{ja:'向きを逆にした',zh:'方向弄反了'},c:14,
+ t:{ja:'星の回る向き、月や太陽の東と西、前線の進む向き、川の外側と内側、温まった水の動きなど。答える前に「東はどっち？」と図に書きこもう。',zh:'星星转动方向、月亮太阳的东和西、前线推进方向、河流外侧和内侧、热水流动方向等。回答前先在图上写出"东在哪边？"。'},
+ q:['C12','C13','C14','C16','C23','C11','C7','C5','C24','D24','A24','A25']},
+{n:{ja:'似た名前のとりちがえ',zh:'相似的名字搞混'},c:12,
+ t:{ja:'単眼と複眼、夏鳥と冬鳥、こいぬ座とこぐま座、アルタイルとデネブ、リゲルとシリウス、真ちゅうとニクロム、スズナとスズシロ、内炎と炎心、単子葉と双子葉。',zh:'单眼和复眼、夏候鸟和冬候鸟、小犬座和小熊座、牛郎星和天津四、参宿七和天狼星、黄铜和镍铬、芜菁和萝卜、内焰和焰心、单子叶和双子叶。'},
+ q:['D20','D19','C8','C21','C22','B24','D8','B1','B3','D22','C10']}
+];
+function catStat(ids){let d=0,x=0;ids.forEach(id=>{if(has(id)&&st.r[id].ok)d++;if(has(id)&&inPile(st.r[id]))x++});return {d,x}}
+function chip(id){const r=st.r[id],ok=r&&r.ok,x=r&&inPile(r);return `<span class="cq${ok?' ok':''}${x?' x':''}" title="${QI[id].q.q}">${id}${ok?(x?' ↻':' ✓'):''}</span>`}
+function openCat(keep){stopClk();flush();timer={id:null,t:0};view={v:'cat'};const mx=CAT[0].c;
+  let h=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" id="bk">← ${lab('地図','地图')}</button><h2>📚 ${lab('分野別まとめ','按单元整理')}</h2>${langSw()}</div></div></div><main class="band"><div class="wrap">`;
+  h+=`<p>${lab('4年生の理科のテスト21回（4/25は欠席）で、まちがえた問題は120問。分野ごとに、多い順にならべたよ。','四年级理科21次考试（4/25缺考），一共错了120题。按单元分好，错得多的排前面。')}</p>`;
+  h+=`<div class="tsum"><span>${lab('知識','知识')} <b>54</b></span><span>${lab('理解','理解')} <b>62</b></span><span>${lab('思考','思考')} <b>4</b></span></div>`;
+  h+=`<h3>${lab('分野ごと（13分野）','按单元（13个）')}</h3>`;
+  CAT.forEach((c,i)=>{const s=catStat(c.q);h+=`<details class="cat"><summary><span class="ci">${c.ic}</span><span class="cn">${tl(c.n)}</span><span class="cc">${lab(`×${c.c}問・${c.tn}回のテスト`,`错${c.c}题・${c.tn}次考试`)}</span><span class="bar"><i style="width:${Math.round(100*c.c/mx)}%"></i></span></summary>
+   <div class="cb"><p class="how">${lab('まちがえ方','怎么错的')}：${st.lang==='zh'?c.how.zh:c.how.ja}${st.lang==='mix'?`<br><span class="zh">${c.how.zh}</span>`:''}</p><ul>${c.p.map(p=>`<li>${st.lang==='zh'?p[1]:p[0]}${st.lang==='mix'?`<br><span class="zh">${p[1]}</span>`:''}</li>`).join('')}</ul>
+   <div class="cqs">${c.q.map(chip).join('')}</div><button class="go" data-cat="${i}">${lab(`この分野をまとめてれんしゅう（${c.q.length}問）`,`这个单元集中练习（${c.q.length}题）`)}</button><span class="cst">${lab(`できた ${s.d}/${c.q.length}`,`做对 ${s.d}/${c.q.length}`)}${s.x?lab(`・まだ×あり ${s.x}`,`・还有错的 ${s.x}`):''}</span></div></details>`});
+  h+=`<h3>${lab('まちがえ方ごと','按错法')}</h3>`;
+  TRAP.forEach((c,i)=>{h+=`<details class="cat"><summary><span class="ci">⚠️</span><span class="cn">${tl(c.n)}</span><span class="cc">${lab(`${c.c}回`,`${c.c}次`)}</span></summary><div class="cb"><p>${st.lang==='zh'?c.t.zh:c.t.ja}${st.lang==='mix'?`<br><span class="zh">${c.t.zh}</span>`:''}</p><div class="cqs">${c.q.map(chip).join('')}</div><button class="go" data-trap="${i}">${lab(`まとめてれんしゅう（${c.q.length}問）`,`集中练习（${c.q.length}题）`)}</button></div></details>`});
+  h+=`<p class="cap">${lab('✓＝できた、↻＝まだ「もう一度」に入っている。問題の番号は、12/22・12/25の回の番号と同じ。','✓＝做对了，↻＝还在"错题再练"里。题号和12/22、12/25各段的题号一样。')}</p>`;
+  $('#app').innerHTML=h+'</div></main>';bindLang();$('#bk').onclick=home;
+  const go=(ids,name)=>{const rn=seed('c'+Date.now());revQ=ids.slice().sort(()=>rn()-.5);ui.revTitle=name;ui.revFrom='cat';openRev()};
+  document.querySelectorAll('[data-cat]').forEach(b=>b.addEventListener('click',()=>{const c=CAT[+b.dataset.cat];go(c.q,c.n)}));
+  document.querySelectorAll('[data-trap]').forEach(b=>b.addEventListener('click',()=>{const c=TRAP[+b.dataset.trap];go(c.q,c.n)}));
+  if(!keep)window.scrollTo(0,0)}
+
+// ---------- global review ----------
+let revQ=[];
+function openRev(keep){stopClk();view={v:'rev'};if(!keep&&!revQ.length){revQ=wrongIds();const rn=seed('x'+Date.now());revQ.sort(()=>rn()-.5)}
+  let h=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" id="bk">← ${lab('地図','地图')}</button><h2>${ui.revTitle?tl(ui.revTitle):lab('まちがえた問題をもう一度','错题再练')}</h2>${langSw()}</div><div class="pg"><span>${lab('のこり','剩')} ${revQ.length}</span></div></div></div><main class="band"><div class="wrap"><p>${lab('1回で正解すると消えるよ。','一次答对就消掉。')}</p>`;
+  if(revQ.length){const q=QI[revQ[0]].q;h+=card(q,0,'rev')}else h+=`<div class="done-b"><b>${lab('ぜんぶ正解！','全部答对！')}</b><p><button class="go" id="gh">${lab('地図にもどる','回地图')}</button></p></div>`;
+  $('#app').innerHTML=h+'</div></main>';bindLang();const out=()=>{revQ=[];const f=ui.revFrom;ui.revTitle=null;ui.revFrom=null;if(f==='cat')openCat();else home()};$('#bk').onclick=out;$('#gh')?.addEventListener('click',out);bindCards();if(!keep)window.scrollTo(0,0)}
+redraw=()=>{const y=window.scrollY;if(view.v==='s')openS(view.i,true);else if(view.v==='rev')openRev(true);else if(view.v==='mock')openMock(true);window.scrollTo(0,y)};
+function statLine(s){return lab(`1回で正解 ⭐${firstN(s)}/${s.qs.length}・かかった時間 ${fmt(sTime(s))}`,`一次答对 ⭐${firstN(s)}/${s.qs.length}・用时 ${fmt(sTime(s))}`)}
+function ansText(q){return q.t===MAP?q.a.map(full).join(' / '):q.t==='order'?q.ch.join('→'):q.ch[q.a]}
+// ---------- warm-up (spaced review of earlier sessions) ----------
+function mkWu(i){const s=S[i];if(i===0||st.wu[s.id]||s.qs.some(q=>has(q.id)))return;
+  const pool=[];for(let j=0;j<i;j++)S[j].qs.forEach(q=>{if(has(q.id)&&st.r[q.id].ok)pool.push(q.id)});if(!pool.length)return;
+  const sc=id=>{const r=st.r[id];return (r.first===false?3:0)+(stuck(r)?3:0)+(r.kx?2:0)+(r.again?2:0)-2*(r.wuOk||0)};const rn=seed('w'+s.id+Date.now());
+  pool.sort((a,b)=>sc(b)-sc(a)||rn()-.5);st.wu[s.id]={q:pool.slice(0,4)};save()}
+// ---------- mock test ----------
+let mk=null;
+function openMock(keep){stopClk();view={v:'mock'};
+  if(!keep||!mk){const pool=[];S.forEach(s=>{if(mainDone(s))s.qs.forEach(q=>pool.push(q.id))});const rn=seed('m'+Date.now());pool.sort(()=>rn()-.5);
+    const pri=pool.filter(id=>{const r=st.r[id];return inPile(r)||stuck(r)}).slice(0,6);const ids=pri.concat(pool.filter(id=>!pri.includes(id))).slice(0,10);ids.sort(()=>rn()-.5);
+    for(const k in ui)if(k.startsWith('mock:'))delete ui[k];mk={ids,i:0,res:[],t0:Date.now(),busy:false,end:0}}
+  const n=mk.ids.length;let h=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" id="bk">← ${lab('地図','地图')}</button><h2>⏱ ${lab('本番れんしゅう','模拟测验')}</h2>${langSw()}</div><div class="pg"><span>${Math.min(mk.i+1,n)}/${n}</span><span class="bar"><i style="width:${100*mk.i/n}%"></i></span><span class="rvt" id="mclk"></span></div></div></div><main class="band"><div class="wrap">`;
+  if(mk.i<n){h+=`<p>${lab('ヒントはないよ。1回で答えよう。目標は5分（1問30秒）。','没有提示，只能答一次。目标5分钟（每题30秒）。')}</p>`;h+=card(QI[mk.ids[mk.i]].q,mk.i,'mock')}
+  else{if(!mk.end){mk.end=Date.now();st.mock.push({at:mk.end,n,ok:mk.res.filter(x=>x.ok).length,ms:mk.end-mk.t0});if(st.mock.length>30)st.mock.shift();save()}
+    const ok=mk.res.filter(x=>x.ok).length,ms=mk.end-mk.t0,wr=mk.res.filter(x=>!x.ok).map(x=>x.id);
+    h+=`<div class="done-b"><b>${ok} / ${n}</b><p>${lab('かかった時間','用时')} ${fmt(ms)}${ms<=300000?lab('　目標クリア！','　在目标时间内！'):lab('　目標は5分。次はもう少し速く！','　目标是5分钟，下次快一点！')}</p></div>`;
+    if(wr.length){h+=`<h3>${lab('まちがえた問題','错的题')}</h3>`+wr.map(id=>{const q=QI[id].q;return `<div class="pb sv"><div class="sumv"><span class="ck">✗</span><span class="qq">${q.q}</span></div><p><b>${lab('正解','正确答案')}：${ansText(q)}</b></p><div class="exp">${bi(q.e)}</div></div>`}).join('')+`<div class="next"><button id="mkr">${lab('まちがえた問題をれんしゅう','练习错的题')}</button></div>`}
+    else h+=`<p>${lab('ぜんぶ正解！すごい！','全对！太棒了！')}</p>`;
+    h+=`<div class="tools2"><button class="tb" id="mka">${lab('もう1回','再来一次')}</button><button class="tb" id="gh">${lab('地図にもどる','回地图')}</button></div>`}
+  $('#app').innerHTML=h+'</div></main>';bindLang();$('#bk').onclick=()=>{mk=null;home()};$('#gh')?.addEventListener('click',()=>{mk=null;home()});
+  $('#mka')?.addEventListener('click',()=>openMock());$('#mkr')?.addEventListener('click',()=>{revQ=mk.res.filter(x=>!x.ok).map(x=>x.id);mk=null;openRev()});
+  bindCards();if(!keep)window.scrollTo(0,0);
+  const tick=()=>{const e=$('#mclk');if(!e)return;const t=(mk&&(mk.end||Date.now())-mk.t0)||0;e.textContent=`${Math.floor(t/60000)}:${String(Math.floor(t/1000)%60).padStart(2,'0')} / 5:00`;e.style.background=t>300000?'var(--ac)':''};tick();if(mk.i<n)mkT=setInterval(tick,1000)}
+home();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算数クエスト</title>
+<meta name="claude:search" content="A five-day interactive math review for an elementary student, built for iPad, with a morning and an afternoon session each day. A trail map with two stops per day leads to key ideas with diagrams, worked examples and practice problems with an on-screen number pad, instant answer checking, targeted hints and step-by-step explanations. Problems in Japanese with Chinese explanations, switchable. Like a study quest or workbook app.">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2440;--mut:#5a6080;--hero:#ffd23f;--hill1:#ffe37a;--hill2:#ffbe2e;--road:#1d2440;--stop:#ffffff;--card:#f4f6ff;--line:#d9ddf2;--ac:#ff5a3c;--sky:#2a7fff;--f1:#fff0a8;--f2:#ffd3c7;--f3:#d6e8ff;--yel:#ffd23f;--ff:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141833;--ink:#eef0ff;--mut:#aab0d6;--hero:#20254a;--hill1:#2a3060;--hill2:#333a74;--road:#ffd23f;--stop:#1b2046;--card:#1d2246;--line:#363d70;--ac:#ff7d61;--sky:#7ab4ff;--f1:#57491a;--f2:#6a2f25;--f3:#223f6e}}
+:root[data-theme=dark]{--bg:#141833;--ink:#eef0ff;--mut:#aab0d6;--hero:#20254a;--hill1:#2a3060;--hill2:#333a74;--road:#ffd23f;--stop:#1b2046;--card:#1d2246;--line:#363d70;--ac:#ff7d61;--sky:#7ab4ff;--f1:#57491a;--f2:#6a2f25;--f3:#223f6e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--ff);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--hero);padding-top:18px;padding-bottom:6px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0;font-weight:800}
+.sub{margin:8px 0 0;font-size:17px}
+.lang{display:flex;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#map{display:block;width:100%;height:auto;margin-top:6px}
+#map .st{cursor:pointer}
+#map text{font-family:var(--ff);fill:var(--ink);text-anchor:middle}
+.days{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:22px}
+@media(min-width:900px){.days{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column}}
+.dc.pm{background:color-mix(in srgb,var(--sky) 14%,var(--card))}.dc.pm .bar i{background:var(--sky)}.dc.pm.done{background:var(--ink)}
+.dc{border:0;text-align:left;background:var(--card);border-radius:18px;padding:16px;min-height:120px;display:flex;flex-direction:column;gap:6px}
+.dc b{font-size:22px;font-weight:800}
+.dc .t{font-size:15px;color:var(--mut);flex:1}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.dc.done{background:var(--ink);color:var(--bg)}.dc.done .t{color:inherit;opacity:.8}
+details.log{margin:0 0 32px;background:var(--card);border-radius:18px;padding:14px 18px}
+details.log summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.log table{width:100%;border-collapse:collapse;font-size:15px}
+.log td,.log th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.log .scroll{overflow-x:auto}
+.pb.lk{padding:14px 18px;opacity:.7;border:2px dashed var(--line);background:none}
+.lkm{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--mut);margin-top:6px}
+.dc.lk{opacity:.5}.dc .lki{display:inline-flex;vertical-align:-3px;margin-right:4px}
+.dc.cur{outline:4px solid var(--ac);outline-offset:2px}
+#map .st.lk{opacity:.45}
+#map .pulse{animation:pl 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#map .pulse{animation:none}}
+.exp .sp{margin:0 0 6px}.exp .sp.new{animation:pop .4s}
+.exp .tip{color:var(--ac);font-weight:700;font-size:15px;margin:4px 0 0}
+.next button[disabled]{background:var(--line);color:var(--mut)}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:700;max-width:92vw;text-align:center}
+#toast[hidden]{display:none}
+.bdg{background:var(--ac);color:#fff;border-radius:999px;padding:2px 10px;font-size:14px;margin-left:10px}
+.log .now{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:15px;line-height:1.6}
+.log tr.sh td{background:color-mix(in srgb,var(--sky) 10%,transparent);font-weight:800}
+.log tr.stk td{background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.log .stg{background:var(--ac);color:#fff;border-radius:8px;padding:0 7px;font-size:13px;font-weight:800;margin-left:4px;white-space:nowrap}
+.log .qs{color:var(--mut);font-size:13px}
+.log .tools{display:flex;flex-wrap:wrap;gap:10px}
+.log #unl{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+.log textarea{width:100%;min-height:140px;margin-top:10px;font:14px/1.5 monospace}
+.xtra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:22px}
+.xb{border:3px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:18px;padding:14px 16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px}
+.xb b{font-size:20px;font-weight:800}.xb span{font-size:15px;color:var(--mut)}
+.xb.rv{border-color:var(--ac)}.xb.un{grid-column:1/-1;border-color:var(--sky)}
+.uns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-block:18px}@media(min-width:900px){.uns{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mis-s{color:var(--mut);font-size:15px;margin:0 0 10px}.mis{display:grid;gap:10px;margin-bottom:8px}.mi{background:var(--card);border-radius:14px;padding:12px 14px;border-left:6px solid var(--ac)}.mh{display:flex;gap:12px;align-items:baseline;font-size:15px}.mh .rt{color:var(--mut)}.mq{margin:6px 0;font-size:18px}.ma{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:17px}.ma .w{color:var(--mut)}.ma .r{font-weight:700}.xb[disabled]{opacity:.5}
+.wu{display:flex;align-items:center;gap:10px;border:2px dashed var(--ink);background:none;color:var(--ink);border-radius:14px;padding:10px 14px;font-weight:700;margin:0 0 14px;width:100%;text-align:left;min-height:48px}
+.dg{margin-top:6px;font-weight:700;color:var(--ink);background:var(--f1);border-radius:10px;padding:6px 10px;font-size:16px}
+.dg[hidden]{display:none}
+.src{background:var(--sky);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.clk{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;background:var(--bg);border-radius:12px;padding:4px 12px}
+.pbox .st2{font-weight:700;margin:2px 0}
+.reset{border:2px solid var(--ac);color:var(--ac);background:none;border-radius:12px;padding:8px 14px;min-height:44px;margin-top:10px}
+/* day view */
+.dh{position:sticky;top:0;z-index:5;background:var(--hero);padding-top:10px;padding-bottom:12px}
+.dh .row{display:flex;gap:12px;align-items:center}
+.back{border:0;background:var(--bg);border-radius:14px;min-height:48px;padding:0 16px;font-weight:700;flex:none}
+.dh h2{margin:0;font-size:clamp(20px,3.2vw,28px);line-height:1.15;flex:1}
+.dh .pg{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700}
+.dh .bar{flex:1;height:14px;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+h3{font-size:24px;margin:30px 0 12px;font-weight:800}
+.learn{display:grid;grid-template-columns:1fr;gap:14px}
+.lc.pass{border:3px solid var(--sky)}.lc .pm2{color:var(--sky);font-weight:800;font-size:15px;margin-top:6px}
+.lc.lk{background:none;border:2px dashed var(--line);color:var(--mut)}.lc.lk h4{display:flex;gap:8px;align-items:center}
+.lc.cur{border:3px solid var(--ac)}
+.ckb{margin-top:12px;border-top:2px dashed var(--line);padding-top:12px}
+.ckb .rd{border:0;background:var(--ac);color:#fff;border-radius:14px;min-height:52px;padding:0 20px;font-weight:800;font-size:17px}
+.ckb .rd[disabled]{background:var(--line);color:var(--mut)}
+.ckb .cq{font-weight:800;font-size:18px;margin:0 0 10px;line-height:1.5}
+.ckb .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.ckb .op{border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:14px;min-height:52px;padding:8px 14px;font-weight:700;font-size:17px;text-align:left}
+.ckb .msg{font-weight:800;margin-top:10px}.ckb .msg.no{color:var(--ac)}
+.gate{background:none;border:2px dashed var(--line);border-radius:18px;padding:16px 18px;color:var(--mut);font-weight:700;display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.eb-list{margin:0 0 12px;padding-left:20px;font-size:15px;line-height:1.7}
+.lc{background:var(--card);border-radius:18px;padding:16px 18px}
+.lc h4{margin:0 0 8px;font-size:19px;line-height:1.35}
+.lc p{margin:6px 0}
+.flow{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-weight:700;margin:6px 0}
+.flow span{background:var(--bg);border-radius:10px;padding:4px 10px}
+.flow .hl{background:var(--ac);color:#fff}
+.hl2{color:var(--ac);font-weight:800}
+.ex,.pb{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;position:relative}
+.pb{border:3px solid transparent;transition:border-color .3s}
+.pb.ok{border-color:var(--sky)}
+.ph{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.no{background:var(--ink);color:var(--bg);border-radius:12px;min-width:38px;height:38px;display:grid;place-items:center;font-weight:800;padding:0 8px}
+.tag{background:var(--ac);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.q{font-size:19px;line-height:1.7}
+.fig{display:block;width:100%;max-width:360px;height:auto;margin:10px auto}
+.fig.w{max-width:520px}
+.fig text{font:700 15px var(--ff)}.fig text:not([fill]){fill:var(--ink)}
+.fig .s{font-size:13px}
+.ln{stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ln:not([fill]){fill:none}
+.dsh{stroke-dasharray:7 6}
+.hint,.exp{border-radius:14px;padding:12px 16px;margin-top:12px;line-height:1.75}
+.hint{background:var(--f1)}
+.exp{background:var(--bg);border:2px solid var(--line)}
+.hint b:first-child,.exp b:first-child{display:block;margin-bottom:4px}
+.ans{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:12px}
+.fld{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:19px}
+.fin{display:inline-flex;align-items:center;gap:4px}
+.fr2{display:inline-flex;flex-direction:column;gap:3px;align-items:center}
+.fr2 input{width:62px;height:42px}
+.fr2 i{display:block;width:60px;height:3px;background:var(--ink);border-radius:2px}
+input.a{width:110px;height:54px;font:800 22px var(--ff);text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);caret-color:var(--ac)}
+input.a.w{width:62px}
+input.a:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
+input.a.good{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--bg))}
+input.a.bad{border-color:var(--ac)}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.act button,.ex button{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:800;font-size:17px;background:var(--bg);border:2px solid var(--line)}
+.act .ck{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.act .hb.glow{border-color:var(--ac);color:var(--ac)}
+.fb{min-height:0;margin-top:10px;font-weight:800;font-size:18px}
+.fb.ok{color:var(--sky)}.fb.no{color:var(--ac)}
+.stamp{position:absolute;top:10px;right:12px;width:58px;height:58px;display:none}
+.pb.ok .stamp{display:block;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.2) rotate(-40deg);opacity:0}70%{transform:scale(1.15)}100%{transform:none}}
+.pb.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.mx{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;margin:0 2px}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-size:.82em;line-height:1.1}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.bx{display:inline-block;width:1.1em;height:1.1em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em;margin:0 2px}
+.next{display:flex;justify-content:center;padding:20px 0 60px}
+.next button{border:0;background:var(--ac);color:#fff;border-radius:16px;min-height:56px;padding:0 28px;font-weight:800;font-size:19px}
+/* keypad */
+#pad{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);padding:10px max(10px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:760px;margin:0 auto;border-radius:22px 22px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25)}
+#pad[hidden]{display:none}
+#pad button{border:0;border-radius:12px;min-height:54px;font-size:24px;font-weight:800;background:var(--bg);color:var(--ink)}
+#pad .k2{font-size:17px}
+#pad .go{background:var(--ac);color:#fff;grid-column:span 2}
+body.padon{padding-bottom:150px}
+/* party */
+#party{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 55%,transparent);padding:16px}
+#party[hidden]{display:none}
+.pbox{background:var(--hero);border-radius:26px;padding:26px 28px;text-align:center;max-width:420px;width:100%;position:relative;overflow:hidden}
+.pbox h2{font-size:34px;margin:6px 0;line-height:1.1}
+.pbox button{border:0;background:var(--ink);color:var(--bg);border-radius:16px;min-height:54px;padding:0 26px;font-weight:800;font-size:18px;margin-top:14px}
+.cf{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:600px){.q{font-size:18px}input.a{width:96px}#pad button{min-height:50px}}
+</style>
+</head>
+<body>
+<div id="home">
+<header class="band"><div class="wrap">
+ <div class="top"><h1>算数クエスト</h1>
+  <div class="lang" role="group" aria-label="language">
+   <button id="m-mix" data-m="mix">問題 日本語＋讲解 中文</button><button id="m-zh" data-m="zh">全部中文</button><button id="m-ja" data-m="ja">ぜんぶ日本語</button>
+  </div></div>
+ <p class="sub" id="sub"></p>
+ <svg id="map" viewBox="0 0 1000 470" role="img" aria-label="5 days map, morning and afternoon"></svg>
+</div></header>
+<main class="band"><div class="wrap">
+ <div class="xtra" id="xtra"></div>
+ <div class="days" id="days"></div>
+ <details class="log" id="log"></details>
+</div></main>
+</div>
+<div id="day" hidden></div>
+<div id="pad" hidden></div>
+<div id="toast" hidden role="status"></div>
+<div id="party" hidden><div class="pbox" id="pbox"></div></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const frt=x=>String(x).replace(/<span class="bx"><\/span>/g,'□').replace(/<[^>]+>/g,'');
+const fr=(w,n,d)=>`<span class="mx" data-t="${w?frt(w)+' ':''}${frt(n)}/${frt(d)}">${w?`<span>${w}</span>`:''}<span class="fr"><span>${n}</span><span>${d}</span></span></span>`;
+const B='<span class="bx"></span>';
+const sv=(w,h,body,c='')=>`<svg class="fig ${c}" viewBox="0 0 ${w} ${h}" role="img">${body}</svg>`;
+const t=(x,y,s,o='')=>`<text x="${x}" y="${y}" ${o}>${s}</text>`;
+const L=(x1,y1,x2,y2,c='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="ln ${c}"/>`;
+const sF=(x,y,s,o='')=>{const m=/^(\d+)\/(\d+)$/.exec(s);if(!m)return t(x,y,s,o);return t(x,y-6,m[1],o)+L(x-10,y,x+10,y)+t(x,y+15,m[2],o)};
+const dot=(x,y,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--ink)"/>`;
+const arrow=(x1,y,x2,col='var(--ac)')=>{const d=x2>x1?1:-1;return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M${x2},${y} l${-12*d},-7 v14z" fill="${col}"/>`};
+const RA=(x,y,dx,dy,s=11)=>`<path d="M${x+dx*s},${y} L${x+dx*s},${y+dy*s} L${x},${y+dy*s}" class="ln" stroke-width="2"/>`;
+
+/* ---------- figures ---------- */
+const F={
+ rd:()=>sv(260,200,`<circle cx="130" cy="100" r="80" fill="var(--f3)" class="ln"/>${dot(130,100)}${t(120,124,'O')}
+  ${L(130,100,210,100)}${t(170,92,'半径','text-anchor="middle" fill="var(--ac)"')}
+  ${L(50,100,130,100,'dsh')}${t(90,92,'+半径','text-anchor="middle" class="s"')}
+  ${t(130,196,'直径 ＝ 半径 × 2','text-anchor="middle"')}`),
+ circle8:(ex)=>sv(260,230,`<circle cx="130" cy="110" r="90" fill="var(--f3)" class="ln"/>${dot(130,110)}${t(116,134,'O')}
+  ${L(130,110,220,110)}${dot(220,110)}${t(175,100,'8cm','text-anchor="middle"')}
+  ${ex?L(40,110,130,110,'dsh')+t(85,100,'8cm','text-anchor="middle" fill="var(--ac)"')+t(130,224,'直径 16cm','text-anchor="middle" fill="var(--ac)"'):''}`),
+ half10:()=>sv(260,150,`<path d="M30,120 A100,100 0 0 1 230,120 Z" fill="var(--f3)" class="ln"/>${t(130,142,'10cm','text-anchor="middle"')}`),
+ quarter5:(ex)=>sv(240,230,`<path d="M40,200 L190,200 A150,150 0 0 0 40,50 Z" fill="var(--f3)" class="ln"/>${RA(40,200,1,-1)}
+  ${t(115,222,'5cm','text-anchor="middle"')}${t(14,130,'5cm')}
+  ${ex?t(150,100,'10×3.14÷4','fill="var(--ac)"'):''}`),
+ tri30:(ex)=>sv(240,ex?250:210,`<path d="M30,170 L210,170 L133.9,110 Z" fill="var(--f1)" class="ln"/>
+  <path d="M62,170 A32,32 0 0 0 57.7,154" class="ln" stroke-width="2"/>${t(66,162,'30°','class="s"')}
+  ${t(18,178,'B')}${t(214,178,'C')}${t(128,100,'A')}${t(64,132,'8cm')}${t(82,192,'12cm','text-anchor="middle"')}
+  ${ex?`${L(133.9,110,133.9,230,'dsh')}${L(30,170,133.9,230,'dsh')}${RA(133.9,170,-1,-1,9)}${t(140,148,'4cm','fill="var(--ac)"')}${t(140,244,'A′')}${t(150,206,'8cm','class="s"')}`:''}`),
+ iso30:(ex)=>sv(230,210,`<path d="M20,170 L190,170 L167.2,85 Z" fill="var(--f1)" class="ln"/>
+  <path d="M52,170 A32,32 0 0 0 47.7,154" class="ln" stroke-width="2"/>${t(56,162,'30°','class="s"')}
+  ${t(6,178,'A')}${t(192,184,'C')}${t(168,76,'B')}${t(70,112,'10cm')}${t(105,192,'10cm','text-anchor="middle"')}
+  ${ex?`${L(167.2,85,167.2,170,'dsh')}${RA(167.2,170,-1,-1,9)}${t(160,140,'5cm','text-anchor="end" fill="var(--ac)"')}`:''}`),
+ trap:()=>sv(260,230,`<path d="M20,128 L120,73 L156,73 L56,128 Z" fill="var(--f3)" class="ln"/>
+  <path d="M56,128 L156,73 L228,145 L128,200 Z" fill="var(--f2)" class="ln"/>
+  <path d="M20,200 L128,200 L56,128 L20,128 Z" fill="var(--f1)" class="ln"/>
+  ${L(20,200,120,145,'dsh')}${L(120,145,228,145,'dsh')}${L(120,145,120,73,'dsh')}
+  ${t(28,148,'3cm','class="s"')}${t(74,220,'9cm','text-anchor="middle"')}${t(98,194,'45°','class="s"')}${t(184,186,'15cm')}`),
+ trap2:()=>sv(260,230,`<path d="M20,200 L164,200 L68,104 L20,104 Z" fill="var(--f1)" class="ln"/>
+  <path d="M68,104 L68,200 L164,200 Z" fill="var(--f2)" stroke="none"/><path d="M20,200 L164,200 L68,104 L20,104 Z" class="ln"/>
+  ${L(68,104,68,200,'dsh')}${RA(68,200,1,-1,9)}${t(36,122,'3cm','class="s"')}${t(92,220,'9cm','text-anchor="middle"')}
+  ${t(74,160,'6','fill="var(--ac)"')}${t(108,192,'6','fill="var(--ac)"')}${t(140,192,'45°','class="s"')}
+  ${t(20,90,'高さ = 9−3 = 6cm','fill="var(--ac)" class="s"')}`),
+ cyl:(r,h)=>sv(270,240,`<path d="M40,50 L40,190 A70,18 0 0 0 180,190 L180,50" fill="var(--f3)" class="ln"/>
+  <path d="M40,190 A70,18 0 0 1 180,190" class="ln dsh"/>
+  <ellipse cx="110" cy="50" rx="70" ry="18" fill="var(--f1)" class="ln"/>${dot(110,50)}${L(110,50,180,50)}
+  ${t(145,26,r+'cm','text-anchor="middle"')}${L(205,50,205,190)}${L(198,50,212,50)}${L(198,190,212,190)}${t(214,126,h+'cm')}`),
+ net:(c,h)=>sv(300,270,`<circle cx="110" cy="42" r="34" fill="var(--f1)" class="ln"/><rect x="20" y="76" width="260" height="90" fill="var(--f3)" class="ln"/>
+  <circle cx="110" cy="200" r="34" fill="var(--f1)" class="ln"/>${t(150,66,'底面','class="s"')}${t(150,224,'底面','class="s"')}
+  ${t(150,116,'側面（長方形）','text-anchor="middle"')}${t(150,150,'横 ＝ 円周 ＝ '+c,'text-anchor="middle" fill="var(--ac)" class="s"')}${t(240,190,'縦 '+h+'cm','class="s"')}`,'w'),
+ eqhalf:()=>sv(260,240,`<path d="M30,180 L230,180 L130,7 Z" fill="var(--f3)" class="ln dsh"/><path d="M130,180 L230,180 L130,7 Z" fill="var(--f1)" class="ln"/>
+  ${RA(130,180,1,-1,10)}${t(206,172,'60°','class="s"')}${t(136,46,'30°','class="s"')}${t(190,90,'a','text-anchor="middle"')}${t(180,200,'a÷2','text-anchor="middle" fill="var(--ac)"')}
+  ${t(130,226,'30°の向かいの辺 ＝ 斜めの辺の半分','text-anchor="middle" class="s"')}`,'w'),
+ dog:(ex)=>{const S=`<path d="M92,20 L92,124 L196,124 Z" fill="var(--f2)" class="ln"/>${RA(92,124,1,-1,10)}`;
+  const R=ex?`<path d="M40,124 A104,104 0 0 0 248,124 Z" fill="var(--f3)" class="ln"/>
+  <path d="M92,124 L40,124 A52,52 0 0 1 92,72 Z" fill="var(--f1)" class="ln"/>
+  <path d="M196,124 L248,124 A52,52 0 0 0 159.2,87.2 Z" fill="var(--f1)" class="ln"/>
+  ${t(144,186,'半径4m の半円','text-anchor="middle" class="s"')}${t(50,110,'90°','class="s"')}${t(208,110,'135°','class="s"')}`:
+  `${L(144,124,144,228,'dsh')}${t(150,200,'ロープ 4m','class="s"')}`;
+  return sv(290,240,R+S+`${dot(144,124,6)}${t(84,16,'A')}${t(74,140,'B')}${t(198,142,'C')}${t(97,58,'4m','class="s"')}${t(118,116,'4m','class="s"')}${t(100,100,'小屋','class="s"')}`)},
+ square:(ex)=>{const S=`<rect x="130" y="50" width="80" height="80" fill="var(--f2)" class="ln"/>${t(150,96,'小屋','class="s"')}${t(216,94,'4m','class="s"')}`;
+  const R=ex?`<path d="M130,130 L230,130 A100,100 0 1 1 130,30 Z" fill="var(--f3)" class="ln"/>
+  <path d="M210,130 L230,130 A20,20 0 0 0 210,110 Z" fill="var(--f1)" class="ln"/><path d="M130,50 L130,30 A20,20 0 0 1 150,50 Z" fill="var(--f1)" class="ln"/>
+  ${t(72,196,'270°・半径5m','class="s"')}${t(214,152,'1m','class="s" fill="var(--ac)"')}${t(154,32,'1m','class="s" fill="var(--ac)"')}`:
+  `${L(130,130,130,230,'dsh')}${t(136,200,'ロープ 5m','class="s"')}`;
+  return sv(260,250,R+S+dot(130,130,6),'')},
+ minline:()=>{let s='';for(let i=0;i<=10;i++){const x=30+i*28;s+=L(x,60,x,i%5?70:76)+t(x,98,i==0?'0':i==10?'1分':'0.'+i,'text-anchor="middle" class="s"')+t(x,48,i*6,'text-anchor="middle" class="s" fill="var(--mut)"')}
+  return sv(340,140,`${t(10,20,'秒','class="s" fill="var(--mut)"')}${s}${L(30,65,310,65)}<circle cx="198" cy="65" r="9" fill="var(--ac)"/>${t(198,128,'0.6分 ＝ 36秒','text-anchor="middle" fill="var(--ac)"')}`,'w')},
+ meet:()=>sv(340,120,`${L(30,70,310,70)}${dot(30,70,7)}${dot(310,70,7)}${t(30,100,'A','text-anchor="middle"')}${t(310,100,'B','text-anchor="middle"')}
+  ${arrow(40,50,120)}${arrow(300,50,230,'var(--sky)')}${t(70,36,'分速80m','class="s"')}${t(224,36,'分速60m','class="s"')}${t(170,108,'1.4km = 1400m','text-anchor="middle"')}
+  <circle cx="190" cy="70" r="7" fill="var(--yel)" class="ln"/>`,'w'),
+ chase:()=>sv(340,130,`${L(30,80,310,80)}${dot(30,80,7)}${dot(120,80,7)}${t(30,110,'兄','text-anchor="middle"')}${t(120,110,'弟','text-anchor="middle"')}
+  ${arrow(30,56,90)}${arrow(120,40,170,'var(--sky)')}${t(30,30,'分速90m','class="s"')}${t(150,24,'分速60m','class="s"')}${t(75,126,'300m 先','text-anchor="middle" class="s" fill="var(--ac)"')}`,'w'),
+ bridge:()=>sv(360,150,`<rect x="80" y="70" width="220" height="16" fill="var(--f1)" class="ln"/>${t(190,110,'橋 480m','text-anchor="middle" class="s"')}
+  <rect x="20" y="44" width="60" height="22" rx="6" fill="var(--sky)"/>${t(50,36,'列車120m','text-anchor="middle" class="s"')}
+  <rect x="300" y="44" width="60" height="22" rx="6" fill="var(--sky)" opacity=".45"/>
+  ${L(80,136,360,136)}${L(80,128,80,144)}${L(360,128,360,144)}${t(220,130,'進むきょり 480+120 = 600m','text-anchor="middle" class="s" fill="var(--ac)"')}`,'w'),
+ abcd:(ex)=>{const x=k=>20+k*320/81;return sv(360,ex?150:120,`${L(20,60,340,60)}${[['A',0],['B',24],['C',51],['D',81]].map(([n,k])=>dot(x(k),60,6)+t(x(k),90,n,'text-anchor="middle"')).join('')}
+  ${t(180,28,'AD ＝ 81km','text-anchor="middle"')}${t((x(24)+x(51))/2,52,'27km','text-anchor="middle" class="s"')}
+  ${ex?`<rect x="${x(0)}" y="104" width="${x(24)-x(0)}" height="12" fill="var(--sky)"/><rect x="${x(51)}" y="124" width="${x(81)-x(51)}" height="12" fill="var(--sky)"/><rect x="${x(75)}" y="124" width="${x(81)-x(75)}" height="12" fill="var(--ac)"/>
+  ${t(x(12),100,'AB','text-anchor="middle" class="s"')}${t(x(63),146,'CD','text-anchor="middle" class="s"')}${t(x(78),118,'6km','text-anchor="middle" class="s" fill="var(--ac)"')}`:''}`,'w')},
+ tenbin:()=>sv(360,150,`${L(30,70,330,70)}<path d="M170,72 l-14,26 h28z" fill="var(--ink)"/>
+  ${[[30,'74点'],[170,'76.5点'],[330,'79.5点']].map(([x,s])=>dot(x,70,6)+t(x,52,s,'text-anchor="middle" class="s"')).join('')}
+  ${t(100,92,'2.5','text-anchor="middle" fill="var(--ac)"')}${t(250,92,'3','text-anchor="middle" fill="var(--ac)"')}
+  <rect x="12" y="104" width="36" height="28" rx="6" fill="var(--f3)" class="ln"/>${t(30,124,'36人','text-anchor="middle" class="s"')}
+  <rect x="312" y="104" width="36" height="28" rx="6" fill="var(--f3)" class="ln"/>${t(330,124,'□人','text-anchor="middle" class="s"')}
+  ${t(180,140,'人数の比 ＝ きょりの逆比','text-anchor="middle" class="s"')}`,'w'),
+ seg:(n,d,plus,lab)=>{let s='';const w=300/d;for(let i=0;i<d;i++)s+=`<rect x="${30+i*w}" y="50" width="${w}" height="30" fill="${i<n?'var(--f1)':'var(--f3)'}" class="ln" stroke-width="2"/>`;
+  return sv(360,140,`${t(30,38,lab[0],'class="s"')}${s}<path d="M30,92 h${n*w+30}" class="ln"/><rect x="${30+n*w}" y="86" width="30" height="12" fill="var(--ac)"/>
+  ${sF(30+n*w/2,120,lab[1],'text-anchor="middle" class="s"')}${t(30+n*w+15,120,'+'+plus,'text-anchor="middle" class="s" fill="var(--ac)"')}`,'w')},
+ wasa:()=>sv(340,130,`<rect x="30" y="30" width="230" height="24" fill="var(--f1)" class="ln"/><rect x="30" y="74" width="160" height="24" fill="var(--f3)" class="ln"/>
+  <rect x="190" y="74" width="70" height="24" fill="none" class="ln dsh"/>${t(276,48,'大')}${t(276,92,'小')}${t(225,120,'差','text-anchor="middle" fill="var(--ac)"')}`,'w')
+};
+
+/* ---------- content ---------- */
+const DAYS=[
+{d:'月',date:'12/21',c:{zh:'计算：小数点・带分数・逆算',ja:'計算：小数点・帯分数・逆算'},
+ learn:[
+ {h:{zh:'小数乘法：先当整数算，再数小数位',ja:'小数のかけ算：整数で計算してから小数点をうつ'},
+  b:{zh:`<div class="flow"><span>15.6 × 7.8</span><span>156 × 78 = 12168</span><span>小数位 1 + 1 = 2 位</span><span class="hl">121.68</span></div><p>算完<b class="hl2">一定估一下</b>：16 × 8 ≈ 128，答案应该在 120 多。12.168 一看就太小了。</p>`,
+     ja:`<div class="flow"><span>15.6 × 7.8</span><span>156 × 78 = 12168</span><span>小数点以下 1 + 1 = 2けた</span><span class="hl">121.68</span></div><p>計算したら<b class="hl2">かならず見積もり</b>：16 × 8 ≒ 128。答えは120くらいのはず。12.168 は小さすぎ！</p>`}},
+ {h:{zh:'带分数减法：通分以后不够减，就借 1',ja:'帯分数のひき算：通分してひけなければ1をくり下げる'},
+  b:{zh:`<div class="flow"><span>${fr(3,1,4)} − ${fr(1,2,3)}</span><span>${fr(3,3,12)} − ${fr(1,8,12)}</span><span>${fr(2,15,12)} − ${fr(1,8,12)}</span><span class="hl">${fr(1,7,12)}</span></div><p>3/12 减不了 8/12，从整数 3 借 1，1 = 12/12，分子变成 15。<b class="hl2">先通分，再看够不够减。</b></p>`,
+     ja:`<div class="flow"><span>${fr(3,1,4)} − ${fr(1,2,3)}</span><span>${fr(3,3,12)} − ${fr(1,8,12)}</span><span>${fr(2,15,12)} − ${fr(1,8,12)}</span><span class="hl">${fr(1,7,12)}</span></div><p>3/12 から 8/12 はひけないので、整数の3から1をかりる。1 = 12/12 なので分子は15。<b class="hl2">通分してから、ひけるか確認。</b></p>`}},
+ {h:{zh:'逆算：从最后一步往回拆',ja:'逆算：最後の計算からもどす'},
+  b:{zh:`<div class="flow"><span>(${B} − ${fr(1,1,4)}) × 4 = 7</span><span>÷4 → ${B} − ${fr(1,1,4)} = ${fr(0,7,4)}</span><span class="hl">+${fr(1,1,4)} → ${B} = 3</span></div><p>＋ 变 −，× 变 ÷。<b class="hl2">如果 ${B} 是减数</b>：减数 = 被减数 − 差。</p>`,
+     ja:`<div class="flow"><span>(${B} − ${fr(1,1,4)}) × 4 = 7</span><span>÷4 → ${B} − ${fr(1,1,4)} = ${fr(0,7,4)}</span><span class="hl">+${fr(1,1,4)} → ${B} = 3</span></div><p>＋は−に、×は÷にしてもどす。<b class="hl2">${B} がひく数のとき</b>：ひく数 ＝ ひかれる数 − 答え。</p>`}}],
+ ex:[
+ {q:'2.35 × 4.2',s:{zh:'235 × 42 = 9870，小数位 2 + 1 = 3 位 → 9.870 = <b>9.87</b>。估算 2 × 4 = 8 左右，对。',ja:'235 × 42 = 9870、小数点以下 2 + 1 = 3けた → 9.870 = <b>9.87</b>。見積もり 2 × 4 ≒ 8、OK。'}},
+ {q:`${fr(5,1,6)} − ${fr(2,3,4)}`,s:{zh:`通分到 12：${fr(5,2,12)} − ${fr(2,9,12)}。2 减不了 9，借 1：${fr(4,14,12)} − ${fr(2,9,12)} = <b>${fr(2,5,12)}</b>。`,ja:`12で通分：${fr(5,2,12)} − ${fr(2,9,12)}。2から9はひけないので1くり下げ：${fr(4,14,12)} − ${fr(2,9,12)} = <b>${fr(2,5,12)}</b>。`}},
+ {q:`(${B} − ${fr(1,1,4)}) × 4 = 7`,s:{zh:`最后做的是 ×4，先 ÷4：${B} − ${fr(1,1,4)} = ${fr(1,3,4)}，再 + ${fr(1,1,4)}：${B} = <b>3</b>。`,ja:`最後の計算は ×4 なので、まず ÷4：${B} − ${fr(1,1,4)} = ${fr(1,3,4)}。次に + ${fr(1,1,4)}：${B} = <b>3</b>。`}}],
+ ps:[
+ {st:1,q:'15.6 × 7.8',f:[{t:'n',a:121.68}],
+  h:{zh:'上次你写了 12.168。先算 156 × 78，再数：15.6 有 1 位小数，7.8 有 1 位，一共几位？最后用 16 × 8 ≈ 128 检查。',ja:'前は 12.168 と書いたね。156 × 78 を計算してから、小数点以下のけた数を数えよう。15.6 は1けた、7.8 も1けた。合計は？ 最後に 16 × 8 ≒ 128 で確認。'},
+  e:{zh:'156 × 78 = 12168。小数位 1 + 1 = 2 位 → <b>121.68</b>。估算 128，接近，对。',ja:'156 × 78 = 12168。小数点以下 1 + 1 = 2けた → <b>121.68</b>。見積もり 128 に近いのでOK。'}},
+ {q:'0.48 × 2.5',f:[{t:'n',a:1.2}],
+  h:{zh:'48 × 25 先算。0.48 有 2 位，2.5 有 1 位，一共 3 位。末尾的 0 可以去掉。',ja:'まず 48 × 25。0.48 は2けた、2.5 は1けたで、合計3けた。最後の0は消してOK。'},
+  e:{zh:'48 × 25 = 1200 → 3 位 → 1.200 = <b>1.2</b>。',ja:'48 × 25 = 1200 → 3けた → 1.200 = <b>1.2</b>。'}},
+ {q:'3.14 × 16',f:[{t:'n',a:50.24}],
+  h:{zh:'拆开算：3.14 × 10 + 3.14 × 6。',ja:'分けて計算：3.14 × 10 + 3.14 × 6。'},
+  e:{zh:'31.4 + 18.84 = <b>50.24</b>。3.14 × 16 = 50.24 图形题常用，记住它。',ja:'31.4 + 18.84 = <b>50.24</b>。3.14 × 16 = 50.24 は図形でよく出るので覚えよう。'}},
+ {q:'4.6 × 0.35',f:[{t:'n',a:1.61}],
+  h:{zh:'46 × 35 先算，小数位 1 + 2 = 3 位。估算：5 × 0.35 大约 1.75。',ja:'46 × 35 を計算、小数点以下 1 + 2 = 3けた。見積もり：5 × 0.35 ≒ 1.75。'},
+  e:{zh:'46 × 35 = 1610 → 3 位 → 1.610 = <b>1.61</b>。',ja:'46 × 35 = 1610 → 3けた → 1.610 = <b>1.61</b>。'}},
+ {st:1,q:`${fr(3,1,4)} − ${fr(1,2,3)}`,f:[{t:'f',a:[1,7,12]}],
+  h:{zh:'上次你写了 1 3/4。先通分：1/4 = 3/12，2/3 = 8/12。3/12 够不够减 8/12？不够就从 3 借 1。',ja:'前は 1 3/4 と書いたね。まず通分：1/4 = 3/12、2/3 = 8/12。3/12 から 8/12 はひける？ ひけなければ3から1をかりる。'},
+  e:{zh:`${fr(3,3,12)} − ${fr(1,8,12)} → 借 1 → ${fr(2,15,12)} − ${fr(1,8,12)} = <b>${fr(1,7,12)}</b>。`,ja:`${fr(3,3,12)} − ${fr(1,8,12)} → 1くり下げ → ${fr(2,15,12)} − ${fr(1,8,12)} = <b>${fr(1,7,12)}</b>。`}},
+ {q:`${fr(4,2,5)} − ${fr(1,7,10)}`,f:[{t:'f',a:[2,7,10]}],
+  h:{zh:'通分到 10：2/5 = 4/10。4/10 减 7/10 不够，借 1。',ja:'10で通分：2/5 = 4/10。4/10 から 7/10 はひけないので1くり下げ。'},
+  e:{zh:`${fr(4,4,10)} − ${fr(1,7,10)} → ${fr(3,14,10)} − ${fr(1,7,10)} = <b>${fr(2,7,10)}</b>。`,ja:`${fr(4,4,10)} − ${fr(1,7,10)} → ${fr(3,14,10)} − ${fr(1,7,10)} = <b>${fr(2,7,10)}</b>。`}},
+ {q:`${fr(6,1,3)} − ${fr(2,5,6)}`,f:[{t:'f',a:[3,1,2]}],
+  h:{zh:'通分到 6，借 1。算完记得约分。',ja:'6で通分して1くり下げ。最後に約分をわすれずに。'},
+  e:{zh:`${fr(6,2,6)} − ${fr(2,5,6)} → ${fr(5,8,6)} − ${fr(2,5,6)} = ${fr(3,3,6)} = <b>${fr(3,1,2)}</b>。`,ja:`${fr(6,2,6)} − ${fr(2,5,6)} → ${fr(5,8,6)} − ${fr(2,5,6)} = ${fr(3,3,6)} = <b>${fr(3,1,2)}</b>。`}},
+ {q:`${B} × 4 − 2.6 = 8.2`,f:[{t:'n',a:2.7,l:B+' ='}],
+  h:{zh:'最后做的是 −2.6，所以先 +2.6，再 ÷4。',ja:'最後の計算は −2.6。だからまず +2.6、次に ÷4。'},
+  e:{zh:`8.2 + 2.6 = 10.8 → 10.8 ÷ 4 = <b>2.7</b>。`,ja:`8.2 + 2.6 = 10.8 → 10.8 ÷ 4 = <b>2.7</b>。`}},
+ {q:`${B} ÷ 3 + ${fr(1,1,2)} = ${fr(2,5,6)}`,f:[{t:'f',a:[4,0,1],l:B+' ='}],
+  h:{zh:'先减掉 1 1/2（通分到 6），再 ×3。',ja:'まず 1 1/2 をひく（6で通分）、次に ×3。'},
+  e:{zh:`${fr(2,5,6)} − ${fr(1,3,6)} = ${fr(1,2,6)} = ${fr(1,1,3)} → × 3 = <b>4</b>。`,ja:`${fr(2,5,6)} − ${fr(1,3,6)} = ${fr(1,2,6)} = ${fr(1,1,3)} → × 3 = <b>4</b>。`}},
+ {q:`${fr(3,1,3)} − ${B} ÷ 2 = ${fr(1,1,2)}`,f:[{t:'f',a:[3,2,3],l:B+' ='}],
+  h:{zh:`这里 ${B} ÷ 2 是减数：减数 = 被减数 − 差。先算 3 1/3 − 1 1/2。`,ja:`${B} ÷ 2 は「ひく数」。ひく数 ＝ ひかれる数 − 答え。まず 3 1/3 − 1 1/2。`},
+  e:{zh:`${fr(3,2,6)} − ${fr(1,3,6)} = ${fr(2,8,6)} − ${fr(1,3,6)}= ${fr(1,5,6)}，这是 ${B} ÷ 2。× 2 = ${fr(0,11,3)} = <b>${fr(3,2,3)}</b>。`,ja:`${fr(3,2,6)} − ${fr(1,3,6)} = ${fr(2,8,6)} − ${fr(1,3,6)} = ${fr(1,5,6)}。これが ${B} ÷ 2。× 2 = ${fr(0,11,3)} = <b>${fr(3,2,3)}</b>。`}}]},
+
+{d:'火',date:'12/22',c:{zh:'时间和速度的单位',ja:'時間と速さの単位'},
+ learn:[
+ {h:{zh:'时间是 60 进位：0.6 分 ≠ 6 秒',ja:'時間は60で1くり上がり：0.6分は6秒じゃない'},
+  b:{zh:`${F.minline()}<p>小数的分换成秒：<b class="hl2">× 60</b>。0.6 分 = 0.6 × 60 = 36 秒。</p>`,ja:`${F.minline()}<p>小数の分を秒にするには <b class="hl2">× 60</b>。0.6分 = 0.6 × 60 = 36秒。</p>`}},
+ {h:{zh:'秒换成分：÷ 60',ja:'秒を分にするには ÷ 60'},
+  b:{zh:'<div class="flow"><span>12 秒</span><span>12 ÷ 60 = 0.2 分</span></div><p>4 分 30 秒 = 4.5 分（不是 4.3 分！）</p>',ja:'<div class="flow"><span>12秒</span><span>12 ÷ 60 = 0.2分</span></div><p>4分30秒 = 4.5分（4.3分ではない！）</p>'}},
+ {h:{zh:'速度换算的链条，单位先统一',ja:'速さの単位換算は、まず単位をそろえる'},
+  b:{zh:'<div class="flow"><span>秒速</span>×60<span>分速</span>×60<span>时速（m）</span>÷1000<span class="hl">时速（km）</span></div><p>km 和 m 混在一起时，先全部换成 m。</p>',ja:'<div class="flow"><span>秒速</span>×60<span>分速</span>×60<span>時速（m）</span>÷1000<span class="hl">時速（km）</span></div><p>kmとmがまざっていたら、先にぜんぶmにそろえる。</p>'}}],
+ ex:[
+ {st:1,q:{ja:'1520mの道のりを分速200mで進むと、何分何秒かかりますか。',zh:'以分速 200m 走 1520m，要几分几秒？'},s:{zh:'1520 ÷ 200 = 7.6 分。0.6 分 × 60 = 36 秒 → <b>7 分 36 秒</b>。上次写成 7 分 6 秒，就是把 0.6 分当成 6 秒了。',ja:'1520 ÷ 200 = 7.6分。0.6分 × 60 = 36秒 → <b>7分36秒</b>。前は 7分6秒 と書いた。0.6分を6秒と読んでしまったね。'}},
+ {st:1,q:{ja:'分速66mで4分30秒歩くと、何m進みますか。',zh:'以分速 66m 走 4 分 30 秒，能走多少 m？'},s:{zh:'4 分 30 秒 = 4.5 分。66 × 4.5 = <b>297m</b>。',ja:'4分30秒 = 4.5分。66 × 4.5 = <b>297m</b>。'}}],
+ ps:[
+ {q:{ja:'3.4分 ＝ □分□秒',zh:'3.4 分 = □分□秒'},f:[{t:'n',a:3,u:'分'},{t:'n',a:24,u:'秒'}],
+  h:{zh:'0.4 分不是 40 秒！0.4 × 60 = ?',ja:'0.4分は40秒じゃない！ 0.4 × 60 = ？'},e:{zh:'0.4 × 60 = 24 → <b>3 分 24 秒</b>。',ja:'0.4 × 60 = 24 → <b>3分24秒</b>。'}},
+ {q:{ja:'1.75分 ＝ □分□秒',zh:'1.75 分 = □分□秒'},f:[{t:'n',a:1,u:'分'},{t:'n',a:45,u:'秒'}],
+  h:{zh:'0.75 × 60 = ?',ja:'0.75 × 60 = ？'},e:{zh:'0.75 × 60 = 45 → <b>1 分 45 秒</b>。',ja:'0.75 × 60 = 45 → <b>1分45秒</b>。'}},
+ {q:{ja:'2.25時間 ＝ □時間□分',zh:'2.25 小时 = □小时□分'},f:[{t:'n',a:2,u:{ja:'時間',zh:'小时'}},{t:'n',a:15,u:'分'}],
+  h:{zh:'小时到分也是 × 60。0.25 × 60 = ?',ja:'時間から分も × 60。0.25 × 60 = ？'},e:{zh:'0.25 × 60 = 15 → <b>2 小时 15 分</b>。',ja:'0.25 × 60 = 15 → <b>2時間15分</b>。'}},
+ {q:{ja:'5分12秒 ＝ □分（小数で）',zh:'5 分 12 秒 = □分（用小数）'},f:[{t:'n',a:5.2,u:'分'}],
+  h:{zh:'12 秒 ÷ 60 = ? 分',ja:'12秒 ÷ 60 = ？分'},e:{zh:'12 ÷ 60 = 0.2 → <b>5.2 分</b>。',ja:'12 ÷ 60 = 0.2 → <b>5.2分</b>。'}},
+ {st:1,q:{ja:'12分で800m歩く人の速さは時速何kmですか。',zh:'12 分钟走 800m，时速是多少 km？'},f:[{t:'n',a:4,l:{ja:'時速',zh:'时速'},u:'km'}],
+  h:{zh:'上次写了 15。1 小时 = 60 分，是 12 分的几倍？800m 也乘这个倍数，最后 m 换成 km。',ja:'前は15と書いたね。1時間 ＝ 60分は12分の何倍？ 800mもその倍にして、最後にmをkmにする。'},
+  e:{zh:'60 ÷ 12 = 5 倍 → 800 × 5 = 4000m → <b>时速 4km</b>。',ja:'60 ÷ 12 = 5倍 → 800 × 5 = 4000m → <b>時速4km</b>。'}},
+ {q:{ja:'秒速15mは、分速何m、時速何kmですか。',zh:'秒速 15m 是分速多少 m、时速多少 km？'},f:[{t:'n',a:900,l:{ja:'分速',zh:'分速'},u:'m'},{t:'n',a:54,l:{ja:'時速',zh:'时速'},u:'km'}],
+  h:{zh:'沿着链条走：×60，再 ×60，再 ÷1000。',ja:'くさりの順に：×60、さらに×60、最後に÷1000。'},e:{zh:'15 × 60 = <b>900m</b>；900 × 60 = 54000m = <b>54km</b>。',ja:'15 × 60 = <b>900m</b>、900 × 60 = 54000m = <b>54km</b>。'}},
+ {st:1,q:{ja:'297mを44秒で走りました。分速何mですか。',zh:'44 秒跑了 297m，分速多少 m？'},f:[{t:'n',a:405,l:{ja:'分速',zh:'分速'},u:'m'}],
+  h:{zh:'上次空着。先求秒速：297 ÷ 44，再 × 60 变成分速。',ja:'前は空らんだったね。まず秒速 297 ÷ 44、それを × 60 で分速に。'},
+  e:{zh:'297 ÷ 44 = 6.75（秒速）→ × 60 = <b>分速 405m</b>。',ja:'297 ÷ 44 = 6.75（秒速）→ × 60 = <b>分速405m</b>。'}},
+ {q:{ja:'2.4kmの道を分速150mで歩くと何分かかりますか。',zh:'以分速 150m 走 2.4km，要几分钟？'},f:[{t:'n',a:16,u:'分'}],
+  h:{zh:'先把 km 换成 m：2.4km = ? m',ja:'先にkmをmに：2.4km ＝ ？m'},e:{zh:'2400 ÷ 150 = <b>16 分</b>。',ja:'2400 ÷ 150 = <b>16分</b>。'}},
+ {q:{ja:'1.3kmの道を分速80mで歩くと何分何秒かかりますか。',zh:'以分速 80m 走 1.3km，要几分几秒？'},f:[{t:'n',a:16,u:'分'},{t:'n',a:15,u:'秒'}],
+  h:{zh:'1300 ÷ 80 得到的是“分”，小数部分再 × 60。',ja:'1300 ÷ 80 で出るのは「分」。小数の部分を × 60。'},e:{zh:'1300 ÷ 80 = 16.25 分，0.25 × 60 = 15 → <b>16 分 15 秒</b>。',ja:'1300 ÷ 80 = 16.25分、0.25 × 60 = 15 → <b>16分15秒</b>。'}},
+ {q:{ja:'時速72kmの電車が2.5km進むのに何分何秒かかりますか。',zh:'时速 72km 的电车走 2.5km，要几分几秒？'},f:[{t:'n',a:2,u:'分'},{t:'n',a:5,u:'秒'}],
+  h:{zh:'先把时速变成分速：72km = 72000m，÷ 60。',ja:'まず時速を分速に：72km ＝ 72000m を ÷ 60。'},e:{zh:'分速 1200m。2500 ÷ 1200 = 2 又 1/12 分，1/12 分 = 5 秒 → <b>2 分 5 秒</b>。',ja:'分速1200m。2500 ÷ 1200 = 2と1/12分、1/12分 ＝ 5秒 → <b>2分5秒</b>。'}}]},
+
+{d:'水',date:'12/23',c:{zh:'相遇・追及・过桥・列车条件',ja:'旅人算・通過算・列車の条件'},
+ learn:[
+ {h:{zh:'先画线段图',ja:'まず線分図をかく'},b:{zh:`${F.meet()}<p>相向而行：<b class="hl2">速度相加</b>。1400 ÷ (80 + 60) = 10 分。</p>`,ja:`${F.meet()}<p>向かい合って進む：<b class="hl2">速さをたす</b>。1400 ÷ (80 + 60) = 10分。</p>`}},
+ {h:{zh:'追及：速度相减',ja:'追いかける：速さをひく'},b:{zh:`${F.chase()}<p>每分钟拉近 90 − 60 = 30m。300 ÷ 30 = 10 分。</p>`,ja:`${F.chase()}<p>1分で 90 − 60 = 30m ちぢまる。300 ÷ 30 = 10分。</p>`}},
+ {h:{zh:'过桥：桥长 + 车长',ja:'通過算：橋の長さ ＋ 列車の長さ'},b:{zh:`${F.bridge()}<p>从车头上桥到车尾离开，车头走了“桥 + 车”。</p>`,ja:`${F.bridge()}<p>先頭が橋に入ってから最後尾が出るまで、先頭は「橋＋列車」進む。</p>`}},
+ {h:{zh:'停车时间要单独减掉',ja:'止まっている時間は別にひく'},b:{zh:'<p>全程 56 分，中途停 2 次各 1 分 → 真正在跑的是 <b class="hl2">54 分</b>。速度要用跑的时间算。</p><p>每个条件给一个边界，答案夹在两个边界中间。</p>',ja:'<p>全部で56分、とちゅう2回1分ずつ止まる → 走っているのは <b class="hl2">54分</b>。速さは走った時間で計算。</p><p>条件ひとつごとに「はし」が決まる。答えはそのあいだ。</p>'}}],
+ ex:[
+ {q:{ja:'1.4kmはなれたA、Bから、分速80mと分速60mで向かい合って同時に出発します。何分後に出会いますか。',zh:'A、B 相距 1.4km，两人以分速 80m 和 60m 同时相向出发，几分钟后相遇？'},s:{zh:'1400 ÷ (80 + 60) = <b>10 分</b>。',ja:'1400 ÷ (80 + 60) = <b>10分</b>。'}},
+ {q:{ja:'弟が分速60mで出発して5分後に、兄が分速90mで追いかけます。兄は何分後に追いつきますか。',zh:'弟弟以分速 60m 出发 5 分后，哥哥以分速 90m 追。哥哥几分钟后追上？'},s:{zh:'5 分钟弟弟先走 300m。每分拉近 30m → 300 ÷ 30 = <b>10 分</b>。',ja:'5分で弟は300m先。1分で30mちぢまる → 300 ÷ 30 = <b>10分</b>。'}}],
+ ps:[
+ {q:{ja:'長さ120mの列車が秒速20mで、長さ480mの橋をわたり始めてからわたり終わるまで何秒かかりますか。',zh:'长 120m 的列车以秒速 20m 过 480m 的桥，从上桥到完全离开要几秒？'},f:[{t:'n',a:30,u:{ja:'秒',zh:'秒'}}],
+  h:{zh:'车头要走的距离 = 桥 + 车长。',ja:'先頭が進むきょり ＝ 橋 ＋ 列車の長さ。'},e:{zh:'(480 + 120) ÷ 20 = <b>30 秒</b>。',ja:'(480 + 120) ÷ 20 = <b>30秒</b>。'}},
+ {q:{ja:'2.1kmはなれた2人が、分速80mと分速100mで向かい合って同時に出発しました。何分何秒後に出会いますか。',zh:'相距 2.1km 的两人以分速 80m 和 100m 相向出发，几分几秒后相遇？'},f:[{t:'n',a:11,u:'分'},{t:'n',a:40,u:'秒'}],
+  h:{zh:'2100 ÷ (80 + 100)，得到的分有小数，小数部分 × 60。',ja:'2100 ÷ (80 + 100)。分の小数部分は × 60。'},e:{zh:'2100 ÷ 180 = 11 又 2/3 分，2/3 × 60 = 40 → <b>11 分 40 秒</b>。',ja:'2100 ÷ 180 = 11と2/3分、2/3 × 60 = 40 → <b>11分40秒</b>。'}},
+ {q:{ja:'長さ200mの列車が、長さ1000mのトンネルに入り始めてから出終わるまで48秒かかりました。この列車は時速何kmですか。',zh:'长 200m 的列车通过 1000m 的隧道，从进到完全出来用了 48 秒。时速多少 km？'},f:[{t:'n',a:90,l:{ja:'時速',zh:'时速'},u:'km'}],
+  h:{zh:'先求秒速：(1000 + 200) ÷ 48。秒速 → 时速：× 60 × 60 ÷ 1000，也就是 × 3.6。',ja:'まず秒速：(1000 + 200) ÷ 48。秒速 → 時速は × 60 × 60 ÷ 1000、つまり × 3.6。'},e:{zh:'1200 ÷ 48 = 秒速 25m → 25 × 3.6 = <b>时速 90km</b>。',ja:'1200 ÷ 48 = 秒速25m → 25 × 3.6 = <b>時速90km</b>。'}},
+ {st:1,g:'train',fig:'abcd',q:{ja:'A駅からD駅まで81kmで、とちゅうにB駅、C駅があります。特急は時速108kmでA駅からD駅までとちゅう止まらずに45分で行きます。普通列車はA駅からD駅まで56分かかり、B駅とC駅で1分ずつ止まります。<br>(1) 普通列車の速さは時速何kmですか。',zh:'A 站到 D 站 81km，中间有 B、C 两站。特急时速 108km，A 到 D 不停车 45 分。普通车 A 到 D 用 56 分，在 B、C 各停 1 分。<br>(1) 普通车时速多少 km？'},f:[{t:'n',a:90,l:{ja:'時速',zh:'时速'},u:'km'}],
+  h:{zh:'56 分里有 2 分在停车。真正在跑的是几分？',ja:'56分のうち2分は止まっている。走っている時間は？'},e:{zh:'56 − 2 = 54 分 = 0.9 小时。81 ÷ 0.9 = <b>时速 90km</b>（也就是每分 1.5km）。',ja:'56 − 2 = 54分 ＝ 0.9時間。81 ÷ 0.9 = <b>時速90km</b>（1分で1.5km）。'}},
+ {st:1,g:'train',fig:'abcd',q:{ja:'(2) BC間は27kmです。普通列車がA駅からB駅まで走る時間は、C駅からD駅まで走る時間より4分短いです。AB間は何kmですか。',zh:'(2) BC 之间 27km。普通车从 A 跑到 B 的时间，比从 C 跑到 D 少 4 分。AB 多少 km？'},f:[{t:'n',a:24,u:'km'}],ef:'abcd2',
+  h:{zh:'上次写了 25。AB + CD = 81 − 27 = 54km。普通车 4 分钟走多少 km？那就是 CD 比 AB 多出来的部分。然后用和差。',ja:'前は25と書いたね。AB ＋ CD ＝ 81 − 27 ＝ 54km。普通列車は4分で何km進む？ それが CD と AB の差。あとは和差算。'},
+  e:{zh:'4 分 × 1.5km = 6km，CD 比 AB 长 6km。AB = (54 − 6) ÷ 2 = <b>24km</b>（CD = 30km）。',ja:'4分 × 1.5km ＝ 6km、CD は AB より 6km 長い。AB ＝ (54 − 6) ÷ 2 ＝ <b>24km</b>（CD ＝ 30km）。'}},
+ {st:1,g:'train',fig:'abcd',q:{ja:'(3) 普通列車は9時にA駅を出発します。特急は9時□分にA駅を出発し、普通列車がB駅を出発した後にB駅を通過し、普通列車より先にD駅に着きます。□にあてはまるいちばん小さい数と大きい数は？',zh:'(3) 普通车 9 点从 A 出发。特急 9 点□分从 A 出发，在普通车离开 B 之后才经过 B，并且比普通车先到 D。□最小和最大是多少？'},f:[{t:'n',a:4,l:{ja:'小',zh:'最小'}},{t:'n',a:10,l:{ja:'大',zh:'最大'}}],
+  h:{zh:'上次空着。两个条件各给一个边界：① 普通车几点离开 B？（A→B 跑 16 分，再停 1 分）特急 A→B 要多久？② 普通车几点到 D？特急全程 45 分。',ja:'前は空らんだったね。条件ごとに「はし」を出そう。① 普通列車がB駅を出るのは何時何分？（A→Bは16分、さらに1分止まる）特急のA→Bは何分？ ② 普通列車がDに着くのは？ 特急は45分。'},
+  e:{zh:'① 普通车 9:16 到 B、9:17 离开。特急 A→B = 24 ÷ 1.8 = 13 分 20 秒。要在 9:17 之后过 B：□ + 13分20秒 > 17 → □ 最小 <b>4</b>。<br>② 普通车 9:56 到 D。特急 □ + 45 < 56 → □ 最大 <b>10</b>。',ja:'① 普通列車は 9時16分 にB着、9時17分 にB発。特急のA→B ＝ 24 ÷ 1.8 ＝ 13分20秒。9時17分より後にBを通るので □ ＋ 13分20秒 ＞ 17 → いちばん小さい □ は <b>4</b>。<br>② 普通列車は 9時56分 にD着。□ ＋ 45 ＜ 56 → いちばん大きい □ は <b>10</b>。'}}]},
+
+{d:'木',date:'12/24',c:{zh:'平均・和差・比例',ja:'平均・和差算・割合'},
+ learn:[
+ {h:{zh:'平均 × 人数 = 合计',ja:'平均 × 人数 ＝ 合計'},b:{zh:'<p>反过来求：<b class="hl2">目标合计 − 现在合计</b>。比如 4 次平均 75，想 5 次平均 78：78×5 − 75×4 = 90。</p>',ja:'<p>逆に考える：<b class="hl2">目標の合計 − 今の合計</b>。4回の平均75、5回で平均78にするには：78×5 − 75×4 ＝ 90。</p>'}},
+ {h:{zh:'天平法：人数比 = 距离的反比',ja:'てんびん図：人数の比 ＝ きょりの逆比'},b:{zh:`${F.tenbin()}<p>全体平均是支点，两边的“距离 × 人数”一样。</p>`,ja:`${F.tenbin()}<p>全体の平均が支点。左右で「きょり × 人数」が同じになる。</p>`}},
+ {h:{zh:'和差算',ja:'和差算'},b:{zh:`${F.wasa()}<p>大 = (和 + 差) ÷ 2，小 = (和 − 差) ÷ 2。</p>`,ja:`${F.wasa()}<p>大 ＝ (和 ＋ 差) ÷ 2、小 ＝ (和 − 差) ÷ 2。</p>`}},
+ {h:{zh:'「全体的 3/8 多 80 人」→ 画线段图',ja:'「全体の3/8より80人多い」→ 線分図'},b:{zh:`${F.seg(3,8,80,['全体','3/8'])}<p>剩下的 5/8 就是另一部分减掉 80。先求“1 份”。</p>`,ja:`${F.seg(3,8,80,['全体','3/8'])}<p>のこりの5/8は、もう一方から80をひいたもの。まず「1つ分」を求める。</p>`}},
+ {h:{zh:'约分前的分子和分母：比的和',ja:'約分する前の分数：比の和'},b:{zh:'<p>约分后是 3/5 → 分子:分母 = 3:5，一共 <b class="hl2">8 份</b>。和是 40 → 1 份 = 5。</p>',ja:'<p>約分すると3/5 → 分子：分母 ＝ 3：5、合わせて <b class="hl2">8つ分</b>。和が40なら1つ分 ＝ 5。</p>'}}],
+ ex:[
+ {q:{ja:'30人の平均が68点、20人の平均が78点です。50人全体の平均は？',zh:'30 人平均 68 分，20 人平均 78 分。50 人整体平均多少？'},s:{zh:'合计 30×68 + 20×78 = 3600，÷ 50 = <b>72 点</b>。',ja:'合計 30×68 + 20×78 = 3600、÷ 50 = <b>72点</b>。'}},
+ {q:{ja:'4回のテストの平均が75点。5回目に何点とれば平均78点になりますか。',zh:'4 次测验平均 75 分，第 5 次考几分平均才是 78？'},s:{zh:'78 × 5 − 75 × 4 = 390 − 300 = <b>90 点</b>。',ja:'78 × 5 − 75 × 4 = 390 − 300 = <b>90点</b>。'}}],
+ ps:[
+ {st:1,fig:'tenbin',q:{ja:'1組36人の平均は74点、2組の平均は79.5点、2クラス全体の平均は76.5点でした。2組は何人ですか。',zh:'1 班 36 人平均 74 分，2 班平均 79.5 分，两班整体平均 76.5 分。2 班几人？'},f:[{t:'n',a:30,u:{ja:'人',zh:'人'}}],
+  h:{zh:'上次空着。画天平：74 到 76.5 差 2.5，79.5 到 76.5 差 3。两边“差 × 人数”相等。',ja:'前は空らんだったね。てんびん図：74から76.5まで2.5、79.5から76.5まで3。左右の「差 × 人数」が同じ。'},
+  e:{zh:'2.5 × 36 = 90 → 90 ÷ 3 = <b>30 人</b>。',ja:'2.5 × 36 ＝ 90 → 90 ÷ 3 ＝ <b>30人</b>。'}},
+ {st:1,g:'egg',q:{ja:'たまごは1個目から30個目までは1個20円、31個目から100個目までは1個15円、101個目からは1個12円です。<br>(1) 150個買うと、1個あたり平均何円ですか。',zh:'鸡蛋第 1~30 个每个 20 日元，第 31~100 个每个 15 日元，第 101 个起每个 12 日元。<br>(1) 买 150 个，平均每个多少日元？'},f:[{t:'n',a:15,u:{ja:'円',zh:'日元'}}],
+  h:{zh:'分三段算总价：30 个、70 个、50 个。',ja:'3つに分けて代金を出す：30個、70個、50個。'},e:{zh:'30×20 + 70×15 + 50×12 = 600 + 1050 + 600 = 2250，÷ 150 = <b>15 日元</b>。',ja:'30×20 + 70×15 + 50×12 ＝ 600 + 1050 + 600 ＝ 2250、÷ 150 ＝ <b>15円</b>。'}},
+ {st:1,g:'egg',q:{ja:'(2) 1個あたりの平均が13円になるのは、何個買ったときですか。',zh:'(2) 平均每个 13 日元时，一共买了几个？'},f:[{t:'n',a:450,u:{ja:'個',zh:'个'}}],
+  h:{zh:'上次空着。前 100 个的总价是 1650 日元，比“每个 13 日元”多出多少？101 个起每个 12 日元，每买一个就比 13 少 1 日元，把多出来的抵掉。',ja:'前は空らんだったね。100個までの代金は1650円。「1個13円」とくらべて何円多い？ 101個目からは1個12円で、1個ごとに13円より1円安い。その分で多い分を消す。'},
+  e:{zh:'前 100 个多出 1650 − 13×100 = 350 日元。之后每个少 1 日元 → 还要买 350 个 → 100 + 350 = <b>450 个</b>。',ja:'100個で 1650 − 13×100 ＝ 350円 多い。そのあと1個ごとに1円ずつ取りもどす → 350個 → 100 + 350 ＝ <b>450個</b>。'}},
+ {q:{ja:'A、B、Cの3人の平均は20、AとBの平均は17です。Cはいくつですか。',zh:'A、B、C 三人平均 20，A 和 B 平均 17。C 是多少？'},f:[{t:'n',a:26,l:'C ='}],
+  h:{zh:'用合计：三人合计 = 20 × 3，A + B = 17 × 2。',ja:'合計で考える：3人の合計 ＝ 20 × 3、A ＋ B ＝ 17 × 2。'},e:{zh:'60 − 34 = <b>26</b>。',ja:'60 − 34 ＝ <b>26</b>。'}},
+ {q:{ja:'2つの数の和は100、差は18です。2つの数は？',zh:'两个数的和是 100，差是 18。这两个数是？'},f:[{t:'n',a:59,l:{ja:'大',zh:'大'}},{t:'n',a:41,l:{ja:'小',zh:'小'}}],
+  h:{zh:'大 = (和 + 差) ÷ 2。',ja:'大 ＝ (和 ＋ 差) ÷ 2。'},e:{zh:'(100 + 18) ÷ 2 = <b>59</b>，100 − 59 = <b>41</b>。',ja:'(100 + 18) ÷ 2 ＝ <b>59</b>、100 − 59 ＝ <b>41</b>。'}},
+ {st:1,g:'score',q:{ja:'国語と算数の平均は68点、国語・理科・社会の平均は79点、算数・理科・社会の平均は69点でした。<br>(1) 算数は何点ですか。',zh:'国语和算数平均 68 分，国语・理科・社会平均 79 分，算数・理科・社会平均 69 分。<br>(1) 算数几分？'},f:[{t:'n',a:53,u:{ja:'点',zh:'分'}}],
+  h:{zh:'全部换成合计：国+算 = 136，国+理+社 = 237，算+理+社 = 207。后两个相减，理和社就消掉了。',ja:'ぜんぶ合計にする：国＋算 ＝ 136、国＋理＋社 ＝ 237、算＋理＋社 ＝ 207。後ろの2つをひくと理と社が消える。'},
+  e:{zh:'237 − 207 = 30 → 国比算多 30。算 = (136 − 30) ÷ 2 = <b>53 分</b>。',ja:'237 − 207 ＝ 30 → 国語は算数より30点高い。算 ＝ (136 − 30) ÷ 2 ＝ <b>53点</b>。'}},
+ {st:1,g:'score',q:{ja:'(2) 理科は社会より26点低いです。社会は何点ですか。',zh:'(2) 理科比社会低 26 分。社会几分？'},f:[{t:'n',a:90,u:{ja:'点',zh:'分'}}],
+  h:{zh:'上次写了 82。理 + 社 = 207 − 算。然后和差：大的是社会。',ja:'前は82と書いたね。理＋社 ＝ 207 − 算。そこから和差算。大きいほうが社会。'},
+  e:{zh:'理 + 社 = 207 − 53 = 154。社 = (154 + 26) ÷ 2 = <b>90 分</b>。',ja:'理＋社 ＝ 207 − 53 ＝ 154。社 ＝ (154 + 26) ÷ 2 ＝ <b>90点</b>。'}},
+ {st:1,q:{ja:'分母と分子の和が40で、約分すると3/5になる分数は？',zh:'分母和分子的和是 40，约分后是 3/5 的分数是？'},f:[{t:'n',a:15,l:{ja:'分子',zh:'分子'}},{t:'n',a:25,l:{ja:'分母',zh:'分母'}}],
+  h:{zh:'上次空着。分子:分母 = 3:5，一共几份？40 ÷ 份数 = 1 份。',ja:'前は空らんだったね。分子：分母 ＝ 3：5、全部で何つ分？ 40 ÷ その数 ＝ 1つ分。'},
+  e:{zh:'3 + 5 = 8 份，40 ÷ 8 = 5 → 分子 15，分母 25 → <b>15/25</b>。',ja:'3 + 5 ＝ 8つ分、40 ÷ 8 ＝ 5 → 分子15、分母25 → <b>15/25</b>。'}},
+ {q:{ja:'分母と分子の和が56で、約分すると3/4になる分数は？',zh:'分母和分子的和是 56，约分后是 3/4 的分数是？'},f:[{t:'n',a:24,l:{ja:'分子',zh:'分子'}},{t:'n',a:32,l:{ja:'分母',zh:'分母'}}],
+  h:{zh:'3 + 4 = 7 份。',ja:'3 ＋ 4 ＝ 7つ分。'},e:{zh:'56 ÷ 7 = 8 → <b>24/32</b>。',ja:'56 ÷ 7 ＝ 8 → <b>24/32</b>。'}},
+ {fig:'cls',q:{ja:'あるクラスの男子はクラス全体の2/5より3人多く、女子は15人です。クラスは何人ですか。',zh:'某班男生比全班的 2/5 多 3 人，女生 15 人。全班几人？'},f:[{t:'n',a:30,u:{ja:'人',zh:'人'}}],
+  h:{zh:'画线段图：男生 = 2/5 + 3，那女生 = 3/5 − 3。',ja:'線分図：男子 ＝ 2/5 ＋ 3 なら、女子 ＝ 3/5 − 3。'},e:{zh:'3/5 = 15 + 3 = 18 → 全班 18 ÷ 3 × 5 = <b>30 人</b>。',ja:'3/5 ＝ 15 + 3 ＝ 18 → 全体 18 ÷ 3 × 5 ＝ <b>30人</b>。'}},
+ {st:1,g:'park',fig:'park',q:{ja:'ある遊園地の土曜日の入場者は1400人で、男子は全体の3/7より20人多かったです。<br>(1) 土曜日の男子と女子はそれぞれ何人ですか。',zh:'某游乐园周六入场 1400 人，男生比全体的 3/7 多 20 人。<br>(1) 周六男生、女生各几人？'},f:[{t:'n',a:620,l:{ja:'男子',zh:'男'},u:{ja:'人',zh:'人'}},{t:'n',a:780,l:{ja:'女子',zh:'女'},u:{ja:'人',zh:'人'}}],
+  h:{zh:'1400 × 3/7 先算，再 + 20。',ja:'まず 1400 × 3/7、それに ＋ 20。'},e:{zh:'1400 × 3/7 = 600 → 男 <b>620 人</b>，女 1400 − 620 = <b>780 人</b>。',ja:'1400 × 3/7 ＝ 600 → 男子 <b>620人</b>、女子 1400 − 620 ＝ <b>780人</b>。'}},
+ {st:1,g:'park',fig:'park2',q:{ja:'(2) 日曜日は、男子が全体の3/8より80人多く、女子は土曜日より190人多くなりました。日曜日の入場者は土曜日の何倍ですか。',zh:'(2) 周日男生比全体的 3/8 多 80 人，女生比周六多 190 人。周日入场人数是周六的几倍？'},f:[{t:'n',a:1.2,u:{ja:'倍',zh:'倍'}}],
+  h:{zh:'上次写了 2 倍。周日女生 = 780 + 190。画线段图：女生 = 全体的 5/8 − 80。',ja:'前は2倍と書いたね。日曜の女子 ＝ 780 ＋ 190。線分図で：女子 ＝ 全体の5/8 − 80。'},
+  e:{zh:'女 970 人 = 5/8 − 80 → 5/8 = 1050 → 全体 1050 ÷ 5 × 8 = 1680。1680 ÷ 1400 = <b>1.2 倍</b>。',ja:'女子970人 ＝ 5/8 − 80 → 5/8 ＝ 1050 → 全体 1050 ÷ 5 × 8 ＝ 1680。1680 ÷ 1400 ＝ <b>1.2倍</b>。'}}]},
+
+{d:'金',date:'12/25',c:{zh:'图形',ja:'図形'},
+ learn:[
+ {h:{zh:'从圆上到中心 O 是半径',ja:'円の上から中心Oまでが半径'},b:{zh:`${F.rd()}<p>圆周 = <b class="hl2">直径</b> × 3.14 = 半径 × 2 × 3.14。</p>`,ja:`${F.rd()}<p>円周 ＝ <b class="hl2">直径</b> × 3.14 ＝ 半径 × 2 × 3.14。</p>`}},
+ {h:{zh:'× 3.14 留到最后乘一次',ja:'× 3.14 は最後に1回だけ'},b:{zh:'<p>8 × 3.14 + 1 × 3.14 + 1.5 × 3.14 = <b class="hl2">10.5 × 3.14</b> = 32.97。一次乘，不容易错。</p>',ja:'<p>8 × 3.14 ＋ 1 × 3.14 ＋ 1.5 × 3.14 ＝ <b class="hl2">10.5 × 3.14</b> ＝ 32.97。まとめて1回かけるとミスがへる。</p>'}},
+ {h:{zh:'30° 的三角形：高 = 斜边的一半',ja:'30°の三角形：高さ ＝ 斜めの辺の半分'},b:{zh:`${F.eqhalf()}<p>正三角形对半切，30° 对面的边是斜边的一半。</p>`,ja:`${F.eqhalf()}<p>正三角形を半分に切ると、30°の向かいの辺は斜めの辺の半分。</p>`}},
+ {h:{zh:'柱体体积 = 底面积 × 高；45° → 直角等腰',ja:'角柱の体積 ＝ 底面積 × 高さ；45° → 直角二等辺'},b:{zh:`${F.trap2()}<p>梯形有 45° 的角，切下来是直角等腰三角形，高 = 下底 − 上底。</p>`,ja:`${F.trap2()}<p>台形に45°があると、切り取った部分は直角二等辺三角形。高さ ＝ 下底 − 上底。</p>`}},
+ {h:{zh:'圆柱表面积 = 2 个底面 + 侧面',ja:'円柱の表面積 ＝ 底面2つ ＋ 側面'},b:{zh:`${F.net('直径×3.14',6)}<p>侧面展开是长方形：横 = 底面圆周，纵 = 高。</p>`,ja:`${F.net('直径×3.14',6)}<p>側面をひらくと長方形：横 ＝ 底面の円周、たて ＝ 高さ。</p>`}},
+ {h:{zh:'狗绳题：碰到角，剩下的绳子再画小扇形',ja:'犬のロープ：角に当たったら、のこりのロープで小さいおうぎ形'},b:{zh:F.dog(1)+'<p>先画能画的最大部分，到了角就看<b class="hl2">还剩几米</b>、能转<b class="hl2">多少度</b>（180° − 那个角）。</p>',ja:F.dog(1)+'<p>まず一番大きい部分をかく。角に来たら<b class="hl2">ロープがあと何m</b>、<b class="hl2">何度</b>回れるか（180° − その角）を考える。</p>'}}],
+ ex:[
+ {fig:'half10',q:{ja:'直径10cmの半円のまわりの長さは？',zh:'直径 10cm 的半圆，周长是多少？'},s:{zh:'弧 = 10 × 3.14 ÷ 2 = 15.7，再加直径 10 → <b>25.7cm</b>。别忘了直线部分！',ja:'曲線 ＝ 10 × 3.14 ÷ 2 ＝ 15.7、直線の10をたして <b>25.7cm</b>。直線をわすれずに！'}},
+ {fig:'cyl3',q:{ja:'半径3cm、高さ10cmの円柱の表面積は？',zh:'半径 3cm、高 10cm 的圆柱，表面积是多少？'},s:{zh:'底面 3×3×3.14×2 = 18×3.14；侧面 6×3.14×10 = 60×3.14。合计 78 × 3.14 = <b>244.92cm²</b>。',ja:'底面 3×3×3.14×2 ＝ 18×3.14、側面 6×3.14×10 ＝ 60×3.14。合計 78 × 3.14 ＝ <b>244.92cm²</b>。'}}],
+ ps:[
+ {st:1,fig:'circle8',ef:'circle8x',q:{ja:'図の円の円周は何cmですか。（円周率は3.14）',zh:'图中圆的周长是多少 cm？（圆周率 3.14）'},f:[{t:'n',a:50.24,u:'cm'}],
+  h:{zh:'上次写了 25.12（= 8 × 3.14）。8cm 这条线是从圆到中心 O，是半径还是直径？',ja:'前は 25.12（＝ 8 × 3.14）と書いたね。8cm の線は円から中心Oまで。半径？直径？'},
+  e:{zh:'8cm 是半径，直径 16cm。16 × 3.14 = <b>50.24cm</b>。',ja:'8cm は半径なので直径は16cm。16 × 3.14 ＝ <b>50.24cm</b>。'}},
+ {fig:'quarter5',ef:'quarter5x',q:{ja:'半径5cmの四分円のまわりの長さは？',zh:'半径 5cm 的四分之一圆，周长是多少？'},f:[{t:'n',a:17.85,u:'cm'}],
+  h:{zh:'弧 = 直径 × 3.14 ÷ 4，再加上两条半径。',ja:'曲線 ＝ 直径 × 3.14 ÷ 4、それに半径2本をたす。'},e:{zh:'10 × 3.14 ÷ 4 = 7.85，+ 5 + 5 = <b>17.85cm</b>。',ja:'10 × 3.14 ÷ 4 ＝ 7.85、＋ 5 ＋ 5 ＝ <b>17.85cm</b>。'}},
+ {st:1,fig:'tri30',ef:'tri30x',q:{ja:'三角形ABCの面積は？（AB＝8cm、BC＝12cm、角B＝30°）',zh:'三角形 ABC 的面积是多少？（AB = 8cm，BC = 12cm，角 B = 30°）'},f:[{t:'n',a:24,u:'cm²'}],
+  h:{zh:'上次写了 29。以 BC 为底，高是从 A 往下的垂线。角 B 是 30°，高 = AB 的一半。',ja:'前は29と書いたね。BC を底辺にすると、高さは A から下ろした垂線。角Bが30°なので、高さ ＝ AB の半分。'},
+  e:{zh:'高 = 8 ÷ 2 = 4。面积 = 12 × 4 ÷ 2 = <b>24cm²</b>。',ja:'高さ ＝ 8 ÷ 2 ＝ 4。面積 ＝ 12 × 4 ÷ 2 ＝ <b>24cm²</b>。'}},
+ {fig:'iso30',ef:'iso30x',q:{ja:'AB＝AC＝10cm、角A＝30°の二等辺三角形の面積は？',zh:'AB = AC = 10cm、角 A = 30° 的等腰三角形，面积是多少？'},f:[{t:'n',a:25,u:'cm²'}],
+  h:{zh:'以 AC 为底，从 B 往 AC 画垂线。角 A 是 30°，这条高 = AB 的一半。',ja:'AC を底辺にして、B から AC に垂線をひく。角Aが30°なので、高さ ＝ AB の半分。'},e:{zh:'高 = 5。面积 = 10 × 5 ÷ 2 = <b>25cm²</b>。',ja:'高さ ＝ 5。面積 ＝ 10 × 5 ÷ 2 ＝ <b>25cm²</b>。'}},
+ {st:1,fig:'trap',ef:'trap2',q:{ja:'底面が図のような台形（上底3cm、下底9cm、45°の角がある）で、高さ15cmの四角柱の体積は？',zh:'底面是图中的梯形（上底 3cm、下底 9cm、有 45° 角），高 15cm 的四棱柱，体积是多少？'},f:[{t:'n',a:540,u:'cm³'}],
+  h:{zh:'上次写了 440。先求梯形的高：45° 那一块是直角等腰三角形，高 = 9 − 3。',ja:'前は440と書いたね。まず台形の高さ：45°の部分は直角二等辺三角形なので、高さ ＝ 9 − 3。'},
+  e:{zh:'高 6，梯形面积 (3 + 9) × 6 ÷ 2 = 36。体积 36 × 15 = <b>540cm³</b>。',ja:'高さ6、台形 (3 + 9) × 6 ÷ 2 ＝ 36。体積 36 × 15 ＝ <b>540cm³</b>。'}},
+ {st:1,fig:'cyl6',ef:'net6',q:{ja:'半径6cm、高さ6cmの円柱の表面積は？',zh:'半径 6cm、高 6cm 的圆柱，表面积是多少？'},f:[{t:'n',a:452.16,u:'cm²'}],
+  h:{zh:'上次写了 452.06，小数点后面算错了。先全部写成“□ × 3.14”，最后乘一次。',ja:'前は 452.06 と書いたね。小数のところでミス。ぜんぶ「□ × 3.14」の形にして、最後に1回かけよう。'},
+  e:{zh:'底面 6×6×3.14×2 = 72×3.14；侧面 12×3.14×6 = 72×3.14。合计 144 × 3.14 = <b>452.16cm²</b>。',ja:'底面 6×6×3.14×2 ＝ 72×3.14、側面 12×3.14×6 ＝ 72×3.14。合計 144 × 3.14 ＝ <b>452.16cm²</b>。'}},
+ {st:1,fig:'dog',ef:'dogx',q:{ja:'AB＝BC＝4m、角B＝90°の三角形の小屋があります。BCのまん中に長さ4mのロープで犬がつながれています。犬が動ける範囲の面積は？（小屋の中には入れません）',zh:'有一个 AB = BC = 4m、角 B = 90° 的三角形小屋。狗用 4m 的绳子拴在 BC 的中点。狗能活动的面积是多少？（不能进小屋）'},f:[{t:'n',a:32.97,u:'m²'}],
+  h:{zh:'上次空着。分三块：① 绳子能画的半圆（半径 4）② 绕过 B 后剩 2m，B 是 90°，能转几度？③ 绕过 C 后剩 2m，C 是 45°，能转 180 − 45 = ? 度。',ja:'前は空らんだったね。3つに分ける：① 半径4の半円 ② Bを回るとロープは2m、角Bは90°、何度回れる？ ③ Cを回るとロープは2m、角Cは45°、180 − 45 ＝ ？度。'},
+  e:{zh:'① 4×4×3.14÷2 = 8×3.14 ② 2×2×3.14×90/360 = 1×3.14 ③ 2×2×3.14×135/360 = 1.5×3.14。合计 10.5 × 3.14 = <b>32.97m²</b>。',ja:'① 4×4×3.14÷2 ＝ 8×3.14 ② 2×2×3.14×90/360 ＝ 1×3.14 ③ 2×2×3.14×135/360 ＝ 1.5×3.14。合計 10.5 × 3.14 ＝ <b>32.97m²</b>。'}},
+ {fig:'square',ef:'squarex',q:{ja:'1辺4mの正方形の小屋の角に、長さ5mのロープで犬がつながれています。犬が動ける範囲の面積は？',zh:'边长 4m 的正方形小屋，狗用 5m 的绳子拴在一个角上。狗能活动的面积是多少？'},f:[{t:'n',a:60.445,u:'m²'}],
+  h:{zh:'大块：半径 5、270°。到了另外两个角，绳子还剩 1m，各转 90°。',ja:'大きい部分：半径5、270°。ほかの2つの角ではロープがあと1m、それぞれ90°回る。'},
+  e:{zh:'5×5×3.14×270/360 = 18.75×3.14；小的 1×1×3.14÷4 × 2 = 0.5×3.14。合计 19.25 × 3.14 = <b>60.445m²</b>。',ja:'5×5×3.14×270/360 ＝ 18.75×3.14、小さい部分 1×1×3.14÷4 × 2 ＝ 0.5×3.14。合計 19.25 × 3.14 ＝ <b>60.445m²</b>。'}},
+ {st:1,q:{ja:'【ボーナス】先生が4けたの数4285を決めました。Aさんは8265と答えました。<br>同じ数字が使われていれば1つにつき1点、さらに位まで同じならもう2点もらえます。Aさんは何点？',zh:'【附加】老师定了四位数 4285，A 回答 8265。<br>每有一个数字两边都用到得 1 分，如果位置也一样再加 2 分。A 得几分？'},f:[{t:'n',a:7,u:{ja:'点',zh:'分'}}],
+  h:{zh:'上次写了 6，漏了一个。列个表，一位一位对：千位、百位、十位、个位。',ja:'前は6と書いて1つ見落としたね。表にして1けたずつ確認：千、百、十、一の位。'},
+  e:{zh:'共同的数字：8、2、5 → 3 分。位置也一样：百位 2、个位 5 → 2 × 2 = 4 分。合计 <b>7 分</b>。',ja:'両方にある数字：8、2、5 → 3点。位も同じ：百の位の2、一の位の5 → 2 × 2 ＝ 4点。合計 <b>7点</b>。'}}]}
+];
+const FIG={abcd:()=>F.abcd(),abcd2:()=>F.abcd(1),tenbin:F.tenbin,cls:()=>F.seg(2,5,3,['クラス全体','2/5']),park:()=>F.seg(3,7,20,['土曜 1400人','3/7']),park2:()=>F.seg(3,8,80,['日曜 全体','3/8']),
+ half10:F.half10,cyl3:()=>F.cyl(3,10),circle8:()=>F.circle8(),circle8x:()=>F.circle8(1),quarter5:()=>F.quarter5(),quarter5x:()=>F.quarter5(1),
+ tri30:()=>F.tri30(),tri30x:()=>F.tri30(1),iso30:()=>F.iso30(),iso30x:()=>F.iso30(1),trap:F.trap,trap2:F.trap2,cyl6:()=>F.cyl(6,6),net6:()=>F.net('12×3.14',6),
+ dog:()=>F.dog(),dogx:()=>F.dog(1),square:()=>F.square(),squarex:()=>F.square(1)};
+/* ---------- afternoon figures ---------- */
+const F2={
+ trees:()=>{let s=L(20,60,320,60);for(let i=0;i<=6;i++){const x=20+i*50;s+=`<circle cx="${x}" cy="44" r="11" fill="var(--sky)"/>`+L(x,55,x,60)}
+  for(let i=0;i<6;i++)s+=t(45+i*50,84,'6m','text-anchor="middle" class="s"');
+  return sv(340,130,s+t(170,118,'間 6 つ → 木は 7 本（両はし）','text-anchor="middle" fill="var(--ac)" class="s"'),'w')},
+ match:()=>{const sq=(x0,n)=>{let s='';for(let i=0;i<=n;i++)s+=`<line x1="${x0+i*34}" y1="30" x2="${x0+i*34}" y2="64" stroke="var(--ac)" stroke-width="5" stroke-linecap="round"/>`;
+   for(let i=0;i<n;i++)s+=`<line x1="${x0+i*34+3}" y1="30" x2="${x0+i*34+31}" y2="30" stroke="var(--ac)" stroke-width="5" stroke-linecap="round"/><line x1="${x0+i*34+3}" y1="64" x2="${x0+i*34+31}" y2="64" stroke="var(--ac)" stroke-width="5" stroke-linecap="round"/>`;return s};
+  return sv(360,110,sq(14,1)+sq(74,2)+sq(178,3)+t(31,92,'1こ 4本','text-anchor="middle" class="s"')+t(108,92,'2こ 7本','text-anchor="middle" class="s"')+t(229,92,'3こ 10本','text-anchor="middle" class="s"')+t(330,52,'…','text-anchor="middle"'),'w')},
+ tb:()=>{const pan=(cx,y,items)=>{const w=items.length*26+12;let s=`<path d="M${cx-w/2},${y} h${w} l-8,10 h${-w+16}z" fill="var(--f3)" class="ln" stroke-width="2"/>`;
+   items.forEach((it,k)=>{const x=cx-w/2+19+k*26;s+=it=='g'?`<rect x="${x-13}" y="${y-30}" width="26" height="28" rx="4" fill="var(--line)" class="ln" stroke-width="2"/>${t(x,y-11,'54g','text-anchor="middle" style="font-size:11px"')}`:
+   `<circle cx="${x}" cy="${y-12}" r="11" fill="${it=='ア'?'var(--f1)':it=='イ'?'var(--f2)':'var(--yel)'}" class="ln" stroke-width="2"/>${t(x,y-7,it,'text-anchor="middle" class="s"')}`});return s};
+  const bal=(y,lab,l,r)=>`${t(10,y-30,lab,'class="s"')}${L(60,y,300,y)}<path d="M180,${y+2} l-12,22 h24z" fill="var(--ink)"/>${pan(90,y-2,l)}${pan(270,y-2,r)}`;
+  return sv(360,300,bal(70,'図1',['ア','ア','ア'],['イ','ウ'])+bal(170,'図2',['ア','ア','イ'],['ウ','ウ','ウ','g'])+bal(270,'図3',['ア','ア','ウ'],['イ']),'w')},
+ para:(ex)=>sv(340,200,`${L(20,40,320,40)}${L(20,160,320,160)}<path d="M250,34 l10,6 l-10,6" class="ln" stroke-width="2"/><path d="M250,154 l10,6 l-10,6" class="ln" stroke-width="2"/>
+  ${L(140,40,190.3,100)}${L(190.3,100,86.4,160)}${dot(140,40)}${dot(86.4,160)}${dot(190.3,100)}
+  <path d="M168,40 A28,28 0 0 1 158,61.4" class="ln" stroke-width="2"/>${t(170,62,'50°','class="s"')}
+  <path d="M118,160 A32,32 0 0 0 114,144" class="ln" stroke-width="2"/>${t(122,152,'30°','class="s"')}
+  ${ex?'':t(204,106,'x','fill="var(--ac)"')}
+  ${ex?`${L(190.3,100,320,100,'dsh')}${t(246,92,'50°','class="s" fill="var(--ac)"')}${t(246,124,'30°','class="s" fill="var(--ac)"')}${t(300,116,'x','fill="var(--ac)"')}`:''}`,'w'),
+ outh:()=>sv(320,220,`<path d="M130,170 L274,170 L70,50 Z" fill="var(--f1)" class="ln"/>${L(70,50,70,170,'dsh')}${L(70,170,130,170,'dsh')}${RA(70,170,1,-1,10)}
+  ${t(202,194,'6cm','text-anchor="middle"')}${t(26,116,'5cm','fill="var(--ac)"')}${t(66,42,'A','text-anchor="end"')}${t(130,194,'B','text-anchor="middle"')}${t(282,176,'C')}`),
+ trap3:()=>sv(360,170,`<path d="M40,140 L190,140 L150,50 L90,50 Z" fill="var(--f3)" class="ln"/>${L(90,50,90,140,'dsh')}${RA(90,140,1,-1,9)}
+  ${t(120,40,'4cm','text-anchor="middle"')}${t(115,162,'10cm','text-anchor="middle"')}${t(96,100,'6cm','class="s"')}
+  <path d="M290,20 L340,85 L290,150 L240,85 Z" fill="var(--f1)" class="ln"/>${L(290,20,290,150,'dsh')}${L(240,85,340,85,'dsh')}${t(296,60,'12cm','class="s"')}${t(258,78,'8cm','class="s"')}`,'w'),
+ circ3:()=>{const P=[[90,190],[250,200],[160,70]],r=55;let s='',fan='';
+  P.forEach((p,i)=>{const a=P[(i+1)%3],b=P[(i+2)%3];const ang=q=>Math.atan2(q[1]-p[1],q[0]-p[0]);const a1=ang(a),a2=ang(b);
+   const x1=p[0]+r*Math.cos(a1),y1=p[1]+r*Math.sin(a1),x2=p[0]+r*Math.cos(a2),y2=p[1]+r*Math.sin(a2);
+   let d=a2-a1;while(d<-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;
+   s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="none" class="ln" stroke-width="2"/>`;
+   fan+=`<path d="M${p[0]},${p[1]} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 ${d>0?1:0} ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="var(--f2)"/>`});
+  return sv(340,270,fan+s+`<path d="M90,190 L250,200 L160,70 Z" fill="none" class="ln"/>${P.map(p=>dot(p[0],p[1])).join('')}${L(90,190,90,245)}${t(96,228,'4cm','class="s"')}`,'w')},
+ leaf:(ex)=>sv(260,250,`<rect x="30" y="20" width="200" height="200" fill="var(--f3)" class="ln"/><path d="M30,220 A200,200 0 0 1 230,20 A200,200 0 0 1 30,220 Z" fill="var(--f2)" class="ln"/>
+  ${t(130,244,'10cm','text-anchor="middle"')}${ex?`<path d="M30,220 L230,220 L230,20" fill="none" stroke="var(--ac)" stroke-width="4"/>${t(150,190,'おうぎ形 − 三角形','text-anchor="middle" class="s" fill="var(--ac)"')}`:''}`),
+ bump:(ex)=>sv(260,300,`<path d="M50,270 A80,80 0 0 1 210,270 L210,110 A80,80 0 0 0 50,110 Z" fill="var(--f2)" class="ln"/>
+  ${ex?`<path d="M50,110 A80,80 0 0 1 210,110" fill="none" class="ln dsh"/><rect x="50" y="110" width="160" height="160" fill="none" stroke="var(--ac)" stroke-width="3" stroke-dasharray="7 6"/>`:''}
+  ${t(130,292,'8cm','text-anchor="middle"')}${t(214,196,'8cm')}`),
+ sect:()=>sv(240,200,`<path d="M40,170 L200,170 A160,160 0 0 0 120,31.4 Z" fill="var(--f1)" class="ln"/><path d="M76,170 A36,36 0 0 0 58,138.8" class="ln" stroke-width="2"/>${t(80,156,'60°','class="s"')}${t(120,192,'6cm','text-anchor="middle"')}`),
+ tri3net:(ex)=>sv(410,250,`<path d="M104,90 L216,90 L104,6 Z" fill="var(--f1)" class="ln"/><path d="M104,146 L216,146 L104,230 Z" fill="var(--f1)" class="ln"/>
+  <rect x="20" y="90" width="84" height="56" fill="var(--f3)" class="ln"/><rect x="104" y="90" width="112" height="56" fill="var(--f3)" class="ln"/><rect x="216" y="90" width="140" height="56" fill="var(--f3)" class="ln"/>
+  ${RA(104,90,1,-1,9)}${t(62,84,'6cm','text-anchor="middle"')}${t(160,120,'8cm','text-anchor="middle"')}${t(286,84,'10cm','text-anchor="middle"')}${t(360,124,'4cm')}${t(94,52,'6cm','text-anchor="end" class="s"')}
+  ${ex?t(150,70,'6×8÷2','text-anchor="middle" fill="var(--ac)" class="s"'):''}`,'w'),
+ pent:()=>sv(470,270,`<rect x="20" y="40" width="108" height="96" fill="var(--f3)" class="ln"/><rect x="128" y="40" width="108" height="96" fill="var(--f3)" class="ln"/>
+  <rect x="236" y="40" width="72" height="96" fill="var(--f3)" class="ln"/><rect x="308" y="40" width="60" height="96" fill="var(--f3)" class="ln"/><rect x="368" y="40" width="60" height="96" fill="var(--f3)" class="ln"/>
+  <path d="M128,136 L236,136 L236,208 L188,244 L128,244 Z" fill="var(--f1)" class="ln"/>${RA(128,136,1,1,10)}${RA(236,136,-1,1,10)}${RA(128,244,1,-1,10)}
+  ${t(74,84,'ア','text-anchor="middle"')}${t(74,108,'72cm²','text-anchor="middle" class="s"')}${t(398,84,'イ','text-anchor="middle"')}${t(398,108,'40cm²','text-anchor="middle" class="s"')}
+  ${t(272,84,'ウ','text-anchor="middle"')}${t(272,108,'48cm²','text-anchor="middle" class="s"')}${t(434,92,'8cm','class="s"')}
+  ${t(116,150,'B','text-anchor="end"')}${t(244,150,'C')}${t(116,258,'A','text-anchor="end"')}${t(244,214,'D')}${t(182,262,'E')}
+  ${t(74,34,'AB','text-anchor="middle" class="s"')}${t(182,34,'BC','text-anchor="middle" class="s"')}${t(272,34,'CD','text-anchor="middle" class="s"')}${t(338,34,'DE','text-anchor="middle" class="s"')}${t(398,34,'EA','text-anchor="middle" class="s"')}
+  ${t(300,250,'AB ＝ BC','fill="var(--ac)"')}`,'w'),
+ cube:()=>{const c=[[0,0,1],[1,0,2],[1,1,3],[1,2,4],[2,2,5],[2,3,6]];return sv(300,200,c.map(([r,k,n])=>`<rect x="${40+k*54}" y="${20+r*54}" width="54" height="54" fill="${n==1||n==3?'var(--f1)':'var(--f3)'}" class="ln" stroke-width="2"/>${t(67+k*54,54+r*54,n,'text-anchor="middle" style="font-size:22px"')}`).join(''))},
+ lprism:()=>{const k=18,ox=54,oy=-36,X=x=>40+x*k,Y=y=>250-y*k;const P=(pts,o,f)=>`<path d="M${pts.map(([x,y,z])=>`${X(x)+z*ox/6},${Y(y)+z*oy/6}`).join(' L')} Z" fill="${f}" class="ln" stroke-width="2"/>`;
+  return sv(330,280,P([[10,0,0],[10,5,0],[10,5,6],[10,0,6]],0,'var(--f2)')+P([[6,5,0],[10,5,0],[10,5,6],[6,5,6]],0,'var(--f1)')+P([[6,5,0],[6,8,0],[6,8,6],[6,5,6]],0,'var(--f2)')+P([[0,8,0],[6,8,0],[6,8,6],[0,8,6]],0,'var(--f1)')+
+   P([[0,0,0],[10,0,0],[10,5,0],[6,5,0],[6,8,0],[0,8,0]],0,'var(--f3)')+t(130,272,'10cm','text-anchor="middle"')+t(14,180,'8cm')+t(184,178,'4cm','class="s" text-anchor="middle"')+t(142,138,'3cm','class="s" text-anchor="end"')+t(270,262,'6cm','class="s"'))},
+ tank:()=>sv(300,200,`<path d="M40,60 L200,60 L260,30 L260,140 L200,170 L40,170 Z" fill="none" class="ln"/><path d="M40,60 L100,30 L260,30" class="ln"/><path d="M200,60 L200,170" class="ln"/>
+  <path d="M40,138 L200,138 L260,108 L260,140 L200,170 L40,170 Z" fill="var(--sky)" opacity=".35"/>${t(120,190,'30cm','text-anchor="middle"')}${t(240,170,'20cm','class="s"')}`)
+};
+Object.assign(FIG,{trees:F2.trees,match:F2.match,tb:F2.tb,para:()=>F2.para(),parax:()=>F2.para(1),outh:F2.outh,trap3:F2.trap3,circ3:F2.circ3,leaf:()=>F2.leaf(),leafx:()=>F2.leaf(1),
+ bump:()=>F2.bump(),bumpx:()=>F2.bump(1),sect:F2.sect,tri3:()=>F2.tri3net(),tri3x:()=>F2.tri3net(1),pent:F2.pent,cube:F2.cube,lprism:F2.lprism,tank:F2.tank});
+
+/* ---------- more figures (v3) ---------- */
+const F3={
+ poly:(n,o={})=>{const cx=130,cy=120,R=95,a0=-Math.PI/2-(n%2?0:Math.PI/n);const P=[...Array(n)].map((_,i)=>[cx+R*Math.cos(a0+2*Math.PI*i/n),cy+R*Math.sin(a0+2*Math.PI*i/n)]);
+  const pt=p=>p.map(v=>v.toFixed(1)).join(',');let s=`<path d="M${P.map(pt).join(' L')} Z" fill="var(--f3)" class="ln"/>`;
+  if(o.tri){for(let i=2;i<n-1;i++)s+=L(P[0][0].toFixed(1),P[0][1].toFixed(1),P[i][0].toFixed(1),P[i][1].toFixed(1),'dsh');
+   for(let i=1;i<n-1;i++){const g=[P[0],P[i],P[i+1]];s+=t(((g[0][0]+g[1][0]+g[2][0])/3).toFixed(0),((g[0][1]+g[1][1]+g[2][1])/3+5).toFixed(0),i,'text-anchor="middle" class="s" fill="var(--ac)"')}}
+  if(o.ang){const[a,b,c]=[P[n-1],P[0],P[1]];const u=(p)=>{const dx=p[0]-b[0],dy=p[1]-b[1],l=Math.hypot(dx,dy);return[b[0]+22*dx/l,b[1]+22*dy/l]};const p1=u(a),p2=u(c);
+   s+=`<path d="M${pt(p1)} A22,22 0 0 0 ${pt(p2)}" class="ln" stroke="var(--ac)" stroke-width="3"/>`+t(b[0],b[1]+44,'?','text-anchor="middle" fill="var(--ac)"')}
+  s+=P.map(p=>dot(p[0],p[1],3)).join('');
+  return sv(260,250,s+(o.cap?t(130,242,o.cap,'text-anchor="middle" class="s"'):''))},
+ ext:()=>sv(330,200,`<path d="M30,160 L220,160 L110,40 Z" fill="var(--f1)" class="ln"/>${L(220,160,310,160)}
+  <path d="M58,160 A28,28 0 0 0 48.9,139.4" class="ln" stroke-width="2"/>${t(62,150,'48°','class="s"')}
+  <path d="M110,68 A28,28 0 0 0 129,60.6" class="ln" stroke-width="2"/>${t(104,92,'67°','class="s"')}
+  <path d="M250,160 A30,30 0 0 0 199.7,137.9" class="ln" stroke="var(--ac)" stroke-width="3"/>${t(250,138,'x','fill="var(--ac)"')}`,'w'),
+ fan:(r,deg,ex)=>{const R=150,x0=40,y0=180,a=deg*Math.PI/180,x1=x0+R,x2=x0+R*Math.cos(a),y2=y0-R*Math.sin(a);
+  return sv(240,210,`<path d="M${x0},${y0} L${x1},${y0} A${R},${R} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="var(--f1)" class="ln"/>
+  ${ex?`<path d="M${x2.toFixed(1)},${y2.toFixed(1)} L${x0},${y0} L${x1},${y0}" fill="none" stroke="var(--ac)" stroke-width="5"/>`:''}
+  ${deg==90?RA(x0,y0,1,-1):`<path d="M${x0+30},${y0} A30,30 0 0 0 ${(x0+30*Math.cos(a)).toFixed(1)},${(y0-30*Math.sin(a)).toFixed(1)}" class="ln" stroke-width="2"/>${t(x0+34,y0-12,deg+'°','class="s"')}`}
+  ${t(x0+R/2,y0+22,r+'cm','text-anchor="middle"'+(ex?' fill="var(--ac)"':''))}${ex?t(x0+R*0.55,y0-R*0.82,'弧 + 半径×2','class="s" fill="var(--ac)"'):''}`)},
+ half3:()=>{const R=110,cx=140,cy=160;const A=[0,62,140,180].map(d=>d*Math.PI/180);let s='';const cols=['var(--f2)','var(--f1)','var(--f3)'];
+  for(let i=0;i<3;i++){const p1=[cx+R*Math.cos(A[i]),cy-R*Math.sin(A[i])],p2=[cx+R*Math.cos(A[i+1]),cy-R*Math.sin(A[i+1])];s+=`<path d="M${cx},${cy} L${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${R},${R} 0 0 0 ${p2[0].toFixed(1)},${p2[1].toFixed(1)} Z" fill="${cols[i]}" class="ln" stroke-width="2"/>`}
+  return sv(280,200,s+t(140,190,'3つ合わせて 180° ＝ 半円','text-anchor="middle" class="s" fill="var(--ac)"'))},
+ prism:(n,lab)=>{const cx=130,by=200,R=90,h=120,a0=Math.PI/2+0.35;const B=[...Array(n)].map((_,i)=>{const a=a0+2*Math.PI*i/n;return[cx+R*Math.cos(a),by+R*0.32*Math.sin(a),Math.sin(a)]});
+  const xs=B.map(p=>p[0]),mn=Math.min(...xs),mx=Math.max(...xs);const hid=p=>p[2]<0&&p[0]>mn+0.5&&p[0]<mx-0.5;const pt=(p,dy=0)=>`${p[0].toFixed(1)},${(p[1]-dy).toFixed(1)}`;
+  let s='';B.forEach((p,i)=>{const q=B[(i+1)%n],m=(p[2]+q[2])/2;s+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" class="ln ${m<0&&(hid(p)||hid(q))?'dsh':''}" stroke-width="2"/>`;
+   s+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${p[0].toFixed(1)}" y2="${(p[1]-h).toFixed(1)}" class="ln ${hid(p)?'dsh':''}" stroke-width="2"/>`});
+  const front=`<path d="M${B.filter(p=>!hid(p)).sort((a,b)=>a[0]-b[0]).map(p=>pt(p)).join(' L')} ${B.filter(p=>!hid(p)).sort((a,b)=>b[0]-a[0]).map(p=>pt(p,h)).join(' L')} Z" fill="var(--f3)"/>`;
+  return sv(260,260,front+`<path d="M${B.map(p=>pt(p,h)).join(' L')} Z" fill="var(--f1)" class="ln" stroke-width="2"/>`+s+(lab?t(130,250,lab,'text-anchor="middle" class="s"'):''))},
+ box:(ex)=>ex?sv(320,190,`<path d="M30,30 L30,160 L290,160 L290,30 L270,30 L270,140 L50,140 L50,30 Z" fill="var(--f1)" class="ln"/>
+  ${L(30,178,290,178)}${t(160,176,'22cm','text-anchor="middle" class="s"')}${L(50,124,270,124,'dsh')}${t(160,118,'22 − 1 − 1 = 20cm','text-anchor="middle" fill="var(--ac)"')}
+  ${t(40,22,'1','text-anchor="middle" class="s" fill="var(--ac)"')}${t(280,22,'1','text-anchor="middle" class="s" fill="var(--ac)"')}${t(160,155,'底 1cm','text-anchor="middle" class="s" fill="var(--ac)"')}${t(160,62,'前から見た断面','text-anchor="middle" class="s"')}`,'w'):
+  sv(330,220,`<path d="M40,80 L220,80 L290,40 L290,150 L220,190 L40,190 Z" fill="var(--f3)" class="ln"/><path d="M40,80 L110,40 L290,40" fill="var(--f3)" class="ln"/>${L(220,80,220,190)}
+  <path d="M52,79 L208,79 L272,45 L118,45 Z" fill="var(--bg)" class="ln" stroke-width="1.5"/>${t(130,208,'22cm','text-anchor="middle"')}${t(262,190,'12cm','class="s"')}${t(296,100,'11cm','class="s"')}${t(150,30,'厚さ 1cm・ふたなし','text-anchor="middle" class="s" fill="var(--ac)"')}`,'w'),
+ cube:(lab,sh)=>sv(240,220,`<path d="M40,70 L160,70 L160,190 L40,190 Z" fill="${sh?'var(--f1)':'var(--f3)'}" class="ln"/><path d="M40,70 L90,30 L210,30 L160,70 Z" fill="var(--f3)" class="ln"/><path d="M160,70 L210,30 L210,150 L160,190 Z" fill="var(--f2)" class="ln"/>
+  <path d="M40,190 L90,150 L210,150 M90,150 L90,30" fill="none" class="ln dsh" stroke-width="2"/>${t(100,212,lab,'text-anchor="middle"')}${sh?t(100,136,sh,'text-anchor="middle" class="s" fill="var(--ac)"'):''}`),
+ tprism:()=>{const k=16,ox=70,oy=-50;const F=[[0,0],[7,0],[5,4],[2,4]].map(([x,y])=>[30+x*k*1.4,200-y*k*1.4]);const pt=p=>p.join(',');const B=F.map(p=>[p[0]+ox,p[1]+oy]);
+  return sv(330,240,`<path d="M${pt(F[1])} L${pt(B[1])} L${pt(B[2])} L${pt(F[2])} Z" fill="var(--f2)" class="ln" stroke-width="2"/><path d="M${pt(F[2])} L${pt(B[2])} L${pt(B[3])} L${pt(F[3])} Z" fill="var(--f3)" class="ln" stroke-width="2"/>
+  <path d="M${F.map(pt).join(' L')} Z" fill="var(--f1)" class="ln"/><path d="M${pt(F[0])} L${pt(B[0])} L${pt(B[1])} M${pt(B[0])} L${pt(B[3])}" fill="none" class="ln dsh" stroke-width="2"/>${L(F[3][0],F[3][1],F[3][0],200,'dsh')}
+  ${t(79,192,'4cm','class="s"')}${t(108,222,'下底 7cm','text-anchor="middle" class="s"')}${t(70,106,'上底 3cm','text-anchor="end" class="s"')}${t(252,212,'10cm','class="s"')}${t(140,176,'底面','class="s" fill="var(--ac)"')}`,'w')},
+ netc:()=>{const c=[[0,0,1],[1,0,2],[1,1,3],[1,2,4],[2,2,5],[2,3,6]],col={1:'var(--f1)',5:'var(--f1)',2:'var(--f2)',4:'var(--f2)',3:'var(--f3)',6:'var(--f3)'};
+  return sv(300,200,c.map(([r,k,n])=>`<rect x="${40+k*54}" y="${20+r*54}" width="54" height="54" fill="${col[n]}" class="ln" stroke-width="2"/>${t(67+k*54,54+r*54,n,'text-anchor="middle" style="font-size:22px"')}`).join('')+t(150,196,'同じ色が向かい合う','text-anchor="middle" class="s" fill="var(--ac)"'))},
+ strip:()=>sv(380,140,`<rect x="20" y="40" width="84" height="56" fill="var(--f3)" class="ln"/><rect x="104" y="40" width="112" height="56" fill="var(--f3)" class="ln"/><rect x="216" y="40" width="140" height="56" fill="var(--f3)" class="ln"/>
+  ${t(62,34,'6','text-anchor="middle"')}${t(160,34,'8','text-anchor="middle"')}${t(286,34,'10','text-anchor="middle"')}${t(362,74,'4')}
+  ${L(20,112,356,112)}${t(188,132,'横 6 + 8 + 10 = 24cm','text-anchor="middle" fill="var(--ac)"')}`,'w'),
+ pentx:()=>sv(280,250,`<rect x="40" y="20" width="198" height="198" fill="none" class="ln dsh" stroke-width="2"/><path d="M40,20 L40,218 L238,218 L238,86 L150,20 Z" fill="var(--f1)" class="ln"/>
+  <path d="M150,20 L238,20 L238,86 Z" fill="var(--f2)" class="ln" stroke-width="2"/>${t(194,16,'4','text-anchor="middle" fill="var(--ac)"')}${t(246,58,'3','fill="var(--ac)"')}
+  ${t(95,16,'5','text-anchor="middle"')}${t(246,156,'6')}${t(139,238,'9','text-anchor="middle"')}${t(28,124,'9','text-anchor="middle"')}${t(139,130,'9×9 − 4×3÷2','text-anchor="middle" class="s" fill="var(--ac)"')}`),
+ lsplit:()=>{const k=20,X=x=>40+x*k,Y=y=>200-y*k;return sv(300,230,`<path d="M${X(0)},${Y(0)} L${X(10)},${Y(0)} L${X(10)},${Y(5)} L${X(6)},${Y(5)} L${X(6)},${Y(8)} L${X(0)},${Y(8)} Z" fill="var(--f3)" class="ln"/>
+  <rect x="${X(6)}" y="${Y(8)}" width="${4*k}" height="${3*k}" fill="none" stroke="var(--ac)" stroke-width="3" stroke-dasharray="7 6"/>${t(X(8),Y(6.3),'4×3','text-anchor="middle" fill="var(--ac)"')}
+  ${t(X(5),Y(0)+22,'10cm','text-anchor="middle"')}${t(X(0)-6,Y(4),'8cm','text-anchor="end" class="s"')}${t(X(4),Y(3),'10×8 − 4×3 ＝ 68','text-anchor="middle" class="s"')}${t(X(5),Y(9),'正面の形（L字）','text-anchor="middle" class="s"')}`,'w')},
+ pond:()=>{let s='<circle cx="130" cy="110" r="80" fill="var(--f3)" class="ln"/>';for(let i=0;i<15;i++){const a=2*Math.PI*i/15-Math.PI/2;s+=`<circle cx="${(130+80*Math.cos(a)).toFixed(1)}" cy="${(110+80*Math.sin(a)).toFixed(1)}" r="8" fill="var(--sky)"/>`}
+  return sv(260,220,s+t(130,116,'1周 120m','text-anchor="middle" class="s"')+t(130,212,'1周すると 間の数 ＝ 木の数','text-anchor="middle" class="s" fill="var(--ac)"'))},
+ ribbon:()=>{let s='<rect x="20" y="40" width="320" height="24" fill="var(--f2)" class="ln" stroke-width="2"/>';for(let i=1;i<8;i++){const x=20+i*40;s+=`<line x1="${x}" y1="30" x2="${x}" y2="74" stroke="var(--ac)" stroke-width="3" stroke-dasharray="4 4"/>`+t(x,92,i,'text-anchor="middle" class="s" fill="var(--ac)"')}
+  return sv(360,130,s+t(180,24,'200cm ÷ 25cm ＝ 8本','text-anchor="middle" class="s"')+t(180,120,'切るのは 7回','text-anchor="middle" fill="var(--ac)"'),'w')}
+};
+Object.assign(FIG,{hex:()=>F3.poly(6,{ang:1}),hexx:()=>F3.poly(6,{tri:1,cap:'三角形 4つ → 180 × 4'}),oct:()=>F3.poly(8,{tri:1,cap:'三角形 6つ'}),dec:()=>F3.poly(10,{}),decx:()=>F3.poly(10,{tri:1,cap:'1つの頂点から 7本'}),
+ pent5:()=>F3.poly(5,{ang:1}),ext:F3.ext,fan10:()=>F3.fan(10,90),fan10x:()=>F3.fan(10,90,1),sectx:()=>F3.fan(6,60,1),half3:F3.half3,
+ pr5:()=>F3.prism(5,'五角柱'),pr6:()=>F3.prism(6,'六角柱'),box:()=>F3.box(),boxx:()=>F3.box(1),cube6:()=>F3.cube('6cm'),cube150:()=>F3.cube('？cm','150 ÷ 6'),tprism:F3.tprism,
+ netc:F3.netc,strip:F3.strip,pentx:F3.pentx,lsplit:F3.lsplit,pond:F3.pond,ribbon:F3.ribbon});
+F3.cross=()=>{const c=[[0,1,'var(--f1)'],[1,0,'var(--f2)'],[1,1,'var(--f3)'],[1,2,'var(--f2)'],[1,3,'var(--f3)'],[2,1,'var(--f1)']];
+ return sv(300,200,c.map(([r,k,col])=>`<rect x="${40+k*54}" y="${20+r*54}" width="54" height="54" fill="${col}" class="ln" stroke-width="2"/>`).join('')+t(150,196,'同じ色が向かい合う','text-anchor="middle" class="s" fill="var(--ac)"'))};
+FIG.cubeq=()=>F3.cube('？cm');FIG.oct0=()=>F3.poly(8,{});
+
+/* ---------- afternoon content ---------- */
+const PMS=[
+/* ===== p1 ===== */
+{d:'月',date:'12/21',pm:1,c:{zh:'数的规律：周期・等差数列・植树・约数倍数',ja:'数のきまり：周期・等差数列・間の数・約数と倍数'},
+ learn:[
+ {h:{zh:'周期：先找一组有几个，再用除法',ja:'周期：1組が何こかを見つけて、わり算'},
+  b:{zh:`<div class="flow"><span>1,2,3,4,1,2,3,4,…</span><span>50 ÷ 4 = 12 组 余 2</span><span class="hl">第 2 个 → 2</span></div><p>余数是几，就是一组里的第几个。<b class="hl2">余 0 的时候，是一组的最后一个</b>，不是第 0 个。</p>`,
+     ja:`<div class="flow"><span>1,2,3,4,1,2,3,4,…</span><span>50 ÷ 4 = 12組 あまり 2</span><span class="hl">2番目 → 2</span></div><p>あまりが組の中の何番目かを表す。<b class="hl2">あまり 0 は組の最後</b>。0番目ではないよ。</p>`}},
+ {h:{zh:'等差数列：第 n 个 = 第 1 个 + 差 ×（n − 1）',ja:'等差数列：n番目 ＝ はじめ ＋ 差 ×（n − 1）'},
+  b:{zh:`<div class="flow"><span>3, 7, 11, 15, …</span><span>差 4</span><span>第 20 个 = 3 + 4 × 19</span><span class="hl">79</span></div><p>从第 1 个到第 20 个，只跳了 <b class="hl2">19 次</b>。总和 =（第一个 + 最后一个）× 个数 ÷ 2。</p>`,
+     ja:`<div class="flow"><span>3, 7, 11, 15, …</span><span>差 4</span><span>20番目 = 3 + 4 × 19</span><span class="hl">79</span></div><p>1番目から20番目までは <b class="hl2">19回</b> しかふえない。和 ＝（はじめ ＋ 最後）× こ数 ÷ 2。</p>`}},
+ {h:{zh:'植树问题：先数"间隔"，再看两头',ja:'間の数：まず「間」を数えて、はしを確認'},
+  b:{zh:`${F2.trees()}<p>直线两头都种：棵数 = 间隔 + 1。<br>围成一圈：棵数 = 间隔。<br>切绳子：切的次数 = 段数 − 1。</p>`,
+     ja:`${F2.trees()}<p>まっすぐ・両はしに植える：本数 ＝ 間の数 ＋ 1。<br>池のまわり（1周）：本数 ＝ 間の数。<br>ひもを切る：切る回数 ＝ 本数 − 1。</p>`}},
+ {h:{zh:'约数和倍数：同时出发用公倍数，平分用公约数',ja:'約数と倍数：同時発車は公倍数、等しく分けるのは公約数'},
+  b:{zh:`<p>12 分和 18 分一班的车再次同时出发：最小公倍数 <b class="hl2">36</b> 分后。<br>1 到 100 里 3 的倍数：100 ÷ 3 = 33 个。3 和 4 的公倍数是 12 的倍数，别数两遍。</p>`,
+     ja:`<p>12分おきと18分おきのバスがまた同時に出る：最小公倍数の <b class="hl2">36</b> 分後。<br>1〜100 の 3 の倍数：100 ÷ 3 = 33こ。3 と 4 の公倍数は 12 の倍数。2回数えないように。</p>`}}],
+ ex:[
+ {q:{ja:'5, 9, 13, 17, … と並んでいます。30番目の数は？',zh:'5, 9, 13, 17, … 这样排下去。第 30 个数是多少？'},s:{zh:'差是 4。从第 1 个到第 30 个跳了 29 次：5 + 4 × 29 = <b>121</b>。',ja:'差は 4。1番目から30番目までは 29 回ふえる：5 + 4 × 29 = <b>121</b>。'}},
+ {q:{ja:'長さ 60m の道の片側に、はしからはしまで 5m おきに旗を立てます。旗は何本？',zh:'60m 长的路的一边，从头到尾每隔 5m 插一面旗。一共几面？'},s:{zh:'间隔 60 ÷ 5 = 12 个，两头都插：12 + 1 = <b>13 面</b>。',ja:'間の数 60 ÷ 5 = 12、両はしに立てるので 12 + 1 = <b>13本</b>。'}}],
+ ps:[
+ {q:{ja:'2026年12月21日は月曜日です。2027年1月の最初の月曜日は1月何日ですか。',zh:'2026 年 12 月 21 日是星期一。2027 年 1 月的第一个星期一是 1 月几号？'},f:[{t:'n',a:4,u:{ja:'日',zh:'号'}}],
+  h:{zh:'12 月有 31 天。12 月 21 日往后 7 天、14 天还是星期一，那就是 12 月 28 日、1 月 4 日…… 1 月 4 号对不对？用 7 的倍数跳。',ja:'12月は31日まで。12月21日から 7日ごとに月曜日：12月28日、その次は？ 31日をこえたら1月にうつる。'},
+  e:{zh:'星期一：12 月 21 日 → 12 月 28 日 → 再过 7 天是 “12 月 35 日”，12 月只有 31 天，35 − 31 = <b>1 月 4 日</b>。',ja:'月曜日：12月21日 → 12月28日 → 7日後は「12月35日」。12月は31日までなので 35 − 31 ＝ <b>1月4日</b>。'}},
+ {q:{ja:'1, 2, 3, 4, 1, 2, 3, 4, 1, … と数がくり返し並んでいます。',zh:'1, 2, 3, 4, 1, 2, 3, 4, 1, … 这样重复排列。'},f:[{t:'n',a:2,l:{ja:'50番目の数',zh:'第 50 个数'}},{t:'n',a:123,l:{ja:'1番目〜50番目の和',zh:'前 50 个的和'}}],
+  h:{zh:'一组 4 个，一组的和是 10。50 ÷ 4 = 12 组余 2，余下的 2 个是 1 和 2。',ja:'1組4こで、1組の和は 10。50 ÷ 4 = 12組 あまり 2。あまりの2こは 1 と 2。'},
+  e:{zh:'第 50 个：余 2 → <b>2</b>。和：10 × 12 + 1 + 2 = <b>123</b>。',ja:'50番目：あまり 2 → <b>2</b>。和：10 × 12 ＋ 1 ＋ 2 ＝ <b>123</b>。'}},
+ {st:1,q:{ja:'1 ÷ 7 = 0.142857142857… です。小数第30位の数字は？',zh:'1 ÷ 7 = 0.142857142857…。小数点后第 30 位是什么数字？'},f:[{t:'n',a:7}],
+  h:{zh:'一组是 142857，6 个数字。30 ÷ 6 = 5，<b>余 0</b>。余 0 的时候是一组里的哪一个？',ja:'1組は 142857 の6こ。30 ÷ 6 = 5 で <b>あまり 0</b>。あまり 0 は組の何番目？'},
+  e:{zh:'30 ÷ 6 = 5 余 0 → 正好在第 5 组的最后一个 → <b>7</b>。',ja:'30 ÷ 6 = 5 あまり 0 → ちょうど5組目の最後 → <b>7</b>。'}},
+ {q:{ja:'3, 7, 11, 15, … と並んでいます。',zh:'3, 7, 11, 15, … 这样排下去。'},f:[{t:'n',a:79,l:{ja:'20番目',zh:'第 20 个'}},{t:'n',a:820,l:{ja:'1〜20番目の和',zh:'前 20 个的和'}}],
+  h:{zh:'第 20 个：从第 1 个开始只加了 19 次 4。和：（第一个 + 最后一个）× 20 ÷ 2。',ja:'20番目：1番目から 4 を 19 回たす。和：（はじめ ＋ 最後）× 20 ÷ 2。'},
+  e:{zh:'3 + 4 × 19 = <b>79</b>。（3 + 79）× 20 ÷ 2 = <b>820</b>。',ja:'3 ＋ 4 × 19 ＝ <b>79</b>。（3 ＋ 79）× 20 ÷ 2 ＝ <b>820</b>。'}},
+ {q:{ja:'5, 8, 11, 14, … と並んでいます。101 は何番目？',zh:'5, 8, 11, 14, … 这样排下去。101 是第几个？'},f:[{t:'n',a:33,u:{ja:'番目',zh:'个'}}],
+  h:{zh:'从 5 涨到 101 涨了多少？每次涨 3，涨了几次？别忘了第 1 个本身。',ja:'5 から 101 まで、いくつふえた？ 1回に 3 ずつ。何回ふえた？ 1番目の分をわすれずに。'},
+  e:{zh:'101 − 5 = 96，96 ÷ 3 = 32 次，32 + 1 = 第 <b>33</b> 个。',ja:'101 − 5 ＝ 96、96 ÷ 3 ＝ 32回、32 ＋ 1 ＝ <b>33</b>番目。'}},
+ {fig:'match',q:{ja:'マッチぼうで正方形を横につなげていきます。正方形を15こ作るには、マッチぼうは何本？',zh:'用火柴棒横着连成正方形。做 15 个正方形要几根火柴？'},f:[{t:'n',a:46,u:{ja:'本',zh:'根'}}],
+  h:{zh:'第 1 个用 4 根，以后每多一个正方形只多 3 根（左边那根共用了）。',ja:'1こ目は4本。そのあとは1こふえるごとに 3本だけふえる（左の1本は共有）。'},
+  e:{zh:'4 + 3 × 14 = <b>46 根</b>。也可以看成 1 + 3 × 15 = 46。',ja:'4 ＋ 3 × 14 ＝ <b>46本</b>。1 ＋ 3 × 15 ＝ 46 と考えてもOK。'}},
+ {q:{ja:'長さ 84m のまっすぐな道の片側に、はしからはしまで 6m おきに木を植えます。木は何本？',zh:'84m 长的直路一边，从头到尾每隔 6m 种一棵树。一共几棵？'},f:[{t:'n',a:15,u:{ja:'本',zh:'棵'}}],
+  h:{zh:'84 ÷ 6 算出来的是"间隔"的个数，不是树的棵数。两头都种，要多 1 棵。',ja:'84 ÷ 6 で出るのは「間」の数。木の本数ではないよ。両はしに植えるので 1本多い。'},
+  e:{zh:'间隔 84 ÷ 6 = 14，树 14 + 1 = <b>15 棵</b>。',ja:'間 84 ÷ 6 ＝ 14、木は 14 ＋ 1 ＝ <b>15本</b>。'}},
+ {fig:'pond',q:{ja:'まわりの長さが 120m の池のまわりに、8m おきに木を植えます。木は何本？',zh:'周长 120m 的池塘一圈，每隔 8m 种一棵树。一共几棵？'},f:[{t:'n',a:15,u:{ja:'本',zh:'棵'}}],
+  h:{zh:'围成一圈的时候，最后一棵和第一棵是同一棵，不用加 1。',ja:'1周するとき、最後の木と最初の木は同じ。＋1 しないよ。'},
+  e:{zh:'120 ÷ 8 = 15 个间隔 = <b>15 棵</b>。',ja:'120 ÷ 8 ＝ 15 の間 ＝ <b>15本</b>。'}},
+ {ef:'ribbon',q:{ja:'長さ 2m のリボンを 25cm ずつに切り分けます。何回切ればよいですか。',zh:'2m 长的丝带，每 25cm 剪一段。要剪几次？'},f:[{t:'n',a:7,u:{ja:'回',zh:'次'}}],
+  h:{zh:'先换成 cm：2m = 200cm。能剪成几段？剪的次数比段数少 1。',ja:'まず cm に：2m ＝ 200cm。何本に分かれる？ 切る回数は本数より 1 少ない。'},
+  e:{zh:'200 ÷ 25 = 8 段，剪 8 − 1 = <b>7 次</b>。',ja:'200 ÷ 25 ＝ 8本、切るのは 8 − 1 ＝ <b>7回</b>。'}},
+ {q:{ja:'1 から 100 までの整数のうち、3 でも 4 でもわり切れない数は何こ？',zh:'1 到 100 的整数里，既不能被 3 整除、也不能被 4 整除的有几个？'},f:[{t:'n',a:50,u:{ja:'こ',zh:'个'}}],
+  h:{zh:'3 的倍数 33 个，4 的倍数 25 个。12 的倍数被数了两遍，要减掉一次。最后用 100 去减。',ja:'3の倍数 33こ、4の倍数 25こ。12の倍数は2回数えているので1回ひく。最後に 100 からひく。'},
+  e:{zh:'3 或 4 的倍数：33 + 25 − 8 = 50 个。都不是：100 − 50 = <b>50 个</b>。',ja:'3か4でわり切れる数：33 ＋ 25 − 8 ＝ 50こ。どちらでもない：100 − 50 ＝ <b>50こ</b>。'}},
+ {q:{ja:'Aのバスは 12分おき、Bのバスは 18分おきに出発します。8時に同時に出発しました。次に同時に出発するのは8時何分？',zh:'A 车每 12 分钟一班，B 车每 18 分钟一班。8 点同时发车，下一次同时发车是 8 点几分？'},f:[{t:'n',a:36,l:{ja:'8時',zh:'8 点'},u:'分'}],
+  h:{zh:'找 12 和 18 的最小公倍数。把 18 的倍数一个个写出来：18、36……哪个也是 12 的倍数？',ja:'12 と 18 の最小公倍数。18 の倍数を順に：18、36…。12 でもわり切れるのは？'},
+  e:{zh:'12 和 18 的最小公倍数是 36 → <b>8 点 36 分</b>。',ja:'12 と 18 の最小公倍数は 36 → <b>8時36分</b>。'}},
+ {q:{ja:'たて 48cm、横 72cm の長方形の紙を、すきまなく同じ大きさのできるだけ大きい正方形に切り分けます。',zh:'长 72cm、宽 48cm 的长方形纸，不留空隙地剪成同样大的正方形，正方形要尽量大。'},f:[{t:'n',a:24,l:{ja:'正方形の1辺',zh:'正方形边长'},u:'cm'},{t:'n',a:6,l:{ja:'枚数',zh:'张数'},u:{ja:'枚',zh:'张'}}],
+  h:{zh:'边长要能同时整除 48 和 72，又要最大：最大公约数。',ja:'1辺は 48 も 72 もわり切れて、いちばん大きい数：最大公約数。'},
+  e:{zh:'48 和 72 的最大公约数 <b>24cm</b>。竖 48 ÷ 24 = 2，横 72 ÷ 24 = 3，2 × 3 = <b>6 张</b>。',ja:'48 と 72 の最大公約数 <b>24cm</b>。たて 48 ÷ 24 ＝ 2、横 72 ÷ 24 ＝ 3、2 × 3 ＝ <b>6枚</b>。'}}]},
+
+/* ===== p2 ===== */
+{d:'火',date:'12/22',pm:1,c:{zh:'小数和分数・单位・百分率和成数・分配・推理',ja:'小数と分数・単位・割合の表し方・やりとり・推理'},
+ learn:[
+ {h:{zh:'小数 ⇔ 分数',ja:'小数 ⇔ 分数'},
+  b:{zh:`<div class="flow"><span>0.375</span><span>= ${fr(0,375,1000)}</span><span>÷125</span><span class="hl">${fr(0,3,8)}</span></div><div class="flow"><span>${fr(2,1,4)}</span><span>1 ÷ 4 = 0.25</span><span class="hl">2.25</span></div><p>分数比大小：<b class="hl2">先通分</b>，分母一样再比分子。最后一定约分。</p>`,
+     ja:`<div class="flow"><span>0.375</span><span>= ${fr(0,375,1000)}</span><span>÷125</span><span class="hl">${fr(0,3,8)}</span></div><div class="flow"><span>${fr(2,1,4)}</span><span>1 ÷ 4 = 0.25</span><span class="hl">2.25</span></div><p>分数の大小は<b class="hl2">通分してから</b>分子でくらべる。答えはかならず約分。</p>`}},
+ {h:{zh:'面积和容积的单位：每一级不是 10 倍',ja:'面積・かさの単位：1つ上がるごとに10倍とは限らない'},
+  b:{zh:`<p>1m² = 100cm × 100cm = <b class="hl2">10000cm²</b>　1a = 100m²　1ha = 100a<br>1L = 10dL = 1000mL = 1000cm³　1t = 1000kg</p><p>长度乘长度，所以面积的进率是 100 × 100。</p>`,
+     ja:`<p>1m² ＝ 100cm × 100cm ＝ <b class="hl2">10000cm²</b>　1a ＝ 100m²　1ha ＝ 100a<br>1L ＝ 10dL ＝ 1000mL ＝ 1000cm³　1t ＝ 1000kg</p><p>面積は長さ×長さなので、100 × 100 倍になる。</p>`}},
+ {h:{zh:'割合的三种写法',ja:'割合の3つの表し方'},
+  b:{zh:`<div class="flow"><span>0.36</span><span>= 36%</span><span class="hl">= 3割6分</span></div><p>小数 × 100 = 百分率。0.1 = 1 割，0.01 = 1 分，0.001 = 1 厘。<br>"打 2 割折"＝ 付原价的 1 − 0.2 = 0.8。</p>`,
+     ja:`<div class="flow"><span>0.36</span><span>= 36%</span><span class="hl">= 3割6分</span></div><p>小数 × 100 ＝ 百分率。0.1 ＝ 1割、0.01 ＝ 1分、0.001 ＝ 1厘。<br>「2割引き」＝ 定価の 1 − 0.2 ＝ 0.8 をはらう。</p>`}},
+ {h:{zh:'给来给去：给出去的一方少，收到的一方多',ja:'やりとり：わたした方は減って、もらった方はふえる'},
+  b:{zh:`<p>哥哥 1200 元、弟弟 600 元，差 600。哥哥给弟弟 x 元，差会缩小 <b class="hl2">2x</b>。要相等，2x = 600，x = 300。</p>`,
+     ja:`<p>兄 1200円、弟 600円で差は 600。兄が弟に □円わたすと、差は <b class="hl2">□ × 2</b> ちぢむ。等しくするには □ × 2 ＝ 600、□ ＝ 300。</p>`}}],
+ ex:[
+ {q:{ja:'0.625 を分数で表しなさい。',zh:'把 0.625 化成分数。'},s:{zh:`${fr(0,625,1000)}，分子分母都 ÷125 → <b>${fr(0,5,8)}</b>。`,ja:`${fr(0,625,1000)}、分子と分母を 125 でわる → <b>${fr(0,5,8)}</b>。`}},
+ {q:{ja:'定価 1500円 の本を 3割引きで買いました。いくらはらいましたか。',zh:'定价 1500 元的书打 3 割折（减价 30%）买下。付了多少钱？'},s:{zh:'付原价的 1 − 0.3 = 0.7：1500 × 0.7 = <b>1050 元</b>。',ja:'定価の 1 − 0.3 ＝ 0.7 をはらう：1500 × 0.7 ＝ <b>1050円</b>。'}}],
+ ps:[
+ {st:1,q:{ja:'0.375 を分数で表しなさい。',zh:'把 0.375 化成分数。'},f:[{t:'f',a:[0,3,8]}],
+  h:{zh:'小数点后有 3 位，就写成 □/1000，再约分。375 和 1000 都能被 125 整除。',ja:'小数点以下3けたなので □/1000 にして約分。375 と 1000 はどちらも 125 でわれる。'},
+  e:{zh:`${fr(0,375,1000)} = <b>${fr(0,3,8)}</b>。`,ja:`${fr(0,375,1000)} ＝ <b>${fr(0,3,8)}</b>。`}},
+ {q:`${fr(2,1,4)} ${'＝'} ?`,f:[{t:'n',a:2.25,l:{ja:'小数で',zh:'化成小数'}}],
+  h:{zh:'整数 2 不动，只把 1/4 变成小数：1 ÷ 4。',ja:'整数の2はそのまま。1/4 だけ小数に：1 ÷ 4。'},
+  e:{zh:'1 ÷ 4 = 0.25 → <b>2.25</b>。',ja:'1 ÷ 4 ＝ 0.25 → <b>2.25</b>。'}},
+ {q:{ja:`${fr(0,1,3)} より大きく ${fr(0,3,4)} より小さい、分母が 12 の分数のうち、約分できないものは何こ？`,zh:`比 ${fr(0,1,3)} 大、比 ${fr(0,3,4)} 小，分母是 12 的分数里，不能约分的有几个？`},f:[{t:'n',a:2,u:{ja:'こ',zh:'个'}}],
+  h:{zh:'先通分到 12：1/3 = 4/12，3/4 = 9/12。中间是 5/12、6/12、7/12、8/12，哪几个能约分？',ja:'12 で通分：1/3 ＝ 4/12、3/4 ＝ 9/12。間は 5/12、6/12、7/12、8/12。約分できるのはどれ？'},
+  e:{zh:'6/12 = 1/2，8/12 = 2/3 能约分。剩下 5/12、7/12 → <b>2 个</b>。',ja:'6/12 ＝ 1/2、8/12 ＝ 2/3 は約分できる。のこりは 5/12、7/12 → <b>2こ</b>。'}},
+ {st:1,q:{ja:'0.32m² は何cm²？',zh:'0.32m² 是多少 cm²？'},f:[{t:'n',a:3200,u:'cm²'}],
+  h:{zh:'1m² 不是 100cm²！1m² = 100cm × 100cm = 10000cm²。',ja:'1m² は 100cm² ではないよ！ 1m² ＝ 100cm × 100cm ＝ 10000cm²。'},
+  e:{zh:'0.32 × 10000 = <b>3200cm²</b>。',ja:'0.32 × 10000 ＝ <b>3200cm²</b>。'}},
+ {q:{ja:'1.8L は何dL？ 何mL？',zh:'1.8L 是多少 dL？多少 mL？'},f:[{t:'n',a:18,u:'dL'},{t:'n',a:1800,u:'mL'}],
+  h:{zh:'1L = 10dL，1L = 1000mL。',ja:'1L ＝ 10dL、1L ＝ 1000mL。'},
+  e:{zh:'1.8 × 10 = <b>18dL</b>，1.8 × 1000 = <b>1800mL</b>。',ja:'1.8 × 10 ＝ <b>18dL</b>、1.8 × 1000 ＝ <b>1800mL</b>。'}},
+ {q:{ja:'2.4ha は何a？',zh:'2.4ha 是多少 a（公亩）？'},f:[{t:'n',a:240,u:'a'}],
+  h:{zh:'1ha = 100a（1a 是边长 10m 的正方形，1ha 是边长 100m 的正方形）。',ja:'1ha ＝ 100a（1a は1辺10mの正方形、1ha は1辺100mの正方形）。'},
+  e:{zh:'2.4 × 100 = <b>240a</b>。',ja:'2.4 × 100 ＝ <b>240a</b>。'}},
+ {q:{ja:'次の割合を表しなさい。',zh:'换一种写法。'},f:[{t:'n',a:0.36,l:{ja:'3割6分 ＝ 小数で',zh:'3割6分 ＝ 小数'}},{t:'n',a:4.5,l:{ja:'0.045 ＝ 百分率で',zh:'0.045 ＝ 百分率'},u:'%'}],
+  h:{zh:'1 割 = 0.1，1 分 = 0.01。百分率是小数 × 100。',ja:'1割 ＝ 0.1、1分 ＝ 0.01。百分率は小数 × 100。'},
+  e:{zh:'0.3 + 0.06 = <b>0.36</b>。0.045 × 100 = <b>4.5%</b>。',ja:'0.3 ＋ 0.06 ＝ <b>0.36</b>。0.045 × 100 ＝ <b>4.5%</b>。'}},
+ {q:{ja:'定員 40人のバスに 46人乗っています。乗車率は何%？',zh:'定员 40 人的车上坐了 46 人。乘车率是百分之几？'},f:[{t:'n',a:115,u:'%'}],
+  h:{zh:'比的量 ÷ 基准量。基准是定员 40 人。超过定员，所以会大于 100%。',ja:'くらべる量 ÷ もとにする量。もとにするのは定員 40人。定員より多いので 100% をこえる。'},
+  e:{zh:'46 ÷ 40 = 1.15 → <b>115%</b>。',ja:'46 ÷ 40 ＝ 1.15 → <b>115%</b>。'}},
+ {q:{ja:'定価 800円の品物を 2割引きで買いました。何円はらいましたか。',zh:'定价 800 元的东西打 2 割折（减价 20%）买下。付了多少钱？'},f:[{t:'n',a:640,u:{ja:'円',zh:'元'}}],
+  h:{zh:'"2 割引"是减掉 2 割，付的是 1 − 0.2 = 0.8。',ja:'「2割引き」は2割へらす。はらうのは 1 − 0.2 ＝ 0.8。'},
+  e:{zh:'800 × 0.8 = <b>640 元</b>。',ja:'800 × 0.8 ＝ <b>640円</b>。'}},
+ {st:1,q:{ja:'兄は 1200円、弟は 600円持っています。兄が弟に何円わたすと、2人の金額は等しくなりますか。',zh:'哥哥有 1200 元，弟弟有 600 元。哥哥给弟弟多少钱，两人钱一样多？'},f:[{t:'n',a:300,u:{ja:'円',zh:'元'}}],
+  h:{zh:'不是给 600！哥哥少了、弟弟多了，差一下缩小两份。差 600 ÷ 2。',ja:'600 わたすのではないよ！ 兄が減って弟がふえるので、差は2倍ちぢむ。差 600 ÷ 2。'},
+  e:{zh:'差 600，600 ÷ 2 = <b>300 元</b>。检查：900 和 900。',ja:'差 600、600 ÷ 2 ＝ <b>300円</b>。たしかめ：900 と 900。'}},
+ {q:{ja:'AとBのアメは合わせて 90こ。AがBに 8こあげると、2人は同じ数になりました。はじめAは何こ持っていましたか。',zh:'A 和 B 一共 90 颗糖。A 给 B 8 颗以后，两人一样多。A 原来有几颗？'},f:[{t:'n',a:53,u:{ja:'こ',zh:'颗'}}],
+  h:{zh:'给完以后总数还是 90，两人一样多，各 45。再倒回去：A 给出去之前多 8 颗。',ja:'あげたあとも合計は 90。同じ数なので 45こずつ。そこからもどす：Aはあげる前は 8こ多い。'},
+  e:{zh:'90 ÷ 2 = 45，A 原来 45 + 8 = <b>53 颗</b>。',ja:'90 ÷ 2 ＝ 45、Aは 45 ＋ 8 ＝ <b>53こ</b>。'}},
+ {q:{ja:'A、B、C、D の4人が競走しました。<br>・AはBより先にゴール<br>・CはDのすぐ後にゴール<br>・Bは2位ではない<br>・Dは1位ではない<br>それぞれ何位？',zh:'A、B、C、D 四人赛跑。<br>・A 比 B 先到<br>・C 紧跟在 D 后面到<br>・B 不是第 2<br>・D 不是第 1<br>各是第几名？'},f:[{t:'n',a:1,l:'A'},{t:'n',a:4,l:'B'},{t:'n',a:3,l:'C'},{t:'n',a:2,l:'D'}],
+  h:{zh:'"D C"是连在一起的一块，它只能占第 1、2 名，第 2、3 名，或第 3、4 名。D 不是第 1，所以只剩第 2、3 名或第 3、4 名。各试一下 A 和 B 放哪。',ja:'「D C」はくっついた1まとまり。1・2位、2・3位、3・4位のどこか。Dは1位ではないので 2・3位か 3・4位。それぞれ A と B を入れてためそう。'},
+  e:{zh:'DC 在第 3、4 名：A、B 是 1、2，B 就是第 2，不行。DC 在第 2、3 名：剩下 1 和 4，A 比 B 先 → <b>A 1、D 2、C 3、B 4</b>。',ja:'DC が3・4位：A と B が 1、2 で B が2位になるのでダメ。DC が2・3位：のこりは1と4、AがBより先 → <b>A 1位、D 2位、C 3位、B 4位</b>。'}}]},
+
+/* ===== p3 ===== */
+{d:'水',date:'12/23',pm:1,c:{zh:'应用题：消去法・代换・和差・天平・计算规律',ja:'文章題：消去算・おきかえ・和と差・てんびん・計算のきまり'},
+ learn:[
+ {h:{zh:'一方にそろえる（凑成一样多再相减）',ja:'一方にそろえる（同じ数にしてからひく）'},
+  b:{zh:`<div class="flow"><span>巧3 + 糖1 = 270</span><span>巧4 + 糖5 = 470</span></div><div class="flow"><span>第①式 ×5 → 巧15 + 糖5 = 1350</span><span class="hl">相减：巧11 = 880</span></div><p>糖的个数凑成一样（都是 5），相减糖就消掉了。<b class="hl2">整个式子都要乘</b>，右边的钱也要 ×5。</p>`,
+     ja:`<div class="flow"><span>チョコ3 ＋ アメ1 ＝ 270</span><span>チョコ4 ＋ アメ5 ＝ 470</span></div><div class="flow"><span>上の式 ×5 → チョコ15 ＋ アメ5 ＝ 1350</span><span class="hl">ひく：チョコ11 ＝ 880</span></div><p>アメの数をそろえる（どちらも5）と、ひき算でアメが消える。<b class="hl2">式全体に×5</b>。右の金額も×5 だよ。</p>`}},
+ {h:{zh:'一方におきかえる（代换）',ja:'一方におきかえる'},
+  b:{zh:`<p>蛋糕 = 布丁 + 50 元。蛋糕 3 + 布丁 2 = 900 元<br>→ 把蛋糕换成"布丁 + 50"：布丁 5 + 150 = 900 → 布丁 = 150。</p>`,
+     ja:`<p>ケーキ ＝ プリン ＋ 50円。ケーキ3 ＋ プリン2 ＝ 900円<br>→ ケーキを「プリン ＋ 50」におきかえ：プリン5 ＋ 150 ＝ 900 → プリン ＝ 150。</p>`}},
+ {h:{zh:'天平：两边去掉相同的东西，还是平衡',ja:'てんびん：両方から同じものをとっても、つり合う'},
+  b:{zh:`<p>左右都有的东西可以同时拿掉。<b class="hl2">找出两个图里一样的部分</b>，一个物体就能换成另一种。最后只剩一种物体，就能算重量。</p>`,
+     ja:`<p>両方にあるものは同時にとってよい。<b class="hl2">2つの図で同じ部分を見つける</b>と、おもりを別のおもりにおきかえられる。最後に1種類だけにすれば重さが出る。</p>`}},
+ {h:{zh:'计算规律：分配律',ja:'計算のきまり：分配のきまり'},
+  b:{zh:`<div class="flow"><span>37 × 8 + 37 × 12</span><span>= 37 × (8 + 12)</span><span class="hl">= 37 × 20 = 740</span></div><p>两项有相同的乘数，先把另一边加（减）起来。3.14 的题特别好用。</p>`,
+     ja:`<div class="flow"><span>37 × 8 ＋ 37 × 12</span><span>＝ 37 ×（8 ＋ 12）</span><span class="hl">＝ 37 × 20 ＝ 740</span></div><p>同じ数をかけていたら、先に残りをたす（ひく）。3.14 の計算でとても役に立つ。</p>`}}],
+ ex:[
+ {q:{ja:'A＋B＝15、B＋C＝17、A＋C＝14 のとき、A、B、C は？',zh:'A + B = 15，B + C = 17，A + C = 14，A、B、C 各是多少？'},s:{zh:'三个式子全加：2 × (A+B+C) = 46，A+B+C = 23。A = 23 − 17 = <b>6</b>，B = 23 − 14 = <b>9</b>，C = 23 − 15 = <b>8</b>。',ja:'3つの式を全部たす：2 ×（A＋B＋C）＝ 46、A＋B＋C ＝ 23。A ＝ 23 − 17 ＝ <b>6</b>、B ＝ 23 − 14 ＝ <b>9</b>、C ＝ 23 − 15 ＝ <b>8</b>。'}},
+ {q:{ja:'ペン2本と消しゴム3こで 360円、ペン2本と消しゴム5こで 480円。消しゴム1こは？',zh:'笔 2 支 + 橡皮 3 块 = 360 元，笔 2 支 + 橡皮 5 块 = 480 元。橡皮 1 块多少钱？'},s:{zh:'笔已经一样多了，直接相减：橡皮 2 块 = 120 → <b>60 元</b>。',ja:'ペンの数はもうそろっている。ひくと：消しゴム2こ ＝ 120 → <b>60円</b>。'}}],
+ ps:[
+ {st:1,q:{ja:'チョコレート3こ と アメ1こ で 270円、チョコレート4こ と アメ5こ で 470円です。アメ1こは何円？',zh:'巧克力 3 块 + 糖 1 颗 = 270 元，巧克力 4 块 + 糖 5 颗 = 470 元。糖 1 颗多少钱？'},f:[{t:'n',a:30,u:{ja:'円',zh:'元'}}],
+  h:{zh:'11 月 21 日小测你写了 20。把第一个式子整个 ×5（糖变 5 颗，钱也变 1350），再和第二个相减，先算出巧克力。',ja:'11月21日のテストでは 20 と書いたね。上の式全体を ×5（アメが5こ、金額も1350）。下の式とひいて、まずチョコを出そう。'},
+  e:{zh:'巧15 + 糖5 = 1350，减去 巧4 + 糖5 = 470 → 巧11 = 880，巧 = 80。糖 = 270 − 80 × 3 = <b>30 元</b>。检查：320 + 150 = 470 ✓。',ja:'チョコ15 ＋ アメ5 ＝ 1350 から チョコ4 ＋ アメ5 ＝ 470 をひく → チョコ11 ＝ 880、チョコ ＝ 80。アメ ＝ 270 − 80 × 3 ＝ <b>30円</b>。たしかめ：320 ＋ 150 ＝ 470 ✓。'}},
+ {q:{ja:'りんご2こ と なし3こ で 640円、りんご2こ と なし5こ で 920円。',zh:'苹果 2 个 + 梨 3 个 = 640 元，苹果 2 个 + 梨 5 个 = 920 元。'},f:[{t:'n',a:140,l:{ja:'なし1こ',zh:'梨 1 个'},u:{ja:'円',zh:'元'}},{t:'n',a:110,l:{ja:'りんご1こ',zh:'苹果 1 个'},u:{ja:'円',zh:'元'}}],
+  h:{zh:'苹果已经一样多。两个式子的差就是"梨 2 个"的钱。',ja:'りんごはもうそろっている。2つの式の差が「なし2こ」の値段。'},
+  e:{zh:'梨 2 个 = 280 → 梨 <b>140 元</b>。苹果 2 个 = 640 − 420 = 220 → <b>110 元</b>。',ja:'なし2こ ＝ 280 → なし <b>140円</b>。りんご2こ ＝ 640 − 420 ＝ 220 → <b>110円</b>。'}},
+ {q:{ja:'ノート3さつ と えんぴつ2本 で 520円、ノート2さつ と えんぴつ3本 で 480円。ノート1さつは何円？',zh:'本子 3 本 + 铅笔 2 支 = 520 元，本子 2 本 + 铅笔 3 支 = 480 元。本子 1 本多少钱？'},f:[{t:'n',a:120,u:{ja:'円',zh:'元'}}],
+  h:{zh:'两种方法都行：① 第一个 ×2、第二个 ×3，铅笔都是 6 支再减。② 两个式子相加得 本5 + 笔5 = 1000，相减得 本 − 笔 = 40，变成和差问题。',ja:'2通りある：① 上を ×2、下を ×3 してえんぴつを6本にそろえてひく。② たすとノート5＋えんぴつ5 ＝ 1000、ひくとノート − えんぴつ ＝ 40。和差算になる。'},
+  e:{zh:'本 + 笔 = 200，本 − 笔 = 40 → 本 = (200 + 40) ÷ 2 = <b>120 元</b>（笔 80）。',ja:'ノート ＋ えんぴつ ＝ 200、ノート − えんぴつ ＝ 40 → ノート ＝（200 ＋ 40）÷ 2 ＝ <b>120円</b>（えんぴつ 80）。'}},
+ {q:{ja:'ケーキ1こはプリン1こより 50円高いです。ケーキ3こ と プリン2こ で 900円。プリン1こは何円？',zh:'蛋糕 1 个比布丁 1 个贵 50 元。蛋糕 3 个 + 布丁 2 个 = 900 元。布丁 1 个多少钱？'},f:[{t:'n',a:150,u:{ja:'円',zh:'元'}}],
+  h:{zh:'把 3 个蛋糕都换成"布丁 + 50"：布丁就有 5 个，多出来 50 × 3 = 150 元。',ja:'ケーキ3こを「プリン ＋ 50」におきかえ：プリンが5こ、それと 50 × 3 ＝ 150円。'},
+  e:{zh:'布丁5 + 150 = 900 → 布丁5 = 750 → <b>150 元</b>（蛋糕 200）。',ja:'プリン5 ＋ 150 ＝ 900 → プリン5 ＝ 750 → <b>150円</b>（ケーキ 200）。'}},
+ {st:1,fig:'tb',q:{ja:'ア、イ、ウ の3種類のおもりが、図1〜図3のようにつり合っています。',zh:'ア、イ、ウ 三种砝码像图 1～图 3 那样平衡。'},f:[{t:'n',a:2,l:{ja:'ア1こ ＝ ウ何こ',zh:'ア1个 ＝ ウ几个'},u:{ja:'こ',zh:'个'}},{t:'n',a:45,l:{ja:'イ1こ',zh:'イ1个'},u:'g'}],
+  h:{zh:'11 月 21 日小测第二问你写了 81。看图 3：イ = ア2 + ウ。把它放进图 1：ア3 = ア2 + ウ + ウ，两边各拿掉 ア2。图 2 里也把ア和イ都换成ウ，最后<b>两边各拿掉 3 个ウ</b>。',ja:'11月21日のテスト(2)は 81 と書いたね。図3：イ ＝ ア2 ＋ ウ。これを図1に入れる：ア3 ＝ ア2 ＋ ウ ＋ ウ。両方から ア2 をとる。図2もアとイをウにおきかえて、最後に<b>両方からウ3こをとる</b>。'},
+  e:{zh:'ア = ウ2 → <b>2 个</b>。イ = ア2 + ウ = ウ5。图 2：ウ4 + ウ5 = ウ3 + 54g → ウ6 = 54g → ウ = 9g，イ = 9 × 5 = <b>45g</b>。',ja:'ア ＝ ウ2 → <b>2こ</b>。イ ＝ ア2 ＋ ウ ＝ ウ5。図2：ウ4 ＋ ウ5 ＝ ウ3 ＋ 54g → ウ6 ＝ 54g → ウ ＝ 9g、イ ＝ 9 × 5 ＝ <b>45g</b>。'}},
+ {q:{ja:'A＋B＝26、B＋C＝31、A＋C＝29 です。',zh:'A + B = 26，B + C = 31，A + C = 29。'},f:[{t:'n',a:12,l:'A'},{t:'n',a:14,l:'B'},{t:'n',a:17,l:'C'}],
+  h:{zh:'三个式子全加起来，每个字母都出现两次。先求 A + B + C。',ja:'3つの式を全部たすと、どの文字も2回ずつ。まず A＋B＋C を出そう。'},
+  e:{zh:'26 + 31 + 29 = 86，A+B+C = 43。A = 43 − 31 = <b>12</b>，B = 43 − 29 = <b>14</b>，C = 43 − 26 = <b>17</b>。',ja:'26 ＋ 31 ＋ 29 ＝ 86、A＋B＋C ＝ 43。A ＝ 43 − 31 ＝ <b>12</b>、B ＝ 43 − 29 ＝ <b>14</b>、C ＝ 43 − 26 ＝ <b>17</b>。'}},
+ {q:{ja:'大、中、小の3つの数の和は 100 です。大は中より 12 大きく、中は小より 8 大きいです。大は？',zh:'大、中、小三个数的和是 100。大比中多 12，中比小多 8。大是多少？'},f:[{t:'n',a:44}],
+  h:{zh:'画线段图，都和"小"比：中 = 小 + 8，大 = 小 + 8 + 12 = 小 + 20。先把多出来的去掉，剩下 3 个"小"。',ja:'線分図で、ぜんぶ「小」とくらべる：中 ＝ 小 ＋ 8、大 ＝ 小 ＋ 8 ＋ 12 ＝ 小 ＋ 20。多い分をとると「小」3つ分。'},
+  e:{zh:'(100 − 8 − 20) ÷ 3 = 24（小），大 = 24 + 20 = <b>44</b>。',ja:'（100 − 8 − 20）÷ 3 ＝ 24（小）、大 ＝ 24 ＋ 20 ＝ <b>44</b>。'}},
+ {q:{ja:'大きいコップ2はい と 小さいコップ3はい で 1.4L になります。大きいコップ1ぱいは、小さいコップ2はい分です。小さいコップ1ぱいは何mL？',zh:'大杯 2 杯 + 小杯 3 杯 = 1.4L。大杯 1 杯 = 小杯 2 杯。小杯 1 杯是多少 mL？'},f:[{t:'n',a:200,u:'mL'}],
+  h:{zh:'把大杯都换成小杯：大杯 2 杯 = 小杯 4 杯。一共是小杯几杯？1.4L 先换成 mL。',ja:'大きいコップを小さいコップにおきかえ：大2はい ＝ 小4はい。全部で小何ばい？ 1.4L は mL に。'},
+  e:{zh:'小 4 + 小 3 = 小 7 = 1400mL → <b>200mL</b>。',ja:'小4 ＋ 小3 ＝ 小7 ＝ 1400mL → <b>200mL</b>。'}},
+ {q:'37 × 8 + 37 × 12',f:[{t:'n',a:740}],
+  h:{zh:'两边都乘 37，先算 8 + 12。',ja:'どちらも 37 をかけている。先に 8 ＋ 12。'},
+  e:{zh:'37 × 20 = <b>740</b>。',ja:'37 × 20 ＝ <b>740</b>。'}},
+ {q:'3.14 × 13 − 3.14 × 3',f:[{t:'n',a:31.4}],
+  h:{zh:'别分别算 3.14 × 13！先 13 − 3。',ja:'3.14 × 13 を先に計算しないで！ 先に 13 − 3。'},
+  e:{zh:'3.14 × 10 = <b>31.4</b>。',ja:'3.14 × 10 ＝ <b>31.4</b>。'}},
+ {q:{ja:'1こ 85円のパンを何こか買って 1000円を出したら、おつりは 150円でした。パンを何こ買いましたか。',zh:'每个 85 元的面包买了几个，付 1000 元找回 150 元。买了几个面包？'},f:[{t:'n',a:10,u:{ja:'こ',zh:'个'}}],
+  h:{zh:'先算花了多少钱：1000 − 150。',ja:'まず使ったお金：1000 − 150。'},
+  e:{zh:'850 ÷ 85 = <b>10 个</b>。',ja:'850 ÷ 85 ＝ <b>10こ</b>。'}}]},
+
+/* ===== p4 ===== */
+{d:'木',date:'12/24',pm:1,c:{zh:'平面图形：角・多边形・三角形面积・扇形・三个圆',ja:'平面図形：角・多角形・面積・おうぎ形・3つの円'},
+ learn:[
+ {h:{zh:'多边形的角',ja:'多角形の角'},
+  b:{zh:`${F3.poly(6,{tri:1,cap:'六边形 → 4 个三角形'})}<p>n 边形内角和 = 180° × (n − 2)<br>正 n 边形一个内角 = 内角和 ÷ n<br>对角线条数 = n × (n − 3) ÷ 2</p><p>三角形的<b class="hl2">外角 = 不相邻的两个内角之和</b>。</p>`,
+     ja:`${F3.poly(6,{tri:1,cap:'六角形 → 三角形 4つ'})}<p>n角形の内角の和 ＝ 180° ×（n − 2）<br>正n角形の1つの内角 ＝ 内角の和 ÷ n<br>対角線の本数 ＝ n ×（n − 3）÷ 2</p><p>三角形の<b class="hl2">外角 ＝ となりでない2つの内角の和</b>。</p>`}},
+ {h:{zh:'平行线里的"く"字：两个角加起来',ja:'平行線の「く」の字：2つの角をたす'},
+  b:{zh:`${F2.para(1)}<p>从拐角画一条平行线，角被分成上下两块，分别等于 50° 和 30°（错角）。</p>`,
+     ja:`${F2.para(1)}<p>曲がり角から平行線をひくと、角が上下2つに分かれ、それぞれ 50° と 30°（錯角）。</p>`}},
+ {h:{zh:'三角形的高可以在外面',ja:'三角形の高さは外にあってもいい'},
+  b:{zh:`${F2.outh()}<p>高 = 从顶点到<b class="hl2">底边延长线</b>的垂直距离。面积还是 底 × 高 ÷ 2。</p>`,
+     ja:`${F2.outh()}<p>高さ ＝ 頂点から<b class="hl2">底辺をのばした線</b>までの垂直なきょり。面積はやっぱり 底辺 × 高さ ÷ 2。</p>`}},
+ {h:{zh:'扇形和圆：周长别忘半径，面积可以挪',ja:'おうぎ形と円：まわりは半径もたす、面積は動かせる'},
+  b:{zh:`<p>扇形周长 = 弧长 + <b class="hl2">半径 × 2</b>。<br>三个圆在三角形里的三块扇形：三个角加起来 180°，正好拼成<b class="hl2">半圆</b>。<br>凸出来的部分可以挪到凹进去的地方（等积变形）。</p>`,
+     ja:`<p>おうぎ形のまわり ＝ 弧 ＋ <b class="hl2">半径 × 2</b>。<br>3つの円の、三角形の中にある3つのおうぎ形：角を合わせると 180° で、ちょうど<b class="hl2">半円</b>。<br>出っぱりはへこみに移せる（等積移動）。</p>`}}],
+ ex:[
+ {fig:'pent5',q:{ja:'正五角形の1つの内角は何度？',zh:'正五边形的一个内角是多少度？'},s:{zh:'内角和 180 × 3 = 540°，540 ÷ 5 = <b>108°</b>。',ja:'内角の和 180 × 3 ＝ 540°、540 ÷ 5 ＝ <b>108°</b>。'}},
+ {fig:'fan10',q:{ja:'半径 10cm、中心角 90° のおうぎ形のまわりの長さは？',zh:'半径 10cm、圆心角 90° 的扇形周长是多少？'},s:{zh:'弧 20 × 3.14 ÷ 4 = 15.7，加两条半径 20 → <b>35.7cm</b>。',ja:'弧 20 × 3.14 ÷ 4 ＝ 15.7、半径2本の 20 をたして <b>35.7cm</b>。'}}],
+ ps:[
+ {fig:'hex',ef:'hexx',q:{ja:'正六角形の1つの内角は何度？',zh:'正六边形的一个内角是多少度？'},f:[{t:'n',a:120,u:'°'}],
+  h:{zh:'先算六边形的内角和：180 × (6 − 2)。',ja:'まず六角形の内角の和：180 ×（6 − 2）。'},
+  e:{zh:'720 ÷ 6 = <b>120°</b>。',ja:'720 ÷ 6 ＝ <b>120°</b>。'}},
+ {fig:'oct0',ef:'oct',q:{ja:'八角形の内角の和は何度？',zh:'八边形的内角和是多少度？'},f:[{t:'n',a:1080,u:'°'}],
+  h:{zh:'从一个顶点画对角线，能分成 8 − 2 个三角形。',ja:'1つの頂点から対角線をひくと、8 − 2 こ の三角形に分かれる。'},
+  e:{zh:'180 × 6 = <b>1080°</b>。',ja:'180 × 6 ＝ <b>1080°</b>。'}},
+ {fig:'dec',ef:'decx',q:{ja:'十角形の対角線は全部で何本？',zh:'十边形一共有几条对角线？'},f:[{t:'n',a:35,u:{ja:'本',zh:'条'}}],
+  h:{zh:'一个顶点能连 10 − 3 条（自己和旁边两个不行）。每条被两个顶点各数一次，要 ÷2。',ja:'1つの頂点から 10 − 3 本（自分ととなり2つはダメ）。1本を両はしから2回数えるので ÷2。'},
+  e:{zh:'10 × 7 ÷ 2 = <b>35 条</b>。',ja:'10 × 7 ÷ 2 ＝ <b>35本</b>。'}},
+ {fig:'para',ef:'parax',q:{ja:'2本の直線は平行です。角 x は何度？',zh:'两条直线平行。角 x 是多少度？'},f:[{t:'n',a:80,u:'°'}],
+  h:{zh:'从 x 的顶点画一条和它们平行的线。',ja:'x の頂点を通る平行線をひいてみよう。'},
+  e:{zh:'上面一块 = 50°，下面一块 = 30° → x = <b>80°</b>。',ja:'上の部分 ＝ 50°、下の部分 ＝ 30° → x ＝ <b>80°</b>。'}},
+ {fig:'ext',q:{ja:'三角形の2つの角が 48° と 67° です。残りの角の外角は何度？',zh:'三角形的两个角是 48° 和 67°。第三个角的外角是多少度？'},f:[{t:'n',a:115,u:'°'}],
+  h:{zh:'外角 = 不相邻的两个内角之和。不用先求第三个角。',ja:'外角 ＝ となりでない2つの内角の和。残りの角を先に出さなくてOK。'},
+  e:{zh:'48 + 67 = <b>115°</b>。',ja:'48 ＋ 67 ＝ <b>115°</b>。'}},
+ {fig:'outh',q:{ja:'三角形 ABC の面積は？',zh:'三角形 ABC 的面积是多少？'},f:[{t:'n',a:15,u:'cm²'}],
+  h:{zh:'底是 BC = 6cm。高是 A 到 BC 延长线的距离 5cm，在三角形外面也可以用。',ja:'底辺は BC ＝ 6cm。高さは A から BC をのばした線までの 5cm。外にあっても使える。'},
+  e:{zh:'6 × 5 ÷ 2 = <b>15cm²</b>。',ja:'6 × 5 ÷ 2 ＝ <b>15cm²</b>。'}},
+ {fig:'trap3',q:{ja:'左の台形と、右のひし形の面積は？',zh:'左边梯形和右边菱形的面积各是多少？'},f:[{t:'n',a:42,l:{ja:'台形',zh:'梯形'},u:'cm²'},{t:'n',a:48,l:{ja:'ひし形',zh:'菱形'},u:'cm²'}],
+  h:{zh:'梯形：(上底 + 下底) × 高 ÷ 2。菱形：对角线 × 对角线 ÷ 2。',ja:'台形：（上底 ＋ 下底）× 高さ ÷ 2。ひし形：対角線 × 対角線 ÷ 2。'},
+  e:{zh:'(4 + 10) × 6 ÷ 2 = <b>42cm²</b>；8 × 12 ÷ 2 = <b>48cm²</b>。',ja:'（4 ＋ 10）× 6 ÷ 2 ＝ <b>42cm²</b>、8 × 12 ÷ 2 ＝ <b>48cm²</b>。'}},
+ {fig:'sect',ef:'sectx',q:{ja:'半径 6cm、中心角 60° のおうぎ形のまわりの長さは？',zh:'半径 6cm、圆心角 60° 的扇形，周长是多少？'},f:[{t:'n',a:18.28,u:'cm'}],
+  h:{zh:'60° 是一圈的 1/6。弧长 = 12 × 3.14 ÷ 6。<b>还要加两条半径</b>，这一步最容易忘。',ja:'60° は1周の 1/6。弧 ＝ 12 × 3.14 ÷ 6。<b>半径2本もたす</b>。ここをわすれやすい。'},
+  e:{zh:'弧 6.28 + 半径 6 × 2 = <b>18.28cm</b>。',ja:'弧 6.28 ＋ 半径 6 × 2 ＝ <b>18.28cm</b>。'}},
+ {fig:'circ3',ef:'half3',q:{ja:'半径 4cm の円が3つあり、それぞれの中心を結ぶと三角形になります。色のついた3つのおうぎ形の面積の合計は？',zh:'三个半径 4cm 的圆，圆心连起来是一个三角形。涂色的三块扇形面积加起来是多少？'},f:[{t:'n',a:25.12,u:'cm²'}],
+  h:{zh:'三块扇形的圆心角就是三角形的三个角，加起来是多少度？半径都一样，就能拼成一块。',ja:'3つのおうぎ形の中心角は三角形の3つの角。合わせると何度？ 半径が同じなので1つにまとめられる。'},
+  e:{zh:'三个角合起来 180° = 半圆：4 × 4 × 3.14 ÷ 2 = <b>25.12cm²</b>。三角形是什么形状都一样。',ja:'3つの角を合わせて 180° ＝ 半円：4 × 4 × 3.14 ÷ 2 ＝ <b>25.12cm²</b>。三角形がどんな形でも同じ。'}},
+ {fig:'leaf',ef:'leafx',q:{ja:'1辺 10cm の正方形の中に、半径 10cm の円の4分の1を2つかきました。色のついた部分（葉っぱの形）の面積は？',zh:'边长 10cm 的正方形里画了两个半径 10cm 的四分之一圆。涂色部分（叶子形）的面积是多少？'},f:[{t:'n',a:57,u:'cm²'}],
+  h:{zh:'叶子的一半 = 四分之一圆 − 直角三角形。四分之一圆 78.5，三角形 50。',ja:'葉っぱの半分 ＝ 4分の1円 − 直角三角形。4分の1円は 78.5、三角形は 50。'},
+  e:{zh:'(78.5 − 50) × 2 = <b>57cm²</b>。也可以：两个四分之一圆 157 − 正方形 100 = 57。',ja:'（78.5 − 50）× 2 ＝ <b>57cm²</b>。4分の1円2つ 157 − 正方形 100 ＝ 57 でもOK。'}},
+ {fig:'bump',ef:'bumpx',q:{ja:'1辺 8cm の正方形の上に半円を外向きにつけ、下から同じ半円を切り取りました。この形の面積は？',zh:'边长 8cm 的正方形，上面向外加一个半圆，下面挖掉一个同样的半圆。这个图形的面积是多少？'},f:[{t:'n',a:64,u:'cm²'}],
+  h:{zh:'上面凸出来的半圆，和下面挖掉的半圆一样大。把凸出来的那块搬到下面填上。',ja:'上の出っぱりと、下のへこみは同じ大きさの半円。出っぱりを下に動かしてうめよう。'},
+  e:{zh:'搬过去正好是正方形：8 × 8 = <b>64cm²</b>。不用算 3.14。',ja:'動かすとちょうど正方形：8 × 8 ＝ <b>64cm²</b>。3.14 の計算はいらない。'}}]},
+
+/* ===== p5 ===== */
+{d:'金',date:'12/25',pm:1,c:{zh:'立体：展开图・棱柱・体积和容积・表面积',ja:'立体：展開図・角柱・体積と容積・表面積'},
+ learn:[
+ {h:{zh:'棱柱的个数：顶点・棱・面',ja:'角柱の数：頂点・辺・面'},
+  b:{zh:`${F3.prism(3,'三棱柱：顶点 6・棱 9・面 5')}<p>n 棱柱：顶点 2n，棱 3n，面 n + 2。<br>例：三棱柱 6 个顶点、9 条棱、5 个面。</p>`,
+     ja:`${F3.prism(3,'三角柱：頂点6・辺9・面5')}<p>n角柱：頂点 2n、辺 3n、面 n ＋ 2。<br>例：三角柱は頂点6、辺9、面5。</p>`}},
+ {h:{zh:'展开图：侧面长方形的横 = 底面的边',ja:'展開図：側面の長方形の横 ＝ 底面の辺'},
+  b:{zh:`${F2.tri3net(1)}<p>侧面长方形的竖 = 柱子的高，横 = 底面各条边。<b class="hl2">底面是三角形要 ÷2</b>。<br>体积 = 底面积 × 高。</p>`,
+     ja:`${F2.tri3net(1)}<p>側面の長方形のたて ＝ 角柱の高さ、横 ＝ 底面の各辺。<b class="hl2">底面が三角形なら ÷2</b>。<br>体積 ＝ 底面積 × 高さ。</p>`}},
+ {h:{zh:'正方体展开图：隔一个就是对面',ja:'立方体の展開図：1つとばしが向かい合う'},
+  b:{zh:`${F3.cross()}<p>一条直线上隔一个的两个面是对面。<br>Z 字形两头的面也是对面。找到两对以后，<b class="hl2">剩下的两个面是对面</b>。</p>`,
+     ja:`${F3.cross()}<p>まっすぐ並んだ面の、1つとばしが向かい合う。<br>Z の形の両はしも向かい合う。2組見つけたら、<b class="hl2">残りの2つが向かい合う</b>。</p>`}},
+ {h:{zh:'体积和容积',ja:'体積と容積'},
+  b:{zh:`<p>1L = 1000cm³，1mL = 1cm³。<br>容积用<b class="hl2">里面的尺寸</b>（内のり）：外面的尺寸减去两边的板厚。<br>形状复杂的：分成几块加起来，或者大的减掉缺的。</p>`,
+     ja:`<p>1L ＝ 1000cm³、1mL ＝ 1cm³。<br>容積は<b class="hl2">内のり</b>で：外のりから板の厚さを両側分ひく。<br>ふくざつな形：いくつかに分けてたすか、大きい箱から欠けた分をひく。</p>`}}],
+ ex:[
+ {fig:'pr6',q:{ja:'六角柱の 頂点・辺・面 の数は？',zh:'六棱柱的顶点、棱、面各有几个？'},s:{zh:'顶点 6 × 2 = <b>12</b>，棱 6 × 3 = <b>18</b>，面 6 + 2 = <b>8</b>。',ja:'頂点 6 × 2 ＝ <b>12</b>、辺 6 × 3 ＝ <b>18</b>、面 6 ＋ 2 ＝ <b>8</b>。'}},
+ {fig:'cube6',q:{ja:'1辺 6cm の立方体の表面積は？',zh:'棱长 6cm 的正方体，表面积是多少？'},s:{zh:'一个面 36cm²，6 个面：<b>216cm²</b>。',ja:'1つの面 36cm²、6面で <b>216cm²</b>。'}}],
+ ps:[
+ {fig:'pr5',q:{ja:'五角柱の 頂点・辺・面 の数は？',zh:'五棱柱的顶点、棱、面各有几个？'},f:[{t:'n',a:10,l:{ja:'頂点',zh:'顶点'}},{t:'n',a:15,l:{ja:'辺',zh:'棱'}},{t:'n',a:7,l:{ja:'面',zh:'面'}}],
+  h:{zh:'上下两个五边形：顶点上 5 下 5。棱：上 5、下 5、竖着的 5。面：上下 2 个 + 侧面 5 个。',ja:'上と下に五角形：頂点は上5・下5。辺は上5・下5・たて5。面は上下2つ ＋ 側面5つ。'},
+  e:{zh:'顶点 <b>10</b>，棱 <b>15</b>，面 <b>7</b>。',ja:'頂点 <b>10</b>、辺 <b>15</b>、面 <b>7</b>。'}},
+ {fig:'cube',ef:'netc',q:{ja:'この展開図を組み立てて立方体を作ります。',zh:'把这个展开图折成正方体。'},f:[{t:'n',a:5,l:{ja:'1 と向かい合う面',zh:'和 1 相对的面'}},{t:'n',a:6,l:{ja:'3 と向かい合う面',zh:'和 3 相对的面'}}],
+  h:{zh:'2、3、4 在一条直线上：2 和 4 是对面。3、4、5、6 是 Z 字形：两头 3 和 6 是对面。剩下的呢？',ja:'2、3、4 はまっすぐ：2 と 4 が向かい合う。3、4、5、6 は Z の形：両はしの 3 と 6 が向かい合う。残りは？'},
+  e:{zh:'2–4、3–6 是对面，剩下 1 和 5 → 1 的对面是 <b>5</b>，3 的对面是 <b>6</b>。',ja:'2–4、3–6 が向かい合うので、残りの 1 と 5 → 1 の向かいは <b>5</b>、3 の向かいは <b>6</b>。'}},
+ {st:1,fig:'tri3',ef:'tri3x',q:{ja:'この展開図を組み立ててできる三角柱の体積は？',zh:'这个展开图折成三棱柱，体积是多少？'},f:[{t:'n',a:96,u:'cm³'}],
+  h:{zh:'11 月 21 日小测你写了 192，正好是正确答案的 2 倍。底面是直角三角形：6 × 8 后面<b>还要 ÷2</b>。高是 4cm。',ja:'11月21日のテストでは 192。ちょうど正しい答えの2倍だね。底面は直角三角形：6 × 8 のあとに<b>÷2</b>。高さは 4cm。'},
+  e:{zh:'底面积 6 × 8 ÷ 2 = 24cm²，体积 24 × 4 = <b>96cm³</b>。',ja:'底面積 6 × 8 ÷ 2 ＝ 24cm²、体積 24 × 4 ＝ <b>96cm³</b>。'}},
+ {fig:'tri3',ef:'strip',q:{ja:'同じ三角柱の表面積は？',zh:'同一个三棱柱的表面积是多少？'},f:[{t:'n',a:144,u:'cm²'}],
+  h:{zh:'表面积 = 底面 2 个 + 侧面。侧面三个长方形连在一起，横是 6 + 8 + 10，竖是 4。',ja:'表面積 ＝ 底面2つ ＋ 側面。側面の3つの長方形をつなげると、横 6 ＋ 8 ＋ 10、たて 4。'},
+  e:{zh:'底面 24 × 2 = 48，侧面 24 × 4 = 96，合计 <b>144cm²</b>。',ja:'底面 24 × 2 ＝ 48、側面 24 × 4 ＝ 96、合計 <b>144cm²</b>。'}},
+ {st:1,fig:'pent',ef:'pentx',q:{ja:'ある五角柱の展開図です。AB と BC の長さは等しく、側面ア は 72cm²、イ は 40cm²、ウ は 48cm²、側面のたては 8cm です。',zh:'某个五棱柱的展开图。AB 和 BC 长度相等，侧面 ア 72cm²、イ 40cm²、ウ 48cm²，侧面的竖边是 8cm。'},f:[{t:'n',a:9,l:'BC',u:'cm'},{t:'n',a:600,l:{ja:'体積',zh:'体积'},u:'cm³'}],
+  h:{zh:'11 月 21 日小测你写了 8。8cm 是柱子的高，不是 BC！侧面长方形：横 = 面积 ÷ 8。ア 在 AB 上、イ 在 EA 上、ウ 在 CD 上，AB = 72 ÷ 8。底面是正方形缺了一个角，缺的是一个直角三角形。',ja:'11月21日のテストでは 8 と書いたね。8cm は角柱の高さで、BC ではないよ！ 側面の横 ＝ 面積 ÷ 8。ア は AB、イ は EA、ウ は CD の上。AB ＝ 72 ÷ 8。底面は正方形から角を1つ切りとった形。切りとったのは直角三角形。'},
+  e:{zh:'AB = 72 ÷ 8 = 9，BC = <b>9cm</b>。CD = 48 ÷ 8 = 6，EA = 40 ÷ 8 = 5。正方形 9 × 9 = 81，缺掉的三角形两条直角边 9 − 5 = 4、9 − 6 = 3：4 × 3 ÷ 2 = 6。底面积 75，体积 75 × 8 = <b>600cm³</b>。',ja:'AB ＝ 72 ÷ 8 ＝ 9、BC ＝ <b>9cm</b>。CD ＝ 48 ÷ 8 ＝ 6、EA ＝ 40 ÷ 8 ＝ 5。正方形 9 × 9 ＝ 81、切りとった三角形は 9 − 5 ＝ 4 と 9 − 6 ＝ 3：4 × 3 ÷ 2 ＝ 6。底面積 75、体積 75 × 8 ＝ <b>600cm³</b>。'}},
+ {fig:'box',ef:'boxx',q:{ja:'厚さ 1cm の板で作った、ふたのない箱があります。外のりは たて 12cm、横 22cm、高さ 11cm です。この箱の容積は？',zh:'用 1cm 厚的板做的无盖盒子。外面尺寸：长 22cm、宽 12cm、高 11cm。容积是多少？'},f:[{t:'n',a:2000,u:'cm³'},{t:'n',a:2,u:'L'}],
+  h:{zh:'长和宽两边都有板：各减 2cm。没有盖子，高只减底下的 1cm。',ja:'たてと横は両側に板：2cm ずつひく。ふたがないので、高さは底の 1cm だけひく。'},
+  e:{zh:'里面 10 × 20 × 10 = <b>2000cm³</b> = <b>2L</b>。',ja:'内のり 10 × 20 × 10 ＝ <b>2000cm³</b> ＝ <b>2L</b>。'}},
+ {fig:'lprism',ef:'lsplit',q:{ja:'図のような立体の体積は？',zh:'图中立体的体积是多少？'},f:[{t:'n',a:408,u:'cm³'}],
+  h:{zh:'把它看成"L 形底面"的柱子：底面积 × 6。L 形 = 大长方形 10 × 8 减去缺的 4 × 3。',ja:'「L字形が底面」の角柱と見よう：底面積 × 6。L字形 ＝ 大きい長方形 10 × 8 から欠けた 4 × 3 をひく。'},
+  e:{zh:'底面积 80 − 12 = 68cm²，体积 68 × 6 = <b>408cm³</b>。',ja:'底面積 80 − 12 ＝ 68cm²、体積 68 × 6 ＝ <b>408cm³</b>。'}},
+ {fig:'tank',q:{ja:'内のりが たて 20cm、横 30cm の直方体の水そうに 3.6L の水を入れると、水の深さは何cm？',zh:'里面长 30cm、宽 20cm 的长方体水箱，倒进 3.6L 水，水深多少 cm？'},f:[{t:'n',a:6,u:'cm'}],
+  h:{zh:'3.6L 先换成 cm³：× 1000。水的体积 ÷ 底面积 = 深度。',ja:'3.6L を cm³ に：× 1000。水の体積 ÷ 底面積 ＝ 深さ。'},
+  e:{zh:'3600 ÷ (20 × 30) = 3600 ÷ 600 = <b>6cm</b>。',ja:'3600 ÷（20 × 30）＝ 3600 ÷ 600 ＝ <b>6cm</b>。'}},
+ {fig:'cubeq',ef:'cube150',q:{ja:'表面積が 150cm² の立方体の体積は？',zh:'表面积 150cm² 的正方体，体积是多少？'},f:[{t:'n',a:125,u:'cm³'}],
+  h:{zh:'6 个面一样大，一个面是 150 ÷ 6。什么数自己乘自己等于它？',ja:'6つの面は同じ大きさ。1面は 150 ÷ 6。同じ数を2回かけてそうなる数は？'},
+  e:{zh:'一个面 25cm² → 边长 5cm → 5 × 5 × 5 = <b>125cm³</b>。',ja:'1面 25cm² → 1辺 5cm → 5 × 5 × 5 ＝ <b>125cm³</b>。'}},
+ {fig:'tprism',q:{ja:'底面が 上底 3cm、下底 7cm、高さ 4cm の台形で、高さが 10cm の四角柱の体積は？',zh:'底面是上底 3cm、下底 7cm、高 4cm 的梯形，柱高 10cm 的四棱柱，体积是多少？'},f:[{t:'n',a:200,u:'cm³'}],
+  h:{zh:'底面是梯形，先算底面积：(3 + 7) × 4 ÷ 2。注意有两个"高"：梯形的高 4，柱子的高 10。',ja:'まず底面の台形：（3 ＋ 7）× 4 ÷ 2。「高さ」が2つあるので注意：台形の高さ 4、角柱の高さ 10。'},
+  e:{zh:'底面积 20cm²，20 × 10 = <b>200cm³</b>。',ja:'底面積 20cm²、20 × 10 ＝ <b>200cm³</b>。'}}]}
+];
+
+DAYS.forEach((D,i)=>{D.id='d'+(i+1);D.n=i+1;D.ps.forEach((p,j)=>p.id=D.id+'-'+(j+1))});
+PMS.forEach((D,i)=>{D.id='p'+(i+1);D.n=i+1;D.ps.forEach((p,j)=>p.id=D.id+'-'+(j+1))});
+const ALL=[];DAYS.forEach((D,i)=>ALL.push(D,PMS[i]));
+/* check questions: one per learn card; first option is the right one */
+const CK={
+d1:[
+ ['1.25 × 3.4：先当整数算 125 × 34，算完以后小数点要往左移几位？','1.25 × 3.4：125 × 34 を計算したあと、小数点を左に何けた動かす？',[['3 位','3けた'],['2 位','2けた'],['1 位','1けた'],['4 位','4けた']]],
+ ['3 1/5 − 1 4/5：分子不够减，从整数借 1 以后，3 1/5 变成什么？','3 1/5 − 1 4/5：分子がひけないので整数から1かりると、3 1/5 はどうなる？',['2 6/5','3 6/5','2 1/5','2 5/5']],
+ ['（□ + 2）× 3 = 15，逆算的第一步是？','（□ ＋ 2）× 3 ＝ 15。逆算でさいしょにする計算は？',['15 ÷ 3 = 5','15 − 2 = 13','15 × 3 = 45','15 + 2 = 17']]],
+p1:[
+ ['1, 2, 3, 1, 2, 3, … 第 30 个数是几？','1, 2, 3, 1, 2, 3, … 30番目の数は？',['3','0','1','2']],
+ ['2, 5, 8, 11, … 第 10 个数是几？','2, 5, 8, 11, … 10番目の数は？',['29','32','30','27']],
+ ['20m 的路，每隔 5m 种一棵树，两头都种，一共几棵？','20m の道に 5m おきに木を植える。両はしにも植えると全部で何本？',[['5 棵','5本'],['4 棵','4本'],['6 棵','6本'],['3 棵','3本']]],
+ ['6 分一班和 8 分一班的车同时出发，下一次同时出发是几分后？','6分おきと8分おきのバスが同時に出発。次に同時に出発するのは何分後？',[['24 分后','24分後'],['48 分后','48分後'],['14 分后','14分後'],['2 分后','2分後']]]],
+d2:[
+ ['0.5 分是几秒？','0.5分は何秒？',[['30 秒','30秒'],['5 秒','5秒'],['50 秒','50秒'],['0.5 秒','0.5秒']]],
+ ['3 分 15 秒是几分？','3分15秒は何分？',[['3.25 分','3.25分'],['3.15 分','3.15分'],['3.5 分','3.5分'],['3.015 分','3.015分']]],
+ ['分速 60m 是时速多少 km？','分速 60m は時速何 km？',['3.6km','36km','360km','0.36km']]],
+p2:[
+ ['0.25 化成最简分数是？','0.25 をいちばん簡単な分数にすると？',['1/4','25/10','2/5','1/25']],
+ ['1m² 是多少 cm²？','1m² は何 cm²？',['10000cm²','100cm²','1000cm²','1000000cm²']],
+ ['0.4 用割合说是？','0.4 を歩合でいうと？',['4割','40割','4分','4厘']],
+ ['A 有 50 元，B 有 30 元。A 给 B 几元，两人就一样多？','A は 50円、B は 30円。A が B に何円わたすと同じになる？',[['10 元','10円'],['20 元','20円'],['40 元','40円'],['5 元','5円']]]],
+d3:[
+ ['相距 600m 的两人相向而行，速度分别是分速 70m 和 50m，几分后相遇？','600m はなれた2人が向かい合って進む。分速 70m と 50m のとき、何分後に出会う？',[['5 分后','5分後'],['30 分后','30分後'],['10 分后','10分後'],['12 分后','12分後']]],
+ ['前面的人分速 50m，后面的人分速 80m，相差 150m，几分后追上？','前の人は分速 50m、後ろの人は分速 80m、150m はなれている。何分後に追いつく？',[['5 分后','5分後'],['3 分后','3分後'],['30 分后','30分後'],['15 分后','15分後']]],
+ ['100m 长的列车过 300m 的桥，从车头上桥到车尾离开，车头一共走了多少 m？','長さ 100m の列車が 300m の橋をわたる。先頭が橋にかかってから最後尾がはなれるまで、先頭は何 m 進む？',['400m','300m','200m','100m']],
+ ['全程 30 分，中途停车 2 次，每次 2 分。真正在跑的时间是？','全部で30分。とちゅう2回、2分ずつ止まった。本当に走っていた時間は？',[['26 分','26分'],['28 分','28分'],['30 分','30分'],['34 分','34分']]]],
+p3:[
+ ['苹果2 + 梨1 = 300，苹果3 + 梨2 = 500。要让梨的个数一样，第一个式子要怎么变？','りんご2 ＋ なし1 ＝ 300、りんご3 ＋ なし2 ＝ 500。なしの数をそろえるには、1つ目の式をどうする？',[['整个式子 ×2：苹果4 + 梨2 = 600','式全体を ×2：りんご4 ＋ なし2 ＝ 600'],['只把梨 ×2：苹果2 + 梨2 = 300','なしだけ ×2：りんご2 ＋ なし2 ＝ 300'],['整个式子 ×3','式全体を ×3'],['两个式子直接相加','2つの式をそのままたす']]],
+ ['蛋糕 = 布丁 + 50 元，蛋糕1 + 布丁1 = 250 元。把蛋糕换成布丁以后是？','ケーキ ＝ プリン ＋ 50円、ケーキ1 ＋ プリン1 ＝ 250円。ケーキをプリンにおきかえると？',[['布丁2 + 50 = 250','プリン2 ＋ 50 ＝ 250'],['布丁2 = 250','プリン2 ＝ 250'],['布丁1 + 50 = 250','プリン1 ＋ 50 ＝ 250'],['布丁2 − 50 = 250','プリン2 − 50 ＝ 250']]],
+ ['天平左边 ○○△，右边 ○□，正好平衡。两边各拿掉一个 ○，会怎样？','てんびんの左に ○○△、右に ○□ でつりあっている。両方から ○ を1つずつとると？',[['○△ 和 □ 一样重','○△ と □ が同じ重さ'],['△ 和 □ 一样重','△ と □ が同じ重さ'],['不平衡了','つりあわなくなる'],['○ 和 □ 一样重','○ と □ が同じ重さ']]],
+ ['25 × 7 + 25 × 3 可以变成？','25 × 7 ＋ 25 × 3 は、どうまとめられる？',['25 × 10','25 × 21','50 × 10','25 × 4']]],
+d4:[
+ ['3 次考试平均 80 分，3 次的合计是？','3回のテストの平均が80点。3回の合計は？',[['240 分','240点'],['83 分','83点'],['80 分','80点'],['160 分','160点']]],
+ ['天平法：全体平均是支点。人数多的那一组，离支点？','てんびん算：全体の平均が支点。人数が多いグループは支点から？',[['比较近','近い'],['比较远','遠い'],['一样远','同じきょり'],['和人数没关系','人数は関係ない']]],
+ ['两个数的和是 30，差是 6，大的数是？','2つの数の和が 30、差が 6。大きい方は？',['18','12','24','15']],
+ ['全体的 3/8 是 A 组，剩下的是 B 组。B 组是全体的几分之几？','全体の 3/8 が A 組、のこりが B 組。B 組は全体のどれだけ？',['5/8','3/5','3/8','8/5']],
+ ['约分后是 2/3 的分数，约分前分子和分母加起来是 25。1 份是多少？','約分すると 2/3 になる分数。約分前の分子と分母の和は 25。1つ分はいくつ？',['5','10','15','3']]],
+p4:[
+ ['六边形的内角和是？','六角形の内角の和は？',['720°','1080°','540°','360°']],
+ ['平行线中间的"く"字形：从拐角分成上下两块，分别是 40° 和 25°，拐角是？','平行線の間の「く」の字：角を上下に分けると 40° と 25°。曲がり角は？',['65°','15°','115°','40°']],
+ ['高在三角形外面的时候，面积怎么算？','高さが三角形の外にあるとき、面積はどう求める？',[['还是 底 × 高 ÷ 2','やっぱり 底辺 × 高さ ÷ 2'],['底 × 高','底辺 × 高さ'],['算不出来','求められない'],['底 + 高','底辺 ＋ 高さ']]],
+ ['扇形的周长 = ？','おうぎ形のまわりの長さ ＝ ？',[['弧长 + 半径 × 2','弧の長さ ＋ 半径 × 2'],['弧长','弧の長さだけ'],['弧长 + 半径','弧の長さ ＋ 半径'],['半径 × 2 × 3.14','半径 × 2 × 3.14']]]],
+d5:[
+ ['半径 5cm 的圆，圆周是？','半径 5cm の円の円周は？',['31.4cm','15.7cm','78.5cm','62.8cm']],
+ ['2 × 3.14 + 3 × 3.14 最省事的算法是？','2 × 3.14 ＋ 3 × 3.14 のいちばん楽な計算は？',['(2 + 3) × 3.14','2 × 3 + 3.14','2 × 3.14 × 3','(2 × 3) × 3.14']],
+ ['有 30° 角的直角三角形，斜边 10cm。30° 对面的边长？','30° の角がある直角三角形。ななめの辺が 10cm のとき、30° の向かいの辺は？',['5cm','10cm','20cm','3cm']],
+ ['柱体的体积 = ？','柱体の体積 ＝ ？',[['底面积 × 高','底面積 × 高さ'],['底面积 × 高 ÷ 2','底面積 × 高さ ÷ 2'],['底面周长 × 高','底面のまわり × 高さ'],['底面积 + 高','底面積 ＋ 高さ']]],
+ ['圆柱的侧面展开成长方形，长方形的横是？','円柱の側面を開くと長方形。その横の長さは？',[['底面的圆周','底面の円周'],['底面的半径','底面の半径'],['底面积','底面積'],['圆柱的高','円柱の高さ']]],
+ ['狗绳碰到墙角拐过去以后，新画的小扇形半径是？','犬のロープが角でまがったあと、新しくかく小さいおうぎ形の半径は？',[['绳长减去到墙角的距离','ロープの長さ − 角までのきょり'],['原来的绳长','もとのロープの長さ'],['墙的长度','かべの長さ'],['绳长的一半','ロープの長さの半分']]]],
+p5:[
+ ['五棱柱有几个面？','五角柱の面の数は？',['7','5','10','15']],
+ ['底面是三角形的棱柱，底面积怎么算？','底面が三角形の角柱。底面積はどう求める？',[['底 × 高 ÷ 2','底辺 × 高さ ÷ 2'],['底 × 高','底辺 × 高さ'],['三条边加起来','3つの辺をたす'],['底 × 高 × 2','底辺 × 高さ × 2']]],
+ ['正方体展开图里，一条直线上隔一个的两个面是？','立方体の展開図で、一直線上で1つとばしの2つの面は？',[['对面','向かい合う面'],['相邻的面','となり合う面'],['同一个面','同じ面'],['不一定','決まらない']]],
+ ['1L 是多少 cm³？','1L は何 cm³？',['1000cm³','100cm³','10cm³','10000cm³']]]};
+Object.keys(CK).forEach(id=>{const D=ALL.find(D=>D.id==id);if(D.learn.length!=CK[id].length)console.warn('CK count',id);CK[id].forEach((c,k)=>{if(D.learn[k])D.learn[k].ck={q:{zh:c[0],ja:c[1]},o:c[2].map(o=>typeof o=='string'?{zh:o,ja:o}:{zh:o[0],ja:o[1]})}})});
+
+
+/* ---------- state ---------- */
+const KEY='quest-sansu-v1';let S={m:'mix',p:{},v:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.p)S=Object.assign(S,x)}catch(e){}
+if(!S.p)S.p={};if(!S.v)S.v={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+const ql=()=>S.m=='zh'?'zh':'ja', el=()=>S.m=='ja'?'ja':'zh';
+/* inline fractions like 3 1/5 are drawn stacked */
+const FXs=t=>t.replace(/(\d+)\s?(?:と|又)\s?(\d+)\/(\d+)(?![\d\/])|(^|[^\d.,:\/])(\d+) (\d+)\/(\d+)(?![\d\/])|(^|[^\d.,:\/])(\d+)\/(\d+)(?![\d\/])/g,(_,a1,a2,a3,b0,b1,b2,b3,c0,c1,c2)=>a1!=null?fr(a1,a2,a3):b1!=null?b0+fr(b1,b2,b3):c0+fr('',c1,c2));
+const FX=h=>{h=String(h??'');if(!/\d\/\d/.test(h))return h;return h.split(/(<svg[\s\S]*?<\/svg>|<span class="mx"[\s\S]*?<\/span><\/span><\/span>|<[^>]+>)/).map((x,i)=>i%2?x:FXs(x)).join('')};
+const tr=x=>FX(x==null?'':typeof x=='string'?x:(x[el()]??x.ja));
+const tq=x=>FX(x==null?'':typeof x=='string'?x:(x[ql()]??x.ja));
+const UI={zh:{sub:'12/21（一）到 12/25（五）。上午清掉考试里的小尾巴，下午把四年级学过的单元全部过一遍。点地图上的一站开始。',learn:'今天要记住的',ex:'例题',ps:'练习',show:'看解法',hide:'收起',ck:'检查',hint:'提示',exp:'讲解',hintT:'提示',expT:'讲解',ok:'对了！',no:'还不对，再看看。',no2:'还不对。先看看提示吧。',form:'数值对了！最后一步：约分，或者化成带分数。',empty:'先把空格填上。',back:'地图',next:'去下一天',home:'回地图',tag:'再战题',clear:D=>`第 ${D.n} 天${D.pm?'下午':'上午'}通关！`,clr2:(a)=>`${a} 道题全部做对`,all:'十关全部通关！',done:'通关',whole:'整数',num:'分子',den:'分母',day:D=>`第 ${D.n} 天 ${D.date}（${'一二三四五'[D.n-1]}）${D.pm?'下午':'上午'}`,pm:'下午',lock:n=>`先把第 ${n} 题做对，这题才会打开`,lockD:D=>`要先做完「${UI.zh.day(D)}」哦`,nextLock:'这一关全部做对，才能去下一关',step:(k,n)=>`讲解（第 ${k} 步，共 ${n} 步）`,tip:'看完这一步，试着自己往下算。',now:'现在做到这里',
+ calc:'计算热身',calcS:b=>b?`5 道计算，看谁快。最快 ${b}`:'5 道计算，看谁快。组分考第一大题就是计算。',rv:'错题再练',rvS:n=>n?`${n} 道以前没一次做对的题，再做一遍`:'现在没有要再练的题',rvAll:m=>`错过的 ${m} 道题都重练过了，可以全部再练一遍`,wu:b=>`先做 5 道计算热身${b?`（最快 ${b}）`:''}`,
+ again:'再来一组',calcT:'计算热身（5 题）',rvT:'错题再练',calcDone:(a,t)=>`5 题全部做对，用时 ${t}`,calcFirst:a=>`一次就对 ${a} / 5 题`,rvDone:'错题全部重新做对了！',rvLeft:n=>`这次一次做对 ${n} 题，没一次做对的下次还会出现`,
+ first:(a,b)=>`一次就做对 ${a} / ${b} 题`,took:m=>`用了大约 ${m} 分钟`,from:(D,k)=>`第 ${D.n} 天${D.pm?'下午':'上午'} 第 ${k} 题`,
+ paper:'准备好草稿纸和铅笔，算式写在纸上再填答案。',
+ rd:'我看完了，做确认题',rdW:n=>`先认真看讲解（${n}）`,ckNo:'不对哦。再仔细看一遍上面的讲解，然后再答。',ckOk:'答对了！下一个知识点打开了。',ckAll:'讲解全部过关！例题和练习打开了。',lcLock:'先答对上一个知识点的确认题',passed:'✓ 确认题答对了',gate:'先看完上面的讲解，答对每个知识点的确认题，这里才会打开。',ckT:'确认题',
+ dg:{x2:'想一想：是不是有一步该 ÷2，却没有除？',h2:'想一想：是不是不该 ÷2 的地方除了 2，或者少算了一部分？',p10:'数一数小数点的位置，再看看单位换算对不对。',u60:'检查单位：1 小时 = 60 分，1 分 = 60 秒。',u36:'时速和秒速：时速 ÷ 3.6 = 秒速，秒速 × 3.6 = 时速。',o1:'只差 1！两头算不算？要的是"间隔"还是"个数"？'}},
+ ja:{sub:'12/21（月）〜12/25（金）。午前はテストの苦手を片づけ、午後は4年生で習った単元をぜんぶ復習。地図の駅をタップしてスタート。',learn:'きょうのポイント',ex:'例題',ps:'練習',show:'とき方を見る',hide:'とじる',ck:'答え合わせ',hint:'ヒント',exp:'解説',hintT:'ヒント',expT:'解説',ok:'正解！',no:'ちがうみたい。もう一度。',no2:'ちがうみたい。ヒントを見てみよう。',form:'大きさは合ってる！ 約分するか、帯分数になおそう。',empty:'空らんをうめよう。',back:'地図',next:'次の日へ',home:'地図にもどる',tag:'リベンジ',clear:D=>`${D.n}日目の${D.pm?'午後':'午前'}クリア！`,clr2:(a)=>`${a}問ぜんぶ正解`,all:'10ステージぜんぶクリア！',done:'クリア',whole:'整数',num:'分子',den:'分母',day:D=>`${D.n}日目 ${D.date}（${D.d}）${D.pm?'午後':'午前'}`,pm:'午後',lock:n=>`${n}問目が正解したら ひらくよ`,lockD:D=>`先に「${UI.ja.day(D)}」をクリアしよう`,nextLock:'ぜんぶ正解したら次へ進めるよ',step:(k,n)=>`解説（${k} / ${n}）`,tip:'ここまで見たら、続きは自分でやってみよう。',now:'いまここ',
+ calc:'計算ウォーミングアップ',calcS:b=>b?`5問の計算でタイムをきそおう。ベスト ${b}`:'5問の計算でタイムをきそおう。組分けテストの大問1は計算！',rv:'まちがい直し',rvAll:m=>`まちがえた ${m} 問はぜんぶ直したよ。もう一度ぜんぶやってみる？`,rvS:n=>n?`1回で正解できなかった ${n} 問をもう一度`:'いまは直す問題はないよ',wu:b=>`まず計算ウォーミングアップ 5問${b?`（ベスト ${b}）`:''}`,
+ again:'もう1セット',calcT:'計算ウォーミングアップ（5問）',rvT:'まちがい直し',calcDone:(a,t)=>`5問ぜんぶ正解、タイム ${t}`,calcFirst:a=>`1回で正解 ${a} / 5問`,rvDone:'まちがい直し、ぜんぶ正解！',rvLeft:n=>`今回1回で正解 ${n} 問。まだの問題は次も出るよ`,
+ first:(a,b)=>`1回で正解 ${a} / ${b} 問`,took:m=>`かかった時間 約 ${m} 分`,from:(D,k)=>`${D.n}日目${D.pm?'午後':'午前'} ${k}問目`,
+ paper:'計算用紙とえんぴつを用意して、式は紙に書いてから答えを入れよう。',
+ rd:'読んだよ。確認問題へ',rdW:n=>`まず説明をよく読もう（${n}）`,ckNo:'ちがうよ。上の説明をもう一度よく読んでから答えよう。',ckOk:'正解！次のポイントがひらいたよ。',ckAll:'ポイントぜんぶクリア！例題と練習がひらいたよ。',lcLock:'前のポイントの確認問題に正解するとひらくよ',passed:'✓ 確認問題 正解',gate:'上の説明を読んで、ポイントごとの確認問題に正解すると ひらくよ。',ckT:'確認問題',
+ dg:{x2:'考えてみよう：÷2 するはずのところで、わすれていない？',h2:'考えてみよう：÷2 しなくていいところで わっていない？ 足りない部分はない？',p10:'小数点の位置と、単位のなおし方をもう一度。',u60:'単位をチェック：1時間 ＝ 60分、1分 ＝ 60秒。',u36:'時速と秒速：時速 ÷ 3.6 ＝ 秒速、秒速 × 3.6 ＝ 時速。',o1:'1だけちがう！ 両はしは数える？「間」の数？「個数」？'}}};
+const U=()=>UI[el()];
+
+/* ---------- progress ---------- */
+const prog=D=>{const n=D.ps.filter(p=>S.p[p.id]?.ok).length;return[n,D.ps.length]};
+const done=D=>{const[a,b]=prog(D);return a==b};
+const openD=D=>S.unlock||ALL.slice(0,ALL.indexOf(D)).every(done);
+const curD=()=>ALL.find(D=>!done(D))||null;
+const actIx=D=>D.ps.findIndex(p=>!S.p[p.id]?.ok);
+const LK=(s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+/* split an explanation into steps at top-level 。 (then → ， 、 ；) */
+function splitTop(h,seps){const out=[];let cur='',dep=0;for(let i=0;i<h.length;i++){const c=h[i];if(c=='<'){const j=h.indexOf('>',i);const tag=h.slice(i,j+1);cur+=tag;i=j;if(/^<\//.test(tag))dep--;else if(!/\/>$/.test(tag)&&!/^<(br|img|hr)\b/i.test(tag))dep++;continue}
+ cur+=c;if(dep==0&&seps.includes(c)){out.push(cur);cur=''}}if(cur.trim())out.push(cur);return out.map(x=>x.trim()).filter(x=>x.replace(/<[^>]+>/g,'').trim())}
+const stepsOf=p=>{const h=tr(p.e);let a=splitTop(h,'。');if(a.length<2)a=splitTop(h,'→，、；;');if(a.length>4&&!/。.+。/.test(h))a=splitTop(h,'→；;');return a.length?a:[h]};
+const qzh=q=>typeof q=='string'?q:(q.zh||q.ja);
+const plain=x=>String(x||'').replace(/<span class="mx" data-t="([^"]*)">[\s\S]*?<\/span><\/span><\/span>/g,' $1 ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,3200)};
+const star=(s=58)=>`<svg viewBox="0 0 60 60" width="${s}" height="${s}"><circle cx="30" cy="30" r="28" fill="var(--sky)"/><path d="M30 12l5.3 11 12 1.6-8.8 8.3 2.2 11.9L30 39l-10.7 5.8 2.2-11.9-8.8-8.3 12-1.6z" fill="#fff"/></svg>`;
+
+/* ---------- extra sets: calc warm-up & review ---------- */
+const XS={};
+const getD=id=>ALL.find(D=>D.id==id)||XS[id];
+function findP(pid){for(const D of [...ALL,...Object.values(XS)]){const p=D.ps.find(p=>p.id==pid);if(p)return[D,p]}return[]}
+/* ===== v7: 分野別まとめ figures ===== */
+const uTrap=(a,b,h)=>sv(260,170,`<path d="M75,30 L165,30 L230,130 L30,130 Z" fill="var(--f3)" class="ln"/>${L(75,30,75,130,'dsh')}${RA(75,130,1,-1)}${t(120,22,a,'text-anchor="middle"')}${t(130,154,b,'text-anchor="middle"')}${t(84,90,h)}`);
+const uFan=(r,deg,lab)=>{const R=100,th=deg*Math.PI/180,x2=R*Math.cos(th),y2=-R*Math.sin(th),lg=deg>180?1:0;
+ const xs=[0,R,x2],ys=[0,0,y2];[90,180,270].forEach(a=>{if(a<deg){xs.push(R*Math.cos(a*Math.PI/180));ys.push(-R*Math.sin(a*Math.PI/180))}});
+ const pad=34,mx=Math.min(...xs)-pad,my=Math.min(...ys)-pad,W=Math.max(...xs)-mx+pad,H=Math.max(...ys)-my+pad,f=v=>v.toFixed(1);
+ return sv(Math.round(W),Math.round(H),`<g transform="translate(${f(-mx)},${f(-my)})"><path d="M0,0 L${R},0 A${R},${R} 0 ${lg} 0 ${f(x2)},${f(y2)} Z" fill="var(--f3)" class="ln"/><path d="M${R},0 A${R},${R} 0 ${lg} 0 ${f(x2)},${f(y2)}" fill="none" stroke="var(--ac)" stroke-width="5"/>${L(0,0,R,0)}${L(0,0,f(x2),f(y2))}${dot(0,0)}${t(R/2,22,r,'text-anchor="middle"')}${t(18,-10,deg+'°')}${lab?t(f(R*1.08*Math.cos(th/2)+8),f(-R*1.08*Math.sin(th/2)-4),lab,'fill="var(--ac)"'):''}</g>`)};
+const uCirc=r=>sv(240,200,`<circle cx="120" cy="100" r="80" fill="var(--f3)" class="ln"/>${dot(120,100)}${L(120,100,200,100)}${t(160,92,r,'text-anchor="middle"')}${t(112,122,'O')}`);
+const uL=(H,W)=>sv(310,210,`<g transform="translate(30,0)"><path d="M30,20 L150,20 L150,90 L250,90 L250,180 L30,180 Z" fill="var(--f3)" class="ln"/>${t(22,104,H,'text-anchor="end"')}${t(140,202,W,'text-anchor="middle"')}${L(150,20,250,20,'dsh')}${L(250,20,250,90,'dsh')}</g>`);
+const uCut=(a,b)=>sv(270,215,`<g transform="translate(30,4)"><path d="M30,20 L30,180 L190,180 Z" fill="var(--f3)" class="ln"/><path d="M30,116 L30,180 L94,180 Z" fill="var(--bg)" class="ln dsh"/>${RA(30,180,1,-1)}${t(22,104,a,'text-anchor="end"')}${t(120,202,a,'text-anchor="middle"')}${t(62,172,b,'font-size="13" text-anchor="middle"')}${t(22,20,'A','text-anchor="end"')}${t(22,192,'B','text-anchor="end"')}${t(198,192,'C')}</g>`);
+const uStar=()=>{const P=[];for(let i=0;i<5;i++){const a=-Math.PI/2+i*4*Math.PI/5;P.push([120+90*Math.cos(a),126+90*Math.sin(a)])}
+ const nm='アイウエオ';return sv(240,240,`<path d="M${P.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' L')} Z" fill="var(--f3)" class="ln" fill-rule="nonzero"/>${P.map((q,i)=>{const a=-Math.PI/2+i*4*Math.PI/5;return t((120+108*Math.cos(a)).toFixed(0),(132+108*Math.sin(a)).toFixed(0),nm[[0,2,4,1,3][i]],'text-anchor="middle" fill="var(--ac)"')}).join('')}`)};
+Object.assign(FIG,{u_trap:()=>uTrap('6cm','10cm','5cm'),u_trapX:()=>uTrap('8cm','14cm','7cm'),u_c5:()=>uCirc('5cm'),u_f72:()=>uFan('10cm',72,'弧'),u_f90:()=>uFan('6cm',90),u_f300:()=>uFan('6cm',300),u_L:()=>uL('18m','24m'),u_cut:()=>uCut('10cm','4cm'),u_star:uStar});
+
+/* ===== v7: 分野別まとめ (his real test mistakes, grouped) ===== */
+const K=(zq,jq,o)=>({q:{zh:zq,ja:jq},o:o.map(x=>typeof x=='string'?{zh:x,ja:x}:{zh:x[0],ja:x[1]})});
+const M=(d,r,zh,ja,w,a)=>({d,r,q:{zh,ja},w,a});
+const UN=[
+/* ---- u1 ---- */
+{t:{zh:'小数和单位的位数',ja:'小数と単位のケタ'},c:{zh:'小数点的位置、L・dL・mL、m²・cm²、分和秒',ja:'小数点の位置・L/dL/mL・m²/cm²・分と秒'},
+ mis:[M('4/11',90.5,'1/100 有 65 个是多少？','1/100 が 65 こでいくつ？','0.065','0.65'),
+  M('12/5',91.2,'15.6 × 7.8','15.6 × 7.8','12.168','121.68'),
+  M('8/30',68.3,'8.32 ÷ 2.6','8.32 ÷ 2.6','0.32','3.2'),
+  M('4/11',58.9,'3L − 2.6dL + 540mL 是多少 L？（把 dL 当成了 L）','3L − 2.6dL ＋ 540mL は何L？（dL を L と同じにした）','0.94','3.28'),
+  M('5/9',57.8,'果汁剩下多少 mL？','ジュースの残りは何mL？','2700','270'),
+  M('6/6',65.4,'1m² = □cm²','1m² ＝ □cm²','1000','10000'),
+  M('12/5',72.4,'1520m，分速 200m，要几分几秒？','1520m を分速200mで、何分何秒？','7分6秒','7分36秒'),
+  M('9/12',74.7,'把 3/4 写成小数','3/4 を小数で','','0.75'),
+  M('4/11',83.3,'4 个 1、66 个 0.1、88 个 0.01 合起来（把 66 个 0.1 当成了 0.66）','1が4こ、0.1が66こ、0.01が88こ（0.1が66こを 0.66 にした）','5.54','11.48')],
+ learn:[
+ {h:{zh:'小数乘法：小数点后面的位数相加',ja:'小数のかけ算：小数点の下のけた数をたす'},
+  b:{zh:'<p>15.6 × 7.8：先算 156 × 78 = 12168。15.6 有 1 位，7.8 有 1 位，合起来 <b class="hl2">2 位</b> → 121.68。<br>最后估一估：15 × 8 大约 120，所以 12.168 一看就不对。</p>',ja:'<p>15.6 × 7.8：まず 156 × 78 ＝ 12168。15.6 は1けた、7.8 も1けた、あわせて<b class="hl2">2けた</b> → 121.68。<br>最後に見積もり：15 × 8 で約 120。12.168 はおかしいとわかる。</p>'},
+  ck:K('2.4 × 0.35，答案的小数点后面有几位？','2.4 × 0.35 の答えは、小数点の下が何けた？',[['3 位','3けた'],['2 位','2けた'],['1 位','1けた'],['4 位','4けた']])},
+ {h:{zh:'小数除法：除数变成整数，两边一起移',ja:'小数のわり算：わる数を整数に、両方いっしょに動かす'},
+  b:{zh:'<p>8.32 ÷ 2.6 → 两个数的小数点<b class="hl2">都往右移 1 位</b> → 83.2 ÷ 26 = 3.2。<br>估一估：8 ÷ 2.6 大约是 3，不会是 0.32。</p>',ja:'<p>8.32 ÷ 2.6 → 両方の小数点を<b class="hl2">右に1けた</b> → 83.2 ÷ 26 ＝ 3.2。<br>見積もり：8 ÷ 2.6 は 3 くらい。0.32 にはならない。</p>'},
+  ck:K('算 8.32 ÷ 2.6，先变成哪个算式？','8.32 ÷ 2.6 は、まずどの式に直す？',['83.2 ÷ 26','832 ÷ 26','8.32 ÷ 26','83.2 ÷ 2.6'])},
+ {h:{zh:'单位换算表',ja:'単位の表'},
+  b:{zh:'<p>1L = 10dL = 1000mL，1dL = 100mL。<br>1m² = 100cm × 100cm = <b class="hl2">10000cm²</b>（面积是 100 × 100，不是 1000）。<br>单位混在一起时，先全部换成最小的单位（mL）再算。</p>',ja:'<p>1L ＝ 10dL ＝ 1000mL、1dL ＝ 100mL。<br>1m² ＝ 100cm × 100cm ＝ <b class="hl2">10000cm²</b>（面積は 100 × 100。1000 ではない）。<br>単位がまざったら、いちばん小さい単位（mL）にそろえてから計算。</p>'},
+  ck:K('1m² 是多少 cm²？','1m² は何cm²？',['10000cm²','1000cm²','100cm²','100000cm²'])},
+ {h:{zh:'时间的小数：0.1 分 = 6 秒',ja:'時間の小数：0.1分 ＝ 6秒'},
+  b:{zh:'<p>1 分 = 60 秒，所以 0.1 分 = 6 秒，<b class="hl2">0.6 分 = 36 秒</b>。<br>7.6 分 = 7 分 36 秒，不是 7 分 6 秒。小数部分要 × 60。</p>',ja:'<p>1分 ＝ 60秒なので、0.1分 ＝ 6秒、<b class="hl2">0.6分 ＝ 36秒</b>。<br>7.6分 ＝ 7分36秒。7分6秒ではない。小数の部分は × 60。</p>'},
+  ck:K('7.6 分是几分几秒？','7.6分は何分何秒？',[['7 分 36 秒','7分36秒'],['7 分 6 秒','7分6秒'],['7 分 60 秒','7分60秒'],['7 分 16 秒','7分16秒']])}],
+ ex:[{q:{ja:'3L − 2.6dL ＋ 540mL は何Lですか。',zh:'3L − 2.6dL + 540mL 是多少 L？'},s:{zh:'全部换成 mL：3000 − 260 + 540 = 3280mL。再换回 L：<b>3.28L</b>。',ja:'ぜんぶ mL に：3000 − 260 ＋ 540 ＝ 3280mL。L にもどすと <b>3.28L</b>。'}}],
+ ps:[
+ {q:{ja:'1/1000 が 47 こと、1/10 が 3 こをあわせた数は？',zh:'47 个 1/1000 和 3 个 1/10 合起来是多少？'},f:[{t:'n',a:0.347}],
+  h:{zh:'1/1000 有 47 个是 0.047，1/10 有 3 个是 0.3。数一数位数再加。',ja:'1/1000 が 47 こで 0.047、1/10 が 3 こで 0.3。けたをそろえてたそう。'},
+  e:{zh:'0.047 + 0.3 = <b>0.347</b>。',ja:'0.047 ＋ 0.3 ＝ <b>0.347</b>。'}},
+ {q:{ja:'2.36 × 4.5 ＝ □',zh:'2.36 × 4.5 = □'},f:[{t:'n',a:10.62}],
+  h:{zh:'先算 236 × 45。小数点后面一共几位？最后估一估：2 × 4.5 大约 9 到 10。',ja:'まず 236 × 45。小数点の下は全部で何けた？見積もり：2 × 4.5 で 9〜10 くらい。'},
+  e:{zh:'236 × 45 = 10620。位数 2 + 1 = 3 位 → 10.620 = <b>10.62</b>。',ja:'236 × 45 ＝ 10620。けた数 2 ＋ 1 ＝ 3けた → 10.620 ＝ <b>10.62</b>。'}},
+ {q:{ja:'9.36 ÷ 2.4 ＝ □',zh:'9.36 ÷ 2.4 = □'},f:[{t:'n',a:3.9}],
+  h:{zh:'两个小数点一起往右移 1 位：93.6 ÷ 24。估一估：9 ÷ 2.4 大约 4。',ja:'両方の小数点を右に1けた：93.6 ÷ 24。見積もり：9 ÷ 2.4 で 4 くらい。'},
+  e:{zh:'93.6 ÷ 24 = <b>3.9</b>。',ja:'93.6 ÷ 24 ＝ <b>3.9</b>。'}},
+ {q:{ja:'2L − 4.5dL ＋ 350mL は何mL？',zh:'2L − 4.5dL + 350mL 是多少 mL？'},f:[{t:'n',a:1900,u:'mL'}],
+  h:{zh:'全部换成 mL：2L = 2000mL，4.5dL = 450mL。',ja:'ぜんぶ mL に：2L ＝ 2000mL、4.5dL ＝ 450mL。'},
+  e:{zh:'2000 − 450 + 350 = <b>1900mL</b>。',ja:'2000 − 450 ＋ 350 ＝ <b>1900mL</b>。'}},
+ {q:{ja:'3m² は何cm²？',zh:'3m² 是多少 cm²？'},f:[{t:'n',a:30000,u:'cm²'}],
+  h:{zh:'1m² = 100cm × 100cm。',ja:'1m² ＝ 100cm × 100cm。'},
+  e:{zh:'1m² = 10000cm²，3m² = <b>30000cm²</b>。',ja:'1m² ＝ 10000cm²、3m² ＝ <b>30000cm²</b>。'}},
+ {q:{ja:'2100m の道のりを分速 250m で歩くと、何分何秒かかりますか。',zh:'2100m 的路，分速 250m，要走几分几秒？'},f:[{t:'n',a:8,l:{ja:'分',zh:'分'}},{t:'n',a:24,l:{ja:'秒',zh:'秒'}}],
+  h:{zh:'2100 ÷ 250 = 8.4 分。0.4 分是几秒？× 60。',ja:'2100 ÷ 250 ＝ 8.4分。0.4分は何秒？ × 60。'},
+  e:{zh:'0.4 × 60 = 24 秒 → <b>8 分 24 秒</b>。',ja:'0.4 × 60 ＝ 24秒 → <b>8分24秒</b>。'}},
+ {q:{ja:'5/8 を小数で表すと？',zh:'把 5/8 写成小数。'},f:[{t:'n',a:0.625}],
+  h:{zh:'分数就是除法：分子 ÷ 分母。',ja:'分数はわり算：分子 ÷ 分母。'},
+  e:{zh:'5 ÷ 8 = <b>0.625</b>。',ja:'5 ÷ 8 ＝ <b>0.625</b>。'}}]},
+/* ---- u2 ---- */
+{t:{zh:'分数计算：通分・约分・带分数',ja:'分数の計算：通分・約分・帯分数'},c:{zh:'借 1、通分时分子也要乘、最后一定要约分',ja:'くり下がり・通分は分子にも・最後は約分'},
+ mis:[M('11/8',80.8,'3 1/4 − 1 2/3','3 1/4 − 1 2/3','1 3/4','1 7/12'),
+  M('10/17',77.0,'2 3/4 − 1 4/5 − 1/6（把 1/6 通分成了 5/60）','2 3/4 − 1 4/5 − 1/6（1/6 を 5/60 にした）','52/60','47/60'),
+  M('9/12',42.7,'1/12 + 3/4（没有约分）','1/12 ＋ 3/4（約分していない）','10/12','5/6'),
+  M('4/11',67.9,'把 11 17/8 化成假分数（88 + 17 算错）','11 17/8 を仮分数に（88 ＋ 17 をまちがえた）','106/8','105/8'),
+  M('10/4',51.9,'1/(4×5) + 1/(5×6) + 1/(6×7)','1/(4×5) ＋ 1/(5×6) ＋ 1/(6×7)','1/14','3/28'),
+  M('10/4',12.4,'答案没有约分','答えを約分しないまま書いた','8 2/12','')],
+ learn:[
+ {h:{zh:'通分：分母乘了几，分子也乘几',ja:'通分：分母に何をかけたか、分子にも同じだけ'},
+  b:{zh:'<p>1/6 变成分母 60：60 ÷ 6 = <b class="hl2">10</b>，分子也 × 10 → 10/60。<br>先找分母的最小公倍数，再一个一个乘。</p>',ja:'<p>1/6 を分母 60 に：60 ÷ 6 ＝ <b class="hl2">10</b>、分子も × 10 → 10/60。<br>分母の最小公倍数を見つけて、1つずつかける。</p>'},
+  ck:K('把 1/6 化成分母是 60 的分数','1/6 を分母 60 にすると？',['10/60','5/60','6/60','1/60'])},
+ {h:{zh:'带分数减法：分数部分不够减就借 1',ja:'帯分数のひき算：分数がひけないときは整数から1かりる'},
+  b:{zh:'<p>3 1/4 − 1 2/3 → 3 3/12 − 1 8/12。3/12 减不了 8/12：<br>从 3 借 1 → <b class="hl2">2 15/12</b> − 1 8/12 = 1 7/12。</p>',ja:'<p>3 1/4 − 1 2/3 → 3 3/12 − 1 8/12。3/12 から 8/12 はひけない：<br>3 から 1 かりて → <b class="hl2">2 15/12</b> − 1 8/12 ＝ 1 7/12。</p>'},
+  ck:K('3 3/12 − 1 8/12：3/12 减不了 8/12，怎么办？','3 3/12 − 1 8/12：3/12 から 8/12 はひけない。どうする？',[['把 3 变成 2，3/12 变成 15/12','3 を 2 にして、3/12 を 15/12 にする'],['改成 8/12 − 3/12','8/12 − 3/12 を計算する'],['答案写负数','答えをマイナスにする'],['只减整数部分','整数だけひく']])},
+ {h:{zh:'答案最后一定要约分',ja:'答えは最後にかならず約分'},
+  b:{zh:'<p>10/12 → 分子分母都 ÷ 2 → <b class="hl2">5/6</b>。<br>写答案前问自己：分子和分母还有共同的约数吗？假分数要变成带分数。</p>',ja:'<p>10/12 → 分子も分母も ÷ 2 → <b class="hl2">5/6</b>。<br>答えを書く前に：分子と分母に、まだ同じ約数はない？仮分数は帯分数に直す。</p>'},
+  ck:K('10/12 约分以后是多少？','10/12 を約分すると？',['5/6','2/3','5/12','1/2'])}],
+ ex:[{q:{ja:'2 3/4 − 1 4/5 − 1/6 ＝ □',zh:'2 3/4 − 1 4/5 − 1/6 = □'},s:{zh:'分母 4、5、6 的最小公倍数是 60。2 45/60 − 1 48/60 − 10/60。整数先合在一起：165/60 − 108/60 − 10/60 = <b>47/60</b>。',ja:'4、5、6 の最小公倍数は 60。2 45/60 − 1 48/60 − 10/60。仮分数にすると 165/60 − 108/60 − 10/60 ＝ <b>47/60</b>。'}}],
+ ps:[
+ {q:{ja:'1/8 ＋ 5/12 ＝ □',zh:'1/8 + 5/12 = □'},f:[{t:'f',a:[0,13,24]}],
+  h:{zh:'8 和 12 的最小公倍数是 24。',ja:'8 と 12 の最小公倍数は 24。'},
+  e:{zh:'3/24 + 10/24 = <b>13/24</b>。',ja:'3/24 ＋ 10/24 ＝ <b>13/24</b>。'}},
+ {q:{ja:'2/15 ＋ 7/10 ＝ □',zh:'2/15 + 7/10 = □'},f:[{t:'f',a:[0,5,6]}],
+  h:{zh:'分母通分成 30。加完以后，看看能不能约分。',ja:'分母を 30 に。たしたあと、約分できるか見よう。'},
+  e:{zh:'4/30 + 21/30 = 25/30。÷ 5 约分 → <b>5/6</b>。',ja:'4/30 ＋ 21/30 ＝ 25/30。5 で約分 → <b>5/6</b>。'}},
+ {q:{ja:'4 1/6 − 2 3/4 ＝ □',zh:'4 1/6 − 2 3/4 = □'},f:[{t:'f',a:[1,5,12]}],
+  h:{zh:'通分成 12：4 2/12 − 2 9/12。2/12 减不了 9/12，从 4 借 1。',ja:'12 に通分：4 2/12 − 2 9/12。2/12 から 9/12 はひけないので、4 から 1 かりる。'},
+  e:{zh:'3 14/12 − 2 9/12 = <b>1 5/12</b>。',ja:'3 14/12 − 2 9/12 ＝ <b>1 5/12</b>。'}},
+ {q:{ja:'3 2/5 − 1 3/4 − 1/2 ＝ □',zh:'3 2/5 − 1 3/4 − 1/2 = □'},f:[{t:'f',a:[1,3,20]}],
+  h:{zh:'通分成 20：3 8/20 − 1 15/20 − 10/20。不够减就借 1。',ja:'20 に通分：3 8/20 − 1 15/20 − 10/20。ひけないときは 1 かりる。'},
+  e:{zh:'3 8/20 = 2 28/20。2 28/20 − 1 15/20 = 1 13/20，再 − 10/20 = <b>1 3/20</b>。',ja:'3 8/20 ＝ 2 28/20。2 28/20 − 1 15/20 ＝ 1 13/20、さらに − 10/20 ＝ <b>1 3/20</b>。'}},
+ {q:{ja:'5/6 ＋ 7/9 ＝ □（帯分数で）',zh:'5/6 + 7/9 = □（写成带分数）'},f:[{t:'f',a:[1,11,18]}],
+  h:{zh:'通分成 18。结果比 1 大，要变成带分数。',ja:'18 に通分。1 より大きくなったら帯分数に。'},
+  e:{zh:'15/18 + 14/18 = 29/18 = <b>1 11/18</b>。',ja:'15/18 ＋ 14/18 ＝ 29/18 ＝ <b>1 11/18</b>。'}},
+ {st:1,q:{ja:'1/6 ＋ 1/12 ＋ 1/20 ＝ □',zh:'1/6 + 1/12 + 1/20 = □'},f:[{t:'f',a:[0,3,10]}],
+  h:{zh:'10 月 4 日的组分测验有类似的题。6 = 2 × 3，12 = 3 × 4，20 = 4 × 5。1/6 = 1/2 − 1/3，1/12 = 1/3 − 1/4……中间的会互相抵消。',ja:'10月4日の組分けテストに似た問題があったよ。6 ＝ 2 × 3、12 ＝ 3 × 4、20 ＝ 4 × 5。1/6 ＝ 1/2 − 1/3、1/12 ＝ 1/3 − 1/4……まん中が消えていく。'},
+  e:{zh:'(1/2 − 1/3) + (1/3 − 1/4) + (1/4 − 1/5) = 1/2 − 1/5 = <b>3/10</b>。',ja:'（1/2 − 1/3）＋（1/3 − 1/4）＋（1/4 − 1/5）＝ 1/2 − 1/5 ＝ <b>3/10</b>。'}}]},
+/* ---- u3 ---- */
+{t:{zh:'逆算（求 □）',ja:'逆算（□を求める）'},c:{zh:'从最后一步往回拆，减法和除法的方向',ja:'最後の計算からもどす・ひき算とわり算の向き'},
+ mis:[M('6/6',81.7,'27 − 4 × (8 − □ ÷ 3) = 11','27 − 4 ×（8 − □ ÷ 3）＝ 11','36','12'),
+  M('9/12',78.4,'12 × (33 − □ ÷ 9) ÷ 8 = 21（把 33 − A = 14 算成了 A = 33 + 14）','12 ×（33 − □ ÷ 9）÷ 8 ＝ 21（33 − A ＝ 14 を A ＝ 33 ＋ 14 にした）','423','171')],
+ learn:[
+ {h:{zh:'从最后算的那一步开始往回拆',ja:'最後にした計算からもどす'},
+  b:{zh:'<p>先在算式下面标出计算顺序 ①②③。<br>然后从<b class="hl2">最后一步</b>开始，一层一层拆开括号。每拆一步就写一行新算式。</p>',ja:'<p>まず式の下に計算の順番 ①②③ を書く。<br><b class="hl2">最後の計算</b>から、1つずつかっこをはずす。1回ごとに新しい式を1行書く。</p>'},
+  ck:K('27 − 4 × (8 − □ ÷ 3) = 11，最后算的是哪一步？','27 − 4 ×（8 − □ ÷ 3）＝ 11 で、最後にする計算は？',[['27 − （…）','27 − （…）'],['□ ÷ 3','□ ÷ 3'],['8 − （…）','8 − （…）'],['4 × （…）','4 × （…）']])},
+ {h:{zh:'减法的方向：A − □ = B，□ = A − B',ja:'ひき算の向き：A − □ ＝ B なら □ ＝ A − B'},
+  b:{zh:'<p>33 − □ = 14 → □ = 33 − 14 = <b class="hl2">19</b>（不是 33 + 14）。<br>□ − 33 = 14 才是 □ = 14 + 33。<br>算完放回去检查：33 − 19 = 14 ✓。</p>',ja:'<p>33 − □ ＝ 14 → □ ＝ 33 − 14 ＝ <b class="hl2">19</b>（33 ＋ 14 ではない）。<br>□ − 33 ＝ 14 のときだけ □ ＝ 14 ＋ 33。<br>出た答えを式にもどしてたしかめ：33 − 19 ＝ 14 ✓。</p>'},
+  ck:K('33 − □ = 14，□ 是多少？','33 − □ ＝ 14 のとき □ は？',['19','47','−19','462'])},
+ {h:{zh:'除法的方向',ja:'わり算の向き'},
+  b:{zh:'<p>□ ÷ 3 = 4 → □ = 4 × 3 = 12。<br>36 ÷ □ = 4 → □ = 36 ÷ 4 = 9。<br>被除数不知道就乘，除数不知道就除。</p>',ja:'<p>□ ÷ 3 ＝ 4 → □ ＝ 4 × 3 ＝ 12。<br>36 ÷ □ ＝ 4 → □ ＝ 36 ÷ 4 ＝ 9。<br>わられる数がわからないときはかけ算、わる数がわからないときはわり算。</p>'},
+  ck:K('□ ÷ 3 = 4，□ 是多少？','□ ÷ 3 ＝ 4 のとき □ は？',['12','7','1','4/3'])}],
+ ex:[{q:{ja:'27 − 4 ×（8 − □ ÷ 3）＝ 11',zh:'27 − 4 × (8 − □ ÷ 3) = 11'},s:{zh:'4 × (…) = 27 − 11 = 16。8 − □ ÷ 3 = 16 ÷ 4 = 4。□ ÷ 3 = 8 − 4 = 4。□ = 4 × 3 = <b>12</b>。',ja:'4 ×（…）＝ 27 − 11 ＝ 16。8 − □ ÷ 3 ＝ 16 ÷ 4 ＝ 4。□ ÷ 3 ＝ 8 − 4 ＝ 4。□ ＝ 4 × 3 ＝ <b>12</b>。'}}],
+ ps:[
+ {q:{ja:'50 − □ ＝ 23',zh:'50 − □ = 23'},f:[{t:'n',a:27}],
+  h:{zh:'A − □ = B，□ = A − B。',ja:'A − □ ＝ B なら □ ＝ A − B。'},
+  e:{zh:'□ = 50 − 23 = <b>27</b>。检查：50 − 27 = 23 ✓。',ja:'□ ＝ 50 − 23 ＝ <b>27</b>。たしかめ：50 − 27 ＝ 23 ✓。'}},
+ {q:{ja:'（□ − 7）× 4 ＋ 18 ＝ 70',zh:'(□ − 7) × 4 + 18 = 70'},f:[{t:'n',a:20}],
+  h:{zh:'最后算的是 + 18。先 70 − 18。',ja:'最後の計算は ＋ 18。まず 70 − 18。'},
+  e:{zh:'(□ − 7) × 4 = 52。□ − 7 = 13。□ = <b>20</b>。',ja:'（□ − 7）× 4 ＝ 52。□ − 7 ＝ 13。□ ＝ <b>20</b>。'}},
+ {q:{ja:'30 − 3 ×（9 − □ ÷ 4）＝ 12',zh:'30 − 3 × (9 − □ ÷ 4) = 12'},f:[{t:'n',a:12}],
+  h:{zh:'30 − A = 12，A = 30 − 12。注意减法的方向。',ja:'30 − A ＝ 12 なら A ＝ 30 − 12。ひき算の向きに注意。'},
+  e:{zh:'3 × (…) = 18。9 − □ ÷ 4 = 6。□ ÷ 4 = 3。□ = <b>12</b>。',ja:'3 ×（…）＝ 18。9 − □ ÷ 4 ＝ 6。□ ÷ 4 ＝ 3。□ ＝ <b>12</b>。'}},
+ {q:{ja:'15 ×（40 − □ ÷ 6）÷ 9 ＝ 35',zh:'15 × (40 − □ ÷ 6) ÷ 9 = 35'},f:[{t:'n',a:114}],
+  h:{zh:'9 月 12 日小测就是这种题。最后算的是 ÷ 9：先 35 × 9。然后 40 − A = …，A = 40 − …。',ja:'9月12日のテストと同じ形。最後の計算は ÷ 9：まず 35 × 9。次に 40 − A ＝ … なら A ＝ 40 − …。'},
+  e:{zh:'15 × (…) = 315。40 − □ ÷ 6 = 21。□ ÷ 6 = 40 − 21 = 19。□ = <b>114</b>。',ja:'15 ×（…）＝ 315。40 − □ ÷ 6 ＝ 21。□ ÷ 6 ＝ 40 − 21 ＝ 19。□ ＝ <b>114</b>。'}},
+ {q:{ja:'100 −（□ × 3 ＋ 5）÷ 2 ＝ 72',zh:'100 − (□ × 3 + 5) ÷ 2 = 72'},f:[{t:'n',a:17}],
+  h:{zh:'100 − A = 72，A = 100 − 72。',ja:'100 − A ＝ 72 なら A ＝ 100 − 72。'},
+  e:{zh:'(…) ÷ 2 = 28。□ × 3 + 5 = 56。□ × 3 = 51。□ = <b>17</b>。',ja:'（…）÷ 2 ＝ 28。□ × 3 ＋ 5 ＝ 56。□ × 3 ＝ 51。□ ＝ <b>17</b>。'}}]},
+/* ---- u4 ---- */
+{t:{zh:'比例和分数倍：原来的量・剩下的',ja:'割合と分数倍：もとにする量・残り'},c:{zh:'A 的几分之几、用掉后剩下、反过来求原来的量',ja:'Aの□分の○・使った残り・もとの量を求める'},
+ mis:[M('8/30',84.8,'800 日元的 4/5','800円の 4/5','320','640'),
+  M('4/11',89.7,'105 题做了 3/7，剩下几题？（答成了做完的题数）','105問の 3/7 を解いた。残りは？（解いた数を答えた）','45','60'),
+  M('10/17',69.1,'2800 日元用掉 2/5，剩下多少？','2800円の 2/5 を使った残りは？','1600','1680'),
+  M('10/17',54.9,'比去年增加了 2/7，今年 189 人，去年几人？（乘了）','昨年の 2/7 だけ増えて 189人。昨年は？（かけてしまった）','243','147'),
+  M('10/4',47.9,'饼干问题：答成了天数','クッキーの問題：日数を答えた','9','45')],
+ learn:[
+ {h:{zh:'A 的 B 分之 C = A × C/B',ja:'Aの B分のC ＝ A × C/B'},
+  b:{zh:'<p>800 的 4/5：先 ÷ 5 得到一份 160，再 × 4 → <b class="hl2">640</b>。<br>估一估：4/5 接近 1，答案应该接近 800。</p>',ja:'<p>800 の 4/5：まず ÷ 5 で1つ分 160、× 4 → <b class="hl2">640</b>。<br>見積もり：4/5 は 1 に近いので、答えも 800 に近いはず。</p>'},
+  ck:K('800 日元的 4/5 是多少？','800円の 4/5 は？',[['640 日元','640円'],['320 日元','320円'],['200 日元','200円'],['1000 日元','1000円']])},
+ {h:{zh:'用掉以后剩下：1 − 用掉的部分',ja:'使った残り：1 − 使った割合'},
+  b:{zh:'<p>2800 日元用掉 2/5 → 剩下 1 − 2/5 = 3/5 → 2800 × 3/5 = <b class="hl2">1680</b>。<br>读题时在最后问的东西下面画线：问的是「用掉的」还是「剩下的」？</p>',ja:'<p>2800円の 2/5 を使う → 残りは 1 − 2/5 ＝ 3/5 → 2800 × 3/5 ＝ <b class="hl2">1680</b>。<br>問題文の最後、聞かれているものに線を引こう：「使った分」？「残り」？</p>'},
+  ck:K('105 题做了 3/7。剩下的是全部的几分之几？','105問の 3/7 を解いた。残りは全体のどれだけ？',['4/7','3/7','1/7','7/4'])},
+ {h:{zh:'求原来的量：用除法',ja:'もとにする量を求める：わり算'},
+  b:{zh:'<p>「比去年增加 2/7」= 去年的 1 + 2/7 = <b class="hl2">9/7 倍</b>是 189。<br>去年 = 189 ÷ 9/7 = 189 × 7/9 = 147。<br>检查：增加以后应该变大，所以去年比 189 小。243 比 189 还大，一定不对。</p>',ja:'<p>「昨年の 2/7 だけ増えた」＝ 昨年の 1 ＋ 2/7 ＝ <b class="hl2">9/7 倍</b>が 189。<br>昨年 ＝ 189 ÷ 9/7 ＝ 189 × 7/9 ＝ 147。<br>たしかめ：増えたあとが 189 だから、昨年は 189 より小さいはず。243 はおかしい。</p>'},
+  ck:K('比去年增加了 2/7，今年 189 人。求去年的算式是？','昨年の 2/7 だけ増えて今年は 189人。昨年を求める式は？',['189 ÷ 9/7','189 × 9/7','189 × 2/7','189 ÷ 2/7'])}],
+ ex:[{q:{ja:'今年の生徒数は、昨年の 2/7 だけ増えて 189人です。昨年は何人？',zh:'今年学生比去年增加了 2/7，是 189 人。去年有几人？'},s:{zh:'今年 = 去年的 9/7。去年 = 189 ÷ 9/7 = 189 × 7/9 = <b>147 人</b>。检查 147 × 9/7 = 189 ✓。',ja:'今年 ＝ 昨年の 9/7。昨年 ＝ 189 ÷ 9/7 ＝ 189 × 7/9 ＝ <b>147人</b>。たしかめ 147 × 9/7 ＝ 189 ✓。'}}],
+ ps:[
+ {q:{ja:'1200円の 3/8 は何円？',zh:'1200 日元的 3/8 是多少日元？'},f:[{t:'n',a:450,u:{ja:'円',zh:'日元'}}],
+  h:{zh:'先 ÷ 8 得到一份，再 × 3。',ja:'まず ÷ 8 で1つ分、それから × 3。'},
+  e:{zh:'1200 ÷ 8 = 150，150 × 3 = <b>450 日元</b>。',ja:'1200 ÷ 8 ＝ 150、150 × 3 ＝ <b>450円</b>。'}},
+ {q:{ja:'96ページの本の 5/12 を読みました。残りは何ページ？',zh:'一本 96 页的书读了 5/12，还剩几页？'},f:[{t:'n',a:56,u:{ja:'ページ',zh:'页'}}],
+  h:{zh:'问的是「剩下」。剩下的是 1 − 5/12。',ja:'聞かれているのは「残り」。残りは 1 − 5/12。'},
+  e:{zh:'剩下 7/12：96 × 7/12 = <b>56 页</b>。',ja:'残りは 7/12：96 × 7/12 ＝ <b>56ページ</b>。'}},
+ {q:{ja:'3600円の 3/4 を使いました。残りは何円？',zh:'3600 日元用掉了 3/4，还剩多少日元？'},f:[{t:'n',a:900,u:{ja:'円',zh:'日元'}}],
+  h:{zh:'剩下 1 − 3/4 = 1/4。',ja:'残りは 1 − 3/4 ＝ 1/4。'},
+  e:{zh:'3600 × 1/4 = <b>900 日元</b>。',ja:'3600 × 1/4 ＝ <b>900円</b>。'}},
+ {q:{ja:'今年の入場者は昨年の 3/5 だけ増えて 240人でした。昨年は何人？',zh:'今年的入场人数比去年增加了 3/5，是 240 人。去年有几人？'},f:[{t:'n',a:150,u:{ja:'人',zh:'人'}}],
+  h:{zh:'今年 = 去年的 1 + 3/5 = 8/5 倍。求原来的量用除法。答案应该比 240 小。',ja:'今年 ＝ 昨年の 1 ＋ 3/5 ＝ 8/5 倍。もとの量はわり算。答えは 240 より小さいはず。'},
+  e:{zh:'240 ÷ 8/5 = 240 × 5/8 = <b>150 人</b>。',ja:'240 ÷ 8/5 ＝ 240 × 5/8 ＝ <b>150人</b>。'}},
+ {q:{ja:'持っていたお金の 2/9 を使ったら、残りは 1400円になりました。はじめにいくら持っていましたか。',zh:'用掉带的钱的 2/9 以后，还剩 1400 日元。原来带了多少？'},f:[{t:'n',a:1800,u:{ja:'円',zh:'日元'}}],
+  h:{zh:'剩下的是原来的 7/9。7/9 倍是 1400 → 原来 = 1400 ÷ 7/9。',ja:'残りは、はじめの 7/9。7/9 倍が 1400 → はじめ ＝ 1400 ÷ 7/9。'},
+  e:{zh:'1400 ÷ 7/9 = 1400 × 9/7 = <b>1800 日元</b>。',ja:'1400 ÷ 7/9 ＝ 1400 × 9/7 ＝ <b>1800円</b>。'}},
+ {q:{ja:'クッキーとあめが同じ数ずつあります。毎日クッキーを 4まい、あめを 1こ食べたら、クッキーがちょうどなくなったとき、あめが 24こ残っていました。はじめにクッキーは何まいありましたか。',zh:'饼干和糖一样多。每天吃 4 块饼干、1 颗糖。饼干正好吃完时，糖还剩 24 颗。原来有几块饼干？'},f:[{t:'n',a:32,u:{ja:'まい',zh:'块'}}],
+  h:{zh:'每天差 3 个，差了 24 个 → 先求天数。但问的是饼干，不是天数！',ja:'1日に 3 こずつ差がつく。差が 24 こ → まず日数。でも聞かれているのはクッキー、日数ではない！'},
+  e:{zh:'24 ÷ 3 = 8 天。饼干 4 × 8 = <b>32 块</b>。',ja:'24 ÷ 3 ＝ 8日。クッキー 4 × 8 ＝ <b>32まい</b>。'}}]},
+/* ---- u5 ---- */
+{t:{zh:'面积和周长',ja:'面積とまわりの長さ'},c:{zh:'梯形、圆周、扇形的周长、L 形、切掉一块',ja:'台形・円周・おうぎ形のまわり・L字形・切りとった形'},
+ mis:[M('5/9',75.4,'梯形：上底 8，下底 14，高 7（用了 8 × 14）','台形：上底 8、下底 14、高さ 7（8 × 14 にした）','112','77'),
+  M('11/8',80.0,'圆周：把半径当成了直径','円周：半径を直径にした','25.12','50.24'),
+  M('10/31',55.7,'扇形 半径 6cm、圆心角 300° 的周长（没加 2 条半径）','おうぎ形 半径6cm・中心角300° のまわり（半径2本をたしていない）','68.52','43.4'),
+  M('5/9',51.6,'L 形的周长','L字形のまわりの長さ','150','104'),
+  M('10/31',56.8,'直角等腰三角形减去小三角形的面积','直角二等辺三角形から小さい三角形をひいた面積','','31')],
+ learn:[
+ {h:{zh:'梯形 =（上底 + 下底）× 高 ÷ 2',ja:'台形 ＝（上底 ＋ 下底）× 高さ ÷ 2'},
+  b:{zh:`${uTrap('8cm','14cm','7cm')}<p>上底和下底是<b class="hl2">加</b>，不是乘。(8 + 14) × 7 ÷ 2 = 77。</p>`,ja:`${uTrap('8cm','14cm','7cm')}<p>上底と下底は<b class="hl2">たす</b>。かけない。（8 ＋ 14）× 7 ÷ 2 ＝ 77。</p>`},
+  ck:K('上底 8、下底 14、高 7 的梯形，面积的算式是？','上底 8、下底 14、高さ 7 の台形の面積の式は？',['(8 + 14) × 7 ÷ 2','8 × 14','(8 + 14) × 7','8 × 14 × 7 ÷ 2'])},
+ {h:{zh:'圆周 = 直径 × 3.14',ja:'円周 ＝ 直径 × 3.14'},
+  b:{zh:`${uCirc('8cm')}<p>题目给的是半径，就先 <b class="hl2">× 2</b> 变成直径：8 × 2 × 3.14 = 50.24。<br>画图时把半径和直径都标出来。</p>`,ja:`${uCirc('8cm')}<p>半径がわかっているときは、まず <b class="hl2">× 2</b> で直径に：8 × 2 × 3.14 ＝ 50.24。<br>図に半径と直径を書きこもう。</p>`},
+  ck:K('半径 8cm 的圆，圆周的算式是？','半径 8cm の円の円周の式は？',['8 × 2 × 3.14','8 × 3.14','8 × 8 × 3.14','8 ÷ 2 × 3.14'])},
+ {h:{zh:'扇形的周长 = 弧 + 2 条半径',ja:'おうぎ形のまわり ＝ 弧 ＋ 半径2本'},
+  b:{zh:`${uFan('6cm',300)}<p>橙色的弧 = 直径 × 3.14 × 圆心角/360。<br>周长还要<b class="hl2">加上 2 条半径</b>（黑色的两条直线）。</p>`,ja:`${uFan('6cm',300)}<p>オレンジの弧 ＝ 直径 × 3.14 × 中心角/360。<br>まわりの長さは、さらに<b class="hl2">半径2本</b>（黒い2本の直線）をたす。</p>`},
+  ck:K('扇形的周长包括哪些？','おうぎ形のまわりの長さに入るのは？',[['弧和 2 条半径','弧と半径2本'],['只有弧','弧だけ'],['弧和 1 条半径','弧と半径1本'],['弧和直径的 3.14 倍','弧と直径 × 3.14']])},
+ {h:{zh:'L 形的周长：把凹进去的边移出去',ja:'L字形のまわり：へこんだ辺を外に動かす'},
+  b:{zh:`${uL('18m','24m')}<p>凹进去的两条边，平移到外面（虚线），正好变成长方形的周长：<b class="hl2">(长 + 宽) × 2</b>。凹进去的大小不用知道。</p>`,ja:`${uL('18m','24m')}<p>へこんだ2本の辺を外に動かす（点線）と、長方形のまわりと同じ：<b class="hl2">（たて ＋ 横）× 2</b>。へこみの大きさは知らなくていい。</p>`},
+  ck:K('只凹进去一个角的 L 形，周长和同样外框的长方形比？','角が1つへこんだ L字形のまわりは、同じ外わくの長方形とくらべると？',[['一样长','同じ'],['短一些','短い'],['长一些','長い'],['算不出来','わからない']])}],
+ ex:[{fig:'u_f300',q:{ja:'半径 6cm、中心角 300° のおうぎ形のまわりの長さは？',zh:'半径 6cm、圆心角 300° 的扇形，周长是多少？'},s:{zh:'弧：12 × 3.14 × 300/360 = 31.4。再加 2 条半径 12：<b>43.4cm</b>。',ja:'弧：12 × 3.14 × 300/360 ＝ 31.4。半径2本 12 をたして <b>43.4cm</b>。'}}],
+ ps:[
+ {fig:'u_trap',q:{ja:'この台形の面積は？',zh:'这个梯形的面积是多少？'},f:[{t:'n',a:40,u:'cm²'}],
+  h:{zh:'上底 + 下底，再 × 高 ÷ 2。',ja:'上底 ＋ 下底、それから × 高さ ÷ 2。'},
+  e:{zh:'(6 + 10) × 5 ÷ 2 = <b>40cm²</b>。',ja:'（6 ＋ 10）× 5 ÷ 2 ＝ <b>40cm²</b>。'}},
+ {fig:'u_c5',q:{ja:'半径 5cm の円の円周は？',zh:'半径 5cm 的圆，圆周是多少？'},f:[{t:'n',a:31.4,u:'cm'}],
+  h:{zh:'先变成直径：5 × 2。',ja:'まず直径に：5 × 2。'},
+  e:{zh:'10 × 3.14 = <b>31.4cm</b>。',ja:'10 × 3.14 ＝ <b>31.4cm</b>。'}},
+ {fig:'u_f90',q:{ja:'半径 6cm、中心角 90° のおうぎ形のまわりの長さは？',zh:'半径 6cm、圆心角 90° 的扇形，周长是多少？'},f:[{t:'n',a:21.42,u:'cm'}],
+  h:{zh:'弧 = 12 × 3.14 × 90/360。别忘了 2 条半径。',ja:'弧 ＝ 12 × 3.14 × 90/360。半径2本をわすれずに。'},
+  e:{zh:'弧 9.42，+ 6 + 6 = <b>21.42cm</b>。',ja:'弧 9.42、＋ 6 ＋ 6 ＝ <b>21.42cm</b>。'}},
+ {fig:'u_f72',q:{ja:'半径 10cm、中心角 72° のおうぎ形のまわりの長さは？',zh:'半径 10cm、圆心角 72° 的扇形，周长是多少？'},f:[{t:'n',a:32.56,u:'cm'}],
+  h:{zh:'72/360 = 1/5。弧 = 20 × 3.14 × 1/5。再加 2 条半径。',ja:'72/360 ＝ 1/5。弧 ＝ 20 × 3.14 × 1/5。半径2本もたす。'},
+  e:{zh:'弧 12.56，+ 20 = <b>32.56cm</b>。',ja:'弧 12.56、＋ 20 ＝ <b>32.56cm</b>。'}},
+ {fig:'u_L',q:{ja:'図のような L字形の土地のまわりの長さは？（へこみの大きさはわかりません）',zh:'图中 L 形土地的周长是多少？（凹进去的部分大小不知道）'},f:[{t:'n',a:84,u:'m'}],
+  h:{zh:'凹进去的边移到外面，就是 18m × 24m 长方形的周长。',ja:'へこんだ辺を外に動かすと、18m × 24m の長方形のまわりと同じ。'},
+  e:{zh:'(18 + 24) × 2 = <b>84m</b>。',ja:'（18 ＋ 24）× 2 ＝ <b>84m</b>。'}},
+ {fig:'u_cut',q:{ja:'直角をはさむ辺が 10cm の直角二等辺三角形 ABC から、直角をはさむ辺が 4cm の直角二等辺三角形を切りとりました。残りの面積は？',zh:'从直角边 10cm 的直角等腰三角形 ABC 上，切掉直角边 4cm 的直角等腰三角形。剩下的面积是多少？'},f:[{t:'n',a:42,u:'cm²'}],
+  h:{zh:'大的减小的。直角三角形 = 两条直角边 × ÷ 2。',ja:'大きい三角形 − 小さい三角形。直角三角形 ＝ 直角をはさむ2辺 × ÷ 2。'},
+  e:{zh:'10 × 10 ÷ 2 = 50，4 × 4 ÷ 2 = 8，50 − 8 = <b>42cm²</b>。',ja:'10 × 10 ÷ 2 ＝ 50、4 × 4 ÷ 2 ＝ 8、50 − 8 ＝ <b>42cm²</b>。'}}]},
+/* ---- u6 ---- */
+{t:{zh:'角度',ja:'角度'},c:{zh:'三角形内角和、外角、等腰三角形、星形',ja:'三角形の角の和・外角・二等辺三角形・星形'},
+ mis:[M('5/9',92.9,'直角三角形，另一个角 37°，求 ア','直角三角形で、もう1つの角が 37°。ア は？','153°','53°'),
+  M('10/31',82.4,'星形尖角的和（用了多边形的公式）','星形の先の角の和（多角形の公式を使った）','1140°',''),
+  M('10/4',48.4,'圆周 10 等分的点和半径组成的角','円周を10等分した点と半径でできる角','24°','')],
+ learn:[
+ {h:{zh:'三角形三个角的和 = 180°',ja:'三角形の3つの角の和 ＝ 180°'},
+  b:{zh:'<p>直角三角形：直角以外的两个角加起来是 <b class="hl2">90°</b>。37° 的另一个是 90 − 37 = 53°。<br>算完看看图：锐角不可能是 153°。</p>',ja:'<p>直角三角形：直角以外の2つの角の和は <b class="hl2">90°</b>。37° なら、もう1つは 90 − 37 ＝ 53°。<br>図を見てたしかめ：とがった角が 153° になるはずがない。</p>'},
+  ck:K('直角三角形里一个角是 37°，另一个锐角是？','直角三角形で1つの角が 37°。もう1つのとがった角は？',['53°','153°','143°','63°'])},
+ {h:{zh:'外角 = 不相邻的两个内角之和',ja:'外角 ＝ となりにない2つの内角の和'},
+  b:{zh:'<p>三角形的一个外角，等于离它远的两个内角加起来。<br>例：两个角 40° 和 65°，第三个角旁边的外角 = 40 + 65 = <b class="hl2">105°</b>。</p>',ja:'<p>三角形の外角は、はなれた2つの内角の和。<br>例：2つの角が 40° と 65° なら、3つ目の角のとなりの外角 ＝ 40 ＋ 65 ＝ <b class="hl2">105°</b>。</p>'},
+  ck:K('三角形两个角是 40° 和 65°。第三个角旁边的外角是？','三角形の2つの角が 40° と 65°。3つ目の角のとなりの外角は？',['105°','75°','115°','140°'])},
+ {h:{zh:'星形的尖角：用外角集中到一个三角形里',ja:'星形の先の角：外角で1つの三角形に集める'},
+  b:{zh:`${uStar()}<p>5 个尖的星形：两个尖角加起来，等于对面小三角形的一个外角。这样 5 个尖角全部集中到一个三角形里，和是 <b class="hl2">180°</b>。<br>不要用多边形的公式，星形不是普通的多边形。</p>`,ja:`${uStar()}<p>5つの先の星形：2つの先の角の和は、向こうの小さい三角形の外角と同じ。こうして5つの角を1つの三角形に集めると、和は <b class="hl2">180°</b>。<br>星形は ふつうの多角形ではないので、多角形の公式は使わない。</p>`},
+  ck:K('5 个尖的星形，尖角全部加起来是？','5つの先の星形、先の角をぜんぶたすと？',['180°','360°','540°','900°'])}],
+ ex:[{q:{ja:'二等辺三角形の頂角が 40° のとき、底角は？',zh:'等腰三角形顶角 40°，底角是多少？'},s:{zh:'两个底角一样大：(180 − 40) ÷ 2 = <b>70°</b>。',ja:'底角は2つ同じ：（180 − 40）÷ 2 ＝ <b>70°</b>。'}}],
+ ps:[
+ {q:{ja:'直角三角形の1つの角が 28° です。もう1つのとがった角は？',zh:'直角三角形的一个角是 28°，另一个锐角是多少？'},f:[{t:'n',a:62,u:'°'}],
+  h:{zh:'直角以外的两个角加起来 90°。',ja:'直角以外の2つの角の和は 90°。'},
+  e:{zh:'90 − 28 = <b>62°</b>。',ja:'90 − 28 ＝ <b>62°</b>。'}},
+ {q:{ja:'二等辺三角形の底角が 35° のとき、頂角は？',zh:'等腰三角形底角 35°，顶角是多少？'},f:[{t:'n',a:110,u:'°'}],
+  h:{zh:'底角有两个。180 减去两个底角。',ja:'底角は2つ。180 から底角2つ分をひく。'},
+  e:{zh:'180 − 35 × 2 = <b>110°</b>。',ja:'180 − 35 × 2 ＝ <b>110°</b>。'}},
+ {q:{ja:'三角形の2つの角が 48° と 57° です。3つ目の角のとなりの外角は？',zh:'三角形两个角是 48° 和 57°，第三个角旁边的外角是多少？'},f:[{t:'n',a:105,u:'°'}],
+  h:{zh:'外角 = 不相邻的两个内角之和。',ja:'外角 ＝ となりにない2つの内角の和。'},
+  e:{zh:'48 + 57 = <b>105°</b>。',ja:'48 ＋ 57 ＝ <b>105°</b>。'}},
+ {q:{ja:'正五角形の1つの角は何度？',zh:'正五边形的一个角是多少度？'},f:[{t:'n',a:108,u:'°'}],
+  h:{zh:'五边形可以分成 3 个三角形，内角和 180 × 3。',ja:'五角形は三角形3つに分けられる。角の和は 180 × 3。'},
+  e:{zh:'540 ÷ 5 = <b>108°</b>。',ja:'540 ÷ 5 ＝ <b>108°</b>。'}},
+ {fig:'u_star',q:{ja:'図の星形で、ア＋イ＋ウ＋エ＋オ は何度？',zh:'图中的星形，ア + イ + ウ + エ + オ 是多少度？'},f:[{t:'n',a:180,u:'°'}],
+  h:{zh:'两个尖角之和 = 一个小三角形的外角。把 5 个角集中到一个三角形里。',ja:'2つの先の角の和 ＝ 小さい三角形の外角。5つの角を1つの三角形に集めよう。'},
+  e:{zh:'集中到一个三角形里，和是 <b>180°</b>。',ja:'1つの三角形に集まるので <b>180°</b>。'}}]},
+/* ---- u7 ---- */
+{t:{zh:'规律・日历・植树・近似数',ja:'規則性・日にち・植木算・がい数'},c:{zh:'星期、周期的余数、间隔数、四舍五入的范围',ja:'曜日・くり返しのあまり・間の数・四捨五入のはんい'},
+ mis:[M('6/6',73.1,'5 月 15 日是星期日，5 月 25 日是星期几？','5月15日が日曜日。5月25日は何曜日？',{zh:'星期二',ja:'火曜日'},{zh:'星期三',ja:'水曜日'}),
+  M('6/6',35.3,'6 月 25 日是星期几？','6月25日は何曜日？',{zh:'星期日',ja:'日曜日'},{zh:'星期六',ja:'土曜日'}),
+  M('6/6',66.0,'2 3 1 4 3 1 反复，前 44 个的和','2 3 1 4 3 1 のくり返し、44こ目までの和','96','103'),
+  M('8/30',61.3,'每隔 12m 一根，共 66 根，两端距离','12m おきに 66本、はしからはしまで','','780m'),
+  M('8/30',39.9,'四舍五入到千位是 35000 的整数范围','四捨五入して千の位までで 35000 になる整数のはんい','34500〜36499','34500〜35499')],
+ learn:[
+ {h:{zh:'星期：先算几天后，再 ÷ 7 看余数',ja:'曜日：何日後かを出して、÷ 7 のあまり'},
+  b:{zh:'<p>5/15 是星期日，5/25 是 25 − 15 = 10 天后。10 ÷ 7 = 1 余 <b class="hl2">3</b> → 星期日往后数 3 天 → 星期三。<br>跨月时要用这个月的天数（5 月有 31 天）。</p>',ja:'<p>5/15 が日曜、5/25 は 25 − 15 ＝ 10日後。10 ÷ 7 ＝ 1 あまり <b class="hl2">3</b> → 日曜から3つ進んで水曜。<br>月をまたぐときは、その月の日数（5月は31日）を使う。</p>'},
+  ck:K('星期日的 10 天后是星期几？','日曜日の 10日後は何曜日？',[['星期三','水曜日'],['星期二','火曜日'],['星期四','木曜日'],['星期一','月曜日']])},
+ {h:{zh:'周期：几组余几个',ja:'くり返し：何組とあまりいくつ'},
+  b:{zh:'<p>2 3 1 4 3 1 一组 6 个，和 14。44 ÷ 6 = 7 组余 <b class="hl2">2</b> 个。<br>和 = 14 × 7 + 余下的 2 个（2 + 3）= 103。余数是「下一组开头的几个」。</p>',ja:'<p>2 3 1 4 3 1 は 6こで1組、和は 14。44 ÷ 6 ＝ 7組あまり <b class="hl2">2</b>こ。<br>和 ＝ 14 × 7 ＋ あまりの2こ（2 ＋ 3）＝ 103。あまりは「次の組のはじめの何こ」。</p>'},
+  ck:K('一组 6 个，到第 44 个是几组余几个？','6こで1組のくり返し。44こ目までは何組とあまりいくつ？',[['7 组余 2 个','7組とあまり2こ'],['7 组余 4 个','7組とあまり4こ'],['8 组','8組'],['6 组余 8 个','6組とあまり8こ']])},
+ {h:{zh:'植树：直线两端都种，间隔数 = 棵数 − 1',ja:'植木算：まっすぐな道の両はしに植える → 間の数 ＝ 本数 − 1'},
+  b:{zh:'<p>66 根，每隔 12m：间隔有 66 − 1 = <b class="hl2">65</b> 个 → 12 × 65 = 780m。<br>围成一圈（池塘一周）时：间隔数 = 棵数。</p>',ja:'<p>66本を 12m おき：間は 66 − 1 ＝ <b class="hl2">65</b> → 12 × 65 ＝ 780m。<br>池のまわりのように一周するときは：間の数 ＝ 本数。</p>'},
+  ck:K('66 根排成一直线，每隔 12m。间隔有几个？','66本を一列に 12m おきに立てた。間はいくつ？',['65','66','67','33'])},
+ {h:{zh:'四舍五入的范围',ja:'四捨五入のはんい'},
+  b:{zh:'<p>四舍五入到千位是 35000：最小 34500，最大 <b class="hl2">35499</b>（35500 就变成 36000 了）。<br>上限只比下一个整千少一点，不会跳到 36499。</p>',ja:'<p>千の位までの四捨五入で 35000：いちばん小さいのは 34500、いちばん大きいのは <b class="hl2">35499</b>（35500 だと 36000 になる）。</p>'},
+  ck:K('四舍五入到百位是 4700 的整数，最大是？','四捨五入して百の位までで 4700 になる整数のうち、いちばん大きいのは？',['4749','4750','4799','4699'])}],
+ ex:[{q:{ja:'2 3 1 4 3 1 2 3 1 4 3 1 … とくり返します。はじめから 44こ目までの和は？',zh:'2 3 1 4 3 1 2 3 1 4 3 1 …反复排列。从头到第 44 个的和是多少？'},s:{zh:'一组 6 个和 14。44 ÷ 6 = 7 余 2。14 × 7 + 2 + 3 = <b>103</b>。',ja:'6こで1組、和は 14。44 ÷ 6 ＝ 7 あまり 2。14 × 7 ＋ 2 ＋ 3 ＝ <b>103</b>。'}}],
+ ps:[
+ {q:{ja:'5月15日が日曜日です。5月の最後の日曜日は 5月何日？',zh:'5 月 15 日是星期日。5 月最后一个星期日是 5 月几日？'},f:[{t:'n',a:29,u:{ja:'日',zh:'日'}}],
+  h:{zh:'星期日每 7 天一次：15、22、29……5 月有 31 天。',ja:'日曜は7日ごと：15、22、29……5月は31日まで。'},
+  e:{zh:'15 + 7 = 22，22 + 7 = 29，29 + 7 = 36 超过 31 → <b>29 日</b>。',ja:'15 ＋ 7 ＝ 22、22 ＋ 7 ＝ 29、29 ＋ 7 ＝ 36 は 31 をこえる → <b>29日</b>。'}},
+ {q:{ja:'5月15日が日曜日です。6月の最初の日曜日は 6月何日？',zh:'5 月 15 日是星期日。6 月第一个星期日是 6 月几日？'},f:[{t:'n',a:5,u:{ja:'日',zh:'日'}}],
+  h:{zh:'5 月最后一个星期日是 29 日。再过 7 天，5 月只有 31 天。',ja:'5月の最後の日曜は 29日。その7日後。5月は31日まで。'},
+  e:{zh:'29 + 7 = 36，36 − 31 = <b>6 月 5 日</b>。',ja:'29 ＋ 7 ＝ 36、36 − 31 ＝ <b>6月5日</b>。'}},
+ {q:{ja:'2 5 1 2 5 1 2 5 1 … とくり返します。はじめから 50こ目までの和は？',zh:'2 5 1 2 5 1 2 5 1 …反复排列。从头到第 50 个的和是多少？'},f:[{t:'n',a:135}],
+  h:{zh:'一组 3 个，和 8。50 ÷ 3 = 16 余 2。余下的是下一组开头的 2 个。',ja:'3こで1組、和は 8。50 ÷ 3 ＝ 16 あまり 2。あまりは次の組のはじめの2こ。'},
+  e:{zh:'8 × 16 + 2 + 5 = <b>135</b>。',ja:'8 × 16 ＋ 2 ＋ 5 ＝ <b>135</b>。'}},
+ {q:{ja:'まっすぐな道に、はしからはしまで 15m おきに旗を 40本立てました。はしからはしまで何m？',zh:'一条直路从头到尾每隔 15m 插一面旗，共 40 面。从头到尾多少 m？'},f:[{t:'n',a:585,u:'m'}],
+  h:{zh:'直线两端都有：间隔 = 40 − 1。',ja:'まっすぐで両はしにある：間の数 ＝ 40 − 1。'},
+  e:{zh:'15 × 39 = <b>585m</b>。',ja:'15 × 39 ＝ <b>585m</b>。'}},
+ {q:{ja:'池のまわりに 8m おきに木を 30本植えました。池のまわりは何m？',zh:'池塘一周每隔 8m 种一棵树，共 30 棵。池塘一周多少 m？'},f:[{t:'n',a:240,u:'m'}],
+  h:{zh:'围成一圈：间隔数 = 棵数。',ja:'一周するとき：間の数 ＝ 本数。'},
+  e:{zh:'8 × 30 = <b>240m</b>。',ja:'8 × 30 ＝ <b>240m</b>。'}},
+ {q:{ja:'四捨五入して百の位までのがい数にすると 2600 になる整数のうち、いちばん小さい数といちばん大きい数は？',zh:'四舍五入到百位是 2600 的整数中，最小的和最大的各是多少？'},f:[{t:'n',a:2550,l:{ja:'いちばん小さい',zh:'最小'}},{t:'n',a:2649,l:{ja:'いちばん大きい',zh:'最大'}}],
+  h:{zh:'看十位：5 以上进位，4 以下舍去。2650 就变成 2700 了。',ja:'十の位を見る：5 以上は切り上げ、4 以下は切り捨て。2650 だと 2700 になる。'},
+  e:{zh:'最小 <b>2550</b>，最大 <b>2649</b>。',ja:'いちばん小さい <b>2550</b>、いちばん大きい <b>2649</b>。'}}]},
+/* ---- u8 ---- */
+{t:{zh:'应用题：速度・平均・消去算',ja:'文章題：速さ・平均・消去算'},c:{zh:'时速和分速、分秒统一、平均用总数想、把一个数对齐再减',ja:'時速と分速・分秒をそろえる・平均は合計で・そろえてひく'},
+ mis:[M('12/5',65.1,'800m 走了 12 分，时速多少 km？','800m を 12分で歩く。時速何km？','15','4'),
+  M('12/5',85.9,'过桥问题：分速 66m，4 分 30 秒（分秒混在一起）','橋をわたる問題：分速66m で 4分30秒（分と秒がまざる）','','297m'),
+  M('11/21',83.8,'巧克力 3 + 糖 1 = 270，巧克力 4 + 糖 5 = 470，糖一个多少？','チョコ3こ＋あめ1こ＝270円、チョコ4こ＋あめ5こ＝470円。あめ1こは？','20','30'),
+  M('12/13',null,'1 班 36 人平均 74 分，2 班平均 79.5 分，全体平均 76.5 分，2 班几人？','1組36人の平均74点、2組の平均79.5点、全体の平均76.5点。2組は何人？','','30人')],
+ learn:[
+ {h:{zh:'时速、分速：先把单位对齐',ja:'時速・分速：単位をそろえる'},
+  b:{zh:'<p>分速 × 60 = 时速（m）。m 变 km 要 ÷ 1000。<br>800m 走 12 分：分速 800 ÷ 12；或者 12 分 = 1/5 小时 → 0.8km ÷ 1/5 = <b class="hl2">时速 4km</b>。</p>',ja:'<p>分速 × 60 ＝ 時速（m）。m を km にするには ÷ 1000。<br>800m を 12分：12分 ＝ 1/5 時間 → 0.8km ÷ 1/5 ＝ <b class="hl2">時速 4km</b>。</p>'},
+  ck:K('分速 50m 是时速多少 km？','分速 50m は時速何km？',['3km','50km','0.3km','30km'])},
+ {h:{zh:'分和秒混在一起：换成同一个单位',ja:'分と秒がまざったら：どちらかにそろえる'},
+  b:{zh:'<p>4 分 30 秒 = <b class="hl2">4.5 分</b> = 270 秒。<br>分速 66m × 4.5 分 = 297m。不能写成 4.3 分。</p>',ja:'<p>4分30秒 ＝ <b class="hl2">4.5分</b> ＝ 270秒。<br>分速66m × 4.5分 ＝ 297m。4.3分ではない。</p>'},
+  ck:K('4 分 30 秒是几分？','4分30秒は何分？',[['4.5 分','4.5分'],['4.3 分','4.3分'],['4.03 分','4.03分'],['43 分','43分']])},
+ {h:{zh:'消去算：把一种的个数对齐，再相减',ja:'消去算：片方の数をそろえてひく'},
+  b:{zh:'<p>巧克力 3 + 糖 1 = 270，巧克力 4 + 糖 5 = 470。<br>上面 × 4：巧克力 12 + 糖 4 = 1080。下面 × 3：巧克力 12 + 糖 15 = 1410。<br>两式相减：糖 <b class="hl2">11</b> 个 = 330 → 糖 1 个 30。</p>',ja:'<p>チョコ3＋あめ1＝270、チョコ4＋あめ5＝470。<br>上を × 4、下を × 3 → チョコがどちらも 12。ひくと あめ15 − あめ4 ＝ あめ <b class="hl2">11</b> ＝ 1410 − 1080 ＝ 330 → あめ 30。</p>'},
+  ck:K('要让巧克力的个数一样多，怎么做？','チョコの数をそろえるには？',[['上面 × 4，下面 × 3','上の式を × 4、下の式を × 3'],['上面 × 3，下面 × 4','上の式を × 3、下の式を × 4'],['两式相加','2つの式をたす'],['直接相减','そのままひく']])},
+ {h:{zh:'平均 = 总数 ÷ 个数，总数 = 平均 × 个数',ja:'平均 ＝ 合計 ÷ 個数、合計 ＝ 平均 × 個数'},
+  b:{zh:'<p>平均的题，先把每一部分的<b class="hl2">总数</b>算出来，再合在一起。<br>例：30 人平均 70 分 → 总分 2100。</p>',ja:'<p>平均の問題は、まずそれぞれの<b class="hl2">合計</b>を出して、それから合わせる。<br>例：30人の平均が 70点 → 合計 2100点。</p>'},
+  ck:K('36 人平均 74 分，总分是？','36人の平均が 74点。合計は？',['2664 分','110 分','74 分','2 分'].map(x=>[x,x.replace(' 分','点')]))}],
+ ex:[{q:{ja:'1組 30人の平均点は 70点、2組 20人の平均点は 80点です。2クラス全体の平均点は？',zh:'1 班 30 人平均 70 分，2 班 20 人平均 80 分。两个班全体的平均分是多少？'},s:{zh:'总分 2100 + 1600 = 3700，人数 50，3700 ÷ 50 = <b>74 分</b>。不是 (70 + 80) ÷ 2。',ja:'合計 2100 ＋ 1600 ＝ 3700点、人数 50人、3700 ÷ 50 ＝ <b>74点</b>。（70 ＋ 80）÷ 2 ではない。'}}],
+ ps:[
+ {q:{ja:'1200m を 15分で歩きました。時速何km？',zh:'1200m 走了 15 分。时速多少 km？'},f:[{t:'n',a:4.8,u:'km'}],
+  h:{zh:'分速 = 1200 ÷ 15。时速 = 分速 × 60，再 ÷ 1000 变成 km。',ja:'分速 ＝ 1200 ÷ 15。時速 ＝ 分速 × 60、÷ 1000 で km に。'},
+  e:{zh:'分速 80m，× 60 = 4800m = <b>时速 4.8km</b>。',ja:'分速 80m、× 60 ＝ 4800m ＝ <b>時速 4.8km</b>。'}},
+ {q:{ja:'分速 75m で 6分40秒歩くと、何m進みますか。',zh:'分速 75m 走 6 分 40 秒，走了多少 m？'},f:[{t:'n',a:500,u:'m'}],
+  h:{zh:'40 秒是 2/3 分，所以 6 分 40 秒 = 6 2/3 分。',ja:'40秒 ＝ 2/3分なので、6分40秒 ＝ 6 2/3分。'},
+  e:{zh:'6 2/3 分 × 75 = 450 + 50 = <b>500m</b>。',ja:'6 2/3 分 × 75 ＝ 450 ＋ 50 ＝ <b>500m</b>。'}},
+ {q:{ja:'秒速 4m は時速何km？',zh:'秒速 4m 是时速多少 km？'},f:[{t:'n',a:14.4,u:'km'}],
+  h:{zh:'秒速 × 60 = 分速，分速 × 60 = 时速（m）。',ja:'秒速 × 60 ＝ 分速、分速 × 60 ＝ 時速（m）。'},
+  e:{zh:'4 × 60 × 60 = 14400m = <b>14.4km</b>。',ja:'4 × 60 × 60 ＝ 14400m ＝ <b>14.4km</b>。'}},
+ {q:{ja:'りんご2こと みかん3こで 420円、りんご3こと みかん1こで 350円です。みかん1こは何円？',zh:'2 个苹果和 3 个橘子 420 日元，3 个苹果和 1 个橘子 350 日元。1 个橘子多少日元？'},f:[{t:'n',a:80,u:{ja:'円',zh:'日元'}}],
+  h:{zh:'把苹果对齐：上面 × 3，下面 × 2，再相减。',ja:'りんごをそろえる：上を × 3、下を × 2、それからひく。'},
+  e:{zh:'苹果 6 + 橘子 9 = 1260，苹果 6 + 橘子 2 = 700。橘子 7 = 560 → <b>80 日元</b>。',ja:'りんご6＋みかん9＝1260、りんご6＋みかん2＝700。みかん7こ＝560 → <b>80円</b>。'}},
+ {q:{ja:'4回のテストの平均点は 78点でした。5回目に何点をとると、5回の平均点が 80点になりますか。',zh:'4 次测验平均 78 分。第 5 次考几分，5 次的平均才是 80 分？'},f:[{t:'n',a:88,u:{ja:'点',zh:'分'}}],
+  h:{zh:'用总分想：5 次一共要 80 × 5，前 4 次一共 78 × 4。',ja:'合計で考える：5回で 80 × 5、4回までで 78 × 4。'},
+  e:{zh:'400 − 312 = <b>88 分</b>。',ja:'400 − 312 ＝ <b>88点</b>。'}}]}
+];
+UN.forEach((D,i)=>{D.id='u'+(i+1);D.n=i+1;D.x='unit';D.ps.forEach((p,j)=>p.id=D.id+'-'+(j+1));XS[D.id]=D});
+const ALLX=()=>[...ALL,...UN];
+
+Object.assign(UI.zh,{units:'分野别总结',unitsS:'这里是你这一年考试里真正错过的题，按单元整理好了。每个单元先看当时是怎么错的，答对讲解的确认题，再做练习。哪个单元先做都可以。',unitsB:n=>`21 次考试里错过的题，分成 ${n} 个单元来练`,misT:'你在考试里是这样错的',misS:'正答率是所有考生里答对的比例。比例越高，越是大家都会的题，最值得先补上。',rate:'正答率',his:'你写的',right:'正确答案',blank:'空着没写',misN:n=>`考试里错过 ${n} 处`,toUnits:'回到分野别总结',nextU:'下一个单元',unitDone:D=>`「${D.t.zh}」全部做对！`});
+Object.assign(UI.ja,{units:'分野別まとめ',unitsS:'この1年のテストで まちがえた問題を、単元ごとにまとめたよ。まず その時どうまちがえたかを見て、説明の確認問題に正解してから練習しよう。どの単元からやってもいいよ。',unitsB:n=>`21回のテストのまちがいを ${n} の単元で練習`,misT:'テストでのまちがい',misS:'正答率は、受けた人のうち正解した人の割合。高いほど みんなができた問題なので、まず取りもどしたい問題だよ。',rate:'正答率',his:'きみの答え',right:'正しい答え',blank:'空らん',misN:n=>`テストのまちがい ${n} こ`,toUnits:'分野別まとめにもどる',nextU:'次の単元へ',unitDone:D=>`「${D.t.ja}」ぜんぶ正解！`});
+{const z=UI.zh.day,j=UI.ja.day,zf=UI.zh.from,jf=UI.ja.from;
+ UI.zh.day=D=>D.x=='unit'?`分野 ${D.n}`:z(D);UI.ja.day=D=>D.x=='unit'?`分野 ${D.n}`:j(D);
+ UI.zh.from=(D,k)=>D.x=='unit'?`分野别「${D.t.zh}」第 ${k} 题`:zf(D,k);UI.ja.from=(D,k)=>D.x=='unit'?`分野別「${D.t.ja}」${k}問目`:jf(D,k);}
+const unitName=D=>`分野别「${D.t.zh}」`;
+const misV=x=>x&&typeof x=='object'?tq(x):FX(x);
+function misHTML(D){const u=U();if(!D.mis||!D.mis.length)return'';return `<h3>${u.misT}</h3><p class="mis-s">${u.misS}</p><div class="mis">${D.mis.map(m=>{const[mo,da]=m.d.split('/');return `<div class="mi"><div class="mh"><b>${mo}月${da}日</b>${m.r!=null?`<span class="rt">${u.rate} ${m.r}%</span>`:''}</div><div class="mq">${tq(m.q)}</div><div class="ma"><span class="w">${u.his}：${m.w?misV(m.w):u.blank}</span>${m.a?`<span class="r">${u.right}：${misV(m.a)}</span>`:''}</div></div>`}).join('')}</div>`}
+function unitsView(){const u=U();document.documentElement.lang=S.m=='zh'?'zh-CN':'ja';
+ const A=UN.reduce((s,D)=>s+prog(D)[0],0),B=UN.reduce((s,D)=>s+D.ps.length,0);
+ document.getElementById('day').innerHTML=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" data-go="">← ${u.back}</button><h2>${u.units}</h2></div>
+ <div class="pg"><span id="pgt">${A} / ${B}</span><span class="bar"><i id="pgb" style="width:${B?A/B*100:0}%"></i></span></div></div></div>
+ <main class="band"><div class="wrap"><p style="color:var(--mut)">${u.unitsS}</p><div class="uns">${UN.map(D=>{const[a,b]=prog(D);return `<button class="dc ${a==b?'done':''}" data-go="${D.id}"><b>${u.day(D)}　${tr(D.t)}</b><span class="t">${tr(D.c)}</span><span>${u.misN(D.mis.length)}</span><span>${a} / ${b}${a==b?' ・ '+u.done:''}</span><span class="bar"><i style="width:${a/b*100}%"></i></span></button>`}).join('')}</div>
+ <div class="next"><button data-go="">${u.home}</button></div></div></main>`}
+const unitNext=D=>{const i=UN.indexOf(D);return i>=0&&i<UN.length-1?UN[i+1]:null};
+
+const mmss=ms=>{const t=Math.max(0,Math.round(ms/1000));return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
+const rng=n=>{let a=n*2654435761>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+function calcSet(n){const R=rng(n+101),ri=(a,b)=>a+Math.floor(R()*(b-a+1)),id=k=>`c${n}-${k}`,ps=[];
+ {let A;do{A=ri(12,98)}while(A%10==0);let B;do{B=ri(12,49)}while(B%10==0);const v=A*B/100;
+  ps.push({id:id(1),q:`${A/10} × ${B/10} =`,f:[{t:'n',a:v}],h:{zh:'先当整数乘，再数小数点后一共几位。',ja:'整数としてかけてから、小数点以下のけた数を数えよう。'},e:{zh:`${A} × ${B} = ${A*B}。小数点后一共 2 位 → <b>${v}</b>。`,ja:`${A} × ${B} ＝ ${A*B}。小数点以下は合わせて2けた → <b>${v}</b>。`}})}
+ {const d=ri(3,9);let Q;do{Q=ri(101,999)}while(Q%10==0);const X=Q*d;
+  ps.push({id:id(2),q:`${X/100} ÷ ${d} =`,f:[{t:'n',a:Q/100}],h:{zh:'商的小数点，和被除数的小数点对齐。',ja:'商の小数点は、わられる数の小数点にそろえよう。'},e:{zh:`先不看小数点：${X} ÷ ${d} = ${Q}。商的小数点和被除数对齐 → <b>${Q/100}</b>。`,ja:`小数点を気にせず ${X} ÷ ${d} ＝ ${Q}。商の小数点をそろえる → <b>${Q/100}</b>。`}})}
+ {const d=[5,6,7,8,9,10,12][ri(0,6)],A=ri(3,7),b=ri(1,d-2),C=ri(1,A-1),e=ri(b+1,d-1),num=A*d+b-(C*d+e),w=Math.floor(num/d),rem=num%d,g=gcd(rem,d);
+  ps.push({id:id(3),q:`${fr(A,b,d)} − ${fr(C,e,d)} =`,f:[{t:'f',a:[w,rem/g,d/g]}],h:{zh:'分子不够减，就从整数借 1。',ja:'分子がひけないときは、整数から1かりてこよう。'},
+   e:{zh:`${b} 减不了 ${e}，借 1：${fr(A-1,b+d,d)} − ${fr(C,e,d)}。整数 ${A-1} − ${C} = ${A-1-C}，分子 ${b+d} − ${e} = ${b+d-e}。${g>1?`再约分 ${b+d-e}/${d} = ${rem/g}/${d/g}。`:''}答案 <b>${fr(w||'',rem/g,d/g)}</b>。`,ja:`${b} から ${e} はひけないので1かりる：${fr(A-1,b+d,d)} − ${fr(C,e,d)}。整数 ${A-1} − ${C} ＝ ${A-1-C}、分子 ${b+d} − ${e} ＝ ${b+d-e}。${g>1?`約分して ${rem/g}/${d/g}。`:''}答え <b>${fr(w||'',rem/g,d/g)}</b>。`}})}
+ {const e=[2,3,4,6][ri(0,3)],k=ri(2,5),df=k*e,d=ri(2,9),c=d+df,b=ri(3,9),a=b*k+ri(5,60),v=a-b*k;
+  ps.push({id:id(4),q:`${a} − ${b} × (${c} − ${d}) ÷ ${e} =`,f:[{t:'n',a:v}],h:{zh:'顺序：先括号，再乘除（从左往右），最后加减。',ja:'じゅんばん：かっこ → かけ算・わり算（左から）→ たし算・ひき算。'},
+   e:{zh:`先算括号：${c} − ${d} = ${df}。再乘除：${b} × ${df} = ${b*df}，${b*df} ÷ ${e} = ${b*k}。最后 ${a} − ${b*k} = <b>${v}</b>。`,ja:`かっこ：${c} − ${d} ＝ ${df}。かけ算・わり算：${b} × ${df} ＝ ${b*df}、${b*df} ÷ ${e} ＝ ${b*k}。最後に ${a} − ${b*k} ＝ <b>${v}</b>。`}})}
+ {let X1;do{X1=ri(101,399)}while(X1%10==0);let X2;do{X2=ri(101,299)}while(X2%10==0);const X3=ri(1,9),a=X1*10,b=X2,c=X3*10,m=(a-b)/100,v=(a-b+c)/100;
+  ps.push({id:id(5),q:`${X1/10} − ${X2/100} + ${X3/10} =`,f:[{t:'n',a:v}],h:{zh:'竖式里小数点要对齐，空位补 0。',ja:'筆算では小数点をそろえて、あいているところは0と考えよう。'},e:{zh:`小数点对齐：${X1/10} − ${X2/100} = ${m}。再加 ${X3/10}：<b>${v}</b>。`,ja:`小数点をそろえて ${X1/10} − ${X2/100} ＝ ${m}。${X3/10} をたして <b>${v}</b>。`}})}
+ return {id:'calc',x:'calc',n,ps,learn:[],ex:[]};
+}
+const cBest=()=>{const L=(S.cl||[]).filter(x=>x.first==5);return L.length?mmss(Math.min(...L.map(x=>x.ms))):''};
+function newCalc(){const o=S.cs?.n;if(o!=null)Object.keys(S.p).concat(Object.keys(S.v)).forEach(k=>{if(k.startsWith(`c${o}-`)){delete S.p[k];delete S.v[k]}});S.cs={n:(o||0)+1,t0:Date.now()};save();XS.calc=calcSet(S.cs.n)}
+function ensureCalc(){if(!S.cs)newCalc();else if(!XS.calc||XS.calc.n!=S.cs.n)XS.calc=calcSet(S.cs.n);return XS.calc}
+const rvList=()=>{const L=[];ALLX().forEach(D=>D.ps.forEach(p=>{const r=S.p[p.id];if(r&&r.ok&&!r.okFirst&&!S.p['r~'+p.id]?.okFirst)L.push(p.id)}));return L};
+const everWrong=r=>!!r&&(((r.tries||0)>1)||(r.ok&&!r.okFirst)||(!r.ok&&(r.tries||0)>0));
+const wrongAll=()=>{const L=[];ALLX().forEach(D=>D.ps.forEach(p=>{if(everWrong(S.p[p.id]))L.push(p.id)}));return L};
+const wrongSolved=()=>wrongAll().filter(id=>S.p[id]?.ok);
+function newRv(){let L=rvList();const all=!L.length;if(all)L=wrongSolved();L.forEach(id=>{const k='r~'+id;if(all||!S.p[k]?.okFirst){delete S.p[k];delete S.v[k]}});S.rvl=L;save();XS.rv=null}
+const rvBtn=()=>{const n=rvList().length,m=wrongSolved().length,u=U();return{n:n||m,all:!n&&m>0,label:n?u.rvS(n):m?u.rvAll(m):u.rvS(0)}};
+function ensureRv(){if(!S.rvl)S.rvl=rvList();if(!XS.rv){const ps=[];S.rvl.forEach(id=>{const[D,p]=findP(id);if(!p)return;ps.push(Object.assign({},p,{id:'r~'+id,src:[D,D.ps.indexOf(p)+1],st:0}))});XS.rv={id:'rv',x:'rv',ps,learn:[],ex:[]}}return XS.rv}
+/* explanation cards gate the practice */
+const lk2=(D,k)=>D.id+'-L'+(k+1);
+const lcOk=(D,k)=>!D.learn[k].ck||!!(S.lc&&S.lc[lk2(D,k)]?.ok);
+const lcIx=D=>D.learn.findIndex((l,k)=>!lcOk(D,k));
+const learnDone=D=>!D.learn||lcIx(D)<0;
+const LCP={};let rdT=null;
+function ckOrder(key,n,t){const R=rng(key.split('').reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7)+t*977),ix=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(R()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}return ix}
+function lcHTML(D,k){const l=D.learn[k],u=U(),key=lk2(D,k),st=(S.lc||{})[key]||{},gate=true,ix=lcIx(D);
+ if(gate&&ix>=0&&k>ix)return `<div class="lc lk" id="lc-${key}"><h4>${LK()}${tr(l.h)}</h4><p>${u.lcLock}</p></div>`;
+ const pass=lcOk(D,k);let x='';
+ if(pass&&l.ck)x=`<p class="pm2">${u.passed}</p>`;
+ else if(l.ck&&k==ix){const ph=LCP[key]||{};
+  if(ph.q){const ord=ckOrder(key,l.ck.o.length,st.tries||0);x=`<div class="ckb"><p class="cq">${u.ckT}：${tq(l.ck.q)}</p><div class="ops">${ord.map(i=>`<button class="op" data-a="ck2" data-d="${D.id}" data-k="${k}" data-o="${i}">${tq(l.ck.o[i])}</button>`).join('')}</div></div>`}
+  else{const rt=ph.rt||0,left=Math.ceil((rt-Date.now())/1000);x=`<div class="ckb">${ph.msg?`<p class="msg no">${ph.msg}</p>`:''}<button class="rd" data-a="rd" data-d="${D.id}" data-k="${k}" data-rt="${rt}" ${left>0?'disabled':''}>${left>0?u.rdW(left):u.rd}</button></div>`}}
+ return `<div class="lc ${pass&&l.ck?'pass':''} ${!pass&&k==ix?'cur':''}" id="lc-${key}"><h4>${tr(l.h)}</h4>${tr(l.b)}${x}</div>`}
+function lcStart(D,k,first){const key=lk2(D,k);if(!LCP[key])LCP[key]={rt:Date.now()+(first?4000:8000)};}
+function ensureRd(){if(!rdT&&document.querySelector('.ckb .rd[data-rt]'))rdT=setInterval(()=>{if(!document.querySelector('.ckb .rd[data-rt]')){clearInterval(rdT);rdT=null;return}rdTick()},500)}
+function rdTick(){document.querySelectorAll('.ckb .rd[data-rt]').forEach(b=>{const left=Math.ceil((+b.dataset.rt-Date.now())/1000);if(left>0){b.disabled=true;b.textContent=U().rdW(left)}else if(b.disabled){b.disabled=false;b.textContent=U().rd}})}
+function lcAnswer(D,k,o){const key=lk2(D,k),l=D.learn[k],u=U();S.lc=S.lc||{};const st=S.lc[key]=S.lc[key]||{};if(!st.t0)st.t0=Date.now();
+ if(o==0){st.ok=1;st.t1=Date.now();save();delete LCP[key];const all=learnDone(D);
+  if(all){dayView(D.id);toast(u.ckAll);setTimeout(()=>document.getElementById('exs')?.scrollIntoView({block:'start',behavior:'smooth'}),300)}
+  else{const nx=lcIx(D);lcStart(D,nx,1);document.getElementById('lrn').innerHTML=D.learn.map((_,j)=>lcHTML(D,j)).join('');ensureRd();toast(u.ckOk);setTimeout(()=>document.getElementById('lc-'+lk2(D,nx))?.scrollIntoView({block:'start',behavior:'smooth'}),200)}
+  return}
+ st.tries=(st.tries||0)+1;st.w=st.w||[];const t=plain(tr(l.ck.o[o]));st.w.push(t);if(st.w.length>6)st.w.shift();save();
+ LCP[key]={rt:Date.now()+8000,msg:u.ckNo};const el=document.getElementById('lc-'+key);el.outerHTML=lcHTML(D,k);ensureRd();setTimeout(()=>document.getElementById('lc-'+key)?.scrollIntoView({block:'start',behavior:'smooth'}),50)}
+
+/* likely-mistake nudges */
+function diag(p,res){if(!res.includes('no'))return'';const u=U().dg;for(let i=0;i<p.f.length;i++){const f=p.f[i];if(f.t!='n'||res[i]!='no')continue;const x=Number(((S.v[p.id]||[])[i]||[])[0]);if(!isFinite(x)||!f.a)continue;const r=x/f.a,nr=v=>Math.abs(r-v)<1e-6*Math.max(1,v);
+  if(nr(2))return u.x2;if(nr(.5))return u.h2;if([10,100,1000,.1,.01,.001].some(nr))return u.p10;if(nr(60)||nr(1/60))return u.u60;if(nr(3.6)||nr(1/3.6))return u.u36;if(Number.isInteger(f.a)&&Math.abs(x-f.a)==1&&f.a<5000)return u.o1}return''}
+
+/* ---------- home ---------- */
+const PTS=[[110,290],[300,190],[500,272],[700,170],[880,250]];
+function drawMap(){
+ const allDone=ALL.every(D=>{const[a,b]=prog(D);return a==b});
+ let s=`<circle cx="120" cy="70" r="46" fill="var(--bg)" opacity=".85"/>
+ <path d="M0,230 Q150,140 300,210 T600,200 T1000,170 V470 H0Z" fill="var(--hill1)"/>
+ <path d="M0,350 Q200,280 420,352 T820,330 T1000,316 V470H0Z" fill="var(--hill2)"/>
+ <path d="M110,290 C200,290 210,190 300,190 S410,272 500,272 S610,170 700,170 S800,250 880,250 S930,140 945,120" fill="none" stroke="var(--road)" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/>
+ <g transform="translate(945,120)"><path d="M0,0 V-78" stroke="var(--ink)" stroke-width="6"/><path d="M0,-78 L52,-62 L0,-46Z" fill="${allDone?'var(--ac)':'var(--bg)'}" stroke="var(--ink)" stroke-width="3"/><ellipse cx="0" cy="2" rx="22" ry="7" fill="var(--ink)" opacity=".25"/></g>`;
+ const CU=curD(),lkI=(x,y,r)=>`<g transform="translate(${x-r},${y-r})" style="color:var(--ink)"><circle cx="${r}" cy="${r}" r="${r}" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><g transform="translate(${r-11},${r-12})">${LK(22).replace('<svg ','<svg x="0" y="0" ')}</g></g>`;
+ DAYS.forEach((D,i)=>{const[x,y]=PTS[i],[a,b]=prog(D),c=2*Math.PI*60,done=a==b,lk=!openD(D);
+  s+=`<g class="st ${lk?'lk':''}" data-go="${D.id}" tabindex="0" role="button" aria-label="${D.d} ${D.date}">
+  <ellipse cx="${x}" cy="${y+58}" rx="44" ry="10" fill="var(--ink)" opacity=".18"/>
+  <circle cx="${x}" cy="${y}" r="60" fill="none" stroke="var(--bg)" stroke-width="10" opacity=".55"/>
+  ${a?'':'<!--'}<circle cx="${x}" cy="${y}" r="60" fill="none" stroke="var(--ac)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*a/b} ${c}" transform="rotate(-90 ${x} ${y})"/>${a?'':'-->'}
+  <circle cx="${x}" cy="${y}" r="50" fill="${done?'var(--ink)':'var(--stop)'}" stroke="var(--ink)" stroke-width="4"/>
+  <text x="${x}" y="${y+6}" font-size="40" font-weight="800" ${done?'style="fill:var(--bg)"':''}>${D.d}</text>
+  <text x="${x}" y="${y+32}" font-size="17" font-weight="700" ${done?'style="fill:var(--bg)"':''}>${D.date}</text>
+  ${done?`<g transform="translate(${x+30},${y-62})">${star(40).replace('<svg ','<svg x="0" y="0" ')}</g>`:''}${lk?lkI(x+40,y-40,18):''}${CU==D?`<circle class="pulse" cx="${x}" cy="${y}" r="70" fill="none" stroke="var(--ac)" stroke-width="6"/>`:''}</g>`;
+  const P=PMS[i],[pa,pb]=prog(P),py=y+118,pc=2*Math.PI*44,pd=pa==pb,plk=!openD(P);
+  s+=`<path d="M${x},${y+56} V${py-52}" stroke="var(--road)" stroke-width="5" stroke-dasharray="2 11" stroke-linecap="round"/>
+  <g class="st ${plk?'lk':''}" data-go="${P.id}" tabindex="0" role="button" aria-label="${D.d} ${D.date} ${U().pm}">
+  <circle cx="${x}" cy="${py}" r="44" fill="none" stroke="var(--bg)" stroke-width="8" opacity=".55"/>
+  ${pa?'':'<!--'}<circle cx="${x}" cy="${py}" r="44" fill="none" stroke="var(--sky)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${pc*pa/pb} ${pc}" transform="rotate(-90 ${x} ${py})"/>${pa?'':'-->'}
+  <circle cx="${x}" cy="${py}" r="36" fill="${pd?'var(--sky)':'var(--stop)'}" stroke="var(--ink)" stroke-width="3"/>
+  <text x="${x}" y="${py+6}" font-size="19" font-weight="800" ${pd?'style="fill:#fff"':''}>${U().pm}</text>
+  ${pd?`<g transform="translate(${x+22},${y+60})">${star(30).replace('<svg ','<svg x="0" y="0" ')}</g>`:''}${plk?lkI(x+30,py-28,15):''}${CU==P?`<circle class="pulse" cx="${x}" cy="${py}" r="54" fill="none" stroke="var(--sky)" stroke-width="5"/>`:''}</g>`});
+ document.getElementById('map').innerHTML=s;
+}
+function home(){
+ const u=U();document.documentElement.lang=S.m=='zh'?'zh-CN':'ja';
+ document.getElementById('sub').textContent=u.sub+' '+u.paper;
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.m));
+ drawMap();
+ {const R=rvBtn(),b=cBest();document.getElementById('xtra').innerHTML=`<button class="xb" data-a="cs"><b>${u.calc}</b><span>${u.calcS(b)}</span></button><button class="xb rv" data-a="rs" ${R.n?'':'disabled'}><b>${u.rv}${R.n?` ・ ${R.n}`:''}</b><span>${R.label}</span></button><button class="xb un" data-go="units"><b>${u.units}</b><span>${u.unitsB(UN.length)}　${UN.reduce((s,D)=>s+prog(D)[0],0)} / ${UN.reduce((s,D)=>s+D.ps.length,0)}</span></button>`}
+ const CU=curD();document.getElementById('days').innerHTML=ALL.map((D,i)=>{const[a,b]=prog(D),lk=!openD(D);return `<button class="dc ${D.pm?'pm':''} ${a==b?'done':''} ${lk?'lk':''} ${CU==D?'cur':''}" data-go="${D.id}"><b>${lk?`<span class="lki">${LK(20)}</span>`:''}${u.day(D)}</b><span class="t">${tr(D.c)}</span><span>${a} / ${b}${a==b?' ・ '+u.done:''}</span><span class="bar"><i style="width:${a/b*100}%"></i></span></button>`}).join('');
+ parentLog();
+}
+/* ---------- parent record (stays on this device) ---------- */
+const mins=r=>r.t0&&r.t1?Math.max(1,Math.round((r.t1-r.t0)/60000)):null;
+const stuck=r=>!!r&&((r.tries||0)>=3||(r.eb||0)>0||(!r.ok&&r.h&&(r.tries||0)>=1)||(mins(r)||0)>=8);
+const hm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};
+function recLines(p,r){const b=[];b.push(`试了 ${r.tries||0} 次`);if(r.w&&r.w.length)b.push(`写错的答案：\u0001${r.w.join('；')}\u0002`);if(r.dg&&r.dg.length)b.push(`系统提醒过：${r.dg.join(' ')}`);if(r.h)b.push('看了提示');if(r.eb)b.push(`看了讲解 ${r.eb}/${r.en||r.eb} 步${r.ok?'后才做对':''}`);const m=mins(r);if(m)b.push(`用时约 ${m} 分钟`);if(r.t1)b.push(`做对于 ${hm(r.t1)}`);return b}
+const FXw=s=>String(s).replace(/\u0001([^\u0002]*)\u0002/g,(_,x)=>FX(x)),unw=s=>String(s).replace(/[\u0001\u0002]/g,'');
+function parentLog(){
+ const rows=[],txt=['算数复习记录（导出 '+hm(Date.now())+'）'];let nS=0;
+ ALLX().forEach(D=>{const[a,b]=prog(D);const tp=D.ps.filter(p=>S.p[p.id]&&((S.p[p.id].tries||0)||S.p[p.id].h||S.p[p.id].eb||S.p[p.id].t0));if(!tp.length&&!D.learn.some((l,k)=>(S.lc||{})[lk2(D,k)]))return;
+  const nm=D.x=='unit'?unitName(D):`第 ${D.n} 天 ${D.date} ${D.pm?'下午':'上午'}`,lp=D.learn.filter((l,k)=>lcOk(D,k)).length;rows.push(`<tr class="sh"><td colspan="3">${nm}　讲解确认 ${lp} / ${D.learn.length}　练习做对 ${a} / ${b}</td></tr>`);txt.push('',`【${nm}】讲解确认 ${lp}/${D.learn.length}，练习做对 ${a}/${b}`);
+  D.learn.forEach((l,k)=>{const st=(S.lc||{})[lk2(D,k)];if(!st||!st.tries)return;const h=plain(l.h.zh||l.h);const L=`确认题答错 ${st.tries} 次${st.w?.length?`（选过：${st.w.join('；')}）`:''}${st.ok?'，后来答对了':'，还没答对'}`;rows.push(`<tr class="${st.tries>=2?'stk':''}"><td>知识点 ${k+1}${st.tries>=2?'<span class="stg">卡住</span>':''}<div class="qs">${FX(h)}</div></td><td>${st.ok?'讲解已过关':'还在看讲解'}</td><td>${FX(L)}</td></tr>`);txt.push(`知识点${k+1}「${h}」${L}`)});
+  tp.forEach(p=>{const r=S.p[p.id],k=D.ps.indexOf(p)+1,st=stuck(r);if(st)nS++;const res=r.ok?(r.okFirst?'一次就对':'做对了'):'还没做对';const q=plain(qzh(p.q));const qs=q.length>26?q.slice(0,26)+'…':q;const L=recLines(p,r);
+   rows.push(`<tr class="${st?'stk':''}"><td>第 ${k} 题${st?'<span class="stg">卡住</span>':''}<div class="qs">${FX(qs)}</div></td><td>${res}</td><td>${L.map(FXw).join('<br>')}</td></tr>`);
+   txt.push(`第${k}题 ${res}${st?' [卡住]':''}｜${q}｜${L.map(unw).join('，')}`)})});
+ const C=curD();let now='十关全部做完了。';
+ if(C){const k=actIx(C),p=C.ps[k],r=S.p[p.id]||{};const nm=`第 ${C.n} 天 ${C.date} ${C.pm?'下午':'上午'} 第 ${k+1} 题`;
+  now=`<b>现在做到：</b>${nm}<br><span class="qs">${FX(plain(qzh(p.q)))}</span><br>`+(r.t0?`${hm(r.t0)} 开始做这题，已经过了 ${Math.max(1,Math.round((Date.now()-r.t0)/60000))} 分钟；${recLines(p,r).map(FXw).join('，')}`:'这题还没开始动笔。');
+  txt.splice(1,0,'现在做到：'+nm+(r.t0?`（${hm(r.t0)} 开始，${recLines(p,r).map(unw).join('，')}）`:'（还没开始）'))}
+ const CL=S.cl||[],RL=rvList(),RD=Object.keys(S.p).filter(k=>k.startsWith('r~')&&S.p[k].okFirst).length;
+ const xl=`计算热身：做了 ${CL.length} 组${CL.length?`，5 题一次全对 ${CL.filter(x=>x.first==5).length} 组，最快 ${cBest()||'—'}，最近一组 ${mmss(CL[CL.length-1].ms)}、一次做对 ${CL[CL.length-1].first}/5`:''}。错题再练：已经重新一次做对 ${RD} 题，还剩 ${RL.length} 题。`;
+ txt.splice(2,0,xl);now+=`<br>${xl}`;
+ const WL=wrongAll(),R=rvBtn();
+ const ebk=WL.map(id=>{const[D,p]=findP(id),r=S.p[id],rr=S.p['r~'+id],k=D.ps.indexOf(p)+1,q=plain(qzh(p.q));const stt=!r.ok?'还没做对':rr?.okFirst?'重练已一次做对':rr?.ok?'重练做对了，但不是一次对':'已做对，还没重练';return{t:D.x=='unit'?`${unitName(D)} 第 ${k} 题`:`第 ${D.n} 天${D.pm?'下午':'上午'} 第 ${k} 题`,q:q.length>30?q.slice(0,30)+'…':q,w:(r.w||[]).join('；'),stt,tr:r.tries||0}});
+ const ebH=`<h4 style="margin:6px 0">错题本：做错过的题 ${WL.length} 道</h4>${WL.length?`<ol class="eb-list">${ebk.map(x=>`<li><b>${x.t}</b>　${FX(x.q)}<br>试了 ${x.tr} 次${x.w?`，写错的答案：${FX(x.w)}`:''}　<b>${x.stt}</b></li>`).join('')}</ol>`:'<p>还没有做错的题。</p>'}${R.n?`<button class="reset" data-a="rs">${R.all?`全部错题再练一遍（${R.n} 题）`:`让他重练错题（${R.n} 题）`}</button>`:''}`;
+ txt.push('',`【错题本】做错过 ${WL.length} 道`);ebk.forEach(x=>txt.push(`${x.t}｜${x.q}｜试了${x.tr}次${x.w?`，写错：${x.w}`:''}｜${x.stt}`));
+ const lg=document.getElementById('log'),op=lg.open;
+ lg.innerHTML=`<summary>学习记录（给大人看）${nS?`<span class="bdg">${nS} 题卡住过</span>`:''}</summary>
+ <p style="font-size:15px;color:var(--mut);margin:4px 0 10px">记录只存在这台 iPad 的这个浏览器里，不会自动发给任何人，换设备或清浏览器数据就没了。想让澄川帮着看，点「复制记录」，再贴到聊天里。「卡住」的意思：试了 3 次以上、看了讲解才做出来、看了提示还没做对，或者一题用了 8 分钟以上。</p>
+ <div class="now">${now}</div>
+ <div class="now">${ebH}</div>
+ <div class="scroll"><table><thead><tr><th>题</th><th>结果</th><th>过程</th></tr></thead><tbody>${rows.join('')||'<tr><td colspan="3">还没有记录</td></tr>'}</tbody></table></div>
+ <div class="tools"><button class="reset" id="cpy">复制记录</button><button class="reset" id="unl">${S.unlock?'现在允许跳着做（按住 2 秒，恢复按顺序）':'允许跳着做（家长用，按住 2 秒）'}</button><button class="reset" id="reset">清空全部记录</button></div><textarea id="cpt" hidden readonly></textarea>`;
+ lg.open=op;parentLog.txt=txt.join('\n');
+}
+
+/* ---------- day ---------- */
+function fieldHTML(p,f,i){
+ const v=S.v[p.id]?.[i]||[], lab=f.l?`<span>${tr(f.l)}</span>`:'', un=f.u?`<span>${tr(f.u)}</span>`:'';
+ const inp=(k,c,al)=>`<input class="a ${c}" id="in-${p.id}-${i}-${k}" data-p="${p.id}" data-i="${i}" data-k="${k}" inputmode="none" autocomplete="off" aria-label="${al}" value="${(v[k]||'').replace(/[^0-9.]/g,'')}">`;
+ const u=U();
+ if(f.t=='f')return `<span class="fld">${lab}<span class="fin">${inp(0,'w',u.whole)}<span class="fr2">${inp(1,'w',u.num)}<i></i>${inp(2,'w',u.den)}</span></span>${un}</span>`;
+ return `<span class="fld">${lab}${inp(0,'',f.u?tr(f.u):'answer')}${un}</span>`;
+}
+function expHTML(p,r,fresh){const u=U(),st=stepsOf(p),n=st.length,k=r.ok&&r.ea?n:Math.min(n,r.e&&!r.es?n:(r.es||0));
+ return `<b>${u.expT}</b>${p.ef?FIG[p.ef]():''}${st.map((x,i)=>`<p class="sp ${fresh&&i==k-1?'new':''}" ${i<k?'':'hidden'}>${x}</p>`).join('')}${!r.ok&&k<n?`<p class="tip">${u.tip}</p>`:''}`}
+function ebLabel(p,r){const u=U(),n=stepsOf(p).length,k=r.e&&!r.es?n:(r.es||0);return r.ok||n<2?u.exp:u.step(Math.min(k+1,n),n)}
+function ebHide(p,r){const n=stepsOf(p).length,k=r.e&&!r.es?n:(r.es||0);return r.ok?!!r.ea:k>=n}
+function card(p,n,lk){
+ const u=U();if(lk)return `<article class="pb lk" id="${p.id}"><div class="ph"><span class="no">${n}</span></div><div class="lkm">${LK()}<span>${u.lock(n-1)}</span></div></article>`;
+ const r=S.p[p.id]||{},showE=(r.ok||r.h||(r.tries||0)>=2)&&!ebHide(p,r),showX=(r.ok&&r.ea)||(!r.ok&&((r.es||0)>0||r.e));
+ return `<article class="pb ${r.ok?'ok':''}" id="${p.id}"><div class="stamp">${star()}</div>
+ <div class="ph"><span class="no">${n}</span>${p.src?`<span class="src">${u.from(p.src[0],p.src[1])}</span>`:''}${p.st?`<span class="tag">${u.tag}</span>`:''}</div>
+ <div class="q">${tq(p.q)}</div>${p.fig?FIG[p.fig]():''}
+ <div class="ans">${p.f.map((f,i)=>fieldHTML(p,f,i)).join('')}</div>
+ <div class="act"><button class="ck" data-a="ck" data-p="${p.id}">${u.ck}</button><button class="hb ${(r.tries||0)>=1&&!r.ok&&!r.h?'glow':''}" data-a="h" data-p="${p.id}">${u.hint}</button><button class="eb" data-a="e" data-p="${p.id}" ${showE?'':'hidden'}>${ebLabel(p,r)}</button></div>
+ <div class="fb ${r.ok?'ok':''}" aria-live="polite">${r.ok?u.ok:''}</div>
+ <div class="hint" ${r.h?'':'hidden'}><b>${u.hintT}</b>${tr(p.h)}</div>
+ <div class="exp" ${showX?'':'hidden'}>${expHTML(p,r)}</div></article>`;
+}
+function dayView(id){
+ const D=getD(id),u=U(),[a,b]=prog(D),un=D.x=='unit';
+ document.documentElement.lang=S.m=='zh'?'zh-CN':'ja';
+ document.getElementById('day').innerHTML=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" data-go="${un?'units':''}">← ${un?u.units:u.back}</button><h2>${un?`${u.day(D)}　${tr(D.t)}`:u.day(D)}<br>${tr(D.c)}</h2></div>
+ <div class="pg"><span id="pgt">${a} / ${b}</span><span class="bar"><i id="pgb" style="width:${a/b*100}%"></i></span></div></div></div>
+ <main class="band"><div class="wrap">
+ ${D.pm||un?'':`<button class="wu" data-a="cs">${u.wu(cBest())}</button>`}${un?misHTML(D):''}
+ <h3>${u.learn}</h3><div class="learn" id="lrn">${(()=>{const ix=lcIx(D);if(ix>=0)lcStart(D,ix,1);return D.learn.map((_,j)=>lcHTML(D,j)).join('')})()}</div>
+ ${!learnDone(D)?`<h3>${u.ex}</h3><div class="gate">${LK()}<span>${u.gate}</span></div><h3>${u.ps}</h3><div class="gate">${LK()}<span>${u.gate}</span></div>`:`<h3 id="exs">${u.ex}</h3>${D.ex.map((e,k)=>`<div class="ex"><div class="ph"><span class="no">${k+1}</span>${e.st?`<span class="tag">${u.tag}</span>`:''}</div><div class="q">${tq(e.q)}</div>${e.fig?FIG[e.fig]():''}<button data-a="sx" aria-expanded="false">${u.show}</button><div class="exp" hidden>${tr(e.s)}</div></div>`).join('')}
+ <h3>${u.ps}</h3>${D.ps.map((p,k)=>{const ax=actIx(D);return card(p,k+1,!S.unlock&&ax>=0&&k>ax)}).join('')}`}
+ <div class="next" id="nx">${nextBtn(D)}</div>
+ </div></main>`;
+ clearInterval(rdT);rdT=null;ensureRd();
+}
+let clkT=null;
+function xView(D){const u=U(),[a,b]=prog(D),cv=D.x=='calc';
+ document.documentElement.lang=S.m=='zh'?'zh-CN':'ja';
+ document.getElementById('day').innerHTML=`<div class="dh band"><div class="wrap"><div class="row"><button class="back" data-go="">← ${u.back}</button><h2>${cv?u.calcT:u.rvT}</h2>${cv?`<span class="clk" id="clk">0:00</span>`:''}</div>
+ <div class="pg"><span id="pgt">${a} / ${b}</span><span class="bar"><i id="pgb" style="width:${b?a/b*100:0}%"></i></span></div></div></div>
+ <main class="band"><div class="wrap">${cv?`<p style="color:var(--mut)">${u.paper}</p>`:''}
+ ${D.ps.map((p,k)=>{const ax=actIx(D);return card(p,k+1,ax>=0&&k>ax)}).join('')||`<p>${u.rvS(0)}</p>`}
+ <div class="next" id="nx">${cv&&a==b?`<button data-a="cn">${u.again}</button> `:''}<button data-go="">${u.home}</button></div></div></main>`;
+ if(cv){clearInterval(clkT);const tick=()=>{const e=document.getElementById('clk');if(!e){clearInterval(clkT);return}const c=(S.cl||[]).find(x=>x.n==S.cs.n);e.textContent=mmss((c?c.t1:Date.now())-S.cs.t0)};tick();clkT=setInterval(tick,1000)}
+}
+function nextBtn(D){if(D.x=='unit'){const u=U(),N=unitNext(D);return `${done(D)&&N?`<button data-go="${N.id}">${u.nextU} →</button> `:''}<button data-go="units">${u.toUnits}</button>`}if(D.x)return `${D.x=='calc'&&done(D)?`<button data-a="cn">${U().again}</button> `:''}<button data-go="">${U().home}</button>`;const i=ALL.indexOf(D),u=U();if(!done(D)&&!S.unlock)return `<button disabled>${LK(20)} ${u.nextLock}</button>`;return i<ALL.length-1?`<button data-go="${ALL[i+1].id}">${u.next} →</button>`:`<button data-go="">${u.home}</button>`}
+function updProg(id){const D=getD(id),[a,b]=prog(D);const t=document.getElementById('pgt');if(t){t.textContent=`${a} / ${b}`;document.getElementById('pgb').style.width=a/b*100+'%'}}
+
+/* ---------- checking ---------- */
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function chk(f,v){
+ if(f.t=='n'){const s=(v[0]||'').trim();if(!s)return'empty';const x=Number(s);if(!isFinite(x))return'no';return Math.abs(x-f.a)<1e-6?'ok':'no'}
+ const[w,n,d]=[0,1,2].map(k=>(v[k]||'').trim());if(!w&&!n&&!d)return'empty';
+ if((n&&!d)||(!n&&d))return'empty';
+ const W=w?Number(w):0,N=n?Number(n):0,Dn=d?Number(d):1;if(!Dn||[W,N,Dn].some(x=>!isFinite(x)))return'no';
+ const val=W+N/Dn,tg=f.a[0]+f.a[1]/f.a[2];if(Math.abs(val-tg)>1e-9)return'no';
+ if(n&&(N>=Dn||gcd(N,Dn)!=1||N==0))return'form';return'ok';
+}
+function check(pid){
+ const[D,p]=findP(pid),r=S.p[pid]=S.p[pid]||{},u=U(),el=document.getElementById(pid);if(!p||!el)return;
+ const res=p.f.map((f,i)=>chk(f,S.v[pid]?.[i]||[]));
+ p.f.forEach((f,i)=>el.querySelectorAll(`input[data-i="${i}"]`).forEach(x=>{x.classList.toggle('good',res[i]=='ok');x.classList.toggle('bad',res[i]=='no'||res[i]=='form')}));
+ const fb=el.querySelector('.fb');fb.className='fb';let dg=el.querySelector('.dg');if(!dg){dg=document.createElement('div');dg.className='dg';fb.after(dg)}dg.hidden=true;
+ if(res.some(x=>x=='empty')&&!res.some(x=>x=='no')){fb.textContent=u.empty;return}
+ if(!S.unlock&&D.ps.indexOf(p)>actIx(D)&&actIx(D)>=0)return;
+ r.tries=(r.tries||0)+1;if(!r.t0)r.t0=Date.now();
+ if(res.every(x=>x=='ok')){const was=r.ok;if(!r.ok&&r.tries==1&&!r.h&&!r.e&&!r.es)r.okFirst=1;r.ok=1;if(!r.t1)r.t1=Date.now();if(!was)r.en=stepsOf(p).length;save();el.classList.add('ok');fb.classList.add('ok');fb.textContent=u.ok;const eb=el.querySelector('.eb');eb.hidden=!!r.ea;eb.textContent=u.exp;el.querySelector('.hb').classList.remove('glow');el.querySelector('.tip')?.remove();
+  document.activeElement?.blur?.();hidePad();updProg(D.id);
+  const nx=D.ps.find(q=>!S.p[q.id]?.ok),ne=nx&&document.getElementById(nx.id);if(ne&&ne.classList.contains('lk')){ne.outerHTML=card(nx,D.ps.indexOf(nx)+1,false);setTimeout(()=>document.getElementById(nx.id)?.scrollIntoView({block:'start',behavior:'smooth'}),700)}
+  document.getElementById('nx').innerHTML=nextBtn(D);
+  const[a,b]=prog(D);if(a==b){if(D.x=='calc'&&!(S.cl||[]).some(x=>x.n==S.cs.n)){S.cl=S.cl||[];S.cl.push({n:S.cs.n,t1:Date.now(),ms:Date.now()-S.cs.t0,first:D.ps.filter(q=>S.p[q.id]?.okFirst).length});if(S.cl.length>40)S.cl.shift();save()}setTimeout(()=>party(D),600)}return}
+ if(!r.ok){const sv=p.f.map((f,i)=>{const v=S.v[pid]?.[i]||[];return f.t=='n'?(v[0]||'?'):`${v[0]||''} ${v[1]||''}/${v[2]||''}`.trim()}).join(' , ');r.w=r.w||[];if(r.w[r.w.length-1]!=sv){r.w.push(sv);if(r.w.length>6)r.w.shift()}}
+ save();fb.classList.add('no');fb.textContent=res.includes('form')&&!res.includes('no')?u.form:(r.tries>=1&&!r.h?u.no2:u.no);
+ {const m=diag(p,res);if(m){dg.textContent=m;dg.hidden=false;if(!r.ok){r.dg=r.dg||[];if(!r.dg.includes(m))r.dg.push(m);save()}}}
+ if(!r.h)el.querySelector('.hb').classList.add('glow');if(r.tries>=2)el.querySelector('.eb').hidden=false;
+ el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+}
+function party(D){
+ if(D.x=='unit'){const u=U(),N=unitNext(D),f=D.ps.filter(q=>S.p[q.id]?.okFirst).length;document.getElementById('pbox').innerHTML=`<svg viewBox="0 0 60 60" width="90" height="90">${star(60).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><h2>${u.unitDone(D)}</h2><p class="st2">${u.first(f,D.ps.length)}</p>${N?`<button data-go="${N.id}">${u.nextU} →</button> `:''}<button id="pclose" data-go="units">${u.toUnits}</button>`;document.getElementById('party').hidden=false;document.getElementById('pclose').focus();return}
+ if(D.x){const u=U();let h,p2='';if(D.x=='calc'){const c=(S.cl||[]).find(x=>x.n==D.n);h=u.calcDone(0,mmss(c?c.ms:0));p2=`<p class="st2">${u.calcFirst(c?c.first:0)}</p>`+(cBest()?`<p class="st2">${u.calcS(cBest()).split('。').pop()}</p>`:'')}else{const f=D.ps.filter(q=>S.p[q.id]?.okFirst).length;h=f==D.ps.length?u.rvDone:u.first(f,D.ps.length);p2=f==D.ps.length?'':`<p class="st2">${u.rvLeft(f)}</p>`}
+  document.getElementById('pbox').innerHTML=`<svg viewBox="0 0 60 60" width="90" height="90">${star(60).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg><h2>${h}</h2>${p2}${D.x=='calc'?`<button data-a="cn">${u.again}</button> `:''}<button id="pclose" data-go="">${u.home}</button>`;
+  document.getElementById('party').hidden=false;document.getElementById('pclose').focus();return}
+ const i=ALL.indexOf(D)+1,u=U(),all=ALL.every(x=>{const[a,b]=prog(x);return a==b});
+ const cols=['var(--ac)','var(--sky)','var(--ink)','#fff'];let cf='';
+ for(let k=0;k<26;k++)cf+=`<i class="cf" style="left:${(k*37)%100}%;background:${cols[k%4]};animation-delay:${(k%7)*.12}s"></i>`;
+ document.getElementById('pbox').innerHTML=`${cf}<svg viewBox="0 0 120 130" width="120" height="130"><path d="M40,70 L25,125 L45,115 L55,130 L60,78Z" fill="var(--ac)"/><path d="M80,70 L95,125 L75,115 L65,130 L60,78Z" fill="var(--sky)"/><circle cx="60" cy="52" r="44" fill="var(--yel)" stroke="var(--ink)" stroke-width="5"/><circle cx="60" cy="52" r="32" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="4 5"/><text x="60" y="66" text-anchor="middle" font-size="38" font-weight="800" fill="var(--ink)" font-family="inherit">${D.d}</text>${D.pm?`<text x="60" y="88" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)" font-family="inherit">${U().pm}</text>`:''}</svg>
+ <h2>${all?u.all:u.clear(D)}</h2><p>${u.clr2(D.ps.length)}</p>${(()=>{const R=D.ps.map(q=>S.p[q.id]||{}),f=R.filter(r=>r.okFirst).length,t0=Math.min(...R.map(r=>r.t0||Infinity)),t1=Math.max(...R.map(r=>r.t1||0)),m=isFinite(t0)&&t1>t0?Math.max(1,Math.round((t1-t0)/60000)):0;return `<p class="st2">${u.first(f,D.ps.length)}</p>${m&&m<240?`<p class="st2">${u.took(m)}</p>`:''}`})()}<button id="pclose" data-go="${i<ALL.length&&!all?ALL[i].id:''}">${i<ALL.length&&!all?u.next+' →':u.home}</button>`;
+ document.getElementById('party').hidden=false;document.getElementById('pclose').focus();
+}
+
+/* ---------- keypad ---------- */
+const pad=document.getElementById('pad');
+function buildPad(){const u=U();pad.innerHTML=['7','8','9','⌫','←','→','4','5','6','.','1','2','3','0'].map(k=>`<button data-k="${k}" ${k=='⌫'||k=='←'||k=='→'?'class="k2"':''} aria-label="${k}">${k}</button>`).join('')+`<button class="go" data-k="go">${u.ck}</button>`}
+let cur=null;
+function showPad(){pad.hidden=false;document.body.classList.add('padon')}
+function hidePad(){pad.hidden=true;document.body.classList.remove('padon')}
+function setVal(inp,val){inp.value=val;const{p,i,k}=inp.dataset;S.v[p]=S.v[p]||[];S.v[p][i]=S.v[p][i]||[];S.v[p][i][k]=val;save();inp.classList.remove('good','bad')}
+pad.addEventListener('pointerdown',e=>e.preventDefault());
+pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
+ if(k=='go'){check(cur.dataset.p);return}
+ const all=[...document.querySelectorAll(`input[data-p="${cur.dataset.p}"]`)],ix=all.indexOf(cur);
+ if(k=='←'){if(ix>0)all[ix-1].focus();return}if(k=='→'){if(ix<all.length-1)all[ix+1].focus();else check(cur.dataset.p);return}
+ if(k=='⌫'){setVal(cur,cur.value.slice(0,-1));return}
+ if(k=='.'&&cur.value.includes('.'))return;if(cur.value.length>=8)return;setVal(cur,cur.value+k)});
+document.addEventListener('focusin',e=>{if(e.target.matches('input.a')){cur=e.target;{const r=S.p[cur.dataset.p]=S.p[cur.dataset.p]||{};if(!r.t0){r.t0=Date.now();save()}}showPad();setTimeout(()=>{const r=cur.getBoundingClientRect();if(r.bottom>innerHeight-pad.offsetHeight-10)cur.scrollIntoView({block:'center',behavior:'smooth'})},60)}});
+document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.matches?.('input.a'))hidePad()},120));
+document.addEventListener('input',e=>{if(e.target.matches('input.a')){const c=e.target.value.replace(/[^0-9.]/g,'');setVal(e.target,c)}});
+document.addEventListener('keydown',e=>{if(e.target.matches?.('input.a')&&e.key=='Enter'){e.preventDefault();check(e.target.dataset.p)}
+ if(e.key=='Escape'&&!document.getElementById('party').hidden)go('');
+ if((e.key=='Enter'||e.key==' ')&&e.target.matches?.('#map .st')){e.preventDefault();go(e.target.dataset.go)}});
+
+/* ---------- routing & clicks ---------- */
+function render(){const h=location.hash.slice(1);let D=ALL.find(D=>D.id==h);document.getElementById('party').hidden=true;hidePad();clearInterval(clkT);clearInterval(rdT);rdT=null;
+ if(h=='calc'||h=='rv'){const X=h=='calc'?ensureCalc():ensureRv();document.getElementById('home').hidden=true;document.getElementById('day').hidden=false;xView(X);buildPad();scrollTo(0,0);return}
+ if(h=='units'||(!D&&XS[h]?.x=='unit')){document.getElementById('home').hidden=true;document.getElementById('day').hidden=false;if(h=='units')unitsView();else dayView(h);buildPad();scrollTo(0,0);return}
+ if(D&&!openD(D)){const C=curD();toast(U().lockD(C));D=C;history.replaceState(null,'','#'+C.id)}
+ if(D){document.getElementById('home').hidden=true;document.getElementById('day').hidden=false;dayView(D.id)}else{document.getElementById('day').hidden=true;document.getElementById('home').hidden=false;home()}buildPad();scrollTo(0,0)}
+function go(id){const h=id||'map';if(location.hash.slice(1)==h||(!id&&!location.hash))render();else location.hash=h}
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const m=e.target.closest('.lang button');if(m){S.m=m.dataset.m;save();render();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,pid=b.dataset.p;
+ if(a=='sx'){const x=b.nextElementSibling,op=x.hidden;x.hidden=!op;b.setAttribute('aria-expanded',op);b.textContent=op?U().hide:U().show;return}
+ if(a=='rd'){const D=getD(b.dataset.d),k=+b.dataset.k,key=lk2(D,k);if(b.disabled)return;LCP[key]={q:1};document.getElementById('lc-'+key).outerHTML=lcHTML(D,k);return}
+ if(a=='ck2'){lcAnswer(getD(b.dataset.d),+b.dataset.k,+b.dataset.o);return}
+ if(a=='cs'){ensureCalc();if(done(XS.calc))newCalc();go('calc');return}
+ if(a=='cn'){newCalc();if(location.hash=='#calc')render();else go('calc');return}
+ if(a=='rs'){newRv();go('rv');return}
+ if(a=='ck'){check(pid);return}
+ const el=document.getElementById(pid),r=S.p[pid]=S.p[pid]||{};
+ if(a=='h'){r.h=1;if(!r.t0)r.t0=Date.now();save();el.querySelector('.hint').hidden=false;b.classList.remove('glow');el.querySelector('.eb').hidden=false;el.querySelector('.hint').scrollIntoView({block:'nearest',behavior:'smooth'})}
+ if(a=='e'){const p=findP(pid)[1],n=stepsOf(p).length;
+  if(r.ok)r.ea=1;else{if(r.e&&!r.es)r.es=n;r.es=Math.min(n,(r.es||0)+1);r.eb=Math.max(r.eb||0,r.es);r.en=n;if(r.es>=n)r.e=1;if(!r.t0)r.t0=Date.now()}
+  save();const x=el.querySelector('.exp');x.innerHTML=expHTML(p,r,1);x.hidden=false;b.textContent=ebLabel(p,r);b.hidden=ebHide(p,r);(x.querySelector('.sp.new')||x).scrollIntoView({block:'nearest',behavior:'smooth'})}
+});
+document.addEventListener('click',e=>{if(e.target.id=='cpy'){const t=parentLog.txt,b=e.target,ta=document.getElementById('cpt');const fb=()=>{ta.hidden=false;ta.value=t;ta.focus();ta.select();b.textContent='已选中，请按「拷贝」'};
+  try{navigator.clipboard.writeText(t).then(()=>{b.textContent='已复制，可以贴到聊天里了'},fb)}catch(_){fb()}}});
+{let tm=null;const st=e=>{if(e.target.id!='unl')return;e.preventDefault();const b=e.target;b.textContent='继续按住…';tm=setTimeout(()=>{tm=null;S.unlock=!S.unlock;save();home();toast(S.unlock?'已允许跳着做（讲解确认题还是要答对）':'已恢复按顺序做')},2000)},en=()=>{if(tm){clearTimeout(tm);tm=null;const b=document.getElementById('unl');if(b)b.textContent=S.unlock?'现在允许跳着做（按住 2 秒，恢复按顺序）':'允许跳着做（家长用，按住 2 秒）'}};
+ document.addEventListener('pointerdown',st);['pointerup','pointercancel','pointerleave'].forEach(k=>document.addEventListener(k,en,true));document.addEventListener('contextmenu',e=>{if(e.target.id=='unl')e.preventDefault()})}
+document.addEventListener('click',e=>{if(e.target.id=='reset'){const b=e.target;if(b.dataset.sure){S.p={};S.v={};save();home()}else{b.dataset.sure=1;b.textContent='再点一次确认清空'}}});
+render();
+}
+</script>
+</body>
+</html>
