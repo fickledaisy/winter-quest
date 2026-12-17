@@ -132,7 +132,7 @@ mark{background:color-mix(in srgb,var(--hero) 70%,transparent);color:inherit;bor
 .ctl #next{margin-left:auto}
 .steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.steps i{width:10px;height:10px;border-radius:50%;background:var(--line)}.steps i.dn{background:var(--mut)}.steps i.on{background:var(--ac);width:22px;border-radius:6px}.steps span{font-size:13px;color:var(--mut);margin-left:6px;font-weight:700}
 /* cancel animation */
-.cnl{display:inline-flex;align-items:center;gap:8px;font-size:28px;padding:22px 0}
+.cnl{display:inline-flex;align-items:center;gap:6px;padding:20px 0;vertical-align:middle}
 .cnl .fr{font-size:1em}
 .cx{position:relative;display:inline-block}
 .cx s{text-decoration:none;position:relative}
@@ -185,6 +185,9 @@ details.log summary{font-weight:700;min-height:44px;display:flex;align-items:cen
 @media (prefers-reduced-motion:reduce){.eq.in{animation:none}.cx s::after{animation:none;transform:rotate(-25deg)}.cx em{animation:none;opacity:1}}
 
 .bx{display:inline-block;width:1.05em;height:1.05em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em;margin:0 2px;box-sizing:border-box}
+
+.eq.old{opacity:.62}.eq.old .cx s::after{animation:none;transform:rotate(-25deg)}.eq.old .cx em{animation:none;opacity:1}
+.nw{white-space:nowrap}
 
 </style>
 </head>
@@ -543,29 +546,23 @@ const dq=d=>Math.round(d*4);
 const BPL={ja:{allT:'3.14 が 216こ',blueT:'3.14 が 198こ',redT:'18こ'},zh:{allT:'216 个 3.14',blueT:'198 个 3.14',redT:'18 个'}};
 const PROBS=[
 /* ---------------- (1) ---------------- */
-{id:1,title:J('計算','计算'),mon:'t17-1',
+{id:1,title:J('計算','计算'),mon:'t17-1',acc:1,
  stem:J(`次の計算をしなさい。<div class="bigq">(8＋12÷2.25)×1${F(5,16)}</div>`,`计算下面的算式。<div class="bigq">(8＋12÷2.25)×1${F(5,16)}</div>`),fig:'',ans:`17${F(1,2)}`,
- you:J('テストでは 12÷2.25 の 筆算で 止まっていたね。小数で わる 筆算は たいへん。じつは もっと かんたんな 方法が あるよ。','考试时你停在 12÷2.25 的竖式上。除以小数的竖式很麻烦。其实有更简单的办法。'),
+ you:J('テストでは 12÷2.25 の 筆算で 止まっていたね。2.25 を 分数に なおせば、小数の 筆算は いらないよ。','考试时你停在 12÷2.25 的竖式上。把 2.25 化成分数，就不用做小数竖式了。'),
  steps:[
-  {sc:'tape',p:{},cap:J('まず ( ) の中。その中でも ÷ が先。だから 12÷2.25 から 考えよう。下の テープの 長さは 12。','先算括号里面。括号里除法优先，所以先想 12÷2.25。下面这条纸带长 12。'),eq:[`(8＋${MK('12÷2.25')})×1${F(5,16)}`]},
-  {sc:'tape',p:{q:1,one:1},cap:J(`1 を 4つに 分けた 1こ分が ${F(1,4)}。2.25 は ${F(1,4)} が 9こ分。`,`把 1 分成 4 份，1 份是 ${F(1,4)}。2.25 就是 9 个 ${F(1,4)}。`),eq:[`2.25 ＝ 2${F(1,4)}`,J(`2.25 ＝ ${F(1,4)} が 9こ`,`2.25 ＝ 9 个 ${F(1,4)}`)]},
-  {sc:'tape',p:{q:1,one:0},pl:{ja:{qT:'1/4 が 48こ'},zh:{qT:'48 个 1/4'}},cap:J(`12 は ${F(1,4)} が いくつ？ 1 の中に 4こ だから…`,`12 里有几个 ${F(1,4)}？1 里有 4 个，所以……`),eq:['12×4 ＝ 48',J(`12 ＝ ${F(1,4)} が 48こ`,`12 ＝ 48 个 ${F(1,4)}`)]},
-  {sc:'tape',p:{q:1,g:6},pl:{ja:{remT:'3こ'},zh:{remT:'3个'}},ms:2600,cap:J('48こを 9こずつ 分けていくと… 5グループできて、3こ あまる。','把 48 个每 9 个分一组……分出 5 组，还剩 3 个。'),eq:['48÷9 ＝ 5 あまり 3']},
-  {sc:'tape',p:{q:1,g:6,rem:1},pl:{ja:{remL:'あまり 3こ ＝ 1グループの 3/9'},zh:{remL:'剩下 3 个 ＝ 1 组的 3/9'}},cap:J(`あまりの 3こは、1グループ（9こ）の ${F(3,9)}。${F(3,9)} は 約分すると ${F(1,3)}。`,`剩下的 3 个是 1 组（9 个）的 ${F(3,9)}，约分是 ${F(1,3)}。`),eq:[`${F(3,9)} ＝ ${F(1,3)}`,`12÷2.25 ＝ 5${F(1,3)}`],
-   key:J(`2.25×4＝9。わる数と わられる数に 同じ数（4）を かけても 答えは かわらない。12÷2.25 ＝ 48÷9`,`2.25×4＝9。被除数和除数同时乘同一个数（4），商不变。12÷2.25 ＝ 48÷9`)},
-  {sc:'tape',p:{q:1,g:6,rem:0},cap:J(`たしかめ：2.25 を 5${F(1,3)}こ 分 あつめると 12 になる？`,`验算：5${F(1,3)} 个 2.25 合起来是 12 吗？`),eq:['2.25×5 ＝ 11.25',J(`2.25×${F(1,3)} ＝ 2.25÷3 ＝ 0.75`,`2.25×${F(1,3)} ＝ 2.25÷3 ＝ 0.75`),`11.25＋0.75 ＝ 12 ${OK}`]},
-  {cv:0,cap:J('つぎは ( ) の中の たし算。','接下来算括号里的加法。'),eq:[`8＋5${F(1,3)} ＝ 13${F(1,3)}`]},
-  {cv:0,cap:J('かけ算の前に、帯分数を 仮分数に なおそう。','做乘法前，把带分数化成假分数。'),eq:[`13${F(1,3)} ＝ ${F(40,3)}`,J('（13×3＋1 ＝ 40）','（13×3＋1 ＝ 40）'),`1${F(5,16)} ＝ ${F(21,16)}`,J('（16＋5 ＝ 21）','（16＋5 ＝ 21）')]},
-  {cv:0,cancel:1,cap:J('かける前に 約分！ 40 と 16 は 8 で、21 と 3 は 3 で われる。','乘之前先约分！40 和 16 都能被 8 整除，21 和 3 都能被 3 整除。'),eq:['CANCEL']},
-  {cv:0,cap:J('分子どうし、分母どうし かけて、帯分数に もどす。','分子乘分子、分母乘分母，再化回带分数。'),eq:[`${F(5,1)}×${F(7,2)} ＝ ${F(35,2)}`,`${F(35,2)} ＝ 17${F(1,2)}`]},
-  {cv:0,cap:J(`たしかめ（だいたいの 数）：1${F(5,16)} は 1.3 ぐらい。13×1.3 は いくつ？`,`验算（估算）：1${F(5,16)} 大约是 1.3。13×1.3 是多少？`),eq:['13×1.3 ＝ 16.9',J(`16.9 は 17${F(1,2)} に 近い ${OK}`,`16.9 和 17${F(1,2)} 很接近 ${OK}`)]},
-  {cv:0,sum:1,cap:J('まとめ。','总结。'),eq:[`(8＋12÷2.25)×1${F(5,16)}`,`＝(8＋48÷9)×1${F(5,16)}`,`＝(8＋5${F(1,3)})×1${F(5,16)}`,`＝13${F(1,3)}×1${F(5,16)}`,`＝${F(40,3)}×${F(21,16)}`,`＝${F(35,2)}`,`＝<b>17${F(1,2)}</b>`],
-   key:J('2.25 ÷ は「4倍して 9」。小数で わる 筆算を しなくても とける！','除以 2.25 就想「乘 4 变 9」。不用做除以小数的竖式也能算！')}],
- check:{q:J('12÷2.25 と 答えが 同じに なるのは どれ？','哪个算式和 12÷2.25 的答案一样？'),ch:[
-  {t:'48÷9',ok:1},
-  {t:'12÷9',fb:J('わる数だけ 4倍すると 答えが かわってしまう。わられる数（12）も 4倍しよう。','只把除数乘 4，答案会变。被除数 12 也要乘 4。')},
-  {t:'48÷2.25',fb:J('わられる数だけ 4倍すると 答えも 4倍に なってしまう。わる数（2.25）も 4倍しよう。','只把被除数乘 4，答案也变成 4 倍了。除数 2.25 也要乘 4。')},
-  {t:'3÷9',fb:J('12 を 4 で わってしまったね。両方に 同じ数を「かける」んだよ。','你把 12 除以 4 了。是两边都「乘」同一个数。')}]}},
+  {cv:0,cap:J(`2.25 を 分数に なおそう。0.25 は ${F(1,4)}。`,`先把 2.25 化成分数。0.25 是 ${F(1,4)}。`),eq:[`2.25 ＝ 2${F(1,4)} ＝ ${F(9,4)}`]},
+  {cv:0,cap:J(`1${F(5,16)} も 仮分数に なおそう。（16＋5 ＝ 21）`,`1${F(5,16)} 也化成假分数。（16＋5 ＝ 21）`),eq:[`1${F(5,16)} ＝ ${F(21,16)}`]},
+  {cv:0,cap:J('式を 分数で 書きなおすと…','用分数把算式重写一遍……'),eq:[`(8＋12÷${F(9,4)})×${F(21,16)}`]},
+  {cv:0,cap:J('( ) の中の わり算から。分数で わる ときは、分母と 分子を 入れかえて かける。','先算括号里的除法。除以分数，就把分子分母颠倒过来再乘。'),eq:[`12÷${F(9,4)} ＝ 12×${F(4,9)} ＝ ${F(48,9)} ＝ ${F(16,3)}`]},
+  {cv:0,cap:J('つぎは たし算。8 を 分母が 3 の 分数に するよ。','接下来算加法。把 8 写成分母是 3 的分数。'),eq:[`8＋${F(16,3)} ＝ ${F(24,3)}＋${F(16,3)} ＝ ${F(40,3)}`]},
+  {cv:0,cap:J('さいごに かけ算。かける前に 約分！ 40 と 16 は 8 で、21 と 3 は 3 で わる。','最后算乘法。乘之前先约分！40 和 16 都除以 8，21 和 3 都除以 3。'),eq:['CANCEL']},
+  {cv:0,cap:J(`たしかめ：わり算の 答え ${F(16,3)} に ${F(9,4)} を かけると、12 に もどる？`,`验算：除法的答案 ${F(16,3)} 乘 ${F(9,4)}，能变回 12 吗？`),eq:[J(`たしかめ：${F(16,3)}×${F(9,4)} ＝ 12 ${OK}`,`验算：${F(16,3)}×${F(9,4)} ＝ 12 ${OK}`)],
+   key:J('小数は 分数に なおす。わり算は ひっくり返して かけ算に。あとは 約分して かけるだけ！','小数先化成分数。除法颠倒过来变乘法。然后约分、相乘就行！')}],
+ check:{q:J(`12÷2.25 を 分数で 計算する 式は どれ？`,`用分数计算 12÷2.25，算式是哪个？`),ch:[
+  {t:`12×${F(4,9)}`,ok:1},
+  {t:`12×${F(9,4)}`,fb:J(`${F(9,4)} で わる ときは、分母と 分子を 入れかえた ${F(4,9)} を かけるよ。`,`除以 ${F(9,4)}，要乘分子分母颠倒后的 ${F(4,9)}。`)},
+  {t:'12×4',fb:J(`2.25 は ${F(1,4)} ではなく 2${F(1,4)}。仮分数に すると ${F(9,4)} だよ。`,`2.25 不是 ${F(1,4)}，是 2${F(1,4)}，化成假分数是 ${F(9,4)}。`)},
+  {t:`12÷${F(4,9)}`,fb:J('分母と 分子を 入れかえたら、÷ を × に かえるよ。','分子分母颠倒以后，÷ 要变成 ×。')}]}},
 
 /* ---------------- (2) ---------------- */
 {id:2,title:J('円すいの展開図','圆锥的展开图'),mon:'t17-2',
@@ -645,31 +642,30 @@ const PROBS=[
 const U=J;
 const gen={};
 /* P1 */
+/* decimal d (quarters) as fraction text: "2.25 ＝ 2 1/4 ＝ 9/4" */
+const dfr=d=>{const k=dq(d),w=Math.floor(k/4),r=k%4,g=gcd(r,4);return `${d} ＝ ${w?w:''}${F(r/g,4/g)}`+(w?` ＝ ${F(k,4)}`:'')};
 gen.p1a=v=>{const[X,d]=v,k=dq(d),a=X*4/k;
  return{q:U(`次の計算をしなさい。<div class="bigq">${X}÷${d}</div>`,`计算：<div class="bigq">${X}÷${d}</div>`),t:'num',ans:a,
-  hint:[U(`${d} を 4倍すると いくつ？`,`${d} 乘 4 是多少？`),U('わる数と わられる数に 同じ数を かけても 答えは かわらない。','被除数和除数同时乘同一个数，商不变。')],
-  sol:[`${d}×4 ＝ ${k}`,`${X}×4 ＝ ${4*X}`,`${X}÷${d} ＝ ${4*X}÷${k}`,`${4*X}÷${k} ＝ ${a}`,U(`たしかめ：${d}×${a} ＝ ${fx(d*a)} ${OK}`,`验算：${d}×${a} ＝ ${fx(d*a)} ${OK}`)],
-  wf:x=>x==fx(X*d)?U('÷ なのに かけ算を してしまったよ。','这是除法，你做成乘法了。'):x==fx(X/k)?U(`わる数だけ 4倍したね。${X} も 4倍しよう。`,`只把除数乘了 4，${X} 也要乘 4。`):x==4*X?U(`${4*X} は ${X}×4。まだ わり算が のこっているよ。`,`${4*X} 是 ${X}×4，还没做除法。`):null}};
+  hint:[U(`${d} を 分数に なおそう。0.25 は ${F(1,4)}、0.75 は ${F(3,4)}。`,`先把 ${d} 化成分数。0.25 是 ${F(1,4)}，0.75 是 ${F(3,4)}。`),U('分数で わる ときは、分母と 分子を 入れかえて かける。','除以分数，就把分子分母颠倒过来再乘。')],
+  sol:[dfr(d),`${X}÷${F(k,4)} ＝ ${X}×${F(4,k)} ＝ ${F(4*X,k)} ＝ ${a}`,U(`たしかめ：${d}×${a} ＝ ${fx(d*a)} ${OK}`,`验算：${d}×${a} ＝ ${fx(d*a)} ${OK}`)],
+  wf:x=>x==fx(X*d)?U(`入れかえずに かけたね。÷${F(k,4)} は ×${F(4,k)}。`,`没有颠倒就乘了。÷${F(k,4)} 要变成 ×${F(4,k)}。`):x==4*X?U(`${4*X} は ${X}×4。まだ ÷${k} が のこっているよ。`,`${4*X} 是 ${X}×4，还要再 ÷${k}。`):null}};
 /* (a op X÷d) × (w n/m) */
 function p1b(v){const[a,op,X,d,w,n,m]=v,k=dq(d);let qn=4*X,qd=k;const g0=gcd(qn,qd);qn/=g0;qd/=g0;
  const sn=op=='+'?a*qd+qn:a*qd-qn,sd=qd,mn=w*m+n,md=m;let An=sn*mn,Ad=sd*md;const g=gcd(An,Ad);An/=g;Ad/=g;
- const g1=gcd(sn,md),g2=gcd(mn,sd);
- const qq=Math.floor(4*X/k),rr=4*X%k;
- const sol=[`${X}÷${d} ＝ ${4*X}÷${k}`];
- if(rr){sol.push(U(`${4*X}÷${k} ＝ ${qq} あまり ${rr}`,`${4*X}÷${k} ＝ ${qq} 余 ${rr}`));sol.push(`${4*X}÷${k} ＝ ${qq}${F(rr,k)}`+(gcd(rr,k)>1?` ＝ ${MX(4*X,k)}`:''))}else sol.push(`${4*X}÷${k} ＝ ${qq}`);
- if(op=='-'&&qd>1)sol.push(U(`${a} ＝ ${a-1}${F(qd,qd)}（1を ${F(qd,qd)} に）`,`${a} ＝ ${a-1}${F(qd,qd)}（把 1 看成 ${F(qd,qd)}）`));
- sol.push(`${a}${op=='+'?'＋':'−'}${MX(qn,qd)} ＝ ${MX(sn,sd)}`);
- if(sd>1)sol.push(`${MX(sn,sd)} ＝ ${F(sn,sd)}`);sol.push(`${w}${F(n,m)} ＝ ${F(mn,md)}`);
+ const g1=gcd(sn,md),g2=gcd(mn,sd),O=op=='+'?'＋':'−';
+ const sol=[dfr(d),`${w}${F(n,m)} ＝ ${F(mn,md)}`];
+ sol.push(`${X}÷${F(k,4)} ＝ ${X}×${F(4,k)} ＝ ${F(4*X,k)}`+(g0>1?` ＝ ${IMP(qn,qd)}`:''));
+ sol.push(qd>1?`${a}${O}${F(qn,qd)} ＝ ${F(a*qd,qd)}${O}${F(qn,qd)} ＝ ${F(sn,sd)}`:`${a}${O}${qn} ＝ ${sn}`);
  const pr=a=>{const b=a.filter(x=>x!=1);return b.length?b.join('×'):'1'};
  const left=sd>1?`${F(sn,sd)}×${F(mn,md)}`:`${sn}×${F(mn,md)}`;
- sol.push(`${left} ＝ ${F(sd>1?sn+'×'+mn:sn+'×'+mn,sd>1?sd+'×'+md:md)}`);
- const cn=pr([sn/g1,mn/g2]),cd=pr([sd/g2,md/g1]);let last;
- if(g1>1||g2>1){last=cd=='1'?cn:F(cn,cd);sol.push(U(`＝ ${last}（約分）`,`＝ ${last}（约分）`))}
- if(last!==IMP(An,Ad))sol.push(`＝ ${IMP(An,Ad)}`);if(Ad>1&&An>Ad)sol.push(`${F(An,Ad)} ＝ ${MX(An,Ad)}`);
- sol.push(U(`たしかめ：${d}×${MX(qn,qd)} → ${d}×${qn}÷${qd} ＝ ${fx(d*qn/qd)} ${OK}`,`验算：${d}×${MX(qn,qd)} → ${d}×${qn}÷${qd} ＝ ${fx(d*qn/qd)} ${OK}`));
- const val=An/Ad,inner=sn/sd;
- return{q:U(`次の計算をしなさい。<div class="bigq">(${a}${op=='+'?'＋':'−'}${X}÷${d})×${w}${F(n,m)}</div>`,`计算：<div class="bigq">(${a}${op=='+'?'＋':'−'}${X}÷${d})×${w}${F(n,m)}</div>`),t:'frac',ans:[An,Ad],
-  hint:[U(`まず ${X}÷${d}。${d} を 4倍すると？`,`先算 ${X}÷${d}。${d} 乘 4 是多少？`),U('かけ算は 仮分数に なおして、かける前に 約分。','乘法前化成假分数，乘之前先约分。')],sol,
+ const cn=pr([sn/g1,mn/g2]),cd=pr([sd/g2,md/g1]);
+ const pa=[left,F(sn+'×'+mn,sd>1?sd+'×'+md:md)];if(g1>1||g2>1){sol.push(U('かける前に 約分','乘之前先约分'));pa.push(cd=='1'?cn:F(cn,cd))}
+ pa.push(IMP(An,Ad));if(Ad>1&&An>Ad)pa.push(MX(An,Ad));
+ sol.push(pa.filter((x,i)=>i==0||x!==pa[i-1]).join(' ＝ '));
+ sol.push(U(`たしかめ：${qd>1?F(qn,qd):qn}×${F(k,4)} ＝ ${X} ${OK}`,`验算：${qd>1?F(qn,qd):qn}×${F(k,4)} ＝ ${X} ${OK}`));
+ const inner=sn/sd;
+ return{q:U(`次の計算をしなさい。<div class="bigq">(${a}${O}${X}÷${d})×${w}${F(n,m)}</div>`,`计算：<div class="bigq">(${a}${O}${X}÷${d})×${w}${F(n,m)}</div>`),t:'frac',ans:[An,Ad],
+  hint:[U(`${d} も ${w}${F(n,m)} も 分数（仮分数）に なおそう。`,`把 ${d} 和 ${w}${F(n,m)} 都化成（假）分数。`),U('分数で わる ときは 入れかえて かける。かける前に 約分。','除以分数就颠倒过来乘。乘之前先约分。')],sol,
   wf:x=>Math.abs(x-inner)<1e-9?U('( ) の中だけで 止まっているよ。さいごの かけ算も わすれずに。','你只算到括号里，最后的乘法别忘了。'):Math.abs(x-(op=='+'?a+X*d:a-X*d)*mn/md)<1e-9?U(`${X}÷${d} を かけ算に してしまったよ。`,`把 ${X}÷${d} 当成乘法了。`):null}}
 gen.p1b=p1b;gen.p1c=p1b;
 /* P2 */
@@ -733,7 +729,7 @@ gen.p5c=v=>{const[S,a,h,s]=v,c=4*S*S-a*a+a*s;return{q:U(`右の図の 五角形�
  wf:x=>x==4*S*S-a*a?U('くぼみの 内がわ（円すいの 側面）を わすれているよ。','忘了凹坑的内侧（圆锥侧面）。'):x==4*S*S+a*s?U('上は 穴が あいた ドーナツ形。小さい円を ひこう。','上面是有洞的圆环，要减去小圆。'):x==2*S*S-a*a+S*S+a*s||x==S*S+S*S-a*a+S*S+a*s?U(`側面の よこは 円の まわり（${S}×2×3.14）。`,`侧面的长是圆周长（${S}×2×3.14）。`):Math.abs(x-c*3.14)<1e-6?U('□ だけを 答えよう。','只答 □。'):null}};
 
 const PRAC={
- 1:[{id:'p1a',name:J('わり算のきまり','除法的规律'),vars:[[14,1.75],[15,1.25],[9,2.25],[30,3.75],[20,1.25],[21,1.75]]},
+ 1:[{id:'p1a',name:J('小数を 分数に','小数化分数'),vars:[[14,1.75],[15,1.25],[9,2.25],[30,3.75],[20,1.25],[21,1.75]]},
     {id:'p1b',name:J('( )のある計算','带括号的计算'),vars:[[4,'+',6,2.25,1,1,2],[6,'+',7,1.75,1,1,5],[2,'+',9,2.25,1,1,3],[5,'+',4,1.25,1,1,4]]},
     {id:'p1c',name:J('テストと同じ形','和考试同样的题型'),vars:[[10,'-',6,2.25,1,1,8],[2,'+',4,2.25,1,1,8],[3,'+',5,2.25,1,1,8],[6,'+',3,1.75,1,3,4]]}],
  2:[{id:'p2a',name:J('半径を求める','求半径'),vars:[[12,90],[15,120],[10,72],[18,60],[16,45]]},
@@ -876,14 +872,16 @@ function step(k,back,replay,first){const pb=P(cur.p);if(k<0||k>=pb.steps.length)
    if(pv)pl.go(st.sc,pv,1,1);else if(st.p.start)pl.go(st.sc,Object.assign({},prm,st.p.start),1,1);pl.go(st.sc,prm,st.ms||1500)}
   else pl.go(st.sc,prm,st.ms||1500,back||first||reduce)}
  $('#cap').innerHTML=X(st.cap);
- const lines=(st.eq||[]).map(e=>e=='CANCEL'?cancelHTML():EQ(e));
- $('#eqs').innerHTML=lines.map((l,i)=>`<div class="eq${back?'':' in'}" style="animation-delay:${reduce?0:(.25+i*.45).toFixed(2)}s">${l}</div>`).join('');
+ const mkl=a=>(a||[]).map(e=>e=='CANCEL'?cancelHTML():EQ(e));let olds=[];
+ if(pb.acc)for(let j=0;j<k;j++)olds=olds.concat(mkl(pb.steps[j].eq));
+ const lines=mkl(st.eq);
+ $('#eqs').innerHTML=olds.map(l=>`<div class="eq old">${l}</div>`).join('')+lines.map((l,i)=>`<div class="eq${back?'':' in'}" style="animation-delay:${reduce?0:(.25+i*.45).toFixed(2)}s">${l}</div>`).join('');
  const ky=$('#key');ky.hidden=!st.key;if(st.key)ky.innerHTML=`<b>${L1('ポイント','要点')}</b>${X(st.key)}`;
  $('#stp').innerHTML=pb.steps.map((_,i)=>`<i class="${i==k?'on':i<k?'dn':''}"></i>`).join('')+`<span>${k+1} / ${pb.steps.length}</span>`;
  $('#prev').disabled=k==0;$('#next').innerHTML=k<pb.steps.length-1?`${L1('つぎへ','下一步')} ▶`:`${L1('ポイント確認へ','去要点确认')} ▼`;
  if(k==pb.steps.length-1)finishAnim(cur.p)}
 function cancelHTML(){const c=(a,b,dn)=>`<span class="cx${dn?' dn':''}"><s>${a}</s><em>${b}</em></span>`;
- return`<span class="cnl"><span class="fr"><span>${c(40,5)}</span><span>${c(3,1,1)}</span></span> × <span class="fr"><span>${c(21,7)}</span><span>${c(16,2,1)}</span></span></span><div class="cnn">${EQ(J('40 と 16 → 8 で わる（5 と 2）','40 和 16 → 都除以 8（5 和 2）'))}<br>${EQ(J('21 と 3 → 3 で わる（7 と 1）','21 和 3 → 都除以 3（7 和 1）'))}</div>`}
+ return`<span class="cnl"><span class="fr"><span>${c(40,5)}</span><span>${c(3,1,1)}</span></span> × <span class="fr"><span>${c(21,7)}</span><span>${c(16,2,1)}</span></span></span> ＝ ${F('5×7','1×2')} ＝ ${F(35,2)} ＝ <b class="nw">17${F(1,2)}</b>`}
 
 /* ---------- check question (gate) ---------- */
 function gate(p){const pb=P(p),g=$('#gate');if(!g)return;
