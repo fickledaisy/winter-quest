@@ -608,7 +608,8 @@ const WF={
 };
 const NEG=new Set(['D2','D3','D6','D23']);
 const WF2={"A14":{"2":["水は温めると体積が変わるよ。フラスコの中の水がどうなるか考えよう。","水加热后体积会变。想想烧瓶里的水会怎样。"],"3":["湯につけたくらいでは、水はふっとうしないよ。あわも出ないし、水もなくならない。","放进热水里那点温度，水不会沸腾，不会冒泡，也不会没了。"]},"A16":{"2":["まん中を熱すると、まん中より下の水はなかなか温まらないよ。","加热中间的话，中间以下的水很难热起来。"]},"A17":{"3":["酸素は水の中から出てくるあわではないよ。水そのものが姿を変えたものだよ。","这不是氧气。是水本身变了样子。"]},"A18":{"3":["水はこおると、すがたが変わるだけでなく、体積も変わるよ。","水结冰后不只样子变了，体积也会变。"]},"B2":{"3":["びんの形で、空気の入れかわり方がちがうよ。新しい空気が入る通り道を見くらべよう。","瓶子形状不同，空气流动也不同。比比哪个有让新空气进来的路。"]},"B5":{"3":["食塩を水にとかしても、気体は出てこないよ。","把食盐溶在水里，不会产生气体。"]},"B8":{"2":["はじめに出る気体だけが水にとけるわけではないよ。装置の中に、はじめから何が入っていたか考えよう。","并不是只有开始出来的气体会溶于水。想想装置里一开始装着什么。"],"3":["二酸化マンガンは、あわにはならないよ。フラスコの底に残ったままだよ。","二氧化锰不会变成气泡，它一直留在烧瓶底部。"]},"B10":{"3":["この気体は、空気より軽いよ。","这种气体比空气轻。"]},"B16":{"1":["1個はずすと回路が切れるよ。明るくなることはないね。","拿掉1个，电路就断了，不会变亮。"]},"B18":{"2":["反対だよ。電池はすぐに弱ってしまうよ。","正好相反。电池会很快没电。"],"3":["豆電球がなくても電気は流れるよ。じゃまするものがないので、大きな電流が流れてしまう。","没有灯泡电也会流。因为没有阻挡，会流过很大的电流。"]},"C1":{"2":["東にかげができるのは、太陽が西にある夕方だよ。南中のとき、太陽はどこにある？","影子在东边，是太阳在西边的傍晚。正午时太阳在哪儿？"],"3":["西にかげができるのは、太陽が東にある朝だよ。南中のとき、太陽はどこにある？","影子在西边，是太阳在东边的早上。正午时太阳在哪儿？"]},"C2":{"3":["南西は、太陽と同じがわだよ。かげは太陽の反対がわにできるよ。","西南和太阳在同一侧。影子在太阳的反方向。"]},"C4":{"3":["日本では、太陽は北の空を通らないよ。いつも南の空を通るよ。","在日本，太阳不会经过北边的天空，总是经过南边。"]},"C6":{"1":["正午ごろは太陽が南にある時間。満月は太陽の反対がわにあるよ。","中午太阳在南边。满月在太阳的反方向。"]},"C7":{"2":["月は毎日のぼる時刻が変わるので、同じ時刻でも同じ位置には見えないよ。","月亮每天升起的时间都在变，同一时刻也不在同一位置。"],"3":["月は東から西へ動いていくよ。北へずれることはないね。","月亮从东往西移动，不会往北偏。"]},"C11":{"2":["星は下から真上へまっすぐは動かないよ。太陽と同じように、東から西へ動くよ。","星星不会从下面直直往上走。和太阳一样，是从东往西移动。"],"3":["星も動いて見えるよ。1時間で15°ずつ動くんだったね。","星星看起来也在动，每小时移动15°。"]},"C13":{"3":["真下まで行くには180°動く必要があるよ。4時間で動く角度を計算しよう。","到正下方要转180°。算算4小时转多少度。"]},"C14":{"3":["星は毎日少しずつ早くのぼるので、同じ時刻に見ると少しずつずれていくよ。","星星每天提前一点点升起，同一时刻看会慢慢偏移。"]},"C9":{"3":["さそり座は夏の南の空の星座。デネブは夏の大三角の星だよ。","天蝎座是夏天南边天空的星座。天津四是夏季大三角里的星。"]},"C10":{"2":["プロキオンも冬の大三角の星だけど、全天でいちばん明るい星ではないよ。","南河三也是冬季大三角的星，但不是全天最亮的。"]},"D1":{"3":["はらには、あしはないよ。こん虫のはらは、ふしがあってのびちぢみする所。","腹部没有脚。昆虫的腹部是有节、能伸缩的部分。"]},"D2":{"1":["トンボはあしが6本で、からだが頭・むね・はらに分かれる。こん虫だよ。","蜻蜓有6条腿，身体分为头、胸、腹，是昆虫。"],"2":["アリはあしが6本で、からだが頭・むね・はらに分かれる。こん虫だよ。","蚂蚁有6条腿，身体分为头、胸、腹，是昆虫。"],"3":["セミはあしが6本で、からだが頭・むね・はらに分かれる。こん虫だよ。","蝉有6条腿，身体分为头、胸、腹，是昆虫。"]},"D6":{"1":["チューリップは子葉が1枚の単子葉類だよ。","郁金香子叶1片，是单子叶植物。"],"2":["イネは子葉が1枚の単子葉類だよ。","水稻子叶1片，是单子叶植物。"],"3":["トウモロコシは子葉が1枚の単子葉類だよ。","玉米子叶1片，是单子叶植物。"]},"D7":{"1":["赤色ではないよ。ヨウ素液の色の変わり方を思い出そう。","不是红色。回想一下碘液是怎么变色的。"],"3":["子葉には、発芽のための養分がたくわえられているよ。何もないわけではないね。","子叶里储存着发芽用的养分，不是什么都没有。"]},"D9":{"1":["葉にすききらいはないよ。この実験で変えた条件は「日光」だけだね。","叶子没有喜好。这个实验只改变了「阳光」一个条件。"],"3":["この実験では根は調べていないよ。葉に何が当たったかで、ちがいが出たね。","这个实验没有研究根。差别来自叶子有没有晒到什么。"]},"D11":{"1":["種子だけになるのは、アサガオやヘチマなどの一年草。タンポポは根や葉が冬も生きているよ。","只剩种子的是牵牛花、丝瓜等一年生植物。蒲公英的根和叶冬天还活着。"],"2":["さなぎになるのはこん虫。タンポポは植物だよ。","变成蛹的是昆虫。蒲公英是植物。"],"3":["葉を落とすのは木（サクラなど）。タンポポは木ではないよ。","落叶的是树（比如樱花树）。蒲公英不是树。"]},"D15":{"2":["日なたでは、温度計に日光が当たって高く出てしまうよ。高さも高すぎるね。","在向阳处，阳光照到温度计，读数会偏高。高度也太高了。"],"3":["しめきった部屋の温度は、外の気温とはちがうよ。風通しも大切。","关紧的房间温度和外面的气温不一样。通风也很重要。"]},"D16":{"2":["午前10時ごろは、まだ地面があたたまっている最中。気温はまだ上がるよ。","上午10点左右地面还在升温，气温还会继续上升。"],"3":["午後5時ごろは、太陽がひくくなって気温は下がり始めているよ。","下午5点左右太阳已经低了，气温开始下降。"]},"D17":{"3":["ガラスは金属ではないので、じしゃくにはつかないよ。","玻璃不是金属，吸不到磁铁上。"]},"D18":{"2":["切っても、じしゃくの力はなくならないよ。切り口がどうなるか考えよう。","切开后磁力不会消失。想想切口会变成什么。"]},"D23":{"1":["チューリップは秋に球根を植えてふやすよ。","郁金香是秋天种球根来繁殖的。"],"2":["スイセンは秋に球根を植えてふやすよ。","水仙是秋天种球根来繁殖的。"],"3":["ユリは秋に球根を植えてふやすよ。","百合是秋天种球根来繁殖的。"]}};for(const k in WF2)WF[k]=Object.assign(WF[k]||{},WF2[k]);
-const wfMsg=(q,c)=>{const w=WF[q.id]&&WF[q.id][c];if(NEG.has(q.id)){if(!w)return lab('「〜ではないもの」をえらぶ問題だよ。問題文の「ない」に〇をつけてから、もう一度！','这题要选"不是"的那个。先把题目里的"ない"圈出来，再试一次！');return /ない/.test(w[0])&&/さがそう|えらぶ/.test(w[0])?lab(w[0],w[1]):lab(w[0]+'「〜ではないもの」をえらぶ問題だよ。',w[1]+'这题要选“不是”的那个。')}return w?lab(w[0],w[1]):''};
+const wfMsg=(q,c)=>q.tw?twMsg(q,c):wfMsg0(q,c);
+const wfMsg0=(q,c)=>{const w=WF[q.id]&&WF[q.id][c];if(NEG.has(q.id)){if(!w)return lab('「〜ではないもの」をえらぶ問題だよ。問題文の「ない」に〇をつけてから、もう一度！','这题要选"不是"的那个。先把题目里的"ない"圈出来，再试一次！');return /ない/.test(w[0])&&/さがそう|えらぶ/.test(w[0])?lab(w[0],w[1]):lab(w[0]+'「〜ではないもの」をえらぶ問題だよ。',w[1]+'这题要选“不是”的那个。')}return w?lab(w[0],w[1]):''};
 const WR={A17:['水蒸気','すいじょうき'],B1:['内炎','ないえん'],B4:['炭素','たんそ'],B11:['水蒸気','すいじょうき'],C5:['上弦の月','じょうげんのつき'],C17:['光の直進','ひかりのちょくしん'],D10:['蒸散','じょうさん'],D17:['鉄','てつ']};
 
 // ---------- knowledge-point gates (explanation card → check → practice) ----------
@@ -631,7 +632,7 @@ const sDone=s=>mainDone(s)&&rvQueue(s).length===0;
 const unlocked=i=>i===0||st.skip||sDone(S[i-1]);
 const stuck=r=>r.w>=3||r.ex||r.hw||r.acc>8*60000||r.rvw>=2||(r.kxn||0)>=2||(r.mx||0)>=2;
 const inPile=r=>r.first===false||!!r.kx||!!r.again;
-const needK=(q,mode,r)=>!!WR[q.id]&&(mode==='main'||((mode==='rv'||mode==='rev')&&r.kx));
+const needK=(q,mode,r)=>(q.tw?!!q.wr:!!WR[q.id])&&(mode==='main'||((mode==='rv'||mode==='rev')&&r.kx));
 const firstN=s=>s.qs.filter(q=>has(q.id)&&st.r[q.id].first===true).length;
 const sTime=s=>s.qs.reduce((a,q)=>a+(has(q.id)?st.r[q.id].acc:0),0);
 const mockOK=()=>S.some(mainDone);
@@ -645,6 +646,19 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();els
 function seed(str){let h=1779033703;for(const c of str)h=Math.imul(h^c.charCodeAt(0),3432918353);return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 const FIX=new Set(['B2','B15','B16','B17','C3','D4']);
 function order(q){const ix=q.ch.map((_,i)=>i),rn=seed(q.id);if(FIX.has(q.id))return ix;for(let i=ix.length-1;i>0;i--){const j=Math.floor(rn()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}if(q.t==='order'&&ix.every((v,i)=>v===i))ix.reverse();return ix}
+// ---------- retry variety: fresh choice order + sister questions (にた問題) ----------
+const TW={};
+function vq(q,mode,u){if(mode==='main'||!u)return q;if(u.vq)return u.vq;let v=q;const tw=TW[q.id],r=R(q.id);
+  if(tw&&tw.length){const n=r.tn||0;r.tn=n+1;const k=n%(tw.length+1);const t=tw[k];
+    if(t&&!(WR[q.id]&&r.kx&&!t.wr)){v=Object.assign({},q,{fig:null,wr:null},t,{tw:true,a:t.a==null?0:t.a,h:{ja:t.h.ja,zh:t.h.zh}})}}
+  u.vq=v;if(mode==='mock'&&mk){mk.vq=mk.vq||{};mk.vq[q.id]=v}return v}
+function ordX(q,mode,u){if(mode==='main')return order(q);if(u.ix&&u.ix.length===q.ch.length)return u.ix;
+  const n=q.ch.length,r=R(q.id),av=new Set();let ix;
+  if(q.t!=='order'){if(!q.tw)av.add(order(q).indexOf(q.a));if(r.lp!=null&&r.lp<n)av.add(r.lp)}
+  for(let t=0;t<40;t++){ix=q.ch.map((_,i)=>i);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}
+    if(q.t==='order'){if(n<2||!ix.every((v,i)=>v===i))break}else if(n-av.size<1||!av.has(ix.indexOf(q.a)))break}
+  if(q.t!=='order')r.lp=ix.indexOf(q.a);return u.ix=ix}
+const twMsg=(q,c)=>{const w=q.wf&&q.wf[c];return w?lab(w[0],w[1]):''};
 const steps=s=>s.split('。').filter(x=>x.trim()).map(x=>x+'。');
 function bi(o){const L=st.lang;if(L==='ja')return steps(o.ja).map(x=>`<p>${x}</p>`).join('');if(L==='zh')return steps(o.zh).map(x=>`<p>${x}</p>`).join('');const a=steps(o.ja),b=steps(o.zh);if(a.length>1&&a.length===b.length)return a.map((x,i)=>`<p>${x}</p><p class="zh">${b[i]}</p>`).join('');return a.map(x=>`<p>${x}</p>`).join('')+`<p class="zh">${o.zh}</p>`}
 const tl=o=>st.lang==='zh'?o.zh:st.lang==='ja'?o.ja:`${o.ja}<br><span class="zh" style="font-size:.7em">${o.zh}</span>`;
@@ -719,24 +733,24 @@ function openS(i,keep){
 }
 function solvedCard(q,k){const r=st.r[q.id];return `<div class="pb sv"><div class="sumv"><span class="ck">✓ ${k+1}</span><span class="qq">${q.q}</span>${r.first?'':`<span class="src">${lab('リベンジ対象','要再挑战')}</span>`}</div><details><summary>${lab('説明をもう一度見る','再看解说')}</summary><div class="exp">${bi(q.e)}</div></details></div>`}
 function card(q,k,mode){
-  const key=mode+':'+q.id,u=ui[key]||(ui[key]={hn:0,seq:[],sel:[],msg:'',exp:false,okNow:false,aw:0});
+  const key=mode+':'+q.id,u=ui[key]||(ui[key]={hn:0,seq:[],sel:[],msg:'',exp:false,okNow:false,aw:0});q=vq(q,mode,u);
   const r=R(q.id),kp=u.okNow&&needK(q,mode,r)&&!u.kd,hide=kp&&!u.kr,MK=mode==='mock',dn=u.okNow||u.mkWrong;if(mode==='main'&&!r.ok&&!st.skip)track(q.id);
-  let h=`<div class="pb cur" id="c-${q.id}" data-k="${key}"><div class="hd"><span class="no">${mode==='main'?k+1:MK?k+1:'↻'}</span>${MK?'':`<span class="src">${lab('前に×','之前错')}：${q.src}</span>`}${mode!=='main'?`<span class="rvt">${mode==='rv'?lab('リベンジ','再挑战'):mode==='wu'?lab('ウォームアップ','热身'):MK?lab('本番','模拟'):lab('もう一度','再练')}</span>`:''}</div><div class="q">${q.q}</div>`;
+  let h=`<div class="pb cur" id="c-${q.id}" data-k="${key}"><div class="hd"><span class="no">${mode==='main'?k+1:MK?k+1:'↻'}</span>${MK?'':`<span class="src">${lab('前に×','之前错')}：${q.src}</span>`}${mode!=='main'?`<span class="rvt">${mode==='rv'?lab('リベンジ','再挑战'):mode==='wu'?lab('ウォームアップ','热身'):MK?lab('本番','模拟'):lab('もう一度','再练')}</span>`:''}${q.tw?`<span class="rvt tw">${lab('にた問題','同类题')}</span>`:''}</div><div class="q">${q.q}</div>`;
   if(hide){h+=`<div class="kcover">${lab('（答えは、いったんかくしたよ）','（答案先藏起来了）')}</div>`}
   else if(q.t===MAP){h+=`<div class="fig">${jmap({hit:u.okNow?q.a.find(a=>a===u.tap):u.mkWrong?q.a[0]:null,miss:u.okNow?null:u.tap})}<p class="cap">${lab('点をタップ（色は地方）','点圆点（颜色＝地方）')}</p></div>`}
   else{const f=figOf(q);if(f)h+=`<div class="fig">${f}</div>`;
-    const ix=order(q);
+    const ix=ordX(q,mode,u);
     if(q.t==='order'){h+=`<div class="ord">${ix.map(i=>{const n=u.seq.indexOf(i);return `<button class="ch${n>=0?' yes':''}" data-o="${i}" ${n>=0?`data-n="${n+1}"`:''} ${dn?'disabled':''}>${q.ch[i]}</button>`}).join('')}</div>`}
     else h+=`<div class="chs">${ix.map(i=>`<button class="ch${u.sel.includes(i)?' no':''}${dn&&i===q.a?' yes':''}" data-c="${i}" ${dn||u.sel.includes(i)?'disabled':''}>${q.ch[i]}</button>`).join('')}</div>`}
   h+=`<div class="fb ${u.okNow?'ok':u.msg?'ng':''}" aria-live="polite">${u.okNow?lab('せいかい！','答对了！'):u.msg}</div>`;
   if(MK)return h+'</div>';
   for(let n=0;n<u.hn;n++)h+=`<div class="hint">💡 ${st.lang==='zh'?q.h.zh[n]:q.h.ja[n]}${st.lang==='mix'?`<br><span class="zh">${q.h.zh[n]}</span>`:''}</div>`;
   if(!u.okNow){h+=`<div class="tools2">${u.hn<q.h.ja.length?`<button class="tb" data-a="hint">💡 ${lab('ヒント','提示')} ${u.hn+1}/${q.h.ja.length}</button>`:''}${u.aw>=2&&!u.exp?`<button class="tb" data-a="exp">${lab('説明を見る','看解说')}</button>`:''}</div>`;if(u.exp)h+=`<div class="exp">${bi(q.e)}<p><b>${lab('説明を読んだら、もう一度答えよう。','看完解说再答一次。')}</b></p></div>`}
-  else if(kp){const w=WR[q.id];h+=`<div class="kbox"><b>✏️ ${lab('答えを漢字で、ノートに書いてみよう。','把答案用汉字写在本子上。')}</b><p>${lab('テストでは漢字で書かないと×になることがあるよ。画面を見ないで書いてね。','考试里不写汉字可能会被判错。不看屏幕自己写。')}</p>`+(u.kr?`<div class="kans">${w[0]}<small>（${w[1]}）</small></div><p>${lab('くらべてみよう。1画でもちがったら❌だよ。','对一对，有一笔不对就选❌。')}</p><div class="tools2"><button class="tb" data-a="ko">⭕ ${lab('書けた','写对了')}</button><button class="tb" data-a="kx">❌ ${lab('まちがえた・書けなかった','写错了/没写出来')}</button></div>`:`<div class="next"><button data-a="kr">${lab('書けた！答えを見る','写好了，看答案')}</button></div>`)+'</div>'}
+  else if(kp){const w=q.tw?q.wr:WR[q.id];h+=`<div class="kbox"><b>✏️ ${lab('答えを漢字で、ノートに書いてみよう。','把答案用汉字写在本子上。')}</b><p>${lab('テストでは漢字で書かないと×になることがあるよ。画面を見ないで書いてね。','考试里不写汉字可能会被判错。不看屏幕自己写。')}</p>`+(u.kr?`<div class="kans">${w[0]}<small>（${w[1]}）</small></div><p>${lab('くらべてみよう。1画でもちがったら❌だよ。','对一对，有一笔不对就选❌。')}</p><div class="tools2"><button class="tb" data-a="ko">⭕ ${lab('書けた','写对了')}</button><button class="tb" data-a="kx">❌ ${lab('まちがえた・書けなかった','写错了/没写出来')}</button></div>`:`<div class="next"><button data-a="kr">${lab('書けた！答えを見る','写好了，看答案')}</button></div>`)+'</div>'}
   else{h+=`<div class="exp">${bi(q.e)}</div><div class="next"><button data-a="next">${lab('つぎへ →','下一题 →')}</button></div>`}
   return h+'</div>';
 }
-function bindCards(){document.querySelectorAll('.pb.cur').forEach(el=>{const key=el.dataset.k,[mode,id]=key.split(':'),q=QI[id].q,u=ui[key];
+function bindCards(){document.querySelectorAll('.pb.cur').forEach(el=>{const key=el.dataset.k,[mode,id]=key.split(':'),u=ui[key],q=(u&&u.vq)||QI[id].q;
   el.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{const c=+b.dataset.c;ui._pick=q.ch[c];answer(q,mode,c===q.a,()=>u.sel.push(c),c===q.a?'':wfMsg(q,c))}));
   el.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.o;if(u.seq.includes(i))return;if(i===u.seq.length){u.seq.push(i);if(u.seq.length===q.ch.length)answer(q,mode,true);else redraw()}else{const got=u.seq.length;u.seq=[];ui._pick=(got+1)+'番目で×';answer(q,mode,false,()=>{},lab(`${got+1}番目がちがうよ。さいしょからやり直そう。`,`第${got+1}步不对，从头再来。`))}}));
   const svg=el.querySelector('.jm');if(svg&&q.t===MAP&&!u.okNow&&!u.mkWrong)svg.addEventListener('click',ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const m=svg.getScreenCTM();if(!m)return;const p=pt.matrixTransform(m.inverse());let best=null,bd=1e9;for(const n in XY){const [x,y]=XY[n],d=Math.hypot(x-p.x,y-p.y)-(n==='北海道'?18:0);if(d<bd){bd=d;best=n}}if(bd>34)return;u.tap=best;const ok=q.a.includes(best);answer(q,mode,ok,()=>{},ok?'':lab(`それは${full(best)}だよ。`,`那是${full(best)}。`))});
@@ -904,7 +918,7 @@ function openMock(keep){stopClk();view={v:'mock'};
   else{if(!mk.end){mk.end=Date.now();st.mock.push({at:mk.end,n,ok:mk.res.filter(x=>x.ok).length,ms:mk.end-mk.t0});if(st.mock.length>30)st.mock.shift();save()}
     const ok=mk.res.filter(x=>x.ok).length,ms=mk.end-mk.t0,wr=mk.res.filter(x=>!x.ok).map(x=>x.id);
     h+=`<div class="done-b"><b>${ok} / ${n}</b><p>${lab('かかった時間','用时')} ${fmt(ms)}${ms<=300000?lab('　目標クリア！','　在目标时间内！'):lab('　目標は5分。次はもう少し速く！','　目标是5分钟，下次快一点！')}</p></div>`;
-    if(wr.length){h+=`<h3>${lab('まちがえた問題','错的题')}</h3>`+wr.map(id=>{const q=QI[id].q;return `<div class="pb sv"><div class="sumv"><span class="ck">✗</span><span class="qq">${q.q}</span></div><p><b>${lab('正解','正确答案')}：${ansText(q)}</b></p><div class="exp">${bi(q.e)}</div></div>`}).join('')+`<div class="next"><button id="mkr">${lab('まちがえた問題をれんしゅう','练习错的题')}</button></div>`}
+    if(wr.length){h+=`<h3>${lab('まちがえた問題','错的题')}</h3>`+wr.map(id=>{const q=(mk.vq&&mk.vq[id])||QI[id].q;return `<div class="pb sv"><div class="sumv"><span class="ck">✗</span><span class="qq">${q.q}</span></div><p><b>${lab('正解','正确答案')}：${ansText(q)}</b></p><div class="exp">${bi(q.e)}</div></div>`}).join('')+`<div class="next"><button id="mkr">${lab('まちがえた問題をれんしゅう','练习错的题')}</button></div>`}
     else h+=`<p>${lab('ぜんぶ正解！すごい！','全对！太棒了！')}</p>`;
     h+=`<div class="tools2"><button class="tb" id="mka">${lab('もう1回','再来一次')}</button><button class="tb" id="gh">${lab('地図にもどる','回地图')}</button></div>`}
   $('#app').innerHTML=h+'</div></main>';bindLang();$('#bk').onclick=()=>{mk=null;home()};$('#gh')?.addEventListener('click',()=>{mk=null;home()});
