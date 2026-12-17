@@ -226,7 +226,7 @@ svg.sil{filter:brightness(0);opacity:.22}
 @media(max-width:600px){.gm-sh{font-size:15px}.gm-snd{width:36px}}
 @media (prefers-reduced-motion:reduce){.gm *,.gm-ko *{animation:none!important;transition:none!important}}
 </style>
-</head>
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
 <body>
 <div id="app"><p class="band">よみこみ中…</p></div>
 <div id="toast" hidden role="status"></div>
@@ -1193,5 +1193,12 @@ return{hit,miss,mount,party,home,deco,reset,state,lv,total,rev,revHit,revMiss,bo
 home();
 }
 </script>
-</body>
+<!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
+addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
+if(!document.querySelector('meta[name=quest-home]'))return;
+var d=document.createElement('div');d.id='pwa-st';d.style.cssText='text-align:center;font-size:12px;color:#8a94a6;margin:18px 0 26px';document.body.appendChild(d);
+function chk(n){if(!window.caches){return}caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf('wq-')===0}).sort().pop();if(!k)return null;return caches.open(k).then(function(c){return c.keys()})}).then(function(r){
+var t=r?r.filter(function(q){return /\.html$/.test(q.url)}).length:0,T=window.__PWA_N||0;
+if(T&&t>=T){d.textContent='✈️ オフラインでも使えます（'+t+'/'+T+'）';}else{d.textContent='⏳ オフラインの準備中…（'+t+'/'+T+'）';if(n<30)setTimeout(function(){chk(n+1)},2000)}})}
+chk(0)})})();</script><!--/pwa--></body>
 </html>
