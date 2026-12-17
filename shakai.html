@@ -809,7 +809,7 @@ function bindLog(){
   $('#redo')?.addEventListener('click',()=>{const rn=seed('w'+Date.now());revQ=wrongList().map(x=>x.id).sort(()=>rn()-.5);ui.revTitle={ja:'まちがえたことがある問題を、ぜんぶもう一度',zh:'错过的题全部重练'};ui.revFrom=null;openRev()});
   $('#cpy')?.addEventListener('click',()=>{const t=logText(),ta=$('#cpt');const show=()=>{ta.hidden=false;ta.value=t;ta.select();toast('请长按文本框全选复制')};try{navigator.clipboard.writeText(t).then(()=>toast('已复制'),show)}catch(e){show()}});
   const u=$('#unl');if(u){let k;const start=e=>{e.preventDefault();u.textContent='继续按住…';k=setTimeout(()=>{st.skip=!st.skip;save();toast(st.skip?'现在可以跳着做':'恢复按顺序做');rerender();setTimeout(()=>{const l=$('#log');if(l)l.open=true},0)},2000)};const stop=()=>{clearTimeout(k);u.textContent=st.skip?'按住2秒：恢复按顺序做':'按住2秒：允许跳着做'};u.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>u.addEventListener(ev,stop))}
-  const c=$('#clr');if(c){let armed=0;c.addEventListener('click',()=>{if(Date.now()-armed<4000){st={lang:st.lang,r:{},rvQ:{},skip:false,wu:{},mock:[],lc:{},lk:{},ev:[]};revQ=[];for(const k in ui)delete ui[k];save();toast('已清空');home();return}armed=Date.now();c.textContent='4秒内再按一次就全部清空'})}
+  const c=$('#clr');if(c){let armed=0;c.addEventListener('click',()=>{if(Date.now()-armed<4000){st={lang:st.lang,r:{},rvQ:{},skip:false,wu:{},mock:[],lc:{},lk:{},ev:[]};revQ=[];for(const k in ui)delete ui[k];save();GM.reset();toast('已清空');home();return}armed=Date.now();c.textContent='4秒内再按一次就全部清空'})}
 }
 // ---------- session ----------
 function openS(i,keep){
