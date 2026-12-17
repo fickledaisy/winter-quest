@@ -4,7 +4,7 @@
 <style>body{font-family:"Hiragino Maru Gothic ProN","PingFang SC",system-ui,sans-serif;background:#fdf6e3;color:#16213e;margin:0;padding:32px 20px;text-align:center}
 h1{font-size:28px;margin:8px 0 18px}a{display:flex;align-items:center;justify-content:center;gap:12px;max-width:420px;margin:14px auto;padding:16px 20px;border-radius:18px;font-size:24px;font-weight:700;text-decoration:none;color:#fff}
 a small{font-size:14px;font-weight:700;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 10px}
-.s{background:#e76f51}.k{background:#2a9d8f}.r{background:#457b9d}.y{background:#8e6c8a}
+.s{background:#e76f51}.k{background:#2a9d8f}.r{background:#457b9d}.y{background:#8e6c8a}.t{background:#2b2d42}
 .hero{max-width:420px;margin:0 auto 6px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:10px 14px;text-align:left}
 .lv{flex:none;font-weight:800;font-size:18px;background:#16213e;color:#fdf6e3;border-radius:14px;padding:6px 12px}.lv b{font-size:22px}
 .xw{flex:1;min-width:0}.xt{font-size:14px;font-weight:700;color:#5b6274}.bar{height:12px;border-radius:8px;background:#e6e1d3;overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ffd23f,#ff7b54)}
@@ -15,7 +15,7 @@ h3{margin:18px 0 8px;font-size:16px}.dg{display:grid;grid-template-columns:repea
 </style></head>
 <body><h1>冬休みクエスト</h1>
 <div id="hero"></div>
-<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a>
+<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a>
 <details id="dex"><summary></summary><div id="dg"></div></details>
 <script>
 {
@@ -131,7 +131,14 @@ function svg(m,sz,cls){if(!m)return'';const c=m.c,d=shade(c,-.28),l=shade(c,.35)
 return {svg};
 })();
 
-const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会'};
+RS.t17={
+ 't17-1':{ja:'ワリザンダー',zh:'除法恐龙',b:'beast',c:'#2a9d8f',g:'÷'},
+ 't17-2':{ja:'トンガリゴースト',zh:'尖尖幽灵',b:'ghost',c:'#9b8cff',g:'◯'},
+ 't17-3':{ja:'ピラミッドクラブ',zh:'金字塔蟹',b:'crab',c:'#e9c46a',g:'△'},
+ 't17-4':{ja:'エンチュウロボ',zh:'圆柱机器人',b:'robo',c:'#5b8def',g:'円'},
+ 't17-5':{ja:'カイテンドラゴン',zh:'旋转龙',b:'serp',c:'#e76f51',g:'↻',boss:1},
+ 't17-w':{ja:'ニガテキング',zh:'弱点大王',b:'cube',c:'#7b2ff7',g:'？',boss:1}}
+const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会',t17:'第17回 アニメ'};
 let H={s:{}};try{const x=JSON.parse(localStorage.getItem('quest-hero-v1')||'null');if(x&&x.s)H=x}catch(e){}
 const need=L=>80+40*L;let x=0,L=1;for(const k in H.s)x+=H.s[k].exp||0;while(x>=need(L)){x-=need(L);L++}
 const got=k=>Object.keys(RS[k]).filter(id=>H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);

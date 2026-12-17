@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第17回 ミニテスト 動画で わかる！</title>
+<meta name="claude:search" content="Animated step-by-step explanations of five 4th-grade math test problems (division by a decimal, cone net, square pyramid surface area, cylinder minus cone volume, solid of revolution surface area), each followed by a key-point check and similar practice problems played as a monster battle, for iPad. Japanese problems with Chinese explanations, switchable.">
+<style>
+/* ===== game layer ===== */
+.gm{display:flex;align-items:center;gap:10px;margin-top:8px;padding:4px 6px 4px 6px;border-radius:16px;background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.gm.boss{background:color-mix(in srgb,#ff3c3c 16%,var(--bg))}
+.gm-mon{position:relative;width:52px;height:52px;flex:none}
+.gm-mon svg{display:block;transform-origin:50% 80%}
+.gm.won .gm-mon svg{filter:grayscale(.85);opacity:.6}
+.gm-ok{position:absolute;right:-4px;bottom:-2px;background:var(--sky);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900;font-size:15px}
+.gm-mid{flex:1;min-width:0}
+.gm-nm{display:flex;gap:6px;align-items:center;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.gm-nm b{overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.gm-tag{flex:none;background:#1d2440;color:#ffd23f;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px}
+.gm-cb{flex:none;background:var(--ac);color:#fff;font-size:13px;font-weight:900;padding:1px 8px;border-radius:999px;animation:gmPulse .9s ease-in-out infinite alternate}
+.gm-hp{position:relative;height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
+.gm-hp i{display:block;height:100%;background:linear-gradient(90deg,#ff3c3c,#ff9f1c);border-radius:8px;transition:width .5s ease-out}
+.gm-hp span{position:absolute;inset:0;font-size:11px;font-weight:800;line-height:14px;text-align:right;padding-right:6px;color:var(--ink)}
+.gm-msg{font-size:14px;line-height:1.3;margin-top:3px;min-height:1.3em;font-weight:700;color:var(--ink);opacity:.85}
+.gm-sh{flex:none;font-size:19px;letter-spacing:-3px;white-space:nowrap}
+.gm-sh i{font-style:normal}.gm-sh i.x{filter:grayscale(1);opacity:.25}
+.gm-snd{flex:none;border:0;background:none;width:44px;height:44px;border-radius:50%;font-size:20px;padding:0}
+.gm-pop{position:absolute;left:26px;top:4px;z-index:2;font-weight:900;font-size:22px;color:#ff3c3c;white-space:nowrap;pointer-events:none;transform-origin:0 50%;text-shadow:0 2px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff;animation:gmPop .95s ease-out forwards}
+.gm-pop.cb{color:#ff7a00;font-size:26px}.gm-pop.fin{color:#7b2ff7;font-size:24px}
+.gm-fb{display:inline-block;margin-left:6px;font-weight:900;color:#ff5a3c}
+.gm-mon.hit svg{animation:gmHit .38s}
+.gm-mon.atk svg{animation:gmAtk .45s}
+.gm-mon.ko svg{animation:gmKo .9s forwards}
+.gm-mon.new svg{animation:gmIn .5s}
+.gm-sh.brk{animation:gmBrk .5s}
+@keyframes gmPop{0%{opacity:0;transform:translate(0,8px) scale(.6)}20%{opacity:1;transform:translate(0,-6px) scale(1.15)}100%{opacity:0;transform:translate(0,-30px)}}
+@keyframes gmHit{0%,100%{transform:none;filter:none}25%{transform:translateX(-6px) rotate(-8deg);filter:brightness(1.8)}60%{transform:translateX(5px) rotate(5deg)}}
+@keyframes gmAtk{0%,100%{transform:none}40%{transform:scale(1.3) translateY(4px)}}
+@keyframes gmKo{20%{transform:rotate(-12deg);filter:brightness(2)}100%{transform:rotate(80deg) scale(.5) translateY(30px);opacity:0}}
+@keyframes gmIn{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:none}}
+@keyframes gmBrk{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes gmPulse{to{transform:scale(1.12)}}
+.gm-ic{display:inline-flex;vertical-align:middle;margin-left:6px;gap:0}
+.gm-ic svg.ko{filter:grayscale(1);opacity:.45}
+svg.sil{filter:brightness(0);opacity:.22}
+.gm-hero{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:10px 12px;border-radius:18px;background:var(--card)}
+.gm-lv{flex:none;font-weight:800;font-size:18px;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 12px}.gm-lv b{font-size:26px}
+.gm-xpw{flex:1;min-width:0}.gm-xpt{font-size:14px;font-weight:700;color:var(--mut)}
+.gm-lvb{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}.gm-lvb i{display:block;height:100%;background:linear-gradient(90deg,#2a7fff,#7b2ff7);border-radius:8px}
+.gm-dexb{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:14px;background:var(--bg);padding:6px 12px 6px 6px;min-height:48px;font-size:13px;line-height:1.25;text-align:left}.gm-dexb b{font-size:16px}
+#gmdex{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.55)}#gmdex[hidden]{display:none}
+.gm-dbox{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:22px;padding:18px}
+.gm-dbox h2{margin:0;font-size:22px}.gm-dbox>p{margin:4px 0 12px;color:var(--mut);font-size:15px}
+.gm-dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.gm-dc{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card);border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.25}
+.gm-dc b{font-size:14px}.gm-dc svg{flex:none}.gm-dc small{color:var(--mut)}
+.gm-x{display:block;width:100%;min-height:48px;margin-top:14px;border:2px solid var(--line);border-radius:14px;background:none;font-weight:700}
+.gm-ko{margin:6px 0 4px}.gm-kos{display:flex;justify-content:center;gap:8px}.gm-kos svg{filter:grayscale(.6);opacity:.75;transform:rotate(-8deg)}
+.gm-ko p{margin:4px 0}.gm-xp{font-weight:800;color:var(--sky)}.gm-lu{font-weight:900;color:var(--ac);font-size:20px}
+.gm-ko .gm-lvb{max-width:260px;margin:4px auto}
+@media(max-width:600px){.gm-sh{font-size:15px}.gm-snd{width:36px}}
+@media (prefers-reduced-motion:reduce){.gm *,.gm-ko *{animation:none!important;transition:none!important}}
+
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2440;--mut:#5a6080;--hero:#ffd23f;--card:#f4f6ff;--line:#d9ddf2;--ac:#ff5a3c;--sky:#2a7fff;--f1:#fff0a8;--f2:#ffd3c7;--f3:#d6e8ff;--ok:#1a9c5b;--ff:"Hiragino Maru Gothic ProN","Hiragino Sans","PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141833;--ink:#eef0ff;--mut:#aab0d6;--hero:#20254a;--card:#1d2246;--line:#363d70;--ac:#ff7d61;--sky:#7ab4ff;--f1:#57491a;--f2:#6a2f25;--f3:#223f6e;--ok:#4cd391}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--ff);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.band{padding-left:max(3vw,14px);padding-right:max(3vw,14px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--hero);padding-top:14px;padding-bottom:12px}
+.hrow{margin:0 0 8px}
+.homeb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.homeb svg{width:20px;height:20px;flex:none;fill:currentColor}
+.homeb small.zs,.big small.zs,.sb small.zs{display:inline;margin-left:6px;opacity:.8;font-size:.85em}
+small.zs{display:block;font-size:.8em;opacity:.75}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.1;margin:0;font-weight:800}
+.sub{margin:6px 0 0;font-size:16px}
+.lang{display:flex;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding-top:16px;padding-bottom:60px}
+.lead{font-size:18px;font-weight:700;margin:4px 0 14px}
+.mut{color:var(--mut)}.sm{font-size:14px;margin:4px 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pc{border:0;background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;position:relative;min-height:170px}
+.pc .pn{font-size:22px;font-weight:800}.pc b{font-size:18px;line-height:1.3}
+.pc .pm{position:absolute;right:8px;top:6px}
+.pc.done{outline:3px solid var(--ok)}
+.pst{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.pst i{font-style:normal;font-size:12px;font-weight:700;background:var(--bg);border-radius:999px;padding:2px 8px;color:var(--mut)}.pst i.y{background:var(--ok);color:#fff}
+.rvbox{margin:20px 0}
+.big{border:0;border-radius:16px;background:var(--ac);color:#fff;font-weight:800;font-size:18px;min-height:52px;padding:10px 20px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.big.b2{background:#7b2ff7}
+.sb{border:2px solid var(--line);background:var(--bg);border-radius:14px;font-weight:700;font-size:16px;min-height:48px;padding:8px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.card{background:var(--card);border-radius:22px;padding:16px 18px;margin:0 0 16px}
+.ql{font-weight:800;font-size:15px;color:var(--ac);margin-bottom:6px}
+.ql2{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--mut);margin-bottom:4px}
+.pnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pg{display:flex;gap:6px}.pg .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-weight:800}.pg .dot.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qwrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.qt{flex:1 1 300px;font-size:18px;line-height:1.75}
+.qf{flex:0 1 300px;color:var(--ink)}.qf svg{width:100%;height:auto;display:block}
+.bigq .fr{font-size:.9em}
+.qt .bigq{display:block;font-size:26px;font-weight:800;margin:6px 0;text-align:center}
+.fig .ft{font-family:var(--ff)}
+.you{margin-top:12px;background:var(--bg);border-left:6px solid var(--hero);border-radius:10px;padding:8px 12px;font-size:16px}.you b{display:block;font-size:13px;color:var(--mut)}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-size:.88em;line-height:1.12;vertical-align:middle;margin:0 2px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+mark{background:color-mix(in srgb,var(--hero) 70%,transparent);color:inherit;border-radius:6px;padding:0 4px}
+.okm{color:var(--ok)}
+/* player */
+.pgrid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.pgrid2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.play.nocv .pgrid2{grid-template-columns:1fr}}
+.cvw{background:var(--bg);border-radius:16px;overflow:hidden}
+.cvw[hidden]{display:none}
+#cv{display:block;width:100%;height:clamp(250px,min(58vw,52vh),470px);touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:10px}
+.cap{margin:0;font-size:18px;font-weight:700;line-height:1.65}
+.eqs{display:flex;flex-direction:column;gap:6px}
+.eq{background:var(--bg);border-radius:12px;padding:6px 14px;font-size:20px;font-weight:700;line-height:1.6;font-variant-numeric:tabular-nums}
+.nocv .eq{font-size:24px}
+.eq.in{animation:eqIn .45s both}
+@keyframes eqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.key{background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:2px solid var(--ac);border-radius:14px;padding:8px 12px;font-weight:700}.key b{display:block;color:var(--ac);font-size:13px}
+.key[hidden]{display:none}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl #next{margin-left:auto}
+.steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.steps i{width:10px;height:10px;border-radius:50%;background:var(--line)}.steps i.dn{background:var(--mut)}.steps i.on{background:var(--ac);width:22px;border-radius:6px}.steps span{font-size:13px;color:var(--mut);margin-left:6px;font-weight:700}
+/* cancel animation */
+.cnl{display:inline-flex;align-items:center;gap:8px;font-size:28px;padding:22px 0}
+.cnl .fr{font-size:1em}
+.cx{position:relative;display:inline-block}
+.cx s{text-decoration:none;position:relative}
+.cx s::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:3px;background:var(--ac);transform:rotate(-25deg) scaleX(0);transform-origin:left;animation:strike .4s .6s forwards}
+.cx em{position:absolute;left:50%;transform:translateX(-50%);top:-20px;font-style:normal;font-size:.62em;color:var(--ac);opacity:0;animation:fade .3s 1s forwards}
+.cx.dn em{top:auto;bottom:-22px}
+@keyframes strike{to{transform:rotate(-25deg) scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+.cnn{font-size:16px;color:var(--mut);margin-top:2px}
+/* gate */
+.gq{font-size:18px;font-weight:700;margin:0 0 10px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.ch{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;font-size:19px;font-weight:700;min-height:56px}
+.ch.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.ch.ng{border-color:var(--ac);opacity:.7}
+.fb{font-weight:700;margin:10px 0 0;min-height:1.5em}.fb.good{color:var(--ok)}.fb.bad{color:var(--ac)}.fb small{color:var(--mut);font-weight:700}
+.lock{margin:0}
+/* question */
+.pq{background:var(--bg);border-radius:18px;padding:14px 16px;margin-top:12px}
+.ans{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:22px;font-weight:800;flex-wrap:wrap}
+.fld{min-width:64px;height:54px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-size:24px;font-weight:800;padding:0 8px}
+.fld.wide{min-width:150px}.fld.on{border-color:var(--sky)}
+.fr.fin{gap:4px}.fr.fin>.fld:first-child{border-bottom:3px solid var(--line)}
+.fr.fin .fld{height:44px;min-width:56px;font-size:20px}
+.fr.fin::after{content:"";order:1}
+.fr.fin{position:relative;padding:0}
+.fr.fin>.fld:first-child{margin-bottom:6px}
+.fr.fin>.fld:first-child::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px solid currentColor}
+.un,.pre{font-size:20px}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;margin-top:12px}
+.pad button{height:56px;border:0;border-radius:14px;background:var(--card);font-size:24px;font-weight:800;box-shadow:0 2px 0 var(--line)}
+.pad span{display:block}
+.hints p{margin:8px 0 0;background:color-mix(in srgb,var(--hero) 25%,var(--bg));border-radius:12px;padding:8px 12px;font-weight:700}
+.sol{margin-top:12px;display:flex;flex-direction:column;gap:6px}.sol[hidden]{display:none}.sol>b{color:var(--sky)}.sol .eq{background:var(--card);font-size:18px}
+.won{padding:6px 0}.won p{font-size:18px;font-weight:800}
+details.log{margin:12px 0 32px;background:var(--card);border-radius:18px;padding:10px 16px}
+details.log summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.log table{width:100%;border-collapse:collapse;font-size:15px}.log td,.log th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.log .scroll{overflow-x:auto}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:700;max-width:92vw;text-align:center}
+#toast[hidden]{display:none}#toast.big{font-size:20px}
+.qhov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.5)}
+.qhbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.qhbox h2{margin:0 0 10px;font-size:20px}
+.qhbox a{display:flex;align-items:center;justify-content:center;min-height:52px;margin:8px 0;border-radius:14px;color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+.qh-sansu{background:#e76f51}.qh-kokugo{background:#2a9d8f}.qh-rika{background:#457b9d}.qh-shakai{background:#8e6c8a}
+.qhx{display:block;width:100%;min-height:44px;margin-top:6px;border:2px solid var(--line);border-radius:14px;background:none;font-size:16px;font-weight:700}
+.gm{background:var(--bg)!important}.gm.boss{background:color-mix(in srgb,#ff3c3c 14%,var(--bg))!important}
+@media(max-width:600px){.qt{font-size:17px}.eq{font-size:18px}.nocv .eq{font-size:20px}.cap{font-size:17px}.pad{grid-template-columns:repeat(3,64px)}}
+@media (prefers-reduced-motion:reduce){.eq.in{animation:none}.cx s::after{animation:none;transform:rotate(-25deg)}.cx em{animation:none;opacity:1}}
+
+.bx{display:inline-block;width:1.05em;height:1.05em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em;margin:0 2px;box-sizing:border-box}
+
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="hrow" id="homeb"></div>
+<div class="top"><h1 id="ttl"></h1><div class="lang" role="group" aria-label="language"><button type="button" data-m="mix">問題 日本語＋讲解 中文</button><button type="button" data-m="zh">全部中文</button><button type="button" data-m="ja">ぜんぶ日本語</button></div></div>
+<p class="sub" id="sub"></p><div id="hero"></div></div></header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<div id="gmdex" hidden></div><div id="toast" hidden></div>
+<script>
+window.T17_HOME='index.html';window.T17_LINKS=[];
+</script>
+<script>
+/* ===== game layer: original monsters (SVG) ===== */
+const GMON=(()=>{
+const K='#1d2440';
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(a<0?v*(1+a):v+(255-v)*a));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const st=`stroke="${K}" stroke-width="4" stroke-linejoin="round"`;
+const B={
+ blob:(c,d,l)=>({s:`<path d="M14,102 C8,72 24,36 60,34 C96,36 112,72 106,102 C98,110 22,110 14,102Z" fill="${c}" ${st}/><ellipse cx="38" cy="52" rx="10" ry="6" fill="#fff" opacity=".45"/>`,top:36,gy:52,ey:72,my:90,es:28}),
+ ghost:(c,d,l)=>({s:`<path d="M22,66 C12,70 9,80 15,88 M98,66 C108,70 111,80 105,88" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M22,106 V58 C22,30 40,16 60,16 C80,16 98,30 98,58 V106 L88,97 L78,106 L69,97 L60,106 L51,97 L42,106 L32,97Z" fill="${c}" ${st}/><ellipse cx="40" cy="34" rx="9" ry="5" fill="#fff" opacity=".45"/>`,top:18,gy:36,ey:60,my:82,es:26}),
+ block:(c,d,l)=>({s:`<rect x="7" y="56" width="18" height="32" rx="7" fill="${d}" ${st}/><rect x="95" y="56" width="18" height="32" rx="7" fill="${d}" ${st}/><rect x="31" y="95" width="20" height="15" rx="4" fill="${d}" ${st}/><rect x="69" y="95" width="20" height="15" rx="4" fill="${d}" ${st}/><rect x="22" y="28" width="76" height="72" rx="12" fill="${c}" ${st}/><path d="M32,40 l8,10 l-4,8 M88,86 l-8,-6 l2,-8" stroke="${d}" stroke-width="3" fill="none"/>`,top:30,gy:46,ey:66,my:86,es:28}),
+ wing:(c,d,l)=>({s:`<path d="M34,58 L4,34 L12,58 L0,72 L22,72 L30,82Z M86,58 L116,34 L108,58 L120,72 L98,72 L90,82Z" fill="${d}" ${st}/><path d="M40,42 L42,20 L56,36Z M80,42 L78,20 L64,36Z" fill="${c}" ${st}/><ellipse cx="60" cy="68" rx="32" ry="34" fill="${c}" ${st}/><path d="M48,101 v7 M72,101 v7" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,gy:50,ey:68,my:88,es:26}),
+ beast:(c,d,l)=>({s:`<path d="M92,90 C114,86 114,58 102,52" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M92,90 C114,86 114,58 102,52" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M30,50 L30,14 L54,36Z M90,50 L90,14 L66,36Z" fill="${c}" ${st}/><path d="M35,40 L35,26 L45,35Z M85,40 L85,26 L75,35Z" fill="${d}"/><ellipse cx="42" cy="106" rx="12" ry="7" fill="${d}" ${st}/><ellipse cx="78" cy="106" rx="12" ry="7" fill="${d}" ${st}/><circle cx="60" cy="68" r="38" fill="${c}" ${st}/><ellipse cx="60" cy="88" rx="17" ry="11" fill="#fff" opacity=".5"/>`,top:32,gy:48,ey:68,my:90,es:28}),
+ cube:(c,d,l)=>({s:`<path d="M26,46 L44,28 L96,28 L78,46Z" fill="${l}" ${st}/><path d="M78,46 L96,28 L96,86 L78,104Z" fill="${d}" ${st}/><rect x="26" y="46" width="52" height="58" fill="${c}" ${st}/><path d="M34,104 v6 M70,104 v6" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,cx:52,gx:61,gy:37,gr:9,ey:66,my:88,es:22}),
+ jelly:(c,d,l)=>({s:[30,45,60,75,90].map(x=>`<path d="M${x},72 C${x-7},84 ${x+7},94 ${x},108" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M${x},72 C${x-7},84 ${x+7},94 ${x},108" fill="none" stroke="${d}" stroke-width="3.5" stroke-linecap="round"/>`).join('')+`<path d="M14,76 C14,18 106,18 106,76 C90,84 30,84 14,76Z" fill="${c}" ${st}/><ellipse cx="38" cy="44" rx="9" ry="5" fill="#fff" opacity=".45"/>`,top:34,gy:47,gr:10,ey:62,er:7,my:73,es:34}),
+ crab:(c,d,l)=>({s:`<path d="M30,78 L12,92 M32,86 L16,104 M90,78 L108,92 M88,86 L104,104" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M36,64 L22,44 M84,64 L98,44 M50,56 L46,30 M70,56 L74,30" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M8,40 C4,24 24,18 30,32 L22,38 L28,44 C22,52 10,50 8,40Z M112,40 C116,24 96,18 90,32 L98,38 L92,44 C98,52 110,50 112,40Z" fill="${c}" ${st}/><ellipse cx="60" cy="72" rx="34" ry="24" fill="${c}" ${st}/>`,top:16,gy:66,gr:10,eyes:[[46,26],[74,26]],er:7,my:86}),
+ robo:(c,d,l)=>({s:`<path d="M60,24 V9" stroke="${K}" stroke-width="4"/><circle cx="60" cy="8" r="5" fill="#ff5a3c" stroke="${K}" stroke-width="3"/><rect x="14" y="74" width="22" height="11" rx="5" fill="${d}" ${st}/><rect x="84" y="74" width="22" height="11" rx="5" fill="${d}" ${st}/><rect x="34" y="68" width="52" height="40" rx="8" fill="${d}" ${st}/><circle cx="22" cy="46" r="6" fill="${d}" ${st}/><circle cx="98" cy="46" r="6" fill="${d}" ${st}/><rect x="26" y="22" width="68" height="48" rx="10" fill="${c}" ${st}/>`,top:14,gy:89,gr:10,ey:42,er:8,my:59,es:26,mouth:'grill'}),
+ serp:(c,d,l)=>({s:`<ellipse cx="60" cy="101" rx="45" ry="11" fill="${d}" ${st}/><ellipse cx="60" cy="87" rx="37" ry="11" fill="${c}" ${st}/><path d="M44,84 C40,62 44,48 60,44 C76,48 80,62 76,84Z" fill="${c}" ${st}/><path d="M60,62 v10 l-5,6 M60,72 l5,6" fill="none" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="42" rx="30" ry="22" fill="${c}" ${st}/>`,top:22,gy:88,gr:9,ey:38,es:26,er:8,my:53}),
+ owl:(c,d,l)=>({s:`<path d="M32,40 L26,12 L48,32Z M88,40 L94,12 L72,32Z" fill="${d}" ${st}/><ellipse cx="26" cy="72" rx="10" ry="24" fill="${d}" ${st}/><ellipse cx="94" cy="72" rx="10" ry="24" fill="${d}" ${st}/><ellipse cx="60" cy="68" rx="34" ry="40" fill="${c}" ${st}/><ellipse cx="60" cy="88" rx="20" ry="16" fill="#fff" opacity=".5"/><path d="M48,106 v5 M72,106 v5" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,gy:89,gr:10,ey:56,er:11,es:30,mouth:'beak',my:70})
+};
+const eye=(x,y,r,boss,side)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="${(x+r*.22).toFixed(1)}" cy="${(y+r*.15).toFixed(1)}" r="${(r*.48).toFixed(1)}" fill="${K}"/><circle cx="${(x+r*.05).toFixed(1)}" cy="${(y-r*.18).toFixed(1)}" r="${(r*.17).toFixed(1)}" fill="#fff"/>`+
+ (boss?`<path d="${side<0?`M${x-r-2},${y-r-5} L${x+r},${y-r+2}`:side>0?`M${x-r},${y-r+2} L${x+r+2},${y-r-5}`:`M${x-r},${y-r-2} L${x+r},${y-r-2}`}" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`:'');
+const mouth=(k,x,y,c)=>({
+ smile:`<path d="M${x-10},${y} Q${x},${y+9} ${x+10},${y}" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+ o:`<ellipse cx="${x}" cy="${y+2}" rx="5.5" ry="6.5" fill="${K}"/>`,
+ zig:`<path d="M${x-12},${y+2} l6,-4 l6,4 l6,-4 l6,4" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ teeth:`<path d="M${x-14},${y-3} H${x+14} Q${x+12},${y+11} ${x},${y+12} Q${x-12},${y+11} ${x-14},${y-3}Z" fill="${K}"/><path d="M${x-11},${y-3} L${x-7},${y+4} L${x-3},${y-3}Z M${x+3},${y-3} L${x+7},${y+4} L${x+11},${y-3}Z" fill="#fff"/>`,
+ grill:`<rect x="${x-15}" y="${y-5}" width="30" height="11" rx="3" fill="${K}"/><path d="M${x-7},${y-5} v11 M${x},${y-5} v11 M${x+7},${y-5} v11" stroke="${c}" stroke-width="2"/>`,
+ beak:`<path d="M${x-7},${y-4} L${x+7},${y-4} L${x},${y+7}Z" fill="#ffb627" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`}[k]||'');
+/* m = {b,c,g,e,m,boss} */
+function svg(m,sz,cls){if(!m)return'';const c=m.c,d=shade(c,-.28),l=shade(c,.35),A=B[m.b](c,d,l),cx=A.cx||60,boss=!!m.boss,
+ er=A.er||((m.e||2)==1?11:8);let ex=A.eyes;
+ if(!ex){const n=m.e||2,es=A.es||26;ex=n==1?[[cx,A.ey]]:n==2?[[cx-es/2,A.ey],[cx+es/2,A.ey]]:[[cx-es*.8,A.ey],[cx,A.ey-3],[cx+es*.8,A.ey]]}
+ const r=(m.e==3?er*.8:m.e==1?er*1.3:er);
+ const gx=A.gx||cx,gy=A.gy,gr=A.gr||11,g=String(m.g||''),fs=g.length>=2?(gr<10?8:10):(gr<10?11:15);
+ const mk=A.mouth||(boss?'teeth':m.m||'smile');
+ return `<svg viewBox="0 -12 120 132" width="${sz}" height="${sz}" ${cls?`class="${cls}"`:''} aria-hidden="true" focusable="false"><ellipse cx="60" cy="114" rx="40" ry="5" fill="${K}" opacity=".18"/>${A.s}`+
+ (g?`<circle cx="${gx}" cy="${gy}" r="${gr}" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="${gx}" y="${(gy+fs*.36).toFixed(1)}" font-size="${fs}" text-anchor="middle" font-weight="800" fill="${K}" style="font-family:inherit">${g}</text>`:'')+
+ ex.map(([x,y],i)=>eye(x,y,r,boss,ex.length==1?0:i==0?-1:i==ex.length-1?1:0)).join('')+mouth(mk,cx,A.my,c)+
+ (boss?(T=>`<path d="M${cx-17},${T+4} L${cx-19},${T-12} L${cx-9},${T-4} L${cx},${T-17} L${cx+9},${T-4} L${cx+19},${T-12} L${cx+17},${T+4}Z" fill="#ffc531" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle cx="${cx}" cy="${T-3}" r="3" fill="#ff5a3c"/>`)(A.top-6):'')+`</svg>`}
+return {svg};
+})();
+
+/* ===== tiny 3D/2D canvas engine for the animated explanations ===== */
+const ENG=(()=>{
+const css=()=>{const s=getComputedStyle(document.documentElement);return{ink:s.getPropertyValue('--ink').trim()||'#1d2440',card:s.getPropertyValue('--card').trim()||'#f4f6ff',mut:s.getPropertyValue('--mut').trim()||'#5a6080',dark:matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark'}};
+const hex=h=>{h=h.replace('#','');if(h.length==3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[n>>16,n>>8&255,n&255]};
+const rgba=(c,a,k=1)=>{const[r,g,b]=hex(c);const f=v=>Math.max(0,Math.min(255,Math.round(k>=1?v+(255-v)*(k-1):v*k)));return`rgba(${f(r)},${f(g)},${f(b)},${a})`};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const TAU=Math.PI*2,D2R=Math.PI/180;
+
+/* 3D renderer: parallel projection, painter's sort */
+function R3(ctx,W,H,P,C){
+ const items=[],labels=[];
+ const s=Math.min(W,H)*P.zoom,ox=W*(P.ox==null?.5:P.ox),oy=H*(P.oy==null?.5:P.oy);
+ const cy=Math.cos(P.yaw||0),sy=Math.sin(P.yaw||0),cp=Math.cos(P.pitch||0),sp=Math.sin(P.pitch||0);
+ const T=[P.tx||0,P.ty||0,P.tz||0];
+ const tr=p=>{const x=p[0]+T[0],y=p[1]+T[1],z=p[2]+T[2];const X=x*cy-y*sy,Y=x*sy+y*cy;return[X,Y*sp+z*cp,Y*cp-z*sp]};
+ const pj=p=>{const t=tr(p);return[ox+t[0]*s,oy-t[1]*s,t[2]]};
+ const L=[-.35,.55,-.76];
+ function poly(pts,fill,a=1,o={}){if(a<=.004)return;const v=pts.map(tr),q=v.map(t=>[ox+t[0]*s,oy-t[1]*s]);
+  let d=0;v.forEach(t=>d+=t[2]);d/=v.length;
+  let k=1;if(!o.flat&&v.length>=3){const a1=[v[1][0]-v[0][0],v[1][1]-v[0][1],v[1][2]-v[0][2]],b1=[v[2][0]-v[0][0],v[2][1]-v[0][1],v[2][2]-v[0][2]];
+   let n=[a1[1]*b1[2]-a1[2]*b1[1],a1[2]*b1[0]-a1[0]*b1[2],a1[0]*b1[1]-a1[1]*b1[0]];const m=Math.hypot(...n)||1;n=n.map(x=>x/m);
+   k=.78+.3*Math.abs(n[0]*L[0]+n[1]*L[1]+n[2]*L[2])}
+  items.push({t:'p',q,d:d+(o.bias||0),fill,a,k,edge:o.edge})}
+ function line(pts,col,w=2,a=1,o={}){if(a<=.004)return;const v=pts.map(pj);
+  for(let i=0;i+1<v.length;i++)items.push({t:'l',q:[v[i],v[i+1]],d:(v[i][2]+v[i+1][2])/2-(o.front?1e3:.02),col,w,a,dash:o.dash});}
+ function label(p,txt,o={}){if((o.a==null?1:o.a)<=.01)return;const q=pj(p);labels.push({x:q[0]+(o.dx||0),y:q[1]+(o.dy||0),txt,o})}
+ function flush(){items.sort((a,b)=>b.d-a.d);
+  for(const it of items){ctx.globalAlpha=1;
+   if(it.t=='p'){ctx.beginPath();it.q.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();
+    const f=rgba(it.fill,it.a,it.k);ctx.fillStyle=f;ctx.fill();ctx.strokeStyle=it.edge?rgba(it.edge,it.a):f;ctx.lineWidth=it.edge?1.6:.8;ctx.setLineDash([]);ctx.stroke()}
+   else{ctx.beginPath();ctx.moveTo(it.q[0][0],it.q[0][1]);ctx.lineTo(it.q[1][0],it.q[1][1]);ctx.strokeStyle=it.col=='ink'?C.ink:it.col;ctx.globalAlpha=it.a;ctx.lineWidth=it.w;ctx.lineCap='round';ctx.setLineDash(it.dash||[]);ctx.stroke();ctx.setLineDash([])}}
+  ctx.globalAlpha=1;labels.forEach(l=>text(ctx,l.x,l.y,l.txt,l.o,C))}
+ return{poly,line,label,flush,pj,s}}
+
+/* text with a halo; "n/d" inside the text is drawn as a vertical fraction */
+function segs(t){return String(t).split(/(\d+\/\d+)/).filter(x=>x!=='')}
+function text(ctx,x,y,t,o,C){const a=o.a==null?1:o.a;if(a<=.01)return;ctx.save();ctx.globalAlpha=a;const fs=o.fs||16,ff='"Hiragino Maru Gothic ProN","Hiragino Sans","PingFang SC","Noto Sans CJK JP",sans-serif',F1=`800 ${fs}px ${ff}`,F2=`800 ${Math.round(fs*.78)}px ${ff}`;
+ const sg=segs(t),hasF=sg.some(s=>/^\d+\/\d+$/.test(s));
+ const wOf=s=>{if(/^\d+\/\d+$/.test(s)){ctx.font=F2;const[n,d]=s.split('/');return Math.max(ctx.measureText(n).width,ctx.measureText(d).width)+6}ctx.font=F1;return ctx.measureText(s).width};
+ const tw=sg.reduce((a,s)=>a+wOf(s),0),h=(hasF?fs*1.75:fs)+10;
+ const al=o.al||'center',left=al=='left'?x:al=='right'?x-tw:x-tw/2;
+ ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round';
+ const fg=o.box?(o.col||'#fff'):(o.col=='ink'||!o.col?C.ink:o.col);
+ if(o.box){ctx.fillStyle=o.box;rr(ctx,left-7,y-h/2,tw+14,h,8);ctx.fill()}
+ let cx=left;for(const s of sg){const w=wOf(s);
+  const put=(str,px,py,font)=>{ctx.font=font;if(!o.box){ctx.strokeStyle=C.card;ctx.lineWidth=5;ctx.strokeText(str,px,py)}ctx.fillStyle=fg;ctx.fillText(str,px,py)};
+  if(/^\d+\/\d+$/.test(s)){const[n,d]=s.split('/');ctx.font=F2;const f2=Math.round(fs*.78);
+   put(n,cx+(w-ctx.measureText(n).width)/2,y-f2*.58,F2);ctx.font=F2;put(d,cx+(w-ctx.measureText(d).width)/2,y+f2*.62,F2);
+   if(!o.box){ctx.strokeStyle=C.card;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx+2,y);ctx.lineTo(cx+w-2,y);ctx.stroke()}
+   ctx.strokeStyle=fg;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx+2,y);ctx.lineTo(cx+w-2,y);ctx.stroke()}
+  else put(s,cx,y+1,F1);cx+=w}
+ ctx.restore()}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+
+/* ---- shared mesh helpers ---- */
+// disk (or ring) at height z, center c, radii r0..r1, angle range
+function ring(R,c,z,r0,r1,fill,a,o={}){const n=o.n||48,a0=o.a0||0,a1=o.a1==null?TAU:o.a1;
+ for(let i=0;i<n;i++){const t0=a0+(a1-a0)*i/n,t1=a0+(a1-a0)*(i+1)/n,p=(r,t)=>[c[0]+r*Math.cos(t),c[1]+r*Math.sin(t),z];
+  R.poly(r0>0?[p(r0,t0),p(r1,t0),p(r1,t1),p(r0,t1)]:[[c[0],c[1],z],p(r1,t0),p(r1,t1)],fill,a,o)}}
+function circ(c,z,r,n=64,a0=0,a1=TAU){const out=[];for(let i=0;i<=n;i++){const t=a0+(a1-a0)*i/n;out.push([c[0]+r*Math.cos(t),c[1]+r*Math.sin(t),z])}return out}
+// surface of revolution of segment (r1,z1)-(r2,z2) around z axis, angles a0..a1
+function rev(R,seg,a0,a1,fill,a,o={}){const n=Math.max(2,Math.round((o.n||56)*Math.abs(a1-a0)/TAU)),[[r1,z1],[r2,z2]]=seg,m=o.m||1;
+ for(let j=0;j<m;j++){const ra=r1+(r2-r1)*j/m,rb=r1+(r2-r1)*(j+1)/m,za=z1+(z2-z1)*j/m,zb=z1+(z2-z1)*(j+1)/m;
+ for(let i=0;i<n;i++){const t0=a0+(a1-a0)*i/n,t1=a0+(a1-a0)*(i+1)/n,p=(r,z,t)=>[r*Math.cos(t)+(o.c?o.c[0]:0),r*Math.sin(t)+(o.c?o.c[1]:0),z+(o.dz||0)];
+  R.poly([p(ra,za,t0),p(rb,zb,t0),p(rb,zb,t1),p(ra,za,t1)],fill,a,o)}}}
+// cone surface folded from a sector: slant L, base r, fold t (0 flat .. 1 closed).
+// sector sits around direction psi0, apex at origin; flat = in plane z=0; folded hangs downward (sgn=-1) or upward (sgn=1).
+function coneFold(L,r,t,psi0){const th0=TAU*r/L,rho=L+(r-L)*t,h=Math.sqrt(Math.max(0,L*L-rho*rho));
+ return(s,ph)=>{const psi=psi0+(ph-th0/2)*L/rho,rr=s*rho/L;return[rr*Math.cos(psi),rr*Math.sin(psi),-s*h/L]}}
+
+/* ======================= scenes ======================= */
+const S={};
+
+/* --- Q1: tape of 12 split into quarters, grouped by 9 --- */
+S.tape={def:{q:0,g:0,one:0,lab:1,rem:0},
+ draw(ctx,W,H,P,C){const m=Math.min(34,W*.05),x0=m,x1=W-m,w=x1-x0,u=w/12,h=Math.min(72,H*.17),y=H*.42-h/2;
+  const cols=['#ff9f43','#54a0ff','#1dd1a1','#f368e0','#feca57'];
+  // 12 big cells
+  for(let i=0;i<12;i++){ctx.fillStyle=rgba(C.dark?'#3a4170':'#ffffff',1);ctx.fillRect(x0+i*u,y,u,h)}
+  // grouping by 9 quarters
+  const g=P.g;for(let k=0;k<6;k++){const vis=Math.max(0,Math.min(1,g-k));if(vis<=0)continue;const a=k*9,b=Math.min(48,a+9),cnt=b-a;
+   ctx.fillStyle=rgba(k<5?cols[k]:'#c8d0e0',.85*vis);ctx.fillRect(x0+a*u/4,y,cnt*u/4*Math.min(1,vis*1.4),h)}
+  // "one" = 2.25 highlight on top
+  if(P.one>.01){ctx.fillStyle=rgba('#ff9f43',.85*P.one);ctx.fillRect(x0,y,9*u/4,h)}
+  // quarter lines
+  if(P.q>.01){ctx.strokeStyle=C.ink;ctx.globalAlpha=.45*P.q;ctx.lineWidth=1;for(let i=1;i<48;i++){if(i%4==0)continue;const x=x0+i*u/4;ctx.beginPath();ctx.moveTo(x,y+h*.25);ctx.lineTo(x,y+h*.75);ctx.stroke()}ctx.globalAlpha=1}
+  ctx.strokeStyle=C.ink;ctx.lineWidth=2;for(let i=0;i<=12;i++){const x=x0+i*u;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x,y+h);ctx.stroke()}
+  ctx.strokeRect(x0,y,w,h);
+  if(P.lab>.01)for(let i=0;i<=12;i++)text(ctx,x0+i*u,y+h+16,String(i),{fs:14,a:P.lab},C);
+  if(P.one>.01){const xe=x0+9*u/4;ctx.globalAlpha=P.one;ctx.strokeStyle='#e8590c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x0,y-10);ctx.lineTo(xe,y-10);ctx.stroke();ctx.globalAlpha=1;
+   text(ctx,(x0+xe)/2,y-28,P.oneT||'2.25',{fs:17,a:P.one,col:'#e8590c'},C)}
+  if(P.g>.01){for(let k=0;k<5;k++){const vis=Math.max(0,Math.min(1,g-k-.4));if(vis>0)text(ctx,x0+(k*9+4.5)*u/4,y-18,['①','②','③','④','⑤'][k],{fs:20,a:vis},C)}
+   const vr=Math.max(0,Math.min(1,g-5));if(vr>0)text(ctx,x0+46.5*u/4,y-16,P.remT||'3こ',{fs:15,a:vr},C)}
+  if(P.q>.5&&P.qT)text(ctx,W/2,y+h+46,P.qT,{fs:16,a:(P.q-.5)*2,col:C.mut},C);
+  if(P.rem>.01)text(ctx,W/2,y+h+46,P.remL,{fs:17,a:P.rem,box:'#e8590c'},C)}};
+
+/* --- Q2: cone net (top view) and folding --- */
+S.cone={def:{yaw:0,pitch:Math.PI/2,zoom:.042,ox:.5,oy:.5,tx:-7.6,ty:4.4,tz:0,f:0,d:0,arc:0,big:0,seg:0,lab:1,rat:0,cl:0},
+ draw(ctx,W,H,P,C){const R=R3(ctx,W,H,P,C),L=12,r=4,a0=-107*D2R,th=120*D2R,phc=-20*D2R,psi0=a0+th/2;
+  const F=coneFold(L,r,P.f,psi0),ns=8,na=48;
+  const toPh=ph=>ph; // local sector angle 0..th maps through F
+  for(let i=0;i<ns;i++)for(let j=0;j<na;j++){const s0=L*i/ns,s1=L*(i+1)/ns,p0=th*j/na,p1=th*(j+1)/na;
+   R.poly([F(s0,p0),F(s1,p0),F(s1,p1),F(s0,p1)],'#8ecae6',.93)}
+  // sector edges
+  const edge=ph=>{const o=[];for(let i=0;i<=8;i++)o.push(F(L*i/8,ph));return o};
+  R.line(edge(0),'ink',2);R.line(edge(th),'ink',2);
+  const arcP=[];for(let j=0;j<=72;j++)arcP.push(F(L,th*j/72));
+  R.line(arcP,'ink',2);if(P.arc>.01)R.line(arcP,'#ff7a00',6,P.arc);
+  // base disk: slides from net position to under the cone
+  const h1=Math.sqrt(L*L-r*r),c0=[(L+r)*Math.cos(phc),(L+r)*Math.sin(phc),0],c1=[0,0,-h1],e=P.d,c=[lerp(c0[0],c1[0],e),lerp(c0[1],c1[1],e),lerp(c0[2],c1[2],e)];
+  ring(R,c,c[2],0,r,'#ffd166',.95,{n:40});
+  const cp=circ(c,c[2],r,64);R.line(cp,'ink',2);if(P.arc>.01)R.line(cp,'#ff7a00',6,P.arc);
+  // big circle (radius = 母線) around apex
+  if(P.big>.01){R.line(circ([0,0],0,L,96),'#7b61ff',2.5,P.big,{dash:[7,6]});R.label([L*Math.cos(150*D2R),L*Math.sin(150*D2R),0],P.bigT||'',{a:P.big,col:'#7b61ff',fs:15,dy:-14})}
+  // original labels: 20cm line, 120°, x
+  const u=[Math.cos(phc),Math.sin(phc),0],at=k=>[u[0]*k,u[1]*k,.01];
+  if(P.lab>.01){R.line([at(0),at(L+2*r)],'ink',2,P.lab,{dash:[6,5],front:1});
+   R.label([u[0]*7+.2,u[1]*7+1.3,0],'20cm',{a:P.lab,fs:16});
+   R.label([1.8*Math.cos(psi0),1.8*Math.sin(psi0),0],'120°',{a:P.lab,fs:15,dx:14});
+   R.label(at(L+1.5*r),'x',{a:P.lab,fs:20,dy:24})}
+  // ratio marks
+  if(P.rat>.01){const pe=F(L/2,th);R.label(pe,P.ratM||'母線 ③',{a:P.rat,fs:15,box:'#ff7a00',dy:-18});
+   R.line([[c[0],c[1],.02],[c[0],c[1]-r,.02]],'#1565c0',3.5,P.rat,{front:1});R.label([c[0]+.4,c[1]-r/2,0],P.ratR||'半径 ①',{a:P.rat,fs:14,box:'#1565c0',al:'left',dx:6})}
+  // colored segments on the 20cm line
+  if(P.seg>.01){const sg=[[0,L,'#ff7a00','③'],[L,L+r,'#1565c0','①'],[L+r,L+2*r,'#2b9348','①']];
+   sg.forEach(([a,b,col,t])=>{R.line([at(a),at(b)],col,7,P.seg,{front:1});R.label(at((a+b)/2),t,{a:P.seg,fs:18,col:'#fff',box:col,dy:-24})})}
+  if(P.cl>.01)R.label([0,0,-h1/2],P.clT||'',{a:P.cl,fs:15,box:'#ff7a00',dx:-120});
+  R.flush()}};
+
+/* --- Q3: square pyramid unfolding into its net --- */
+S.pyr={def:{yaw:-.42,pitch:.42,zoom:.05,ox:.5,oy:.62,u:0,hb:0,ht:0,hgt:1,lab:1,sl:1,tri:0,sq:0,ex:0},
+ draw(ctx,W,H,P,C){const R=R3(ctx,W,H,P,C),b=6,a0=Math.acos(-.6),al=a0*(1-P.u);
+  R.poly([[-b,-b,0],[b,-b,0],[b,b,0],[-b,b,0]],P.hb>.01?'#ffb703':'#ffe08a',.95,{edge:C.ink});
+  const N=[[0,-1],[1,0],[0,1],[-1,0]];
+  N.forEach(([nx,ny],i)=>{const m=[nx*b,ny*b,0],e=[-ny,nx,0],v=[10*Math.cos(al)*nx,10*Math.cos(al)*ny,10*Math.sin(al)],ap=[m[0]+v[0],m[1]+v[1],v[2]];
+   R.poly([[m[0]-b*e[0],m[1]-b*e[1],0],[m[0]+b*e[0],m[1]+b*e[1],0],ap],P.ht>.01?'#219ebc':'#8ecae6',P.u>.02?.95:.82,{edge:C.ink});
+   if(P.tri>.01)R.label([m[0]+v[0]*.42,m[1]+v[1]*.42,v[2]*.42],P.triT||'',{a:P.tri,fs:15,box:'#023047'});
+   if(i==0&&P.sl>.01){R.line([m,ap],'#2b9348',3,P.sl,{dash:[6,4],front:1});R.label([m[0]+v[0]*(.3+.32*P.u),m[1]+v[1]*(.3+.32*P.u),v[2]*(.3+.32*P.u)],'10cm',{a:P.sl*(1-P.tri),fs:15,col:'#2b9348',dx:30})}});
+  if(P.hgt>.01){R.line([[0,0,0],[0,0,8]],'#e63946',3,P.hgt,{dash:[5,4],front:1});R.line([[0,0,0],[0,-b,0]],'#e63946',1.5,P.hgt*.6,{dash:[3,4],front:1});R.label([0,0,4],'8cm',{a:P.hgt,fs:15,col:'#e63946',dx:-26})}
+  if(P.lab>.01)R.label([0,-b,0],'12cm',{a:P.lab*(1-P.tri),fs:15,dy:18,dx:P.u>.5?-34:0});
+  if(P.sq>.01)R.label([0,0,0],P.sqT||'',{a:P.sq,fs:16,box:'#9c6500'});
+  if(P.ex>.01)R.label([0,0,9.5],P.exT||'',{a:P.ex,fs:15,box:'#e63946'});
+  R.flush()}};
+
+/* --- Q4: cylinder with a cone taken out --- */
+S.cyl={def:{yaw:0,pitch:.38,zoom:.045,ox:.42,oy:.72,lift:0,lab:1,cl:0,cy:0,co:0},
+ draw(ctx,W,H,P,C){const R=R3(ctx,W,H,P,C),Rr=6,h=6,r=3,dz=P.lift*7;
+  rev(R,[[Rr,0],[Rr,h]],0,TAU,P.cy>.01?'#4dabf7':'#bfe3ff',.55);
+  ring(R,[0,0],0,0,Rr,'#bfe3ff',.5);
+  ring(R,[0,0],h,r,Rr,P.cy>.01?'#4dabf7':'#d7eeff',.7);
+  rev(R,[[0,0],[r,h]],0,TAU,'#fff3bf',.6,{m:3});
+  // the cone (red) that is taken out
+  rev(R,[[0,0],[r,h]],0,TAU,'#ff6b6b',.9,{dz,m:3});ring(R,[0,0],h+dz,0,r,'#ff8787',.9,{n:40});
+  R.line(circ([0,0],0,Rr),'ink',2);R.line(circ([0,0],h,Rr),'ink',2);R.line(circ([0,0],h,r),'ink',1.5);
+  [-1,1].forEach(sg=>R.line([[sg*Rr,0,0],[sg*Rr,0,h]].map(p=>{const c=Math.cos(P.yaw),s=Math.sin(P.yaw);return[p[0]*c,-p[0]*s,p[2]]}),'ink',2,1,{front:1}));
+  if(P.lab>.01){R.label([Rr,0,h/2],'6cm',{a:P.lab,fs:15,dx:26});R.label([Rr/2,0,0],'6cm',{a:P.lab,fs:15,dy:16});R.label([r/2,0,h+dz],'3cm',{a:P.lab,fs:14,dy:-14})}
+  if(P.cy>.01)R.label([-Rr,0,h*.35],P.cyT||'',{a:P.cy,fs:15,box:'#1971c2',dx:-10});
+  if(P.co>.01)R.label([0,0,h+dz+1],P.coT||'',{a:P.co,fs:15,box:'#c92a2a',dy:-22});
+  R.flush()}};
+
+/* --- Q4: 3.14 bars (2D) --- */
+S.bars={def:{cut:0,res:0,lab:1},
+ draw(ctx,W,H,P,C){const m=Math.max(24,W*.04),x0=m,w=W-2*m,h=Math.min(70,H*.2),y=H*.3,u=w/216,xc=x0+198*u,drop=Math.min(70,H*.22);
+  const off=P.cut*drop;
+  ctx.fillStyle='#4dabf7';ctx.fillRect(x0,y,198*u,h);ctx.fillStyle='#ff6b6b';ctx.fillRect(xc,y+off,18*u,h);
+  ctx.strokeStyle=C.ink;ctx.globalAlpha=.25;ctx.lineWidth=1;for(let i=1;i<216;i++){const x=x0+i*u+(i>198?0:0),yy=i>=198?y+off:y;ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(x,yy+h);ctx.stroke()}ctx.globalAlpha=1;
+  ctx.lineWidth=2;ctx.strokeRect(x0,y,198*u,h);ctx.strokeRect(xc,y+off,18*u,h);
+  const br=(xa,xb,yy,t,col,a)=>{if(a<=.01)return;ctx.globalAlpha=a;ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(xa,yy+6);ctx.lineTo(xa,yy);ctx.lineTo(xb,yy);ctx.lineTo(xb,yy+6);ctx.stroke();ctx.globalAlpha=1;text(ctx,(xa+xb)/2,yy-16,t,{fs:16,a,col},C)};
+  br(x0,x0+w,y-10,P.allT||'216',C.ink,1-P.cut);
+  br(x0,xc,y-10,P.blueT||'198',C.ink,P.cut);
+  if(P.cut>.01)text(ctx,xc+9*u,y+off+h+18,P.redT||'18',{fs:15,a:P.cut,col:'#c92a2a',al:'right'},C);
+  text(ctx,(x0+xc)/2,y+h/2,P.cut>.5?'198×3.14':'216×3.14',{fs:17,box:'#1864ab'},C);
+  if(P.res>.01)text(ctx,W/2,y+h+drop+48,P.resT||'',{fs:18,a:P.res,box:'#1971c2'},C)}};
+
+/* --- Q5: pentagon spun around axis l, then surfaces peeled --- */
+S.rev={def:{yaw:0,pitch:0,zoom:.052,ox:.55,oy:.62,sw:0,pen:1,lab:1,dB:0,dT:0,dC:0,hi:0,un:0,cu:0,fade:0,parts:0,ax:1,tz:-3},
+ draw(ctx,W,H,P,C){const R=R3(ctx,W,H,P,C),S0=Math.PI,Rr=6,col=['#4dabf7','#69db7c','#ffa94d','#ff6b6b'];
+  const sw=P.sw*TAU,A=1-.85*P.fade,hiA=i=>P.hi==i+1?1:A;
+  const c=i=>P.parts>.01?col[i]:(i==3?'#8fa9e6':'#bcd4ff');
+  if(sw>.01){
+   const a0=S0,a1=S0+sw;
+   // bottom disk
+   if(P.dB||true){const z=-P.dB;for(let i=0;i<Math.max(2,Math.round(48*P.sw));i++){const n=Math.max(2,Math.round(48*P.sw)),t0=a0+sw*i/n,t1=a0+sw*(i+1)/n;R.poly([[0,0,z],[Rr*Math.cos(t0),Rr*Math.sin(t0),z],[Rr*Math.cos(t1),Rr*Math.sin(t1),z]],c(0),.9*hiA(0))}}
+   // side: optionally unrolled toward the viewer
+   if(P.un<.01)rev(R,[[Rr,0],[Rr,6]],a0,a1,c(2),hiA(2));
+   else{const rho=Rr/Math.max(.002,1-P.un),n=56,front=-Math.PI/2;for(let i=0;i<n;i++){const s0=-Math.PI*Rr+TAU*Rr*i/n,s1=-Math.PI*Rr+TAU*Rr*(i+1)/n,p=(sg,z)=>[rho*Math.sin(sg/rho),-Rr+rho-rho*Math.cos(sg/rho)-P.un*4,z];R.poly([p(s0,0),p(s1,0),p(s1,6),p(s0,6)],c(2),.9)}}
+   // top ring
+   const zt=6+P.dT;{const n=Math.max(2,Math.round(48*P.sw));for(let i=0;i<n;i++){const t0=a0+sw*i/n,t1=a0+sw*(i+1)/n,p=(r,t)=>[r*Math.cos(t),r*Math.sin(t),zt];R.poly([p(3,t0),p(Rr,t0),p(Rr,t1),p(3,t1)],c(1),.9*hiA(1))}}
+   // cone (hollow) surface: apex at (0,0,2), rim r3 at z6
+   if(P.cu<.01)rev(R,[[0,2],[3,6]],a0,a1,c(3),.9*hiA(3),{dz:P.dC,m:3});
+   else{const F=coneFold(5,3,1-P.cu,Math.PI/2),th=TAU*3/5;for(let i=0;i<6;i++)for(let j=0;j<40;j++){const q=(s,ph)=>{const p=F(s,ph);return[p[0]+12*Math.min(1,P.cu*2),p[1],-p[2]+2+P.dC]};
+     R.poly([q(5*i/6,th*j/40),q(5*(i+1)/6,th*j/40),q(5*(i+1)/6,th*(j+1)/40),q(5*i/6,th*(j+1)/40)],c(3),.92)}}
+   if(P.un<.01){R.line(circ([0,0],-P.dB,Rr,64,a0,a1),'ink',1.6,A);R.line(circ([0,0],zt,Rr,64,a0,a1),'ink',1.6,A);R.line(circ([0,0],zt,3,48,a0,a1),'ink',1.4,A)}
+  }
+  // the pentagon itself (the "pen")
+  if(P.pen>.01){const t=S0+sw,pt=(r,z)=>[r*Math.cos(t),r*Math.sin(t),z],pg=[[0,0],[6,0],[6,6],[3,6],[0,2]];
+   R.poly(pg.map(([r,z])=>pt(r,z)),'#ffd43b',.85*P.pen,{edge:C.ink,flat:1,bias:-.05});
+   R.line([pt(3,6),pt(0,6),pt(0,2)],'ink',1.4,P.pen*P.lab,{dash:[4,4],front:1})}
+  // axis
+  if(P.ax>.01)R.line([[0,0,-1.5-P.dB],[0,0,8.5+Math.max(P.dT,P.dC)]],'ink',2,P.ax,{dash:[10,4,2,4],front:1});
+  if(P.ax>.01)R.label([0,0,9+Math.max(P.dT,P.dC)],'ℓ',{a:P.ax,fs:18});
+  if(P.lab>.01){const t=S0+sw,pt=(r,z)=>[r*Math.cos(t),r*Math.sin(t),z];
+   R.label(pt(3,0),'6cm',{a:P.lab,fs:14,dy:16});R.label(pt(6,3),'6cm',{a:P.lab,fs:14,dx:-28});R.label(pt(4.5,6),'3cm',{a:P.lab,fs:14,dy:-14});
+   R.label(pt(1.5,4),'5cm',{a:P.lab,fs:14,dx:-18,dy:10});R.label(pt(0,4),'4cm',{a:P.lab,fs:14,dx:24});R.label(pt(0,1),'2cm',{a:P.lab,fs:14,dx:24})}
+  if(P.parts>.01){const L2=[[[Rr*.4,-Rr*.9,-P.dB],'①'],[[Rr*.8,-Rr*.4,6+P.dT],'②'],[[-Rr,0,3],'③'],[[0,-1.8,4+P.dC],'④']];
+   L2.forEach(([p,t],i)=>{if(P.un>.01&&i==2)return;if(P.cu>.01&&i==3)return;R.label(p,t,{a:P.parts*(P.hi&&P.hi!=i+1?.35:1),fs:20,col:'#fff',box:col[i].replace('#4dabf7','#1971c2').replace('#69db7c','#2b8a3e').replace('#ffa94d','#d9480f').replace('#ff6b6b','#c92a2a')})})}
+  if(P.un>.5){R.label([0,-Rr-P.un*4,6.8],P.unT||'',{a:(P.un-.5)*2,fs:15,box:'#d9480f'});R.label([Math.PI*Rr,-Rr-P.un*4,3],'6cm',{a:(P.un-.5)*2,fs:14,dx:22})}
+  if(P.cu>.5)R.label([12,-6,8+P.dC],P.cuT||'',{a:(P.cu-.5)*2,fs:16,box:'#c92a2a'});
+  R.flush()}};
+
+/* ---------- player: tween params between steps ---------- */
+function Player(cv,onFrame){const ctx=cv.getContext('2d');let scene=null,cur={},from={},to={},t0=0,dur=1,raf=0,W=0,H=0;
+ function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+ function frame(now){const k=Math.min(1,(now-t0)/dur),e=ease(k);for(const key in to){const a=from[key],b=to[key];cur[key]=(typeof a=='number'&&typeof b=='number')?lerp(a,b,e):b}
+  draw();if(k<1)raf=requestAnimationFrame(frame);else{raf=0;onFrame&&onFrame(1)}}
+ function draw(){if(!scene)return;ctx.clearRect(0,0,W,H);S[scene].draw(ctx,W,H,cur,css())}
+ return{go(sc,params,ms,instant){size();const full=Object.assign({},S[sc].def,params);
+   if(sc!==scene||instant){scene=sc;cur=Object.assign({},full,instant?{}:full.start||{});from=Object.assign({},cur);if(instant){cur=Object.assign({},full);cancelAnimationFrame(raf);raf=0;draw();return}}
+   else{const nc={};for(const k in full)nc[k]=(typeof full[k]=='number'&&typeof cur[k]=='number')?cur[k]:(typeof full[k]=='number'&&cur[k]==null?(S[sc].def[k]!=null?S[sc].def[k]:full[k]):full[k]);cur=nc;from=Object.assign({},cur)}
+   to=full;dur=Math.max(1,ms);t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)},
+  redraw(){size();draw()},stop(){cancelAnimationFrame(raf);raf=0},get busy(){return!!raf}}}
+return{Player,S,text,rgba,TAU,D2R};
+})();
+
+/* ===== static SVG figures (problem + practice) ===== */
+const FIG=(()=>{
+const K='currentColor',f1='var(--f3)',f2='var(--f1)',f3='var(--f2)';
+const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||15}" text-anchor="${o.al||'middle'}" font-weight="700" fill="${o.col||K}" class="ft">${s}</text>`;
+const svg=(vb,body,w)=>`<svg class="fig" viewBox="${vb}" role="img" ${w?`style="max-width:${w}px"`:''}>${body}</svg>`;
+const D=Math.PI/180;
+/* cone net. o: {a, L:'label'|'', r:'label', line:'label', x:bool, q:'L'|'r'} */
+function net(o){const a=o.a,Lp=110,rp=Lp*a/360,ts=-12,tc=ts+Math.min(a*.28,32),ax=30,ay=40;
+ const P=(ang,d)=>[ax+d*Math.cos(ang*D),ay+d*Math.sin(ang*D)];
+ const s0=P(ts,Lp),s1=P(ts+a,Lp),c=P(tc,Lp+rp),big=a>180?1:0;
+ let b=`<path d="M${ax},${ay} L${s0[0].toFixed(1)},${s0[1].toFixed(1)} A${Lp},${Lp} 0 ${big} 1 ${s1[0].toFixed(1)},${s1[1].toFixed(1)} Z" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
+ b+=`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${rp.toFixed(1)}" fill="${f2}" stroke="${K}" stroke-width="2"/>`;
+ const am=ts+a/2,ar=16;b+=`<path d="M${P(ts,ar).map(v=>v.toFixed(1))} A${ar},${ar} 0 ${big} 1 ${P(ts+a,ar).map(v=>v.toFixed(1))}" fill="none" stroke="${K}" stroke-width="1.5"/>`;
+ b+=t(...P(am,34).map(v=>v.toFixed(1)),`${a}°`,{fs:14});
+ if(o.L){const m=P(ts,Lp/2);b+=t(m[0],m[1]-9,o.L,{fs:14})}
+ if(o.r){b+=`<line x1="${c[0].toFixed(1)}" y1="${c[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${(c[1]+rp).toFixed(1)}" stroke="${K}" stroke-width="2"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.5" fill="${K}"/>`+t(c[0]+6,c[1]+rp/2+5,o.r,{fs:14,al:'start'})}
+ if(o.line){const e=P(tc,Lp+2*rp);b+=`<line x1="${ax}" y1="${ay}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="${K}" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.5" fill="${K}"/>`;
+  const m=P(tc,Lp*.55);b+=t(m[0]+4,m[1]-10,o.line,{fs:14});if(o.x){const xm=P(tc,Lp+1.5*rp);b+=`<text x="${xm[0].toFixed(1)}" y="${(xm[1]+16).toFixed(1)}" font-size="16" font-style="italic" font-weight="700" text-anchor="middle" fill="${K}">x</text>`}}
+ const xs=[ax,s0[0],s1[0],c[0]+rp,c[0]-rp,ax+Lp*Math.cos((a>90?180:0)*D)],ys=[ay,s0[1],s1[1],c[1]-rp,c[1]+rp,ay+Lp*Math.sin(Math.min(ts+a,90)*D)];
+ const x0=Math.min(...xs)-14,x1=Math.max(...xs)+14,y0=Math.min(...ys)-26,y1=Math.max(...ys)+14;
+ return svg(`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(y1-y0).toFixed(0)}`,b,300)}
+/* square pyramid sketch. o: {b,h,s} labels (strings, '' to hide) */
+function pyr(o){const A=[120,22],FL=[20,150],FR=[170,150],BR=[220,106],BL=[70,106],C=[120,128],M=[95,150];
+ const l=(p,q,d)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${K}" stroke-width="2" ${d?'stroke-dasharray="5 4"':''}/>`;
+ let b=`<path d="M${A} L${FL} L${FR} L${BR} Z" fill="${f1}"/>`+l(FL,FR)+l(FR,BR)+l(A,FL)+l(A,FR)+l(A,BR)+l(FL,BL,1)+l(BL,BR,1)+l(A,BL,1);
+ if(o.h)b+=l(A,C,1).replace('currentColor','#e03131')+t(C[0]-22,88,o.h,{fs:14,col:'#e03131'});
+ if(o.s){const R=[195,128];b+=l(A,R,1).replace('currentColor','#2b8a3e')+t(186,70,o.s,{fs:14,col:'#2b8a3e',al:'start'})}
+ if(o.b)b+=t(95,170,o.b,{fs:14});
+ return svg('0 0 250 180',b,280)}
+/* pyramid net */
+function pyrNet(o){const q=56,h=44,x=100,y=78;let b='';
+ const tri=(p1,p2,p3)=>`<path d="M${p1} L${p2} L${p3} Z" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
+ b+=tri([x,y],[x+q,y],[x+q/2,y-h])+tri([x+q,y],[x+q,y+q],[x+q+h,y+q/2])+tri([x,y+q],[x+q,y+q],[x+q/2,y+q+h])+tri([x,y],[x,y+q],[x-h,y+q/2]);
+ b+=`<rect x="${x}" y="${y}" width="${q}" height="${q}" fill="${f2}" stroke="${K}" stroke-width="2"/>`;
+ b+=`<line x1="${x+q/2}" y1="${y}" x2="${x+q/2}" y2="${y-h}" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="4 3"/>`+t(x+q/2+6,y-h/2+4,o.s,{fs:13,col:'#2b8a3e',al:'start'});
+ b+=t(x+q/2,y+q-8,o.b,{fs:13});
+ return svg(`${x-h-10} ${y-h-10} ${q+2*h+20} ${q+2*h+20}`,b,240)}
+/* cylinder (optionally with cone hole from top). o:{R,H,r,h (labels), hole:bool, cone:bool} */
+function cyl(o){const cx=110,rx=80,ry=22,top=40,bot=150;let b='';
+ if(o.cone){// upright cone only
+  b+=`<path d="M${cx-rx},${bot} L${cx},${top-10} L${cx+rx},${bot}" fill="${f1}" stroke="${K}" stroke-width="2"/><path d="M${cx-rx},${bot} A${rx},${ry} 0 0 0 ${cx+rx},${bot}" fill="${f1}" stroke="${K}" stroke-width="2"/><path d="M${cx-rx},${bot} A${rx},${ry} 0 0 1 ${cx+rx},${bot}" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="5 4"/>`;
+  b+=`<line x1="${cx}" y1="${top-10}" x2="${cx}" y2="${bot}" stroke="#e03131" stroke-width="2" stroke-dasharray="5 4"/><line x1="${cx}" y1="${bot}" x2="${cx+rx}" y2="${bot}" stroke="${K}" stroke-width="2"/>`;
+  b+=t(cx-6,(top+bot)/2,o.h,{fs:14,col:'#e03131',al:'end'})+t(cx+rx/2,bot+16,o.r,{fs:14});return svg('0 0 220 185',b,250)}
+ b+=`<path d="M${cx-rx},${top} L${cx-rx},${bot} A${rx},${ry} 0 0 0 ${cx+rx},${bot} L${cx+rx},${top}" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
+ b+=`<path d="M${cx-rx},${bot} A${rx},${ry} 0 0 1 ${cx+rx},${bot}" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="5 4"/>`;
+ b+=`<ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
+ b+=`<line x1="${cx}" y1="${bot}" x2="${cx+rx}" y2="${bot}" stroke="${K}" stroke-width="2"/>`+t(cx+rx/2,bot+16,o.R,{fs:14})+t(cx+rx+6,(top+bot)/2,o.H,{fs:14,al:'start'});
+ if(o.hole){const r=rx*(o.rr||.5),dep=(bot-top)*(o.dd||1);b+=`<ellipse cx="${cx}" cy="${top}" rx="${r}" ry="${ry*r/rx}" fill="${f3}" stroke="${K}" stroke-width="2"/><path d="M${cx-r},${top} L${cx},${top+dep} L${cx+r},${top}" fill="${f3}" fill-opacity=".85" stroke="#e03131" stroke-width="2"/>`;
+  b+=`<line x1="${cx}" y1="${top}" x2="${cx+r}" y2="${top}" stroke="${K}" stroke-width="2"/>`+t(cx+r/2,top-ry*r/rx-6,o.r,{fs:13});
+  if(o.h)b+=`<line x1="${cx}" y1="${top}" x2="${cx}" y2="${top+dep}" stroke="#e03131" stroke-width="1.5" stroke-dasharray="4 3"/>`+t(cx-6,top+dep/2+8,o.h,{fs:13,col:'#e03131',al:'end'})}
+ return svg('0 0 250 185',b,270)}
+/* shapes next to axis l. kind: rect {w,h} | tri {a,h,s} | pent {S,a,h,s,lo} ; labels are strings */
+function axis(k,o){const X=190,Y=150,u=o.u||22;let b='',pts;
+ if(k=='rect'){const w=o.W*u,h=o.H*u;pts=[[X-w,Y],[X,Y],[X,Y-h],[X-w,Y-h]];b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`+t(X-w/2,Y+18,o.w)+t(X-w-6,Y-h/2+5,o.h,{al:'end'})}
+ if(k=='tri'){const w=o.A*u,h=o.HH*u;pts=[[X-w,Y],[X,Y],[X,Y-h]];b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`+t(X-w/2,Y+18,o.a)+t(X+8,Y-h/2+5,o.h,{al:'start'})+t(X-w/2-10,Y-h/2,o.s,{al:'end'})}
+ if(k=='pent'){const S=o.SS*u,a=o.A*u,h=o.HH*u;pts=[[X-S,Y],[X,Y],[X,Y-S+h],[X-a,Y-S],[X-S,Y-S]];b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`;
+  b+=`<polyline points="${X-a},${Y-S} ${X},${Y-S} ${X},${Y-S+h}" fill="none" stroke="${K}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${X-8},${Y-S} v8 h8" fill="none" stroke="${K}" stroke-width="1.2"/>`;
+  b+=t(X-S/2,Y+18,o.S)+t(X-S-6,Y-S/2+5,o.S,{al:'end'})+t(X-S+(S-a)/2,Y-S-8,o.top)+t(X-a/2-8,Y-S+h/2+8,o.s,{al:'end'})+t(X+8,Y-S+h/2+5,o.h,{al:'start'})+t(X+8,Y-(S-h)/2+5,o.lo,{al:'start'})}
+ const top=Math.min(...pts.map(p=>p[1]));
+ b+=`<line x1="${X}" y1="${top-22}" x2="${X}" y2="${Y+26}" stroke="${K}" stroke-width="1.6" stroke-dasharray="10 4 2 4"/>`+`<text x="${X+6}" y="${top-12}" font-size="16" font-style="italic" font-weight="700" fill="${K}">ℓ</text>`;
+ const left=Math.min(...pts.map(p=>p[0]));
+ return svg(`${(left-60).toFixed(0)} ${(top-34).toFixed(0)} ${(X+70-left+60).toFixed(0)} ${(Y+40-top+34).toFixed(0)}`,b,300)}
+return{net,pyr,pyrNet,cyl,axis}})();
+
+/* ===== content: 5 problems, animated steps, checks, practice ===== */
+const J=(ja,zh)=>({ja,zh});
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const MX=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;const w=Math.floor(n/d),r=n%d;return r==0?String(w):(w?`${w}`:'')+F(r,d)};
+const IMP=(n,d)=>{const g=gcd(n,d);return d/g==1?String(n/g):F(n/g,d/g)};
+const MK=s=>`<mark>${s}</mark>`;
+const OK='<b class="okm">✓</b>';
+const fx=v=>{let s=(Math.round(v*1e6)/1e6).toString();return s};
+/* d is a quarter-decimal like 2.25: k = d*4 */
+const dq=d=>Math.round(d*4);
+
+const BPL={ja:{allT:'3.14 が 216こ',blueT:'3.14 が 198こ',redT:'18こ'},zh:{allT:'216 个 3.14',blueT:'198 个 3.14',redT:'18 个'}};
+const PROBS=[
+/* ---------------- (1) ---------------- */
+{id:1,title:J('計算','计算'),mon:'t17-1',
+ stem:J(`次の計算をしなさい。<div class="bigq">(8＋12÷2.25)×1${F(5,16)}</div>`,`计算下面的算式。<div class="bigq">(8＋12÷2.25)×1${F(5,16)}</div>`),fig:'',ans:`17${F(1,2)}`,
+ you:J('テストでは 12÷2.25 の 筆算で 止まっていたね。小数で わる 筆算は たいへん。じつは もっと かんたんな 方法が あるよ。','考试时你停在 12÷2.25 的竖式上。除以小数的竖式很麻烦。其实有更简单的办法。'),
+ steps:[
+  {sc:'tape',p:{},cap:J('まず ( ) の中。その中でも ÷ が先。だから 12÷2.25 から 考えよう。下の テープの 長さは 12。','先算括号里面。括号里除法优先，所以先想 12÷2.25。下面这条纸带长 12。'),eq:[`(8＋${MK('12÷2.25')})×1${F(5,16)}`]},
+  {sc:'tape',p:{q:1,one:1},cap:J(`1 を 4つに 分けた 1こ分が ${F(1,4)}。2.25 は ${F(1,4)} が 9こ分。`,`把 1 分成 4 份，1 份是 ${F(1,4)}。2.25 就是 9 个 ${F(1,4)}。`),eq:[`2.25 ＝ 2${F(1,4)}`,J(`2.25 ＝ ${F(1,4)} が 9こ`,`2.25 ＝ 9 个 ${F(1,4)}`)]},
+  {sc:'tape',p:{q:1,one:0},pl:{ja:{qT:'1/4 が 48こ'},zh:{qT:'48 个 1/4'}},cap:J(`12 は ${F(1,4)} が いくつ？ 1 の中に 4こ だから…`,`12 里有几个 ${F(1,4)}？1 里有 4 个，所以……`),eq:['12×4 ＝ 48',J(`12 ＝ ${F(1,4)} が 48こ`,`12 ＝ 48 个 ${F(1,4)}`)]},
+  {sc:'tape',p:{q:1,g:6},pl:{ja:{remT:'3こ'},zh:{remT:'3个'}},ms:2600,cap:J('48こを 9こずつ 分けていくと… 5グループできて、3こ あまる。','把 48 个每 9 个分一组……分出 5 组，还剩 3 个。'),eq:['48÷9 ＝ 5 あまり 3']},
+  {sc:'tape',p:{q:1,g:6,rem:1},pl:{ja:{remL:'あまり 3こ ＝ 1グループの 3/9'},zh:{remL:'剩下 3 个 ＝ 1 组的 3/9'}},cap:J(`あまりの 3こは、1グループ（9こ）の ${F(3,9)}。${F(3,9)} は 約分すると ${F(1,3)}。`,`剩下的 3 个是 1 组（9 个）的 ${F(3,9)}，约分是 ${F(1,3)}。`),eq:[`${F(3,9)} ＝ ${F(1,3)}`,`12÷2.25 ＝ 5${F(1,3)}`],
+   key:J(`2.25×4＝9。わる数と わられる数に 同じ数（4）を かけても 答えは かわらない。12÷2.25 ＝ 48÷9`,`2.25×4＝9。被除数和除数同时乘同一个数（4），商不变。12÷2.25 ＝ 48÷9`)},
+  {sc:'tape',p:{q:1,g:6,rem:0},cap:J(`たしかめ：2.25 を 5${F(1,3)}こ 分 あつめると 12 になる？`,`验算：5${F(1,3)} 个 2.25 合起来是 12 吗？`),eq:['2.25×5 ＝ 11.25',J(`2.25×${F(1,3)} ＝ 2.25÷3 ＝ 0.75`,`2.25×${F(1,3)} ＝ 2.25÷3 ＝ 0.75`),`11.25＋0.75 ＝ 12 ${OK}`]},
+  {cv:0,cap:J('つぎは ( ) の中の たし算。','接下来算括号里的加法。'),eq:[`8＋5${F(1,3)} ＝ 13${F(1,3)}`]},
+  {cv:0,cap:J('かけ算の前に、帯分数を 仮分数に なおそう。','做乘法前，把带分数化成假分数。'),eq:[`13${F(1,3)} ＝ ${F(40,3)}`,J('（13×3＋1 ＝ 40）','（13×3＋1 ＝ 40）'),`1${F(5,16)} ＝ ${F(21,16)}`,J('（16＋5 ＝ 21）','（16＋5 ＝ 21）')]},
+  {cv:0,cancel:1,cap:J('かける前に 約分！ 40 と 16 は 8 で、21 と 3 は 3 で われる。','乘之前先约分！40 和 16 都能被 8 整除，21 和 3 都能被 3 整除。'),eq:['CANCEL']},
+  {cv:0,cap:J('分子どうし、分母どうし かけて、帯分数に もどす。','分子乘分子、分母乘分母，再化回带分数。'),eq:[`${F(5,1)}×${F(7,2)} ＝ ${F(35,2)}`,`${F(35,2)} ＝ 17${F(1,2)}`]},
+  {cv:0,cap:J(`たしかめ（だいたいの 数）：1${F(5,16)} は 1.3 ぐらい。13×1.3 は いくつ？`,`验算（估算）：1${F(5,16)} 大约是 1.3。13×1.3 是多少？`),eq:['13×1.3 ＝ 16.9',J(`16.9 は 17${F(1,2)} に 近い ${OK}`,`16.9 和 17${F(1,2)} 很接近 ${OK}`)]},
+  {cv:0,sum:1,cap:J('まとめ。','总结。'),eq:[`(8＋12÷2.25)×1${F(5,16)}`,`＝(8＋48÷9)×1${F(5,16)}`,`＝(8＋5${F(1,3)})×1${F(5,16)}`,`＝13${F(1,3)}×1${F(5,16)}`,`＝${F(40,3)}×${F(21,16)}`,`＝${F(35,2)}`,`＝<b>17${F(1,2)}</b>`],
+   key:J('2.25 ÷ は「4倍して 9」。小数で わる 筆算を しなくても とける！','除以 2.25 就想「乘 4 变 9」。不用做除以小数的竖式也能算！')}],
+ check:{q:J('12÷2.25 と 答えが 同じに なるのは どれ？','哪个算式和 12÷2.25 的答案一样？'),ch:[
+  {t:'48÷9',ok:1},
+  {t:'12÷9',fb:J('わる数だけ 4倍すると 答えが かわってしまう。わられる数（12）も 4倍しよう。','只把除数乘 4，答案会变。被除数 12 也要乘 4。')},
+  {t:'48÷2.25',fb:J('わられる数だけ 4倍すると 答えも 4倍に なってしまう。わる数（2.25）も 4倍しよう。','只把被除数乘 4，答案也变成 4 倍了。除数 2.25 也要乘 4。')},
+  {t:'3÷9',fb:J('12 を 4 で わってしまったね。両方に 同じ数を「かける」んだよ。','你把 12 除以 4 了。是两边都「乘」同一个数。')}]}},
+
+/* ---------------- (2) ---------------- */
+{id:2,title:J('円すいの展開図','圆锥的展开图'),mon:'t17-2',
+ stem:J('右の図は、円すいの 展開図を 表したものです。図の x の長さは 何 cm ですか。','右图是一个圆锥的展开图。图中 x 的长度是多少 cm？'),fig:()=>FIG.net({a:120,line:'20cm',x:1}),ans:'4cm',
+ you:J('半径①・母線③ までは 自分で 書けていた！ あと一歩は「20cm の線が どこから どこまでか」。','半径①、母线③ 你自己写出来了！差的一步是「20cm 这条线从哪到哪」。'),
+ steps:[
+  {sc:'cone',p:{},cap:J('円すいの 展開図。おうぎ形が 側面、円が 底面。20cm の 点線は、おうぎ形の 中心から 円の 中心を 通って、円の はしまで。','这是圆锥的展开图。扇形是侧面，圆是底面。20cm 的虚线从扇形的圆心出发，穿过圆心，一直到圆的另一边。')},
+  {sc:'cone',p:{arc:1},cap:J('おうぎ形の まがった 辺（弧）と、円の まわり。この 2つに 注目！','注意扇形弯曲的边（弧）和圆的周长这两条。')},
+  {sc:'cone',p:{arc:1,f:1,d:1,pitch:.36,zoom:.052,tx:0,ty:0,tz:5.6,lab:0},ms:2600,cap:J('組み立てると… 弧が 底面の 円の まわりに ぴったり 重なる！ だから 弧の長さ ＝ 円の まわりの長さ。','组装起来……弧正好绕底面圆一圈！所以 弧长 ＝ 圆的周长。')},
+  {sc:'cone',p:{arc:1,big:1,lab:0,zoom:.034,tx:-3.5,ty:0},pl:{ja:{bigT:'半径が 母線の 円'},zh:{bigT:'以母线为半径的圆'}},ms:1600,cap:J('おうぎ形は、半径が 母線の 大きい円の 一部。120° は 360° の 何分の1？','扇形是以母线为半径的大圆的一部分。120° 是 360° 的几分之一？'),eq:[`${F(120,360)} ＝ ${F(1,3)}`,J(`弧 ＝ 大きい円の まわりの ${F(1,3)}`,`弧 ＝ 大圆周长的 ${F(1,3)}`)]},
+  {sc:'cone',p:{rat:1,lab:0,big:1,arc:0,zoom:.034,tx:-3.5,ty:0},pl:{ja:{bigT:'半径が 母線の 円',ratM:'母線 ③',ratR:'半径 ①'},zh:{bigT:'以母线为半径的圆',ratM:'母线 ③',ratR:'半径 ①'}},cap:J(`円の まわりの 長さは 半径に 比例。小さい円の まわりが 大きい円の ${F(1,3)} なら、半径も ${F(1,3)}。`,`圆的周长和半径成正比。小圆周长是大圆的 ${F(1,3)}，半径也是 ${F(1,3)}。`),eq:[`${F('中心角','360')} ＝ ${F('半径','母線')}`,`${F(120,360)} ＝ ${F(1,3)}`,J('半径 ①、母線 ③','半径 ①、母线 ③')],key:J(`公式：${F('中心角','360')} ＝ ${F('半径','母線')}`,`公式：${F('圆心角','360')} ＝ ${F('半径','母线')}`)},
+  {sc:'cone',p:{seg:1,lab:1},cap:J('20cm の線を 3つに 分けよう。円は おうぎ形に 1点で くっついていて、その点と 円の 中心は 一直線！','把 20cm 的线分成 3 段。圆和扇形只在一点相接，这一点和圆心在一条直线上！'),eq:[J('20cm ＝ 母線＋半径＋半径','20cm ＝ 母线＋半径＋半径')]},
+  {sc:'cone',p:{seg:1,lab:1},cap:J('③＋①＋① ＝ ⑤ が 20cm。x は 半径（①）だね。','③＋①＋① ＝ ⑤ 就是 20cm。x 是半径（①）。'),eq:['③＋①＋① ＝ ⑤','⑤ ＝ 20cm','20÷5 ＝ 4',J('x ＝ ① ＝ <b>4cm</b>','x ＝ ① ＝ <b>4cm</b>')]},
+  {sc:'cone',p:{seg:1,lab:1},cap:J('たしかめ：母線は 半径の 3倍。','验算：母线是半径的 3 倍。'),eq:[J('母線：4×3 ＝ 12（cm）','母线：4×3 ＝ 12（cm）'),`12＋4＋4 ＝ 20（cm）${OK}`]}],
+ check:{q:J('図の 20cm の線は、どの 長さを たしたもの？','图里 20cm 的线是哪些长度加起来的？'),ch:[
+  {t:J('母線＋半径＋半径','母线＋半径＋半径'),ok:1},
+  {t:J('母線＋半径','母线＋半径'),fb:J('線は 円の 中心を こえて 円の はしまで 続いているよ。半径は 2こ分。','这条线越过圆心一直到圆的另一边，半径有 2 段。')},
+  {t:J('母線だけ','只有母线'),fb:J('母線は おうぎ形の 中だけ。線は 円の 中まで 入っているよ。','母线只在扇形里。这条线还进入了圆里。')},
+  {t:J('半径×3','半径×3'),fb:J('半径×3 は 母線の 長さ（③）。20cm の線には 円の 部分も ふくまれるよ。','半径×3 是母线的长度（③）。20cm 的线还包括圆里的部分。')}]}},
+
+/* ---------------- (3) ---------------- */
+{id:3,title:J('四角すいの表面積','四棱锥的表面积'),mon:'t17-3',
+ stem:J('右の図は、底面が 正方形で 高さが 8cm の 四角すいです。この 四角すいの 表面積は 何 cm² ですか。','右图是底面为正方形、高 8cm 的四棱锥。它的表面积是多少 cm²？'),fig:()=>FIG.pyr({b:'12cm',h:'8cm',s:'10cm'}),ans:'384cm²',
+ you:J('側面 240cm² は 正解！ 底面の 正方形の ところが ちがっていた（答え 300）。','侧面 240cm² 是对的！错在底面正方形那里（你写了 300）。'),
+ steps:[
+  {sc:'pyr',p:{},cap:J('底面は 1辺 12cm の 正方形。赤い 点線 8cm は 立体の 高さ、緑の 点線 10cm は 側面の 三角形の 高さ。','底面是边长 12cm 的正方形。红色虚线 8cm 是立体的高，绿色虚线 10cm 是侧面三角形的高。')},
+  {sc:'pyr',p:{u:1,pitch:Math.PI/2,yaw:0,zoom:.027,oy:.5,hgt:0},ms:2400,cap:J('表面積は、表面に ある 面の 面積を ぜんぶ たしたもの。ひらいて 展開図に しよう。','表面积就是所有面的面积加起来。把它展开成展开图看看。')},
+  {sc:'pyr',p:{u:1,pitch:Math.PI/2,yaw:0,zoom:.027,oy:.5,hgt:0,hb:1,sq:1,sqT:'12×12＝144'},cap:J('底面は 正方形が 1まい。','底面是 1 个正方形。'),eq:['12×12 ＝ 144（cm²）']},
+  {sc:'pyr',p:{u:1,pitch:Math.PI/2,yaw:0,zoom:.027,oy:.5,hgt:0,ht:1,tri:1,triT:'12×10÷2'},cap:J('側面は 三角形が 4まい。どれも 底辺 12cm、高さ 10cm。','侧面是 4 个三角形，每个底 12cm、高 10cm。'),eq:['12×10÷2 ＝ 60（cm²）','60×4 ＝ 240（cm²）']},
+  {sc:'pyr',p:{hgt:1,ex:1},pl:{ja:{exT:'8cm は 表面積に 使わない'},zh:{exT:'8cm 算表面积用不到'}},ms:1800,cap:J('8cm は どこ？ 展開図には 出てこない。8cm は 立体の 中の 高さで、体積で 使う 長さ。表面積には いらない！','8cm 在哪？展开图里没有它。8cm 是立体内部的高，算体积时才用。算表面积用不到！')},
+  {sc:'pyr',p:{u:1,pitch:Math.PI/2,yaw:0,zoom:.027,oy:.5,hgt:0,hb:1,ht:1},ms:1600,cap:J('底面と 側面を あわせると…','底面加侧面……'),eq:['144＋240 ＝ <b>384</b>（cm²）',J('たしかめ：384−240 ＝ 144','验算：384−240 ＝ 144'),`144 ＝ 12×12 ${OK}`],key:J('表面積 ＝ 展開図の 面積ぜんぶ。底面は 1まい、側面は 4まい。','表面积 ＝ 展开图的全部面积。底面 1 个，侧面 4 个。')}],
+ check:{q:J('この 四角すいの 表面積を 求めるとき、使わない 長さは どれ？','求这个四棱锥的表面积时，用不到的长度是哪个？'),ch:[
+  {t:J('8cm（高さ）','8cm（高）'),ok:1},
+  {t:J('10cm（三角形の高さ）','10cm（三角形的高）'),fb:J('10cm は 側面の 三角形の 高さ。三角形の 面積に 使うよ。','10cm 是侧面三角形的高，算三角形面积要用。')},
+  {t:J('12cm（底面の1辺）','12cm（底面边长）'),fb:J('12cm は 底面の 正方形の 1辺で、三角形の 底辺でもある。たくさん 使うよ。','12cm 是底面正方形的边长，也是三角形的底，要用很多次。')}]}},
+
+/* ---------------- (4) ---------------- */
+{id:4,title:J('円柱−円すいの体積','圆柱减圆锥的体积'),mon:'t17-4',
+ stem:J('右の図は、底面の 半径が 6cm で 高さが 6cm の 円柱から、底面の 半径が 3cm で 高さが 6cm の 円すいを くりぬいた 立体です。この 立体の 体積は 何 cm³ ですか。ただし、円周率は 3.14 とします。','右图是从底面半径 6cm、高 6cm 的圆柱中，挖去底面半径 3cm、高 6cm 的圆锥后得到的立体。求它的体积是多少 cm³。圆周率取 3.14。'),fig:()=>FIG.cyl({R:'6cm',H:'6cm',r:'3cm',hole:1}),ans:'621.72cm³',
+ you:J('正解！ すごい。でも 3.14 の かけ算を 何回も していたね。1回で すむ 方法を 見てみよう。','答对了！很棒。不过你乘了好几次 3.14。看看只乘一次的方法吧。'),
+ steps:[
+  {sc:'cyl',p:{},cap:J('半径 6cm・高さ 6cm の 円柱から、半径 3cm・高さ 6cm の 円すい（赤）を くりぬいた 立体。','从半径 6cm、高 6cm 的圆柱里，挖去半径 3cm、高 6cm 的圆锥（红色）。')},
+  {sc:'cyl',p:{lift:1},ms:1500,cap:J('体積 ＝ 円柱 − 円すい。','体积 ＝ 圆柱 − 圆锥。')},
+  {sc:'cyl',p:{lift:1,cy:1,cyT:'216×3.14'},cap:J('円柱の 体積 ＝ 底面積 × 高さ。3.14 は まだ かけないで、とっておく！','圆柱体积 ＝ 底面积 × 高。3.14 先别乘，留着！'),eq:[J('円柱：6×6×3.14×6','圆柱：6×6×3.14×6'),'＝216×3.14']},
+  {sc:'cyl',p:{lift:1,cy:1,co:1,cyT:'216×3.14',coT:'18×3.14'},cap:J(`円すいの 体積 ＝ 底面積 × 高さ × ${F(1,3)}。ここも 3.14 は とっておく。`,`圆锥体积 ＝ 底面积 × 高 × ${F(1,3)}。这里也把 3.14 留着。`),eq:[J(`円すい：3×3×3.14×6×${F(1,3)}`,`圆锥：3×3×3.14×6×${F(1,3)}`),'＝18×3.14']},
+  {sc:'bars',p:{cut:1,start:{cut:0}},pl:BPL,ms:2000,cap:J('3.14 が 216こ から、3.14 を 18こ ひくと… のこりは 3.14 が 198こ！','216 个 3.14 减去 18 个 3.14……还剩 198 个 3.14！'),eq:['216×3.14−18×3.14','＝(216−18)×3.14','＝198×3.14']},
+  {sc:'bars',p:{cut:1,res:1,resT:'198×3.14 ＝ 621.72'},pl:BPL,cap:J('3.14 の かけ算は 1回だけ！ 198 は「200 − 2」と 考えると ラク。','只要乘一次 3.14！把 198 看成「200 − 2」就很轻松。'),eq:['200×3.14 ＝ 628','2×3.14 ＝ 6.28','628−6.28 ＝ <b>621.72</b>（cm³）']},
+  {sc:'bars',p:{cut:1,res:1,resT:'198×3.14 ＝ 621.72'},pl:BPL,cap:J('たしかめ：テストで きみが した 計算（べつべつに かけて ひく）と 同じ 答え！ でも 3.14 の かけ算は 3回 → 1回に へらせる。','验算：和你考试时的算法（分开乘再相减）答案一样！但乘 3.14 可以从 3 次减到 1 次。'),eq:['216×3.14 ＝ 678.24','18×3.14 ＝ 56.52',`678.24−56.52 ＝ 621.72 ${OK}`],key:J('3.14 は さいごに 1回！ ○×3.14 − △×3.14 ＝ (○−△)×3.14','3.14 最后只乘一次！○×3.14 − △×3.14 ＝ (○−△)×3.14')}],
+ check:{q:J('円の 計算で、3.14 を かけるのは いつが ラク？','做和圆有关的计算时，什么时候乘 3.14 最轻松？'),ch:[
+  {t:J('さいごに 1回だけ','最后只乘一次'),ok:1},
+  {t:J('出てくるたびに 毎回','每次出现都乘'),fb:J('毎回 かけると 小数の かけ算が ふえて、まちがえやすい。','每次都乘，小数乘法变多，容易算错。')},
+  {t:J('かけなくて よい','不用乘'),fb:J('答えは cm³ の 数で 出すから、3.14 は どこかで かけるよ。','答案要写成 cm³ 的数，所以 3.14 总要乘一次。')}]}},
+
+/* ---------------- (5) ---------------- */
+{id:5,title:J('回転体の表面積','旋转体的表面积'),mon:'t17-5',
+ stem:J('右の図の 五角形を 直線 ℓ を 軸にして 1回転させたときに できる 立体の 表面積は 何 cm² ですか。ただし、円周率は 3.14 とします。','把右图的五边形以直线 ℓ 为轴旋转一周，得到的立体的表面积是多少 cm²？圆周率取 3.14。'),fig:()=>FIG.axis('pent',{SS:6,A:3,HH:4,S:'6cm',top:'3cm',s:'5cm',h:'4cm',lo:'2cm'}),ans:'471cm²',
+ you:J('立体の 絵を かこうとしていたのは いいね！ 表面を 4つに 分けると とけるよ。','你试着画出立体，很好！把表面分成 4 块就能解。'),
+ steps:[
+  {sc:'rev',p:{},cap:J('五角形と 軸 ℓ。この 五角形を ℓ の まわりに 1回転 させる。','五边形和轴 ℓ。把这个五边形绕 ℓ 转一圈。')},
+  {sc:'rev',p:{sw:1,pitch:.42,lab:0},ms:3000,cap:J('くるっと 1回転！ 五角形が 通った あとが 立体に なる。','转一圈！五边形扫过的地方就是立体。')},
+  {sc:'rev',p:{sw:1,pitch:.8,lab:0,pen:0},cap:J('できたのは、円柱から 円すいを くりぬいた 形。上に 半径 3cm、深さ 4cm の くぼみ。','得到的是圆柱挖掉一个圆锥的形状。上面有半径 3cm、深 4cm 的凹坑。')},
+  {sc:'rev',p:{sw:1,pitch:.5,lab:0,pen:0,parts:1,dB:2.5,dT:2.2,dC:5,zoom:.042,oy:.6},ms:1600,cap:J('表面は 4つ。① 底面 ② 上の ドーナツ ③ 側面 ④ くぼみ（円すいの 側面）。','表面有 4 块：① 底面 ② 上面的圆环 ③ 侧面 ④ 凹坑（圆锥的侧面）。')},
+  {sc:'rev',p:{sw:1,pitch:.5,lab:0,pen:0,parts:1,dB:2.5,dT:2.2,dC:5,zoom:.042,oy:.6,hi:1,fade:1},cap:J('① 底面は 半径 6cm の 円。','① 底面是半径 6cm 的圆。'),eq:['6×6×3.14 ＝ 36×3.14']},
+  {sc:'rev',p:{sw:1,pitch:.5,lab:0,pen:0,parts:1,dB:2.5,dT:2.2,dC:5,zoom:.042,oy:.6,hi:2,fade:1},cap:J('② 上は、半径 6cm の 円から 半径 3cm の 円を ぬいた ドーナツ形。','② 上面是半径 6cm 的圆挖掉半径 3cm 的圆，像甜甜圈。'),eq:['6×6×3.14−3×3×3.14','＝(36−9)×3.14','＝27×3.14']},
+  {sc:'rev',p:{sw:1,pitch:.3,lab:0,pen:0,parts:1,zoom:.034,ox:.5,oy:.42,hi:3,fade:1,un:1},pl:{ja:{unT:'よこ ＝ 円の まわり'},zh:{unT:'长 ＝ 圆的周长'}},ms:2200,cap:J('③ 側面を ひらくと 長方形。たて 6cm、よこは 底面の 円の まわり。','③ 把侧面展开是长方形。宽 6cm，长是底面圆的周长。'),eq:[J('よこ：6×2×3.14 ＝ 12×3.14','长：6×2×3.14 ＝ 12×3.14'),'12×3.14×6 ＝ 72×3.14']},
+  {sc:'rev',p:{sw:1,pitch:Math.PI/2,lab:0,pen:0,parts:1,zoom:.06,ox:.3,oy:.5,hi:4,fade:1,cu:1,ax:0},pl:{ja:{cuT:'半径5cmの円の 3/5'},zh:{cuT:'半径5cm的圆的 3/5'}},ms:2200,cap:J('④ くぼみの 面を ひらくと おうぎ形（(2) と 同じ 考え方！）。母線 5cm、底面の 半径 3cm。','④ 把凹坑的面展开是扇形（和第 (2) 题一样的思路！）。母线 5cm，底面半径 3cm。'),eq:[`${F('中心角','360')} ＝ ${F('半径','母線')} ＝ ${F(3,5)}`,`5×5×3.14×${F(3,5)}`,'＝15×3.14'],key:J('円すいの 側面積 ＝ 母線 × 半径 × 3.14','圆锥侧面积 ＝ 母线 × 半径 × 3.14')},
+  {sc:'rev',p:{sw:1,pitch:.5,lab:0,pen:0,parts:1,zoom:.05,oy:.62},ms:1500,cap:J('4つを たすと… 3.14 は さいごに 1回！','4 块加起来……3.14 最后只乘一次！'),eq:['(36＋27＋72＋15)×3.14','＝150×3.14','＝<b>471</b>（cm²）']},
+  {sc:'rev',p:{sw:1,pitch:.5,lab:0,pen:0,parts:1,zoom:.05,oy:.62},cap:J('たしかめ：150×3.14 を 分けて 計算。','验算：把 150×3.14 拆开算。'),eq:['100×3.14 ＝ 314','50×3.14 ＝ 157',`314＋157 ＝ 471 ${OK}`],key:J('回転体の 表面積は「どんな 面が いくつ？」と 分けて 考える。','求旋转体的表面积，先想「有哪几种面、各几块」。')}],
+ check:{q:J('この 立体の 表面は、いくつの 部分に 分かれる？','这个立体的表面分成几块？'),ch:[
+  {t:'4',ok:1},
+  {t:'3',fb:J('底面・上・側面…… くぼみの 内がわ（円すいの 側面）も 表面だよ。','底面、上面、侧面……凹坑里面（圆锥的侧面）也是表面。')},
+  {t:'2',fb:J('上と 下だけでは ないよ。まわり（側面）と くぼみの 面も ある。','不只上面和下面，还有周围（侧面）和凹坑的面。')},
+  {t:'5',fb:J('五角形の 辺は 5本だけど、ℓ の上の 辺（2cm）は 回しても 面に ならないよ。','五边形有 5 条边，但在 ℓ 上的那条边（2cm）转起来不会变成面。')}]}}
+];
+
+/* ======================= practice generators ======================= */
+const U=J;
+const gen={};
+/* P1 */
+gen.p1a=v=>{const[X,d]=v,k=dq(d),a=X*4/k;
+ return{q:U(`次の計算をしなさい。<div class="bigq">${X}÷${d}</div>`,`计算：<div class="bigq">${X}÷${d}</div>`),t:'num',ans:a,
+  hint:[U(`${d} を 4倍すると いくつ？`,`${d} 乘 4 是多少？`),U('わる数と わられる数に 同じ数を かけても 答えは かわらない。','被除数和除数同时乘同一个数，商不变。')],
+  sol:[`${d}×4 ＝ ${k}`,`${X}×4 ＝ ${4*X}`,`${X}÷${d} ＝ ${4*X}÷${k}`,`${4*X}÷${k} ＝ ${a}`,U(`たしかめ：${d}×${a} ＝ ${fx(d*a)} ${OK}`,`验算：${d}×${a} ＝ ${fx(d*a)} ${OK}`)],
+  wf:x=>x==fx(X*d)?U('÷ なのに かけ算を してしまったよ。','这是除法，你做成乘法了。'):x==fx(X/k)?U(`わる数だけ 4倍したね。${X} も 4倍しよう。`,`只把除数乘了 4，${X} 也要乘 4。`):x==4*X?U(`${4*X} は ${X}×4。まだ わり算が のこっているよ。`,`${4*X} 是 ${X}×4，还没做除法。`):null}};
+/* (a op X÷d) × (w n/m) */
+function p1b(v){const[a,op,X,d,w,n,m]=v,k=dq(d);let qn=4*X,qd=k;const g0=gcd(qn,qd);qn/=g0;qd/=g0;
+ const sn=op=='+'?a*qd+qn:a*qd-qn,sd=qd,mn=w*m+n,md=m;let An=sn*mn,Ad=sd*md;const g=gcd(An,Ad);An/=g;Ad/=g;
+ const g1=gcd(sn,md),g2=gcd(mn,sd);
+ const qq=Math.floor(4*X/k),rr=4*X%k;
+ const sol=[`${X}÷${d} ＝ ${4*X}÷${k}`];
+ if(rr){sol.push(U(`${4*X}÷${k} ＝ ${qq} あまり ${rr}`,`${4*X}÷${k} ＝ ${qq} 余 ${rr}`));sol.push(`${4*X}÷${k} ＝ ${qq}${F(rr,k)}`+(gcd(rr,k)>1?` ＝ ${MX(4*X,k)}`:''))}else sol.push(`${4*X}÷${k} ＝ ${qq}`);
+ if(op=='-'&&qd>1)sol.push(U(`${a} ＝ ${a-1}${F(qd,qd)}（1を ${F(qd,qd)} に）`,`${a} ＝ ${a-1}${F(qd,qd)}（把 1 看成 ${F(qd,qd)}）`));
+ sol.push(`${a}${op=='+'?'＋':'−'}${MX(qn,qd)} ＝ ${MX(sn,sd)}`);
+ if(sd>1)sol.push(`${MX(sn,sd)} ＝ ${F(sn,sd)}`);sol.push(`${w}${F(n,m)} ＝ ${F(mn,md)}`);
+ const pr=a=>{const b=a.filter(x=>x!=1);return b.length?b.join('×'):'1'};
+ const left=sd>1?`${F(sn,sd)}×${F(mn,md)}`:`${sn}×${F(mn,md)}`;
+ sol.push(`${left} ＝ ${F(sd>1?sn+'×'+mn:sn+'×'+mn,sd>1?sd+'×'+md:md)}`);
+ const cn=pr([sn/g1,mn/g2]),cd=pr([sd/g2,md/g1]);let last;
+ if(g1>1||g2>1){last=cd=='1'?cn:F(cn,cd);sol.push(U(`＝ ${last}（約分）`,`＝ ${last}（约分）`))}
+ if(last!==IMP(An,Ad))sol.push(`＝ ${IMP(An,Ad)}`);if(Ad>1&&An>Ad)sol.push(`${F(An,Ad)} ＝ ${MX(An,Ad)}`);
+ sol.push(U(`たしかめ：${d}×${MX(qn,qd)} → ${d}×${qn}÷${qd} ＝ ${fx(d*qn/qd)} ${OK}`,`验算：${d}×${MX(qn,qd)} → ${d}×${qn}÷${qd} ＝ ${fx(d*qn/qd)} ${OK}`));
+ const val=An/Ad,inner=sn/sd;
+ return{q:U(`次の計算をしなさい。<div class="bigq">(${a}${op=='+'?'＋':'−'}${X}÷${d})×${w}${F(n,m)}</div>`,`计算：<div class="bigq">(${a}${op=='+'?'＋':'−'}${X}÷${d})×${w}${F(n,m)}</div>`),t:'frac',ans:[An,Ad],
+  hint:[U(`まず ${X}÷${d}。${d} を 4倍すると？`,`先算 ${X}÷${d}。${d} 乘 4 是多少？`),U('かけ算は 仮分数に なおして、かける前に 約分。','乘法前化成假分数，乘之前先约分。')],sol,
+  wf:x=>Math.abs(x-inner)<1e-9?U('( ) の中だけで 止まっているよ。さいごの かけ算も わすれずに。','你只算到括号里，最后的乘法别忘了。'):Math.abs(x-(op=='+'?a+X*d:a-X*d)*mn/md)<1e-9?U(`${X}÷${d} を かけ算に してしまったよ。`,`把 ${X}÷${d} 当成乘法了。`):null}}
+gen.p1b=p1b;gen.p1c=p1b;
+/* P2 */
+gen.p2a=v=>{const[L,a]=v,k=360/a,r=L/k;return{q:U(`右の図は 円すいの 展開図です。底面の 円の 半径は 何 cm ですか。`,`右图是圆锥的展开图。底面圆的半径是多少 cm？`),fig:FIG.net({a,L:`${L}cm`,r:'?'}),t:'num',unit:'cm',ans:r,
+ hint:[U(`${F('中心角','360')} ＝ ${F('半径','母線')} を 使おう。`,`用 ${F('圆心角','360')} ＝ ${F('半径','母线')}。`),U(`${F(a,360)} を 約分すると？`,`${F(a,360)} 约分是多少？`)],
+ sol:[`${F(a,360)} ＝ ${F(1,k)}`,U(`半径 ＝ 母線 × ${F(1,k)}`,`半径 ＝ 母线 × ${F(1,k)}`),`${L}÷${k} ＝ ${r}（cm）`,U(`たしかめ：${F(r,L)} ＝ ${F(1,k)} ＝ ${F(a,360)} ${OK}`,`验算：${F(r,L)} ＝ ${F(1,k)} ＝ ${F(a,360)} ${OK}`)],
+ wf:x=>x==L*k?U('半径の ほうが 母線より 大きく なっちゃった。半径は 母線より 短いよ。','半径比母线还大了。半径比母线短。'):x==L?U('それは 母線の 長さ。','那是母线的长度。'):null}};
+gen.p2b=v=>{const[r,a]=v,k=360/a,L=r*k;return{q:U(`右の図は 円すいの 展開図です。母線（おうぎ形の 半径）は 何 cm ですか。`,`右图是圆锥的展开图。母线（扇形的半径）是多少 cm？`),fig:FIG.net({a,L:'?',r:`${r}cm`}),t:'num',unit:'cm',ans:L,
+ hint:[U(`${F('中心角','360')} ＝ ${F('半径','母線')}`,`${F('圆心角','360')} ＝ ${F('半径','母线')}`),U(`母線は 半径の 何倍？`,`母线是半径的几倍？`)],
+ sol:[`${F(a,360)} ＝ ${F(1,k)}`,U(`母線 ＝ 半径 × ${k}`,`母线 ＝ 半径 × ${k}`),`${r}×${k} ＝ ${L}（cm）`,U(`たしかめ：${F(r,L)} ＝ ${F(1,k)} ${OK}`,`验算：${F(r,L)} ＝ ${F(1,k)} ${OK}`)],
+ wf:x=>Math.abs(x-r/k)<1e-9?U('母線は 半径より 長いよ。わるのではなく かけよう。','母线比半径长，要乘不是除。'):null}};
+gen.p2c=v=>{const[a,S]=v,k=360/a,r=S/(k+2);return{q:U(`右の図は 円すいの 展開図です。点線の 長さは ${S}cm です。x の 長さは 何 cm ですか。`,`右图是圆锥的展开图，虚线长 ${S}cm。x 是多少 cm？`),fig:FIG.net({a,line:`${S}cm`,x:1}),t:'num',unit:'cm',ans:r,
+ hint:[U(`半径を ① と すると、母線は いくつ？`,`把半径看成 ①，母线是几？`),U('点線は 母線＋半径＋半径。','虚线 ＝ 母线＋半径＋半径。')],
+ sol:[`${F(a,360)} ＝ ${F(1,k)}`,U(`半径 ①、母線 ${'①②③④⑤⑥⑦⑧⑨'[k-1]}`,`半径 ①、母线 ${'①②③④⑤⑥⑦⑧⑨'[k-1]}`),`${'①②③④⑤⑥⑦⑧⑨'[k-1]}＋①＋① ＝ ${'①②③④⑤⑥⑦⑧⑨⑩'[k+1]}`,`${S}÷${k+2} ＝ ${r}（cm）`,U(`たしかめ：${r*k}＋${r}＋${r} ＝ ${S} ${OK}`,`验算：${r*k}＋${r}＋${r} ＝ ${S} ${OK}`)],
+ wf:x=>Math.abs(x-S/(k+1))<1e-9?U('円の 中の 半径は 2こ分（中心の 前と 後ろ）だよ。','圆里的半径有 2 段（圆心前后各一段）。'):Math.abs(x-S/k)<1e-9||x==r*k?U('母線が 半径の 何倍か、と 点線が どこまでか を もう一度 見て。','再看看母线是半径的几倍，以及虚线到哪里为止。'):null}};
+/* P3 */
+const triArea=(b,s)=>b*s/2;
+function p3wf(b,h,s,side){return x=>{const B=b*b,T=4*triArea(b,s);
+ if(!side&&x==T)return U('それは 側面だけ。底面の 正方形も たそう。','这只是侧面，还要加上底面的正方形。');
+ if(!side&&x==B)return U('それは 底面だけ。側面の 三角形 4まいも。','这只是底面，还有侧面 4 个三角形。');
+ if(x==(side?0:B)+4*b*s)return U('三角形の 面積は 底辺×高さ÷2。÷2 を わすれていない？','三角形面积是 底×高÷2，是不是忘了 ÷2？');
+ if(h&&x==(side?0:B)+2*b*h)return U(`${h}cm は 立体の 高さ。三角形の 高さは ${s}cm だよ。`,`${h}cm 是立体的高，三角形的高是 ${s}cm。`);
+ if(x==(side?0:B)+triArea(b,s))return U('側面の 三角形は 4まい あるよ。','侧面三角形有 4 个。');
+ if(!side&&x==4*B+T)return U('底面は 正方形 1まいだけ。','底面只有 1 个正方形。');
+ return null}}
+gen.p3a=v=>{const[b,h,s]=v,T=4*triArea(b,s);return{q:U(`底面が 1辺 ${b}cm の 正方形で、高さが ${h}cm の 四角すいです。側面の 三角形の 高さは ${s}cm です。側面積（側面 4まいの 面積の 合計）は 何 cm² ですか。`,`四棱锥底面是边长 ${b}cm 的正方形，高 ${h}cm，侧面三角形的高 ${s}cm。侧面积（4 个侧面加起来）是多少 cm²？`),fig:FIG.pyr({b:`${b}cm`,h:`${h}cm`,s:`${s}cm`}),t:'num',unit:'cm²',ans:T,
+ hint:[U('側面は 三角形が 何まい？','侧面有几个三角形？'),U('三角形の 高さは どっち？ 立体の 高さとは ちがうよ。','三角形的高是哪一个？和立体的高不一样。')],
+ sol:[`${b}×${s}÷2 ＝ ${triArea(b,s)}（cm²）`,`${triArea(b,s)}×4 ＝ ${T}（cm²）`,U(`たしかめ：${T}÷4 ＝ ${T/4} ${OK}`,`验算：${T}÷4 ＝ ${T/4} ${OK}`)],wf:p3wf(b,h,s,1)}};
+gen.p3b=v=>{const[b,h,s]=v,B=b*b,T=4*triArea(b,s);return{q:U(`底面が 1辺 ${b}cm の 正方形で、高さが ${h}cm の 四角すいです。側面の 三角形の 高さは ${s}cm です。表面積は 何 cm² ですか。`,`四棱锥底面是边长 ${b}cm 的正方形，高 ${h}cm，侧面三角形的高 ${s}cm。表面积是多少 cm²？`),fig:FIG.pyr({b:`${b}cm`,h:`${h}cm`,s:`${s}cm`}),t:'num',unit:'cm²',ans:B+T,
+ hint:[U('表面積 ＝ 底面（1まい）＋ 側面（4まい）。','表面积 ＝ 底面（1 个）＋ 侧面（4 个）。'),U(`${h}cm は 使う？ 展開図を 思い出して。`,`${h}cm 要用吗？想想展开图。`)],
+ sol:[`${b}×${b} ＝ ${B}（cm²）`,`${b}×${s}÷2 ＝ ${triArea(b,s)}（cm²）`,`${triArea(b,s)}×4 ＝ ${T}（cm²）`,`${B}＋${T} ＝ ${B+T}（cm²）`,U(`たしかめ：${B+T}−${T} ＝ ${B} ＝ ${b}×${b} ${OK}`,`验算：${B+T}−${T} ＝ ${B} ＝ ${b}×${b} ${OK}`)],wf:p3wf(b,h,s,0)}};
+gen.p3c=v=>{const[b,s]=v,B=b*b,T=4*triArea(b,s);return{q:U(`右の図は、底面が 正方形の 四角すいの 展開図です。この 四角すいの 表面積は 何 cm² ですか。`,`右图是底面为正方形的四棱锥的展开图。它的表面积是多少 cm²？`),fig:FIG.pyrNet({b:`${b}cm`,s:`${s}cm`}),t:'num',unit:'cm²',ans:B+T,
+ hint:[U('正方形 1まいと 三角形 4まい。','1 个正方形和 4 个三角形。'),U(`三角形は 底辺 ${b}cm、高さ ${s}cm。`,`三角形底 ${b}cm、高 ${s}cm。`)],
+ sol:[`${b}×${b} ＝ ${B}（cm²）`,`${b}×${s}÷2×4 ＝ ${T}（cm²）`,`${B}＋${T} ＝ ${B+T}（cm²）`,U(`たしかめ：${B+T}−${B} ＝ ${T}、${T}÷4 ＝ ${T/4} ${OK}`,`验算：${B+T}−${B} ＝ ${T}，${T}÷4 ＝ ${T/4} ${OK}`)],wf:p3wf(b,0,s,0)}};
+/* P4 */
+const m314=c=>{const a=c*3,b=fx(c*.14),v=fx(c*3.14);return[`${c}×3 ＝ ${a}`,`${c}×0.14 ＝ ${b}`,`${a}＋${b} ＝ ${v}`]};
+gen.p4a=v=>{const[r,h]=v,c=r*r*h;return{q:U(`底面の 半径が ${r}cm、高さが ${h}cm の 円柱の 体積は □×3.14（cm³）と 表せます。□ に あてはまる 数は？`,`底面半径 ${r}cm、高 ${h}cm 的圆柱，体积可以写成 □×3.14（cm³）。□ 是多少？`),fig:FIG.cyl({R:`${r}cm`,H:`${h}cm`}),t:'num',pre:'□ ＝',ans:c,
+ hint:[U('円柱の 体積 ＝ 底面積 × 高さ。','圆柱体积 ＝ 底面积 × 高。'),U('底面積 ＝ 半径×半径×3.14。3.14 は のこしておこう。','底面积 ＝ 半径×半径×3.14，3.14 先留着。')],
+ sol:[`${r}×${r}×3.14×${h}`,`${r}×${r}×${h} ＝ ${c}`,`＝ ${c}×3.14`,U(`たしかめ：${c}÷${h} ＝ ${r*r} ＝ ${r}×${r} ${OK}`,`验算：${c}÷${h} ＝ ${r*r} ＝ ${r}×${r} ${OK}`)],
+ wf:x=>x==r*h?U('半径は 2回 かけるよ（半径×半径）。','半径要乘两次（半径×半径）。'):x==2*r*h?U('半径×2 は 直径。底面積は 半径×半径×3.14。','半径×2 是直径。底面积是 半径×半径×3.14。'):x==r*r?U('高さを かけ わすれているよ。','忘了乘高。'):Math.abs(x-c*3.14)<1e-6?U('□ だけを 答えよう（3.14 を かける前の 数）。','只答 □（乘 3.14 之前的数）。'):null}};
+gen.p4b=v=>{const[r,h]=v,c=r*r*h/3;return{q:U(`底面の 半径が ${r}cm、高さが ${h}cm の 円すいの 体積は □×3.14（cm³）と 表せます。□ に あてはまる 数は？`,`底面半径 ${r}cm、高 ${h}cm 的圆锥，体积可以写成 □×3.14（cm³）。□ 是多少？`),fig:FIG.cyl({cone:1,r:`${r}cm`,h:`${h}cm`}),t:'num',pre:'□ ＝',ans:c,
+ hint:[U(`円すいの 体積 ＝ 底面積 × 高さ × ${F(1,3)}。`,`圆锥体积 ＝ 底面积 × 高 × ${F(1,3)}。`),U('3.14 は のこして、ほかの 数だけ 計算。','3.14 留着，只算其他的数。')],
+ sol:[`${r}×${r}×3.14×${h}×${F(1,3)}`,`${r}×${r}×${h} ＝ ${r*r*h}`,`${r*r*h}÷3 ＝ ${c}`,`＝ ${c}×3.14`,U(`たしかめ：${c}×3 ＝ ${r*r*h} ${OK}`,`验算：${c}×3 ＝ ${r*r*h} ${OK}`)],
+ wf:x=>x==r*r*h?U(`円すいは ${F(1,3)} を かけるよ（÷3）。`,`圆锥要乘 ${F(1,3)}（÷3）。`):x==r*h/3||x==r*h?U('半径は 2回 かけるよ。','半径要乘两次。'):Math.abs(x-c*3.14)<1e-6?U('□ だけを 答えよう。','只答 □。'):null}};
+gen.p4c=v=>{const[R,H,r,h]=v,A=R*R*H,B=r*r*h/3,c=A-B,val=fx(c*3.14);return{q:U(`底面の 半径 ${R}cm・高さ ${H}cm の 円柱から、底面の 半径 ${r}cm・高さ ${h}cm の 円すいを くりぬいた 立体の 体積は 何 cm³ ですか。円周率は 3.14。`,`从底面半径 ${R}cm、高 ${H}cm 的圆柱里挖去底面半径 ${r}cm、高 ${h}cm 的圆锥，剩下的体积是多少 cm³？圆周率取 3.14。`),fig:FIG.cyl({R:`${R}cm`,H:`${H}cm`,r:`${r}cm`,h:`${h}cm`,hole:1,rr:r/R,dd:h/H}),t:'num',unit:'cm³',ans:+val,
+ hint:[U('体積 ＝ 円柱 − 円すい。3.14 は さいごに 1回！','体积 ＝ 圆柱 − 圆锥。3.14 最后乘一次！'),U(`円柱は □×3.14、円すいは △×3.14。□ と △ を 先に。`,`圆柱是 □×3.14，圆锥是 △×3.14，先算 □ 和 △。`)],
+ sol:[U(`円柱：${R}×${R}×${H} ＝ ${A}`,`圆柱：${R}×${R}×${H} ＝ ${A}`),U(`円すい：${r}×${r}×${h}÷3 ＝ ${B}`,`圆锥：${r}×${r}×${h}÷3 ＝ ${B}`),`${A}×3.14−${B}×3.14 ＝ (${A}−${B})×3.14`,`${A}−${B} ＝ ${c}`,...m314(c),U(`たしかめ：${A}×3.14 ＝ ${fx(A*3.14)}、${B}×3.14 ＝ ${fx(B*3.14)}`,`验算：${A}×3.14 ＝ ${fx(A*3.14)}，${B}×3.14 ＝ ${fx(B*3.14)}`),`${fx(A*3.14)}−${fx(B*3.14)} ＝ ${val} ${OK}`],
+ wf:x=>x==c?U('それは □。さいごに ×3.14 を しよう。','那是 □，最后还要 ×3.14。'):Math.abs(x-(A-r*r*h)*3.14)<1e-6?U(`円すいは ${F(1,3)} を かけるよ（÷3）。`,`圆锥要乘 ${F(1,3)}（÷3）。`):Math.abs(x-(A+B)*3.14)<1e-6?U('くりぬいたから ひき算だよ。','是挖掉，所以用减法。'):Math.abs(x-A*3.14)<1e-6?U('それは 円柱だけの 体積。円すいの 分を ひこう。','那只是圆柱的体积，要减去圆锥。'):null}};
+/* P5 */
+gen.p5a=v=>{const[w,h]=v,B=w*w,S=2*w*h,c=2*B+S,val=fx(c*3.14);return{q:U(`右の図の 長方形を ℓ を 軸にして 1回転 させて できる 立体の 表面積は 何 cm² ですか。円周率は 3.14。`,`把右图的长方形绕 ℓ 旋转一周，得到的立体的表面积是多少 cm²？圆周率取 3.14。`),fig:FIG.axis('rect',{W:w,H:h,w:`${w}cm`,h:`${h}cm`,u:Math.min(26,110/Math.max(w,h))}),t:'num',unit:'cm²',ans:+val,
+ hint:[U('できるのは 円柱。表面は 底面 2まい と 側面。','得到的是圆柱。表面是 2 个底面和侧面。'),U('側面を ひらくと 長方形。よこは 円の まわり（半径×2×3.14）。','侧面展开是长方形，长是圆周长（半径×2×3.14）。')],
+ sol:[U(`底面 2まい：${w}×${w}×3.14×2 ＝ ${2*B}×3.14`,`2 个底面：${w}×${w}×3.14×2 ＝ ${2*B}×3.14`),U(`側面：${w}×2×3.14×${h} ＝ ${S}×3.14`,`侧面：${w}×2×3.14×${h} ＝ ${S}×3.14`),`(${2*B}＋${S})×3.14 ＝ ${c}×3.14`,...m314(c),U(`たしかめ：${2*B}×3.14＋${S}×3.14 ＝ ${fx(2*B*3.14)}＋${fx(S*3.14)} ＝ ${val} ${OK}`,`验算：${2*B}×3.14＋${S}×3.14 ＝ ${fx(2*B*3.14)}＋${fx(S*3.14)} ＝ ${val} ${OK}`)],
+ wf:x=>Math.abs(x-(B+S)*3.14)<1e-6?U('底面は 上と 下の 2まい あるよ。','底面有上下 2 个。'):Math.abs(x-S*3.14)<1e-6?U('それは 側面だけ。底面も たそう。','那只是侧面，还要加底面。'):Math.abs(x-(2*B+w*h)*3.14)<1e-6?U('側面の よこは 円の まわりの 長さだよ。','侧面的长是圆的周长。'):x==c?U('さいごに ×3.14 を しよう。','最后还要 ×3.14。'):Math.abs(x-c*3.14*3.14)<1e-3?U('3.14 を 2回 かけて いないかな？','是不是乘了两次 3.14？'):null}};
+gen.p5b=v=>{const[a,h,s]=v,c=a*a+a*s,val=fx(c*3.14);return{q:U(`右の図の 直角三角形を ℓ を 軸にして 1回転 させて できる 立体の 表面積は 何 cm² ですか。円周率は 3.14。`,`把右图的直角三角形绕 ℓ 旋转一周，得到的立体的表面积是多少 cm²？圆周率取 3.14。`),fig:FIG.axis('tri',{A:a,HH:h,a:`${a}cm`,h:`${h}cm`,s:`${s}cm`,u:Math.min(24,120/Math.max(a,h))}),t:'num',unit:'cm²',ans:+val,
+ hint:[U('できるのは 円すい。表面は 底面と 側面。','得到的是圆锥。表面是底面和侧面。'),U('円すいの 側面積 ＝ 母線 × 半径 × 3.14。母線は どれ？','圆锥侧面积 ＝ 母线 × 半径 × 3.14。母线是哪条？')],
+ sol:[U(`底面：${a}×${a}×3.14 ＝ ${a*a}×3.14`,`底面：${a}×${a}×3.14 ＝ ${a*a}×3.14`),U(`側面：${s}×${a}×3.14 ＝ ${a*s}×3.14`,`侧面：${s}×${a}×3.14 ＝ ${a*s}×3.14`),`(${a*a}＋${a*s})×3.14 ＝ ${c}×3.14`,...m314(c),U(`たしかめ：${fx(a*a*3.14)}＋${fx(a*s*3.14)} ＝ ${val} ${OK}`,`验算：${fx(a*a*3.14)}＋${fx(a*s*3.14)} ＝ ${val} ${OK}`)],
+ wf:x=>Math.abs(x-a*s*3.14)<1e-6?U('それは 側面だけ。底面の 円も たそう。','那只是侧面，还要加底面的圆。'):Math.abs(x-(a*a+a*h)*3.14)<1e-6?U(`母線は ななめの ${s}cm。${h}cm は 高さだよ。`,`母线是斜边 ${s}cm，${h}cm 是高。`):Math.abs(x-a*a*3.14)<1e-6?U('それは 底面だけ。側面も たそう。','那只是底面，还要加侧面。'):x==c?U('さいごに ×3.14 を しよう。','最后还要 ×3.14。'):null}};
+gen.p5c=v=>{const[S,a,h,s]=v,c=4*S*S-a*a+a*s;return{q:U(`右の図の 五角形を ℓ を 軸にして 1回転 させて できる 立体の 表面積は □×3.14（cm²）と 表せます。□ に あてはまる 数は？`,`把右图的五边形绕 ℓ 旋转一周，得到的立体的表面积可以写成 □×3.14（cm²）。□ 是多少？`),fig:FIG.axis('pent',{SS:S,A:a,HH:h,S:`${S}cm`,top:`${S-a}cm`,s:`${s}cm`,h:`${h}cm`,lo:`${S-h}cm`,u:Math.min(22,130/S)}),t:'num',pre:'□ ＝',ans:c,
+ hint:[U('表面は 4つ：底面・上の ドーナツ・側面・くぼみ。','表面有 4 块：底面、上面圆环、侧面、凹坑。'),U(`くぼみは 円すいの 側面。母線 ${s}cm、半径 ${a}cm。`,`凹坑是圆锥侧面，母线 ${s}cm，半径 ${a}cm。`)],
+ sol:[U(`① 底面：${S}×${S} ＝ ${S*S}`,`① 底面：${S}×${S} ＝ ${S*S}`),U(`② 上：${S}×${S}−${a}×${a} ＝ ${S*S-a*a}`,`② 上面：${S}×${S}−${a}×${a} ＝ ${S*S-a*a}`),U(`③ 側面：${S}×2×${S} ＝ ${2*S*S}`,`③ 侧面：${S}×2×${S} ＝ ${2*S*S}`),U(`④ くぼみ：${s}×${a} ＝ ${a*s}`,`④ 凹坑：${s}×${a} ＝ ${a*s}`),`${S*S}＋${S*S-a*a}＋${2*S*S}＋${a*s} ＝ ${c}`,U(`→ ${c}×3.14 なので □ ＝ ${c}`,`→ ${c}×3.14，所以 □ ＝ ${c}`),U(`たしかめ：${c}−${a*s}−${2*S*S}−${S*S-a*a} ＝ ${S*S} ${OK}`,`验算：${c}−${a*s}−${2*S*S}−${S*S-a*a} ＝ ${S*S} ${OK}`)],
+ wf:x=>x==4*S*S-a*a?U('くぼみの 内がわ（円すいの 側面）を わすれているよ。','忘了凹坑的内侧（圆锥侧面）。'):x==4*S*S+a*s?U('上は 穴が あいた ドーナツ形。小さい円を ひこう。','上面是有洞的圆环，要减去小圆。'):x==2*S*S-a*a+S*S+a*s||x==S*S+S*S-a*a+S*S+a*s?U(`側面の よこは 円の まわり（${S}×2×3.14）。`,`侧面的长是圆周长（${S}×2×3.14）。`):Math.abs(x-c*3.14)<1e-6?U('□ だけを 答えよう。','只答 □。'):null}};
+
+const PRAC={
+ 1:[{id:'p1a',name:J('わり算のきまり','除法的规律'),vars:[[14,1.75],[15,1.25],[9,2.25],[30,3.75],[20,1.25],[21,1.75]]},
+    {id:'p1b',name:J('( )のある計算','带括号的计算'),vars:[[4,'+',6,2.25,1,1,2],[6,'+',7,1.75,1,1,5],[2,'+',9,2.25,1,1,3],[5,'+',4,1.25,1,1,4]]},
+    {id:'p1c',name:J('テストと同じ形','和考试同样的题型'),vars:[[10,'-',6,2.25,1,1,8],[2,'+',4,2.25,1,1,8],[3,'+',5,2.25,1,1,8],[6,'+',3,1.75,1,3,4]]}],
+ 2:[{id:'p2a',name:J('半径を求める','求半径'),vars:[[12,90],[15,120],[10,72],[18,60],[16,45]]},
+    {id:'p2b',name:J('母線を求める','求母线'),vars:[[3,90],[2,120],[5,60],[4,72],[3,120]]},
+    {id:'p2c',name:J('点線の長さから','从虚线长度求'),vars:[[90,30],[72,28],[60,24],[90,18],[120,25]]}],
+ 3:[{id:'p3a',name:J('側面積','侧面积'),vars:[[6,4,5],[8,3,5],[10,12,13]]},
+    {id:'p3b',name:J('表面積','表面积'),vars:[[10,12,13],[6,4,5],[16,6,10],[18,12,15]]},
+    {id:'p3c',name:J('展開図から','从展开图求'),vars:[[14,10],[9,8],[20,15]]}],
+ 4:[{id:'p4a',name:J('円柱 □×3.14','圆柱 □×3.14'),vars:[[4,5],[5,3],[3,7],[2,10]]},
+    {id:'p4b',name:J('円すい □×3.14','圆锥 □×3.14'),vars:[[3,5],[6,4],[4,6],[5,9]]},
+    {id:'p4c',name:J('円柱−円すい','圆柱−圆锥'),vars:[[5,6,3,6],[4,6,4,6],[6,5,3,4],[5,3,5,3]]}],
+ 5:[{id:'p5a',name:J('長方形を回転','长方形旋转'),vars:[[4,5],[3,4],[5,2],[2,6]]},
+    {id:'p5b',name:J('三角形を回転','三角形旋转'),vars:[[3,4,5],[6,8,10],[5,12,13],[4,3,5]]},
+    {id:'p5c',name:J('五角形を回転','五边形旋转'),vars:[[10,6,8,10],[5,3,4,5],[8,3,4,5],[6,4,3,5]]}]};
+
+const ROSTER={
+ 't17-1':{ja:'ワリザンダー',zh:'除法恐龙',b:'beast',c:'#2a9d8f',g:'÷'},
+ 't17-2':{ja:'トンガリゴースト',zh:'尖尖幽灵',b:'ghost',c:'#9b8cff',g:'◯'},
+ 't17-3':{ja:'ピラミッドクラブ',zh:'金字塔蟹',b:'crab',c:'#e9c46a',g:'△'},
+ 't17-4':{ja:'エンチュウロボ',zh:'圆柱机器人',b:'robo',c:'#5b8def',g:'円'},
+ 't17-5':{ja:'カイテンドラゴン',zh:'旋转龙',b:'serp',c:'#e76f51',g:'↻',boss:1},
+ 't17-w':{ja:'ニガテキング',zh:'弱点大王',b:'cube',c:'#7b2ff7',g:'？',boss:1}};
+
+/* ===== app: menu, animated explanation, check, battle ===== */
+(()=>{
+const SK='quest-t17-v1',HK='quest-hero-v1',SJ='t17';
+let S={m:'mix',seen:{},gate:{},rec:{},xd:{},rv:{}};
+try{const x=JSON.parse(localStorage.getItem(SK)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+/* ---------- language ---------- */
+const M=()=>S.m,lk=()=>M()=='zh'?'zh':'ja';
+const bx=s=>typeof s=='string'?s.replace(/□/g,'<span class="bx"></span>'):s;
+const pick=(o,k)=>bx(o==null?'':typeof o=='string'?o:(o[k]!=null?o[k]:o.ja));
+const Q=o=>pick(o,M()=='zh'?'zh':'ja');          // problem text
+const X=o=>pick(o,M()=='ja'?'ja':'zh');          // explanation / feedback
+const EQ=o=>pick(o,M()=='zh'?'zh':'ja');         // equations, figure labels
+const L=(ja,zh)=>M()=='zh'?zh:M()=='ja'?ja:`${ja}<small class="zs">${zh}</small>`;
+const L1=(ja,zh)=>M()=='zh'?zh:ja;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- hero (shared save) ---------- */
+let H={snd:0,s:{}};
+const hload=()=>{try{const x=JSON.parse(localStorage.getItem(HK)||'null');if(x&&x.s){const me=H.s[SJ];H=Object.assign({snd:0},x);if(me)H.s[SJ]=me}}catch(e){}};
+const hsave=()=>{const me=H.s[SJ],sn=H.snd;hload();H.s[SJ]=me;H.snd=sn;try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}};
+hload();if(!H.s[SJ])H.s[SJ]={exp:0,dex:{}};H.s[SJ].n=Object.keys(ROSTER).length;
+const need=Lv=>80+40*Lv;
+function lv(){let x=Object.values(H.s).reduce((a,o)=>a+(o&&o.exp||0),0),Lv=1;while(x>=need(Lv)){x-=need(Lv);Lv++}return{Lv,x,n:need(Lv)}}
+function gain(n){if(!n)return;const a=lv().Lv;H.s[SJ].exp=(H.s[SJ].exp||0)+n;hsave();const b=lv().Lv;hero();if(b>a)toast(L1(`レベルアップ！ Lv.${b}`,`升级了！Lv.${b}`),1);}
+function dexAdd(id){if(!H.s[SJ].dex[id]){H.s[SJ].dex[id]=Date.now();hsave()}}
+/* ---------- sound (off by default) ---------- */
+let AC=null;
+function beep(k){if(!H.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+ const f={hit:[520,780],ko:[392,784],miss:[220,160],ok:[660,880]}[k]||[440,440];o.frequency.setValueAtTime(f[0],t);o.frequency.linearRampToValueAtTime(f[1],t+.18);
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+/* ---------- toast ---------- */
+let tt=0;function toast(s,big){const el=$('#toast');el.innerHTML=s;el.hidden=false;el.classList.toggle('big',!!big);clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2400)}
+/* ---------- helpers ---------- */
+const mon=(id,sz,cls)=>GMON.svg(ROSTER[id],sz,cls);
+const monName=id=>L1(ROSTER[id].ja,ROSTER[id].zh);
+const P=n=>PROBS[n-1];
+const rk=(p,i)=>p+'-'+i;
+const rec=(p,i)=>S.rec[rk(p,i)]||{};
+const setRec=(p,i,o)=>{S.rec[rk(p,i)]=Object.assign({},rec(p,i),o);save()};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- battle state from records ---------- */
+function bst(p){const rs=[0,1,2].map(i=>rec(p,i));let dealt=0,lost=0;
+ rs.forEach((r,i)=>{if(r.ok)dealt+=r.first?(i>0&&rs[i-1].ok&&rs[i-1].first?20:10):10;if(r.wrong)lost++});
+ const done=rs.every(r=>r.ok),rvl=[0,1,2].filter(i=>rs[i].wrong&&!rs[i].rvok);
+ return{rs,done,hp:done?0:Math.max(1,45-dealt),max:45,sh:Math.max(0,3-lost),cur:rs.findIndex(r=>!r.ok),rvl,rvDone:done&&!rvl.length,
+  combo:(()=>{let c=0;for(const r of rs){if(!r.ok)break;c=r.first?c+1:0}return c})()}}
+const wrongAll=()=>{const o=[];PROBS.forEach(pb=>[0,1,2].forEach(i=>{if(rec(pb.id,i).wrong)o.push([pb.id,i])}));return o};
+
+/* ---------- header ---------- */
+function header(){
+ $('#homeb').innerHTML=window.T17_HOME?`<a class="homeb" href="${T17_HOME}">${HOMEIC}${L('ホームへもどる','返回主页')}</a>`:`<button class="homeb" type="button" id="hbtn">${HOMEIC}${L('ホームへもどる','返回主页')}</button>`;
+ const hb=$('#hbtn');if(hb)hb.onclick=()=>picker(hb);
+ $('#ttl').innerHTML=L1('動画でわかる！ 第17回 ミニテスト','动画讲懂！第17回 小测验');
+ $('#sub').innerHTML=L('算数 ADVANCE の 5問を、動くアニメで 1ステップずつ。','用动画一步一步讲懂算数 ADVANCE 的 5 道题。');
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.m));
+ hero()}
+const HOMEIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>';
+function picker(from){const ov=document.createElement('div');ov.className='qhov';
+ const close=()=>{ov.remove();from&&from.focus()};
+ ov.innerHTML=`<div class="qhbox" role="dialog" aria-modal="true"><h2>${L('教科をえらぼう','选科目')}</h2>${(window.T17_LINKS||[]).map(([k,n,u])=>`<a class="qh-${k}" href="${u}"><span>${n}</span></a>`).join('')}<button class="qhx" type="button">${L('とじる','关闭')}</button></div>`;
+ ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.qhx'))close()});document.body.appendChild(ov);ov.querySelector('a,button').focus()}
+function hero(){const v=lv(),got=Object.keys(ROSTER).filter(id=>H.s[SJ].dex[id]).length;
+ $('#hero').innerHTML=`<div class="gm-hero"><span class="gm-lv">Lv.<b>${v.Lv}</b></span><div class="gm-xpw"><div class="gm-xpt">${L1('ゆうしゃ','勇者')}　EXP ${v.x} / ${v.n}</div><div class="gm-lvb"><i style="width:${v.x/v.n*100}%"></i></div></div>
+ <button class="gm-dexb" type="button" id="dexb">${mon('t17-5',36)}<span>${L1('図鑑','图鉴')}<br><b>${got} / ${Object.keys(ROSTER).length}</b></span></button>
+ <button class="gm-snd" type="button" id="sndb" aria-label="${H.snd?L1('音：オン','声音：开'):L1('音：オフ','声音：关')}">${H.snd?'🔊':'🔈'}</button></div>`;
+ $('#dexb').onclick=dex;$('#sndb').onclick=()=>{H.snd=H.snd?0:1;hsave();hero()}}
+function dex(){const d=$('#gmdex');d.hidden=false;
+ d.innerHTML=`<div class="gm-dbox" role="dialog" aria-modal="true"><h2>${L1('モンスター図鑑','怪物图鉴')}</h2><p>${L1('たおしたモンスターが ここに集まるよ。','打倒的怪物都会收在这里。')}</p><div class="gm-dg">${Object.keys(ROSTER).map(id=>{const ok=H.s[SJ].dex[id];return`<div class="gm-dc">${mon(id,72,ok?'':'sil')}<b>${ok?ROSTER[id].ja:'？？？'}</b>${ok?`<small>${ROSTER[id].zh}</small>`:''}</div>`}).join('')}</div><button class="gm-x" type="button">${L('とじる','关闭')}</button></div>`;
+ d.querySelector('.gm-x').onclick=()=>d.hidden=true;d.onclick=e=>{if(e.target===d)d.hidden=true}}
+
+/* ---------- views ---------- */
+let view='menu',pl=null;
+function go(v){view=v;if(pl){pl.stop();pl=null}render();window.scrollTo(0,0)}
+function render(){header();const app=$('#app');if(view=='menu')menu(app);else if(view=='rv')review(app);else prob(app,view)}
+
+function menu(app){
+ const wl=wrongAll();
+ app.innerHTML=`<p class="lead">${X(J('テストの 5問を、アニメで 見て → ポイント確認 → にた問題で モンスターと たたかおう！','每道题：先看动画讲解 → 回答要点确认题 → 用相似题打怪兽！'))}</p>
+ <div class="pgrid">${PROBS.map(pb=>{const b=bst(pb.id),ok=b.rs.filter(r=>r.ok).length,ko=H.s[SJ].dex[pb.mon];
+  const st=[S.seen[pb.id]?'✓':'・',S.gate[pb.id]?'✓':'・',`${ok}/3`];
+  return`<button class="pc${ko?' done':''}" type="button" data-p="${pb.id}"><span class="pn">(${pb.id})</span><span class="pm">${mon(pb.mon,64,ko?'':'')}</span><b>${L1(pb.title.ja,pb.title.zh)}</b>
+   <span class="pst"><i class="${S.seen[pb.id]?'y':''}">${L1('アニメ','动画')} ${st[0]}</i><i class="${S.gate[pb.id]?'y':''}">${L1('ポイント','要点')} ${st[1]}</i><i class="${ok==3?'y':''}">${L1('にた問題','相似题')} ${st[2]}</i></span></button>`}).join('')}</div>
+ <div class="rvbox">${wl.length?`<button class="big b2" type="button" id="rvgo">${mon('t17-w',40)}${L('まちがえた問題 ぜんぶもう一度','错题全部再练')}（${wl.length}）</button><p class="mut">${X(J('数字が かわった 問題が 出るよ。','会出数字换过的题。'))}</p>`:`<p class="mut">${X(J('まちがえた問題は まだ ないよ。','还没有错题。'))}</p>`}</div>
+ ${logTable()}`;
+ app.querySelectorAll('.pc').forEach(b=>b.onclick=()=>go(+b.dataset.p));
+ const r=$('#rvgo');if(r)r.onclick=()=>go('rv')}
+function logTable(){let rows='';PROBS.forEach(pb=>{PRAC[pb.id].forEach((ty,i)=>{const r=rec(pb.id,i);
+  rows+=`<tr><td>(${pb.id})-${i+1}</td><td>${bx(L1(ty.name.ja,ty.name.zh))}</td><td>${r.ok?(r.first?'◎':'○'):'—'}</td><td>${r.wrong||0}</td><td>${r.wrong?(r.rvok?'○':'—'):''}</td></tr>`})});
+ return`<details class="log"><summary>${L('きろく','记录')}</summary><div class="scroll"><table><tr><th></th><th>${L1('問題','题目')}</th><th>${L1('結果','结果')}</th><th>${L1('まちがい','错误次数')}</th><th>${L1('リベンジ','复仇')}</th></tr>${rows}</table></div><p class="mut">◎ ${L1('1回で正解','一次答对')}　○ ${L1('正解','答对')}</p></details>`}
+
+/* ---------- problem page ---------- */
+let cur={p:0,k:0};
+function prob(app,p){const pb=P(p);cur={p,k:0};
+ app.innerHTML=`<nav class="pnav"><button class="sb" type="button" id="toMenu">← ${L1('もくじ','目录')}</button><span class="pg">${PROBS.map(x=>`<button type="button" class="dot${x.id==p?' on':''}" data-p="${x.id}" aria-label="(${x.id})">${x.id}</button>`).join('')}</span></nav>
+ <section class="card qcard"><div class="ql">${L1('もんだい','题目')} (${p})</div><div class="qwrap"><div class="qt">${Q(pb.stem)}</div>${pb.fig?`<div class="qf">${pb.fig()}</div>`:''}</div>
+  <div class="you"><b>${L1('ふりかえり','回顾')}</b>${X(pb.you)}</div></section>
+ <section class="card play" id="play"><div class="ql">${L1('アニメで 見てみよう','看动画')}</div>
+  <div class="pgrid2"><div class="cvw" id="cvw"><canvas id="cv"></canvas></div>
+   <div class="side"><p class="cap" id="cap"></p><div class="eqs" id="eqs"></div><div class="key" id="key" hidden></div></div></div>
+  <div class="ctl"><button type="button" class="sb" id="prev">◀ ${L1('もどる','上一步')}</button><span class="steps" id="stp"></span><button type="button" class="sb" id="again" aria-label="replay">↻</button><button type="button" class="big" id="next">${L1('つぎへ','下一步')} ▶</button></div></section>
+ <section class="card" id="gate"></section>
+ <section class="card" id="bt"></section>`;
+ $('#toMenu').onclick=()=>go('menu');app.querySelectorAll('.pg .dot').forEach(b=>b.onclick=()=>go(+b.dataset.p));
+ pl=ENG.Player($('#cv'));
+ $('#prev').onclick=()=>step(cur.k-1,1);$('#next').onclick=()=>{if(cur.k<pb.steps.length-1)step(cur.k+1);else{finishAnim(p);$('#gate').scrollIntoView({behavior:reduce?'auto':'smooth'})}};
+ $('#again').onclick=()=>step(cur.k,0,1);
+ step(0,0,0,1);gate(p);battle(p)}
+function finishAnim(p){if(!S.seen[p]){S.seen[p]=1;save();if(!S.xd[p]){S.xd[p]=1;save();gain(20);toast(`+20 EXP`)}}gate(p)}
+function step(k,back,replay,first){const pb=P(cur.p);if(k<0||k>=pb.steps.length)return;cur.k=k;const st=pb.steps[k];
+ const cvw=$('#cvw'),hasCv=st.cv!==0;cvw.hidden=!hasCv;$('#play').classList.toggle('nocv',!hasCv);
+ if(hasCv){const prm=Object.assign({},st.p,st.pl?st.pl[lk()]:{});
+  if(replay){// replay this step: start from previous canvas step
+   let j=k-1;while(j>=0&&pb.steps[j].cv===0)j--;const pv=j>=0&&pb.steps[j].sc==st.sc?Object.assign({},pb.steps[j].p,pb.steps[j].pl?pb.steps[j].pl[lk()]:{}):null;
+   if(pv)pl.go(st.sc,pv,1,1);else if(st.p.start)pl.go(st.sc,Object.assign({},prm,st.p.start),1,1);pl.go(st.sc,prm,st.ms||1500)}
+  else pl.go(st.sc,prm,st.ms||1500,back||first||reduce)}
+ $('#cap').innerHTML=X(st.cap);
+ const lines=(st.eq||[]).map(e=>e=='CANCEL'?cancelHTML():EQ(e));
+ $('#eqs').innerHTML=lines.map((l,i)=>`<div class="eq${back?'':' in'}" style="animation-delay:${reduce?0:(.25+i*.45).toFixed(2)}s">${l}</div>`).join('');
+ const ky=$('#key');ky.hidden=!st.key;if(st.key)ky.innerHTML=`<b>${L1('ポイント','要点')}</b>${X(st.key)}`;
+ $('#stp').innerHTML=pb.steps.map((_,i)=>`<i class="${i==k?'on':i<k?'dn':''}"></i>`).join('')+`<span>${k+1} / ${pb.steps.length}</span>`;
+ $('#prev').disabled=k==0;$('#next').innerHTML=k<pb.steps.length-1?`${L1('つぎへ','下一步')} ▶`:`${L1('ポイント確認へ','去要点确认')} ▼`;
+ if(k==pb.steps.length-1)finishAnim(cur.p)}
+function cancelHTML(){const c=(a,b,dn)=>`<span class="cx${dn?' dn':''}"><s>${a}</s><em>${b}</em></span>`;
+ return`<span class="cnl"><span class="fr"><span>${c(40,5)}</span><span>${c(3,1,1)}</span></span> × <span class="fr"><span>${c(21,7)}</span><span>${c(16,2,1)}</span></span></span><div class="cnn">${EQ(J('40 と 16 → 8 で わる（5 と 2）','40 和 16 → 都除以 8（5 和 2）'))}<br>${EQ(J('21 と 3 → 3 で わる（7 と 1）','21 和 3 → 都除以 3（7 和 1）'))}</div>`}
+
+/* ---------- check question (gate) ---------- */
+function gate(p){const pb=P(p),g=$('#gate');if(!g)return;
+ if(!S.seen[p]){g.innerHTML=`<div class="ql">${L1('ポイント確認','要点确认')}</div><p class="mut lock">🔒 ${X(J('アニメを さいごまで 見ると ひらくよ。','看完动画就能解锁。'))}</p>`;return}
+ const ch=g.dataset.p==p&&g._ch?g._ch:shuffle(pb.check.ch);g._ch=ch;g.dataset.p=p;
+ g.innerHTML=`<div class="ql">${L1('ポイント確認','要点确认')}${S.gate[p]?' ✓':''}</div><p class="gq">${Q(pb.check.q)}</p><div class="chs">${ch.map((c,i)=>`<button type="button" class="ch${S.gate[p]&&c.ok?' ok':''}" data-i="${i}">${Q(c.t)}</button>`).join('')}</div><p class="fb" id="gfb" aria-live="polite"></p>`;
+ g.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i],fb=$('#gfb');
+  if(c.ok){b.classList.add('ok');fb.className='fb good';fb.innerHTML=X(J('せいかい！ にた問題で モンスターと たたかおう！','答对了！用相似题去打怪兽吧！'));
+   if(!S.gate[p]){S.gate[p]=1;save();gain(10)}battle(p);setTimeout(()=>$('#bt').scrollIntoView({behavior:reduce?'auto':'smooth'}),500)}
+  else{b.classList.add('ng');fb.className='fb bad';fb.innerHTML=X(c.fb)}})}
+
+/* ---------- battle ---------- */
+let A=null; // active question
+function battle(p){const el=$('#bt');if(!el)return;const pb=P(p);
+ if(!S.gate[p]){el.innerHTML=`<div class="ql">${L1('にた問題バトル','相似题对战')}</div><p class="mut lock">🔒 ${X(J('ポイント確認に 正解すると たたかえるよ。','答对要点确认题就能开打。'))}</p>`;return}
+ const b=bst(p),id=pb.mon;let mode,i;
+ if(!b.done){mode='n';i=b.cur}else if(b.rvl.length){mode='r';i=b.rvl[0]}else mode='w';
+ const boss=!!ROSTER[id].boss;
+ const hp=mode=='r'?Math.max(1,b.rvl.length*15):b.hp,mx=mode=='r'?b.rs.filter(r=>r.wrong).length*15:45;
+ el.innerHTML=`<div class="ql">${L1('にた問題バトル','相似题对战')}</div>
+ <div class="gm${boss||mode=='r'?' boss':''}${mode=='w'?' won':''}" id="gm"><div class="gm-mon" id="gmon">${mon(id,52)}${mode=='w'?'<span class="gm-ok">✓</span>':''}</div>
+  <div class="gm-mid"><div class="gm-nm"><b>${monName(id)}</b>${boss?`<span class="gm-tag">${L1('ボス','BOSS')}</span>`:''}${mode=='r'?`<span class="gm-tag">${L1('リベンジ','复仇')}</span>`:''}${b.combo>=1&&mode=='n'?`<span class="gm-cb">${L1('連続','连对')} ${b.combo}</span>`:''}</div>
+  <div class="gm-hp"><i style="width:${mode=='w'?0:hp/mx*100}%"></i><span>${mode=='w'?0:hp} / ${mx}</span></div><div class="gm-msg" id="gmsg"></div></div>
+  <div class="gm-sh" aria-label="shield">${[0,1,2].map(k=>`<i class="${k<b.sh?'':'x'}">🛡</i>`).join('')}</div></div>
+ <div id="qa"></div>`;
+ const msg=$('#gmsg');
+ if(mode=='w'){msg.innerHTML=L1(`${monName(id)}を たおした！`,`打倒了${monName(id)}！`);
+  $('#qa').innerHTML=`<div class="won"><p>${X(J('この問題は クリア！ つぎの 問題へ すすもう。','这道题通关了！去下一道题吧。'))}</p><div class="row">${p<5?`<button class="big" type="button" id="nx">(${p+1}) ${L1('へ','下一题')} ▶</button>`:''}<button class="sb" type="button" id="mn">${L1('もくじ','目录')}</button><button class="sb" type="button" id="again2">${L1('もう一度 たたかう','再打一次')}</button></div></div>`;
+  const nx=$('#nx');if(nx)nx.onclick=()=>go(p+1);$('#mn').onclick=()=>go('menu');
+  $('#again2').onclick=()=>{[0,1,2].forEach(k=>{const r=rec(p,k);setRec(p,k,{ok:0,first:0,wrong:0,rvok:0,v:((r.v||0)+1)%PRAC[p][k].vars.length})});battle(p)};return}
+ msg.innerHTML=mode=='r'?L1(`${monName(id)}が ふっかつ！ まちがえた問題で リベンジだ`,`${monName(id)}复活了！用错过的题来复仇`):L1(`${monName(id)}が あらわれた！ 答えを 入れて こうげき！`,`${monName(id)}出现了！输入答案发动攻击！`);
+ const r=rec(p,i),ty=PRAC[p][i],vi=mode=='r'?((r.v||0)+1)%ty.vars.length:(r.v||0);
+ ask($('#qa'),{p,i,mode,ty,vi,n:`${i+1} / 3`})}
+
+/* one practice question with keypad */
+function ask(box,o){const q=gen[o.ty.id](o.ty.vars[o.vi]);A={o,q,tries:0,hint:0,done:0,f:0,v:['','','']};
+ const fr=q.t=='frac';
+ box.innerHTML=`<div class="pq"><div class="ql2"><b>${bx(L1(o.ty.name.ja,o.ty.name.zh))}</b><span>${o.n||''}</span></div><div class="qwrap"><div class="qt">${Q(q.q)}</div>${q.fig?`<div class="qf">${q.fig}</div>`:''}</div>
+ <div class="ans">${q.pre?`<span class="pre">${bx(q.pre)}</span>`:''}${fr?`<button type="button" class="fld w" data-f="0"></button><span class="fr fin"><button type="button" class="fld" data-f="1"></button><button type="button" class="fld" data-f="2"></button></span>`:`<button type="button" class="fld wide" data-f="0"></button>`}${q.unit?`<span class="un">${q.unit}</span>`:''}</div>
+ ${fr?`<p class="mut sm">${X(J('帯分数で 答えよう。整数の 答えなら 分数の ところは 空らんで いいよ。','用带分数回答。如果答案是整数，分数部分空着就行。'))}</p>`:''}
+ <div class="pad">${['7','8','9','4','5','6','1','2','3',fr?'':'.','0','⌫'].map(k=>k?`<button type="button" data-k="${k}">${k}</button>`:'<span></span>').join('')}</div>
+ <div class="row"><button type="button" class="big atk" id="atk">⚔ ${L1('こうげき','攻击')}</button><button type="button" class="sb" id="hnt">💡 ${L1('ヒント','提示')}</button><button type="button" class="sb" id="sol" hidden>📖 ${L1('とき方','解法')}</button></div>
+ <div class="fb" id="fb" aria-live="polite"></div><div class="hints" id="hints"></div><div class="sol" id="solb" hidden></div></div>`;
+ const flds=box.querySelectorAll('.fld');
+ const paint=()=>flds.forEach((b,k)=>{b.textContent=A.v[k]||'';b.classList.toggle('on',k==A.f)});paint();
+ flds.forEach(b=>b.onclick=()=>{A.f=+b.dataset.f;paint()});
+ box.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{if(A.done)return;const k=b.dataset.k;let s=A.v[A.f];
+  if(k=='⌫')s=s.slice(0,-1);else if(k=='.'){if(!s.includes('.'))s=(s||'0')+'.'}else if(s.length<8)s=s=='0'?k:s+k;A.v[A.f]=s;paint()});
+ $('#hnt').onclick=()=>{if(A.hint<q.hint.length){A.hint++;$('#hints').innerHTML=q.hint.slice(0,A.hint).map((h,k)=>`<p>💡 ${L1('ヒント','提示')}${k+1}：${X(h)}</p>`).join('')}if(A.hint>=q.hint.length)$('#hnt').disabled=true};
+ $('#sol').onclick=()=>showSol(q);
+ $('#atk').onclick=()=>submit(box)}
+function showSol(q){const s=$('#solb');s.hidden=false;s.innerHTML=`<b>${L1('とき方','解法')}</b>`+q.sol.map((l,i)=>`<div class="eq in" style="animation-delay:${reduce?0:(i*.3).toFixed(1)}s">${EQ(l)}</div>`).join('')}
+function val(){const q=A.q;if(q.t=='frac'){const w=A.v[0]===''?0:+A.v[0],n=A.v[1],d=A.v[2];
+  if(A.v[0]===''&&n==='')return null;if((n===''||d==='')&&!(n===''&&d===''))return{bad:1};
+  if(n==='')return{x:w,n:w,d:1,ok:1};const N=+n,D=+d;if(!D)return{bad:1};return{x:w+N/D,n:w*D+N,d:D,ok:gcd(N,D)==1&&N<D}}
+ if(A.v[0]===''||A.v[0]=='.')return null;return{x:+A.v[0],ok:1}}
+function submit(box){if(A.done)return;const v=val(),fb=$('#fb'),q=A.q,o=A.o;
+ if(!v){fb.className='fb';fb.innerHTML=X(J('答えを 入れてね。','请先输入答案。'));return}
+ if(v.bad){fb.className='fb';fb.innerHTML=X(J('分子と 分母を 両方 入れてね。','分子和分母都要填。'));return}
+ let right;if(q.t=='frac')right=v.n*q.ans[1]==q.ans[0]*v.d;else right=Math.abs(v.x-q.ans)<1e-6;
+ if(right&&q.t=='frac'&&!v.ok){fb.className='fb';fb.innerHTML=X(J('あたい（大きさ）は 合っている！ 約分したり、帯分数に なおしたり して 答えよう。','数值是对的！再约分、化成带分数后回答。'));return}
+ A.tries++;
+ if(right){A.done=1;beep('hit');box.querySelector('#atk').disabled=true;
+  const first=A.tries==1;let dmg=10,x=0;
+  if(o.mode=='n'){const b0=bst(o.p);const prev=o.i>0?rec(o.p,o.i-1):null;if(first&&prev&&prev.ok&&prev.first)dmg=20;
+   setRec(o.p,o.i,{ok:1,first:first?1:0});x=dmg;const b1=bst(o.p);if(b1.done&&!b0.done){x+=50;dexAdd(P(o.p).mon)}}
+  else if(o.mode=='r'){setRec(o.p,o.i,{rvok:1});x=10}
+  else{const r=rec(o.p,o.i);setRec(o.p,o.i,{rc:(r.rc||0)+1});x=first?10:5}
+  fb.className='fb good';fb.innerHTML=`⭕ ${X(J('せいかい！','答对了！'))} <span class="gm-fb">⚔ ${dmg==20?L1('連続 ダメージ×2！','连对 伤害×2！'):dmg}</span>`;
+  pop(dmg);gain(x);showSol(q);
+  const nb=document.createElement('div');nb.className='row';nb.innerHTML=`<button type="button" class="big" id="nxq">${L1('つぎへ','继续')} ▶</button>`;box.querySelector('.pq').appendChild(nb);
+  $('#nxq').onclick=()=>{if(o.mode=='g')o.next();else{battle(o.p);$('#bt').scrollIntoView({behavior:reduce?'auto':'smooth'})}};
+  if(o.mode=='n'&&bst(o.p).done){const m=$('#gmon');if(m)m.classList.add('ko');beep('ko');toast(L1(`${monName(P(o.p).mon)}を たおした！ +${x} EXP`,`打倒了${monName(P(o.p).mon)}！+${x} EXP`),1)}
+  return}
+ // wrong
+ beep('miss');if(o.mode=='n'&&A.tries==1){const r=rec(o.p,o.i);setRec(o.p,o.i,{wrong:(r.wrong||0)+1})}
+ else if(o.mode=='g'&&A.tries==1){o.miss&&o.miss()}
+ const w=q.wf?q.wf(v.x):null;
+ fb.className='fb bad';fb.innerHTML=`❌ ${w?X(w):X(J('ちがうよ。ヒントや とき方を 見て、もう一度！','不对哦。看看提示或解法，再来一次！'))}<br><small>${L1('はんげきされた！ シールド −1','被反击了！护盾 −1')}</small>`;
+ const sh=document.querySelector('.gm-sh');if(sh&&A.tries==1&&o.mode=='n'){const ic=[...sh.querySelectorAll('i:not(.x)')].pop();if(ic)ic.classList.add('x');sh.classList.add('brk');setTimeout(()=>sh.classList.remove('brk'),500)}
+ const m=$('#gmon');if(m){m.classList.remove('atk');void m.offsetWidth;m.classList.add('atk')}
+ $('#sol').hidden=false}
+function pop(d){const m=$('#gmon');if(!m)return;m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
+ const s=document.createElement('span');s.className='gm-pop'+(d>=20?' cb':'');s.textContent=d>=20?`${d}!!`:String(d);m.appendChild(s);setTimeout(()=>s.remove(),1000);
+ const hp=document.querySelector('.gm-hp i'),sp=document.querySelector('.gm-hp span');if(hp&&sp){const[a,b]=sp.textContent.split('/').map(x=>+x);const n=Math.max(0,a-d);hp.style.width=n/b*100+'%';sp.textContent=`${n} / ${b}`}}
+
+/* ---------- review all wrong ---------- */
+function review(app){const wl=shuffle(wrongAll());let k=0,miss=0,ok=0;const id='t17-w';
+ app.innerHTML=`<nav class="pnav"><button class="sb" type="button" id="toMenu">← ${L1('もくじ','目录')}</button></nav>
+ <section class="card"><div class="ql">${L1('まちがえた問題 ぜんぶもう一度','错题全部再练')}</div>
+ <div class="gm boss"><div class="gm-mon" id="gmon">${mon(id,52)}</div><div class="gm-mid"><div class="gm-nm"><b>${monName(id)}</b><span class="gm-tag">${L1('苦手ボス','弱点BOSS')}</span></div>
+  <div class="gm-hp"><i style="width:100%"></i><span>${wl.length*10} / ${wl.length*10}</span></div><div class="gm-msg" id="gmsg">${L1(`にがての 問題から ${monName(id)}が あらわれた！`,`${monName(id)}从错题里冒出来了！`)}</div></div></div>
+ <div id="qa"></div></section>`;
+ $('#toMenu').onclick=()=>go('menu');
+ const next=()=>{if(k>=wl.length){dexAdd(id);gain(30);$('#qa').innerHTML=`<div class="won"><p>${L1(`${monName(id)}を たおした！ +30 EXP`,`打倒了${monName(id)}！+30 EXP`)}</p><div class="row"><button class="big" type="button" id="mn">${L1('もくじへ','回目录')}</button></div></div>`;const m=$('#gmon');m.classList.add('ko');$('#mn').onclick=()=>go('menu');return}
+  const[p,i]=wl[k++],r=rec(p,i),ty=PRAC[p][i],vi=((r.v||0)+1+(r.rc||0))%ty.vars.length;
+  ask($('#qa'),{p,i,mode:'g',ty,vi,n:`(${p}) ${k} / ${wl.length}`,next,miss:()=>miss++});window.scrollTo({top:$('#gmon').getBoundingClientRect().top+scrollY-20,behavior:reduce?'auto':'smooth'})};
+ next()}
+
+/* ---------- init ---------- */
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.m=b.dataset.m;save();
+ if(typeof view=='number'){const k=cur.k;render();step(k,1)}else render()});
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>pl&&pl.redraw(),120)});
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>pl&&pl.redraw());
+window.T17={go,S:()=>S,step:k=>step(k,1)};
+render();
+})();
+
+</script>
+</body>
+</html>
