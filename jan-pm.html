@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1月テスト対策クエスト 理科・社会・国語（試し）</title>
+<style>
+/* ===== game layer ===== */
+.gm{display:flex;align-items:center;gap:10px;margin-top:8px;padding:4px 6px 4px 6px;border-radius:16px;background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.gm.boss{background:color-mix(in srgb,#ff3c3c 16%,var(--bg))}
+.gm-mon{position:relative;width:52px;height:52px;flex:none}
+.gm-mon svg{display:block;transform-origin:50% 80%}
+.gm.won .gm-mon svg{filter:grayscale(.85);opacity:.6}
+.gm-ok{position:absolute;right:-4px;bottom:-2px;background:var(--sky);color:#fff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-weight:900;font-size:15px}
+.gm-mid{flex:1;min-width:0}
+.gm-nm{display:flex;gap:6px;align-items:center;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.gm-nm b{overflow:hidden;text-overflow:ellipsis;font-weight:800}
+.gm-tag{flex:none;background:#1d2440;color:#ffd23f;font-size:12px;font-weight:800;padding:1px 8px;border-radius:999px}
+.gm-cb{flex:none;background:var(--ac);color:#fff;font-size:13px;font-weight:900;padding:1px 8px;border-radius:999px;animation:gmPulse .9s ease-in-out infinite alternate}
+.gm-hp{position:relative;height:14px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
+.gm-hp i{display:block;height:100%;background:linear-gradient(90deg,#ff3c3c,#ff9f1c);border-radius:8px;transition:width .5s ease-out}
+.gm-hp span{position:absolute;inset:0;font-size:11px;font-weight:800;line-height:14px;text-align:right;padding-right:6px;color:var(--ink)}
+.gm-msg{font-size:14px;line-height:1.3;margin-top:3px;min-height:1.3em;font-weight:700;color:var(--ink);opacity:.85}
+.gm-sh{flex:none;font-size:19px;letter-spacing:-3px;white-space:nowrap}
+.gm-sh i{font-style:normal}.gm-sh i.x{filter:grayscale(1);opacity:.25}
+.gm-snd{flex:none;border:0;background:none;width:44px;height:44px;border-radius:50%;font-size:20px;padding:0}
+.gm-pop{position:absolute;left:26px;top:4px;z-index:2;font-weight:900;font-size:22px;color:#ff3c3c;white-space:nowrap;pointer-events:none;transform-origin:0 50%;text-shadow:0 2px 0 #fff,0 -1px 0 #fff,1px 0 0 #fff,-1px 0 0 #fff;animation:gmPop .95s ease-out forwards}
+.gm-pop.cb{color:#ff7a00;font-size:26px}.gm-pop.fin{color:#7b2ff7;font-size:24px}
+.gm-fb{display:inline-block;margin-left:6px;font-weight:900;color:#ff5a3c}
+.gm-mon.hit svg{animation:gmHit .38s}
+.gm-mon.atk svg{animation:gmAtk .45s}
+.gm-mon.ko svg{animation:gmKo .9s forwards}
+.gm-mon.new svg{animation:gmIn .5s}
+.gm-sh.brk{animation:gmBrk .5s}
+@keyframes gmPop{0%{opacity:0;transform:translate(0,8px) scale(.6)}20%{opacity:1;transform:translate(0,-6px) scale(1.15)}100%{opacity:0;transform:translate(0,-30px)}}
+@keyframes gmHit{0%,100%{transform:none;filter:none}25%{transform:translateX(-6px) rotate(-8deg);filter:brightness(1.8)}60%{transform:translateX(5px) rotate(5deg)}}
+@keyframes gmAtk{0%,100%{transform:none}40%{transform:scale(1.3) translateY(4px)}}
+@keyframes gmKo{20%{transform:rotate(-12deg);filter:brightness(2)}100%{transform:rotate(80deg) scale(.5) translateY(30px);opacity:0}}
+@keyframes gmIn{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:none}}
+@keyframes gmBrk{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
+@keyframes gmPulse{to{transform:scale(1.12)}}
+.gm-ic{display:inline-flex;vertical-align:middle;margin-left:6px;gap:0}
+.gm-ic svg.ko{filter:grayscale(1);opacity:.45}
+svg.sil{filter:brightness(0);opacity:.22}
+.gm-hero{display:flex;align-items:center;gap:12px;margin:18px 0 0;padding:10px 12px;border-radius:18px;background:var(--card)}
+.gm-lv{flex:none;font-weight:800;font-size:18px;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 12px}.gm-lv b{font-size:26px}
+.gm-xpw{flex:1;min-width:0}.gm-xpt{font-size:14px;font-weight:700;color:var(--mut)}
+.gm-lvb{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}.gm-lvb i{display:block;height:100%;background:linear-gradient(90deg,#2a7fff,#7b2ff7);border-radius:8px}
+.gm-dexb{flex:none;display:flex;align-items:center;gap:6px;border:0;border-radius:14px;background:var(--bg);padding:6px 12px 6px 6px;min-height:48px;font-size:13px;line-height:1.25;text-align:left}.gm-dexb b{font-size:16px}
+#gmdex{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.55)}#gmdex[hidden]{display:none}
+.gm-dbox{width:min(760px,100%);max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);border-radius:22px;padding:18px}
+.gm-dbox h2{margin:0;font-size:22px}.gm-dbox>p{margin:4px 0 12px;color:var(--mut);font-size:15px}
+.gm-dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.gm-dc{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--card);border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.25}
+.gm-dc b{font-size:14px}.gm-dc svg{flex:none}.gm-dc small{color:var(--mut)}
+.gm-x{display:block;width:100%;min-height:48px;margin-top:14px;border:2px solid var(--line);border-radius:14px;background:none;font-weight:700}
+.gm-ko{margin:6px 0 4px}.gm-kos{display:flex;justify-content:center;gap:8px}.gm-kos svg{filter:grayscale(.6);opacity:.75;transform:rotate(-8deg)}
+.gm-ko p{margin:4px 0}.gm-xp{font-weight:800;color:var(--sky)}.gm-lu{font-weight:900;color:var(--ac);font-size:20px}
+.gm-ko .gm-lvb{max-width:260px;margin:4px auto}
+@media(max-width:600px){.gm-sh{font-size:15px}.gm-snd{width:36px}}
+@media (prefers-reduced-motion:reduce){.gm *,.gm-ko *{animation:none!important;transition:none!important}}
+
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#1d2440;--mut:#5a6080;--hero:#ffd23f;--card:#f4f6ff;--line:#d9ddf2;--ac:#ff5a3c;--sky:#2a7fff;--f1:#fff0a8;--f2:#ffd3c7;--f3:#d6e8ff;--ok:#1a9c5b;--ff:"Hiragino Maru Gothic ProN","Hiragino Sans","PingFang SC","Hiragino Sans GB",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141833;--ink:#eef0ff;--mut:#aab0d6;--hero:#20254a;--card:#1d2246;--line:#363d70;--ac:#ff7d61;--sky:#7ab4ff;--f1:#57491a;--f2:#6a2f25;--f3:#223f6e;--ok:#4cd391}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.6 var(--ff);overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.band{padding-left:max(3vw,14px);padding-right:max(3vw,14px)}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--hero);padding-top:14px;padding-bottom:12px}
+.hrow{margin:0 0 8px}
+.homeb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.homeb svg{width:20px;height:20px;flex:none;fill:currentColor}
+.homeb small.zs,.big small.zs,.sb small.zs{display:inline;margin-left:6px;opacity:.8;font-size:.85em}
+small.zs{display:block;font-size:.8em;opacity:.75}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(26px,4.4vw,42px);line-height:1.1;margin:0;font-weight:800}
+.sub{margin:6px 0 0;font-size:16px}
+.lang{display:flex;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:999px;padding:4px;gap:2px}
+.lang button{border:0;background:none;border-radius:999px;padding:8px 12px;min-height:44px;font-size:14px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{padding-top:16px;padding-bottom:60px}
+.lead{font-size:18px;font-weight:700;margin:4px 0 14px}
+.mut{color:var(--mut)}.sm{font-size:14px;margin:4px 0}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.pc{border:0;background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;position:relative;min-height:170px}
+.pc .pn{font-size:22px;font-weight:800}.pc b{font-size:18px;line-height:1.3}
+.pc .pm{position:absolute;right:8px;top:6px}
+.pc.done{outline:3px solid var(--ok)}
+.pst{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}.pst i{font-style:normal;font-size:12px;font-weight:700;background:var(--bg);border-radius:999px;padding:2px 8px;color:var(--mut)}.pst i.y{background:var(--ok);color:#fff}
+.rvbox{margin:20px 0}
+.big{border:0;border-radius:16px;background:var(--ac);color:#fff;font-weight:800;font-size:18px;min-height:52px;padding:10px 20px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.big.b2{background:#7b2ff7}
+.sb{border:2px solid var(--line);background:var(--bg);border-radius:14px;font-weight:700;font-size:16px;min-height:48px;padding:8px 14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.card{background:var(--card);border-radius:22px;padding:16px 18px;margin:0 0 16px}
+.ql{font-weight:800;font-size:15px;color:var(--ac);margin-bottom:6px}
+.ql2{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--mut);margin-bottom:4px}
+.pnav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pg{display:flex;gap:6px}.pg .dot{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-weight:800}.pg .dot.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qwrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.qt{flex:1 1 300px;font-size:18px;line-height:1.75}
+.qf{flex:0 1 300px;color:var(--ink)}.qf svg{width:100%;height:auto;display:block}
+.bigq .fr{font-size:.9em}
+.qt .bigq{display:block;font-size:26px;font-weight:800;margin:6px 0;text-align:center}
+.fig .ft{font-family:var(--ff)}
+.you{margin-top:12px;background:var(--bg);border-left:6px solid var(--hero);border-radius:10px;padding:8px 12px;font-size:16px}.you b{display:block;font-size:13px;color:var(--mut)}
+.fr{display:inline-flex;flex-direction:column;text-align:center;font-size:.88em;line-height:1.12;vertical-align:middle;margin:0 2px}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+mark{background:color-mix(in srgb,var(--hero) 70%,transparent);color:inherit;border-radius:6px;padding:0 4px}
+.okm{color:var(--ok)}
+/* player */
+.pgrid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:900px){.pgrid2{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}.play.nocv .pgrid2{grid-template-columns:1fr}}
+.cvw{background:var(--bg);border-radius:16px;overflow:hidden}
+.cvw[hidden]{display:none}
+#cv{display:block;width:100%;height:clamp(250px,min(58vw,52vh),470px);touch-action:manipulation}
+.side{display:flex;flex-direction:column;gap:10px}
+.cap{margin:0;font-size:18px;font-weight:700;line-height:1.65}
+.eqs{display:flex;flex-direction:column;gap:6px}
+.eq{background:var(--bg);border-radius:12px;padding:6px 14px;font-size:20px;font-weight:700;line-height:1.6;font-variant-numeric:tabular-nums}
+.nocv .eq{font-size:24px}
+.eq.in{animation:eqIn .45s both}
+@keyframes eqIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.key{background:color-mix(in srgb,var(--ac) 12%,var(--bg));border:2px solid var(--ac);border-radius:14px;padding:8px 12px;font-weight:700}.key b{display:block;color:var(--ac);font-size:13px}
+.key[hidden]{display:none}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.ctl #next{margin-left:auto}
+.steps{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.steps i{width:10px;height:10px;border-radius:50%;background:var(--line)}.steps i.dn{background:var(--mut)}.steps i.on{background:var(--ac);width:22px;border-radius:6px}.steps span{font-size:13px;color:var(--mut);margin-left:6px;font-weight:700}
+/* cancel animation */
+.cnl{display:inline-flex;align-items:center;gap:6px;padding:20px 0;vertical-align:middle}
+.cnl .fr{font-size:1em}
+.cx{position:relative;display:inline-block}
+.cx s{text-decoration:none;position:relative}
+.cx s::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:3px;background:var(--ac);transform:rotate(-25deg) scaleX(0);transform-origin:left;animation:strike .4s .6s forwards}
+.cx em{position:absolute;left:50%;transform:translateX(-50%);top:-20px;font-style:normal;font-size:.62em;color:var(--ac);opacity:0;animation:fade .3s 1s forwards}
+.cx.dn em{top:auto;bottom:-22px}
+@keyframes strike{to{transform:rotate(-25deg) scaleX(1)}}
+@keyframes fade{to{opacity:1}}
+.cnn{font-size:16px;color:var(--mut);margin-top:2px}
+/* gate */
+.gq{font-size:18px;font-weight:700;margin:0 0 10px}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.ch{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;font-size:19px;font-weight:700;min-height:56px}
+.ch.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.ch.ng{border-color:var(--ac);opacity:.7}
+.fb{font-weight:700;margin:10px 0 0;min-height:1.5em}.fb.good{color:var(--ok)}.fb.bad{color:var(--ac)}.fb small{color:var(--mut);font-weight:700}
+.lock{margin:0}
+/* question */
+.pq{background:var(--bg);border-radius:18px;padding:14px 16px;margin-top:12px}
+.ans{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:22px;font-weight:800;flex-wrap:wrap}
+.fld{min-width:64px;height:54px;border:3px solid var(--line);border-radius:12px;background:var(--card);font-size:24px;font-weight:800;padding:0 8px}
+.fld.wide{min-width:150px}.fld.on{border-color:var(--sky)}
+.fr.fin{gap:4px}.fr.fin>.fld:first-child{border-bottom:3px solid var(--line)}
+.fr.fin .fld{height:44px;min-width:56px;font-size:20px}
+.fr.fin::after{content:"";order:1}
+.fr.fin{position:relative;padding:0}
+.fr.fin>.fld:first-child{margin-bottom:6px}
+.fr.fin>.fld:first-child::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px solid currentColor}
+.un,.pre{font-size:20px}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:8px;margin-top:12px}
+.pad button{height:56px;border:0;border-radius:14px;background:var(--card);font-size:24px;font-weight:800;box-shadow:0 2px 0 var(--line)}
+.pad span{display:block}
+.hints p{margin:8px 0 0;background:color-mix(in srgb,var(--hero) 25%,var(--bg));border-radius:12px;padding:8px 12px;font-weight:700}
+.sol{margin-top:12px;display:flex;flex-direction:column;gap:6px}.sol[hidden]{display:none}.sol>b{color:var(--sky)}.sol .eq{background:var(--card);font-size:18px}
+.won{padding:6px 0}.won p{font-size:18px;font-weight:800}
+details.log{margin:12px 0 32px;background:var(--card);border-radius:18px;padding:10px 16px}
+details.log summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.log table{width:100%;border-collapse:collapse;font-size:15px}.log td,.log th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+.log .scroll{overflow-x:auto}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 18px;font-weight:700;max-width:92vw;text-align:center}
+#toast[hidden]{display:none}#toast.big{font-size:20px}
+.qhov{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(10,14,40,.5)}
+.qhbox{width:min(420px,100%);background:var(--bg);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.qhbox h2{margin:0 0 10px;font-size:20px}
+.qhbox a{display:flex;align-items:center;justify-content:center;min-height:52px;margin:8px 0;border-radius:14px;color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+.qh-sansu{background:#e76f51}.qh-kokugo{background:#2a9d8f}.qh-rika{background:#457b9d}.qh-shakai{background:#8e6c8a}
+.qhx{display:block;width:100%;min-height:44px;margin-top:6px;border:2px solid var(--line);border-radius:14px;background:none;font-size:16px;font-weight:700}
+.gm{background:var(--bg)!important}.gm.boss{background:color-mix(in srgb,#ff3c3c 14%,var(--bg))!important}
+@media(max-width:600px){.qt{font-size:17px}.eq{font-size:18px}.nocv .eq{font-size:20px}.cap{font-size:17px}.pad{grid-template-columns:repeat(3,64px)}}
+@media (prefers-reduced-motion:reduce){.eq.in{animation:none}.cx s::after{animation:none;transform:rotate(-25deg)}.cx em{animation:none;opacity:1}}
+
+.bx{display:inline-block;width:1.05em;height:1.05em;border:2px solid currentColor;border-radius:3px;vertical-align:-.15em;margin:0 2px;box-sizing:border-box}
+
+.eq.old{opacity:.62}.eq.old .cx s::after{animation:none;transform:rotate(-25deg)}.eq.old .cx em{animation:none;opacity:1}
+.nw{white-space:nowrap}
+/* jan */
+.try{display:inline-block;font-size:.42em;vertical-align:middle;background:var(--ac);color:#fff;border-radius:999px;padding:.25em .8em;letter-spacing:.08em}
+.day{background:var(--card);border-radius:24px;padding:14px 16px 16px;margin:0 0 18px}
+.day h2,.sth{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px;font-size:22px;line-height:1.3}
+.sth{margin:0 0 12px}
+.dayn{background:var(--ink);color:var(--bg);border-radius:999px;padding:4px 14px;font-size:17px}
+.day .pc{background:var(--bg);min-height:158px}.day .pc b{padding-top:2px;font-size:17px;max-width:100%}
+.day .pc .pn{min-height:52px}
+.pc.lk,.mini.lk{opacity:.5;cursor:default}.pc.bs{background:color-mix(in srgb,#ff3c3c 14%,var(--bg))}
+.pst i{background:var(--card)}
+.wu{display:flex;align-items:center;gap:10px;width:100%;border:2px dashed #7b2ff7;background:var(--bg);border-radius:16px;padding:8px 14px;margin:0 0 12px;min-height:52px;text-align:left}.wu.done{border-style:solid;border-color:var(--ok)}
+.note{margin:0 0 10px;font-weight:700}
+.ln{color:var(--sky);font-weight:700;display:inline-block;padding:10px 0}
+.mini{margin-top:12px;width:100%}.scr{background:rgba(255,255,255,.25);border-radius:999px;padding:0 10px}
+.sth+.you{margin:0 0 14px;background:var(--card)}
+.unl{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}.unl input{width:22px;height:22px}
+.qf.wd{flex:1 1 100%}.qf.wd>svg{margin:0 auto}.fgs{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.fgs svg{flex:1 1 200px;max-width:360px!important}
+.tb{border-collapse:collapse;font-weight:700;font-size:19px;background:var(--bg);border-radius:12px;width:100%;max-width:560px;table-layout:fixed}.tb th{width:32%}.tb th,.tb td{border:1.5px solid var(--line);padding:8px 6px;text-align:center}.tb th{font-size:15px;white-space:nowrap}.tb .df td{border:0;padding:4px 0 8px}.tb .df th{border:0}.tb .df td span{display:inline-block;width:20%;text-align:center;color:var(--ac)}
+.mtop{display:flex;justify-content:space-between;align-items:center}.clk{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}.clk small{font-size:13px;color:var(--mut)}
+.mdots{flex-wrap:wrap;margin:6px 0}.mdots .fl{background:var(--f3)}
+.score{font-size:26px;font-weight:800;margin:4px 0}.score b{font-size:52px;color:var(--ac)}.score small{font-size:17px;margin-left:18px;color:var(--mut)}
+.mr{background:var(--bg);border-radius:14px;padding:4px 14px;margin:8px 0}.mr summary{min-height:48px;display:flex;align-items:center;gap:10px;cursor:pointer;flex-wrap:wrap}.mr .ma{margin-left:auto;font-weight:700;color:var(--mut)}.mr[open]{padding-bottom:14px}
+@media(max-width:600px){.day{padding:12px 10px}.day h2{font-size:19px}}
+
+.eq.st{padding:9px 14px 10px}.say{margin:0 0 3px;font-size:16px;font-weight:600;line-height:1.55;color:color-mix(in srgb,var(--ink) 82%,var(--mut))}
+.say i{font-style:normal;font-weight:800;color:var(--sky);margin-right:6px}.say i.no{font-size:18px}.ck .say i{background:var(--ok);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px}
+.qe{padding-left:4px;overflow-wrap:anywhere}.sol .eq.st{font-size:20px}.nocv .eq.st{font-size:21px}.eq.ck{background:color-mix(in srgb,var(--ok) 9%,var(--bg))!important}
+@media(max-width:600px){.say{font-size:15px}.sol .eq.st,.nocv .eq.st{font-size:18px}}
+
+.pst i.mi,.wu .mi{background:none;color:var(--mut);font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.wu .mi{margin-left:auto}.wu>span:not(.bi){flex:1}.wu.lk{opacity:.5;cursor:default}
+.wu.br{border-color:#0ca678}.wu.mt{border-style:solid;border-color:#1c7ed6}.wu.bo{border-style:solid;border-color:#e03131;background:color-mix(in srgb,#ff3c3c 12%,var(--bg))}
+.wu .bi{font-size:28px;line-height:1;width:36px;text-align:center}.wu .scr{background:#1c7ed6;color:#fff;margin-left:6px}
+.day>.pgrid{margin-bottom:12px}
+.dm{margin:0 0 10px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.dm .pb{flex:1 1 120px;max-width:240px;height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.dm .pb i{display:block;height:100%;background:var(--ok)}
+.big.rs{margin:0 0 16px}
+.day .pc .pm{display:flex;align-items:flex-end}
+.lvt{margin-left:8px;font-weight:700;opacity:.85}
+.lb{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;margin-left:8px;white-space:nowrap}.lb.k{background:#1971c2}.lb.m{background:#c2255c}
+.brk{text-align:center}.brk .row{justify-content:center}.bk{font-size:64px;line-height:1;margin:6px 0}.bl{list-style:none;padding:0;margin:10px auto 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bl li{background:var(--bg);border-radius:14px;padding:8px 16px}
+.brk .score b{font-variant-numeric:tabular-nums}
+
+/* afternoon page */
+.sbj{font-style:normal;font-size:15px;font-weight:800;color:#fff;border-radius:999px;padding:3px 12px;display:inline-block}
+.sdot{min-width:60px;height:44px;border-radius:999px;border:2px solid var(--c);background:var(--bg);font-weight:800;padding:0 12px}.sdot.on{background:var(--c);color:#fff}
+.day .pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.day .pgrid .wu+.pc{grid-column:1/-1;min-height:150px}.day .pgrid .wu{grid-column:1/-1;margin:0}
+.day .pc{min-height:190px}
+.czh{display:block;font-size:.86em;font-weight:600;color:var(--mut);margin-top:4px;line-height:1.6}
+.cfig{margin-top:12px}.cfig svg.fig{display:block;width:100%;height:auto;margin:0 auto;color:var(--ink)}
+.cfig .psg{max-width:720px;margin:0 auto}
+.play .key{margin-top:12px}
+.tbw{overflow-x:auto}.tbl{border-collapse:collapse;width:100%;font-size:17px;font-weight:600;background:var(--bg);border-radius:12px}.tbl th,.tbl td{border:1.5px solid var(--line);padding:8px 12px;text-align:left;vertical-align:middle;line-height:1.5}.tbl th{font-weight:800;background:color-mix(in srgb,var(--hero) 16%,var(--bg))}.tbl small.zs{font-weight:600;color:var(--mut);opacity:1}
+.tbl tr>th:first-child{min-width:5.5em}
+.d.r{background:#ffc9c9;color:#1d2440}.d.b{background:#a5d8ff;color:#1d2440}.d.g{background:#b2f2bb;color:#1d2440}.d.y{background:#ffec99;color:#1d2440}.d{border-radius:8px;padding:2px 10px;white-space:nowrap}
+.psg{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:12px 18px;font-size:18px;line-height:1.95;text-align:left}.psg p{margin:0 0 .7em}.psg p:last-child{margin:0}.psgt{display:block;font-size:19px;margin-bottom:.5em}.psg u,.qt u,.kq u{text-decoration-thickness:2px;text-underline-offset:5px}
+.psg rt{font-size:.55em}
+.pq .psg{background:var(--card)}
+.qwrap{align-items:flex-start}.qr{flex:1 1 340px}.qf{flex:0 1 320px;margin:0 auto}.qf svg.fig{width:100%;height:auto;display:block;margin:0 auto}.qf.wd{flex:1 1 100%}
+.qf .tbl{background:var(--card);font-size:16px}
+.lgw{display:grid;grid-template-columns:1fr;gap:14px}.lgf{max-height:44vh;overflow-y:auto;border-radius:14px;-webkit-overflow-scrolling:touch}
+@media(min-width:760px){.lgw{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.lgf{max-height:72vh;position:sticky;top:10px}}
+.lgf .psg{font-size:17px;padding:10px 14px}
+.chs.lst{grid-template-columns:1fr;margin-top:12px}
+.lst .ch{display:flex;align-items:center;gap:10px;text-align:left;font-size:17px;line-height:1.5;padding:9px 14px;min-height:52px}.lst .ch i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:14px;font-weight:800}
+.lst .ch.ng{opacity:.5}.lst .ch.sel{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 16%,var(--bg))}
+.ch:disabled{cursor:default}
+@media(min-width:900px){.qwrap:not(.lgw) .qr:only-child .chs.lst{grid-template-columns:1fr 1fr}}
+.ex{background:color-mix(in srgb,var(--ok) 10%,var(--bg));border-radius:12px;padding:10px 14px;margin:12px 0 0;font-weight:600}.ex b{display:block;color:var(--ok);font-size:14px}
+.kbox{margin-top:10px}.kj{font-family:"Hiragino Mincho ProN","YuMincho","Songti SC",serif;font-size:72px;line-height:1.25;font-weight:600;letter-spacing:.08em;display:inline-block;background:var(--card);border-radius:14px;padding:4px 22px}.kj.sm{font-size:34px;padding:2px 12px}
+.kk>b{display:block;margin:8px 0}.kk label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:10px 14px;margin:0 0 8px;min-height:48px}.kk input{width:26px;height:26px;flex:none;margin-top:2px}
+.ks{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--bg);border-radius:14px;padding:10px 14px;margin:0 0 8px}.ks .n{font-weight:800}.ks .kq{flex:1 1 220px}.kb{display:flex;gap:8px}.kb .on,.wr.on{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 20%,var(--bg))}
+.wr{margin-top:10px}.scr2{background:#1c7ed6;color:#fff;border-radius:999px;padding:2px 12px;font-size:15px}
+.ma2{font-weight:600;margin:8px 0}.mr .qt{margin-top:4px}
+.bxl{display:inline-block;border:2px solid currentColor;border-radius:4px;padding:0 6px;line-height:1.35;font-weight:800;margin:0 3px}
+.sol .eq{font-size:18px}
+@media(max-width:700px){.day .pgrid{grid-template-columns:1fr}.day .pc{min-height:150px}.kj{font-size:56px}.psg{padding:10px 12px;font-size:17px}}
+
+</style>
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
+<body>
+<header class="band"><div class="wrap"><div class="hrow" id="homeb"></div>
+<div class="top"><h1 id="ttl"></h1><div class="lang" role="group" aria-label="language"><button type="button" data-m="mix">問題 日本語＋讲解 中文</button><button type="button" data-m="ja">ぜんぶ日本語</button></div></div>
+<p class="sub" id="sub"></p><div id="hero"></div></div></header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<div id="gmdex" hidden></div><div id="toast" hidden></div>
+<script>
+
+</script>
+<script>
+/* ===== game layer: original monsters (SVG) ===== */
+const GMON=(()=>{
+const K='#1d2440';
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>Math.round(a<0?v*(1+a):v+(255-v)*a));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')};
+const st=`stroke="${K}" stroke-width="4" stroke-linejoin="round"`;
+const B={
+ blob:(c,d,l)=>({s:`<path d="M14,102 C8,72 24,36 60,34 C96,36 112,72 106,102 C98,110 22,110 14,102Z" fill="${c}" ${st}/><ellipse cx="38" cy="52" rx="10" ry="6" fill="#fff" opacity=".45"/>`,top:36,gy:52,ey:72,my:90,es:28}),
+ ghost:(c,d,l)=>({s:`<path d="M22,66 C12,70 9,80 15,88 M98,66 C108,70 111,80 105,88" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M22,106 V58 C22,30 40,16 60,16 C80,16 98,30 98,58 V106 L88,97 L78,106 L69,97 L60,106 L51,97 L42,106 L32,97Z" fill="${c}" ${st}/><ellipse cx="40" cy="34" rx="9" ry="5" fill="#fff" opacity=".45"/>`,top:18,gy:36,ey:60,my:82,es:26}),
+ block:(c,d,l)=>({s:`<rect x="7" y="56" width="18" height="32" rx="7" fill="${d}" ${st}/><rect x="95" y="56" width="18" height="32" rx="7" fill="${d}" ${st}/><rect x="31" y="95" width="20" height="15" rx="4" fill="${d}" ${st}/><rect x="69" y="95" width="20" height="15" rx="4" fill="${d}" ${st}/><rect x="22" y="28" width="76" height="72" rx="12" fill="${c}" ${st}/><path d="M32,40 l8,10 l-4,8 M88,86 l-8,-6 l2,-8" stroke="${d}" stroke-width="3" fill="none"/>`,top:30,gy:46,ey:66,my:86,es:28}),
+ wing:(c,d,l)=>({s:`<path d="M34,58 L4,34 L12,58 L0,72 L22,72 L30,82Z M86,58 L116,34 L108,58 L120,72 L98,72 L90,82Z" fill="${d}" ${st}/><path d="M40,42 L42,20 L56,36Z M80,42 L78,20 L64,36Z" fill="${c}" ${st}/><ellipse cx="60" cy="68" rx="32" ry="34" fill="${c}" ${st}/><path d="M48,101 v7 M72,101 v7" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,gy:50,ey:68,my:88,es:26}),
+ beast:(c,d,l)=>({s:`<path d="M92,90 C114,86 114,58 102,52" fill="none" stroke="${K}" stroke-width="11" stroke-linecap="round"/><path d="M92,90 C114,86 114,58 102,52" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M30,50 L30,14 L54,36Z M90,50 L90,14 L66,36Z" fill="${c}" ${st}/><path d="M35,40 L35,26 L45,35Z M85,40 L85,26 L75,35Z" fill="${d}"/><ellipse cx="42" cy="106" rx="12" ry="7" fill="${d}" ${st}/><ellipse cx="78" cy="106" rx="12" ry="7" fill="${d}" ${st}/><circle cx="60" cy="68" r="38" fill="${c}" ${st}/><ellipse cx="60" cy="88" rx="17" ry="11" fill="#fff" opacity=".5"/>`,top:32,gy:48,ey:68,my:90,es:28}),
+ cube:(c,d,l)=>({s:`<path d="M26,46 L44,28 L96,28 L78,46Z" fill="${l}" ${st}/><path d="M78,46 L96,28 L96,86 L78,104Z" fill="${d}" ${st}/><rect x="26" y="46" width="52" height="58" fill="${c}" ${st}/><path d="M34,104 v6 M70,104 v6" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,cx:52,gx:61,gy:37,gr:9,ey:66,my:88,es:22}),
+ jelly:(c,d,l)=>({s:[30,45,60,75,90].map(x=>`<path d="M${x},72 C${x-7},84 ${x+7},94 ${x},108" fill="none" stroke="${K}" stroke-width="8" stroke-linecap="round"/><path d="M${x},72 C${x-7},84 ${x+7},94 ${x},108" fill="none" stroke="${d}" stroke-width="3.5" stroke-linecap="round"/>`).join('')+`<path d="M14,76 C14,18 106,18 106,76 C90,84 30,84 14,76Z" fill="${c}" ${st}/><ellipse cx="38" cy="44" rx="9" ry="5" fill="#fff" opacity=".45"/>`,top:34,gy:47,gr:10,ey:62,er:7,my:73,es:34}),
+ crab:(c,d,l)=>({s:`<path d="M30,78 L12,92 M32,86 L16,104 M90,78 L108,92 M88,86 L104,104" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M36,64 L22,44 M84,64 L98,44 M50,56 L46,30 M70,56 L74,30" stroke="${K}" stroke-width="5" stroke-linecap="round"/><path d="M8,40 C4,24 24,18 30,32 L22,38 L28,44 C22,52 10,50 8,40Z M112,40 C116,24 96,18 90,32 L98,38 L92,44 C98,52 110,50 112,40Z" fill="${c}" ${st}/><ellipse cx="60" cy="72" rx="34" ry="24" fill="${c}" ${st}/>`,top:16,gy:66,gr:10,eyes:[[46,26],[74,26]],er:7,my:86}),
+ robo:(c,d,l)=>({s:`<path d="M60,24 V9" stroke="${K}" stroke-width="4"/><circle cx="60" cy="8" r="5" fill="#ff5a3c" stroke="${K}" stroke-width="3"/><rect x="14" y="74" width="22" height="11" rx="5" fill="${d}" ${st}/><rect x="84" y="74" width="22" height="11" rx="5" fill="${d}" ${st}/><rect x="34" y="68" width="52" height="40" rx="8" fill="${d}" ${st}/><circle cx="22" cy="46" r="6" fill="${d}" ${st}/><circle cx="98" cy="46" r="6" fill="${d}" ${st}/><rect x="26" y="22" width="68" height="48" rx="10" fill="${c}" ${st}/>`,top:14,gy:89,gr:10,ey:42,er:8,my:59,es:26,mouth:'grill'}),
+ serp:(c,d,l)=>({s:`<ellipse cx="60" cy="101" rx="45" ry="11" fill="${d}" ${st}/><ellipse cx="60" cy="87" rx="37" ry="11" fill="${c}" ${st}/><path d="M44,84 C40,62 44,48 60,44 C76,48 80,62 76,84Z" fill="${c}" ${st}/><path d="M60,62 v10 l-5,6 M60,72 l5,6" fill="none" stroke="#ff5a3c" stroke-width="3" stroke-linecap="round"/><ellipse cx="60" cy="42" rx="30" ry="22" fill="${c}" ${st}/>`,top:22,gy:88,gr:9,ey:38,es:26,er:8,my:53}),
+ owl:(c,d,l)=>({s:`<path d="M32,40 L26,12 L48,32Z M88,40 L94,12 L72,32Z" fill="${d}" ${st}/><ellipse cx="26" cy="72" rx="10" ry="24" fill="${d}" ${st}/><ellipse cx="94" cy="72" rx="10" ry="24" fill="${d}" ${st}/><ellipse cx="60" cy="68" rx="34" ry="40" fill="${c}" ${st}/><ellipse cx="60" cy="88" rx="20" ry="16" fill="#fff" opacity=".5"/><path d="M48,106 v5 M72,106 v5" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`,top:30,gy:89,gr:10,ey:56,er:11,es:30,mouth:'beak',my:70})
+};
+const eye=(x,y,r,boss,side)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="${(x+r*.22).toFixed(1)}" cy="${(y+r*.15).toFixed(1)}" r="${(r*.48).toFixed(1)}" fill="${K}"/><circle cx="${(x+r*.05).toFixed(1)}" cy="${(y-r*.18).toFixed(1)}" r="${(r*.17).toFixed(1)}" fill="#fff"/>`+
+ (boss?`<path d="${side<0?`M${x-r-2},${y-r-5} L${x+r},${y-r+2}`:side>0?`M${x-r},${y-r+2} L${x+r+2},${y-r-5}`:`M${x-r},${y-r-2} L${x+r},${y-r-2}`}" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/>`:'');
+const mouth=(k,x,y,c)=>({
+ smile:`<path d="M${x-10},${y} Q${x},${y+9} ${x+10},${y}" fill="none" stroke="${K}" stroke-width="4" stroke-linecap="round"/>`,
+ o:`<ellipse cx="${x}" cy="${y+2}" rx="5.5" ry="6.5" fill="${K}"/>`,
+ zig:`<path d="M${x-12},${y+2} l6,-4 l6,4 l6,-4 l6,4" fill="none" stroke="${K}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`,
+ teeth:`<path d="M${x-14},${y-3} H${x+14} Q${x+12},${y+11} ${x},${y+12} Q${x-12},${y+11} ${x-14},${y-3}Z" fill="${K}"/><path d="M${x-11},${y-3} L${x-7},${y+4} L${x-3},${y-3}Z M${x+3},${y-3} L${x+7},${y+4} L${x+11},${y-3}Z" fill="#fff"/>`,
+ grill:`<rect x="${x-15}" y="${y-5}" width="30" height="11" rx="3" fill="${K}"/><path d="M${x-7},${y-5} v11 M${x},${y-5} v11 M${x+7},${y-5} v11" stroke="${c}" stroke-width="2"/>`,
+ beak:`<path d="M${x-7},${y-4} L${x+7},${y-4} L${x},${y+7}Z" fill="#ffb627" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`}[k]||'');
+/* m = {b,c,g,e,m,boss} */
+function svg(m,sz,cls){if(!m)return'';const c=m.c,d=shade(c,-.28),l=shade(c,.35),A=B[m.b](c,d,l),cx=A.cx||60,boss=!!m.boss,
+ er=A.er||((m.e||2)==1?11:8);let ex=A.eyes;
+ if(!ex){const n=m.e||2,es=A.es||26;ex=n==1?[[cx,A.ey]]:n==2?[[cx-es/2,A.ey],[cx+es/2,A.ey]]:[[cx-es*.8,A.ey],[cx,A.ey-3],[cx+es*.8,A.ey]]}
+ const r=(m.e==3?er*.8:m.e==1?er*1.3:er);
+ const gx=A.gx||cx,gy=A.gy,gr=A.gr||11,g=String(m.g||''),fs=g.length>=2?(gr<10?8:10):(gr<10?11:15);
+ const mk=A.mouth||(boss?'teeth':m.m||'smile');
+ return `<svg viewBox="0 -12 120 132" width="${sz}" height="${sz}" ${cls?`class="${cls}"`:''} aria-hidden="true" focusable="false"><ellipse cx="60" cy="114" rx="40" ry="5" fill="${K}" opacity=".18"/>${A.s}`+
+ (g?`<circle cx="${gx}" cy="${gy}" r="${gr}" fill="#fff" stroke="${K}" stroke-width="2.5"/><text x="${gx}" y="${(gy+fs*.36).toFixed(1)}" font-size="${fs}" text-anchor="middle" font-weight="800" fill="${K}" style="font-family:inherit">${g}</text>`:'')+
+ ex.map(([x,y],i)=>eye(x,y,r,boss,ex.length==1?0:i==0?-1:i==ex.length-1?1:0)).join('')+mouth(mk,cx,A.my,c)+
+ (boss?(T=>`<path d="M${cx-17},${T+4} L${cx-19},${T-12} L${cx-9},${T-4} L${cx},${T-17} L${cx+9},${T-4} L${cx+19},${T-12} L${cx+17},${T+4}Z" fill="#ffc531" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><circle cx="${cx}" cy="${T-3}" r="3" fill="#ff5a3c"/>`)(A.top-6):'')+`</svg>`}
+return {svg};
+})();
+
+/* ===== item builders. text pairs are "日本語|中文" ===== */
+const J=(ja,zh)=>({ja,zh:zh==null?ja:zh});
+const P2=s=>{if(typeof s!='string')return s;const i=s.indexOf('|');return i<0?J(s):J(s.slice(0,i),s.slice(i+1))};
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const fx=v=>(Math.round(v*1e6)/1e6).toString();
+const ITEMS={};
+/* one choice question: first choice is right; fb = one line per wrong choice */
+const V=(q,ch,fb,h,e,o)=>Object.assign({k:'c',q,ch,fb:fb.map(P2),h:P2(h),e:P2(e)},o||{});
+/* item with 1..n variants (the later ones are にた問題) */
+const I=(id,name,...vs)=>{ITEMS[id]={id,name:P2(name),n:vs.length,get:i=>vs[i%vs.length],stat:1}};
+/* number question made from a formula: vars + fn */
+const G=(id,name,vars,fn)=>{ITEMS[id]={id,name:P2(name),n:vars.length,get:i=>Object.assign({k:'n'},fn(vars[i%vars.length])),vars,fn}};
+/* 漢字: write on paper, reveal, mark by yourself */
+const W=(id,...vs)=>{ITEMS[id]={id,name:J('漢字の 書き取り','汉字听写'),n:vs.length,stat:1,get:i=>{const[s,a,n]=vs[i%vs.length];return{k:'w',q:s,ans:a,e:P2(n)}}}};
+/* 記述: write on paper, compare with the points */
+const K=(id,name,o)=>{ITEMS[id]={id,name:P2(name),n:1,stat:1,get:()=>Object.assign({k:'k'},o,{h:P2(o.h),pts:o.pts.map(P2),e:P2(o.e)})}};
+const ST=[];/* {id,d,sb,mon,t,steps:[{cap,fig,li,key}],ck,prac,adv,mini} */
+const card=(cap,o)=>Object.assign({cap:P2(cap)},o||{});
+const li=(...r)=>r.map(P2);
+/* ---------- drawing helpers ---------- */
+const KC='currentColor';
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||15}" text-anchor="${o.al||'middle'}" font-weight="700" fill="${o.col||KC}" class="ft">${s}</text>`;
+const sv=(w,h,b,mw)=>`<svg class="fig" viewBox="0 0 ${w} ${h}" role="img" style="max-width:${mw||w}px">${b}</svg>`;
+const ln=(a,b,c,d,o={})=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${o.c||KC}" stroke-width="${o.w||2}" stroke-linecap="round" ${o.d?`stroke-dasharray="${o.d}"`:''}/>`;
+const rc=(x,y,w,h,o={})=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||0}" fill="${o.f||'none'}" stroke="${o.c||'none'}" stroke-width="${o.w||2}" ${o.o?`fill-opacity="${o.o}"`:''}/>`;
+/* table: head row + rows, cells may be pairs */
+const L2=s=>{const p=P2(s);return window.PM_L?window.PM_L(p.ja,p.zh):p.ja};
+const L3=s=>{const p=P2(s);return window.PM_L3?window.PM_L3(p.ja,p.zh):p.ja};
+const tb=(head,rows,o={})=>()=>`<div class="tbw"><table class="tbl ${o.c||''}">${head?`<tr>${head.map(h=>`<th>${L3(h)}</th>`).join('')}</tr>`:''}${rows.map(r=>`<tr>${r.map((c,i)=>i==0&&!o.nh?`<th>${L3(c)}</th>`:`<td>${L3(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+/* horizontal bar chart: rows [label,value], unit, max */
+const bars=(ttl,rows,u,mx,src)=>()=>{const W=440,x0=108,w=270,h=30;let b=tx(6,18,L2(ttl),{al:'start',fs:15});rows.forEach(([l,v,c],i)=>{const y=32+i*h;b+=tx(x0-8,y+17,L2(l),{al:'end',fs:14})+rc(x0,y+2,Math.max(1,w*v/mx),20,{f:c||'#4dabf7',r:4})+tx(x0+w*v/mx+6,y+17,`${v}${u}`,{al:'start',fs:14})});
+ b+=ln(x0,28,x0,34+rows.length*h);if(src)b+=tx(W-6,52+rows.length*h,src,{al:'end',fs:11});return sv(W,60+rows.length*h,b,480)};
+const psg=(ttl,ps,o={})=>`<div class="psg${o.long?' lg':''}">${ttl?`<b class="psgt">${ttl}</b>`:''}${ps.map(p=>`<p>${p}</p>`).join('')}${o.by?`<small>${o.by}</small>`:''}</div>`;
+/* Japan as dots (rough position of each prefecture) */
+const PF=[['北海道',43.4,142.3,'hk'],['青森',40.75,140.8,'th'],['岩手',39.6,141.4,'th'],['秋田',39.7,140.3,'th'],['宮城',38.4,140.9,'th'],['山形',38.45,140.1,'th'],['福島',37.4,140.2,'th'],
+['茨城',36.3,140.3,'kt'],['栃木',36.7,139.8,'kt'],['群馬',36.5,138.95,'kt'],['埼玉',36.1,139.2,'kt'],['千葉',35.5,140.2,'kt'],['東京',35.75,139.55,'kt'],['神奈川',35.35,139.25,'kt'],
+['新潟',37.6,138.9,'cb'],['富山',36.65,137.25,'cb'],['石川',36.8,136.75,'cb'],['福井',35.85,136.2,'cb'],['山梨',35.6,138.6,'cb'],['長野',36.1,138.0,'cb'],['岐阜',35.8,137.0,'cb'],['静岡',35.0,138.3,'cb'],['愛知',35.0,137.1,'cb'],
+['三重',34.5,136.4,'kk'],['滋賀',35.25,136.1,'kk'],['京都',35.25,135.45,'kk'],['大阪',34.62,135.5,'kk'],['兵庫',35.0,134.8,'kk'],['奈良',34.3,135.9,'kk'],['和歌山',33.9,135.4,'kk'],
+['鳥取',35.4,133.8,'cg'],['島根',35.1,132.6,'cg'],['岡山',34.9,133.8,'cg'],['広島',34.6,132.75,'cg'],['山口',34.2,131.5,'cg'],
+['徳島',33.9,134.3,'sk'],['香川',34.25,133.95,'sk'],['愛媛',33.6,132.8,'sk'],['高知',33.4,133.3,'sk'],
+['福岡',33.55,130.7,'ky'],['佐賀',33.3,130.1,'ky'],['長崎',32.9,129.75,'ky'],['熊本',32.6,130.8,'ky'],['大分',33.2,131.45,'ky'],['宮崎',32.1,131.3,'ky'],['鹿児島',31.5,130.5,'ky'],['沖縄',0,0,'ky']];
+const jmap=(marks,o={})=>()=>{const RG={hk:'#8ecae6',th:'#90be6d',kt:'#f9c74f',cb:'#f8a04e',kk:'#c99bff',cg:'#f3a6b8',sk:'#80d8c3',ky:'#ff9b85'};const XY=p=>p[0]=='沖縄'?[125,392]:[(p[2]-128)*48,(46-p[1])*52];
+ let b=`<rect x="60" y="340" width="140" height="100" rx="12" fill="none" stroke="${KC}" stroke-opacity=".3"/>`+PF.map(p=>{const[x,y]=XY(p);return`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${p[0]=='北海道'?28:12}" fill="${RG[p[3]]}" fill-opacity=".6"/>`}).join('');
+ marks.forEach(([pf,lb,dx,dy,c])=>{const p=PF.find(q=>q[0]==pf);const[x,y]=XY(p);b+=`<circle cx="${x}" cy="${y}" r="11" fill="${c||'#e03131'}" stroke="#fff" stroke-width="2"/>`+ln(x,y,x+dx,y+dy,{w:1.5})+tx(x+dx+(dx<0?-4:4),y+dy+5,L2(lb),{al:dx<0?'end':'start',fs:o.fs||22})});
+ return `<svg class="fig map" viewBox="-70 70 930 700" role="img" style="max-width:560px">${b}</svg>`};
+
+/* ===== 理科 1日目: 冬の生物 ===== */
+const rosette=(q)=>{let b=rc(0,96,360,44,{f:'#c9a27a',o:.5})+ln(0,96,360,96);for(let i=0;i<9;i++){const a=Math.PI*(i/8),x=110+Math.cos(a)*74,y=94-Math.sin(a)*13;b+=`<path d="M110,92 Q${(110+x)/2},${y-12} ${x.toFixed(0)},${y.toFixed(0)} Q${(110+x)/2},${y+3} 110,94Z" fill="#51a35a" stroke="${KC}" stroke-width="1.2"/>`}
+ b+=ln(110,96,110,134,{c:'#8a6d3b',w:5});if(q!==1)b+=tx(110,60,'ロゼット',{fs:16});b+=`<g stroke="#f59f00" stroke-width="3">${[0,1,2].map(i=>`<path d="M${60+i*50},14 l0,24 m-5,-6 l5,7 l5,-7" fill="none"/>`).join('')}</g>`+tx(196,30,L2('日光|阳光'),{al:'start',fs:14,col:'#e67700'});
+ b+=`<g stroke="#4dabf7" stroke-width="3" fill="none"><path d="M230,58 h70 m-7,-5 l8,5 l-8,5"/><path d="M230,74 h50 m-7,-5 l8,5 l-8,5"/></g>`+tx(q===1?236:228,46,L2(q===1?'冷たい 風|冷风':'冷たい風は 上を 通る|冷风从上面吹过'),{al:'start',fs:13,col:'#1971c2'});return sv(380,140,b,420)};
+const buds=(q)=>{const one=(x,t,s,f)=>`<path d="M${x},150 V96" stroke="#8a6d3b" stroke-width="7" stroke-linecap="round"/>${f}${tx(x,170,L2(t),{fs:14})}${q===1?'':tx(x,188,L2(s),{fs:12})}`;
+ const eg=(x,c)=>`<path d="M${x},36 Q${x+24},72 ${x},100 Q${x-24},72 ${x},36Z" fill="${c}" stroke="${KC}" stroke-width="1.6"/>`;
+ const sc=x=>eg(x,'#b5793f')+[50,62,74,86].map((y,i)=>`<path d="M${x-10-i*.5},${y+4} Q${x},${y-8} ${x+10+i*.5},${y+4}" fill="none" stroke="${KC}" stroke-width="1.3"/>`).join('');
+ const fur=x=>eg(x,'#ced4da')+[...Array(12)].map((_,i)=>{const y=44+i*4.4,w=6+Math.sin(i/11*Math.PI)*9;return ln(x-w,y,x-w-6,y-4,{w:1.1})+ln(x+w,y,x+w+6,y-4,{w:1.1})}).join('');
+ const st=x=>eg(x,'#a0522d')+`<ellipse cx="${x-6}" cy="62" rx="4" ry="9" fill="#fff" fill-opacity=".65"/>`+[[-16,84],[15,60],[13,88]].map(([a,y])=>`<circle cx="${x+a}" cy="${y}" r="3.4" fill="#ffd43b"/>`).join('');
+ return sv(400,196,one(66,'サクラ|樱','うろこの ような皮|鳞片一样的皮',sc(66))+one(200,'コブシ・モクレン|辛夷、木兰','毛で おおわれる|长满绒毛',fur(200))+one(334,'トチノキ|七叶树','ねばねばの えき|黏黏的液',st(334)),440)};
+/* year bars: rows [name,[[from,to,kind]..]] months 1..12, kind e/l/p/a */
+const life=rows=>()=>{const c={e:['卵','#ffe066'],l:['幼虫|幼虫','#8ce99a'],p:['さなぎ|蛹','#d0bfff'],a:['成虫|成虫','#ffa8a8']},x0=52,w=26;let b='';for(let m=1;m<=12;m++)b+=tx(x0+(m-.5)*w,16,m,{fs:12});b+=tx(x0+12*w+16,16,L2('月|月'),{fs:12});
+ rows.forEach(([n,s],i)=>{const y=26+i*40;b+=tx(24,y+21,n,{fs:17});s.forEach(([a,z,k])=>{b+=rc(x0+(a-1)*w,y,(z-a+1)*w,30,{f:c[k][0]?c[k][1]:'',c:KC,w:1.2})+(z>a?tx(x0+((a-1)+(z-a+1)/2)*w,y+20,L2(c[k][0]),{fs:12,col:'#222'}):'')})});const ly=44+rows.length*40;[['e','卵'],['l','幼虫'],['p','さなぎ'],['a','成虫']].forEach(([k,t],i)=>{b+=rc(52+i*80,ly-12,16,14,{f:c[k][1],c:KC,w:1.2})+tx(73+i*80,ly,t,{al:'start',fs:12})});return sv(400,ly+8,b,460)};
+I('r1a','植物の 冬ごし|植物过冬',
+ V('冬の タンポポは、葉を 地面に はりつけるように 広げています。このような 葉の すがたを 何と いいますか。',['ロゼット','冬芽（とうが）','りん片','球根（きゅうこん）'],['冬芽は、木の えだに できる 芽の ことだよ。|冬芽是树枝上长的芽。','りん片は、冬芽を つつむ うろこの ような 皮だよ。|りん片是包住冬芽的鳞片状的皮。','球根は、土の 中に ある 養分を ためた 部分だよ。|球根是土里储存养分的部分。'],'上から 見ると、葉が まるく 広がって、バラの 花の もように にているよ。|从上面看，叶子圆圆地铺开，像玫瑰花的图案。','地面に はりつくように 広がった 葉を ロゼットと いう。バラの 花（ローズ）の 形から ついた 名前。|贴着地面铺开的叶子叫ロゼット，名字来自玫瑰花的形状。',{fig:()=>rosette(1)}),
+ V('ナズナや ハルジオンは、冬に どのような すがたで すごしますか。',['葉を 地面に 広げた ロゼットで すごす','葉も くきも かれて、種子だけで すごす','高く のびた くきに、花を つけて すごす','葉を 全部 落として、冬芽で すごす'],['種子だけに なるのは、ヒマワリや アサガオなどだよ。|只剩种子的是向日葵、牵牛花等。','花が さくのは 春。冬に 高く のびると、冷たい 風が 当たるね。|花是春天开的。冬天长高会被冷风吹到。','冬芽で すごすのは 木だよ。|用冬芽过冬的是树木。'],'タンポポと 同じ なかまの 冬ごしだよ。|和蒲公英的过冬方法一样。','ナズナ・ハルジオン・タンポポは ロゼットで 冬を こし、春に くきを のばして 花を さかせる。|荠菜、春飞蓬、蒲公英都以ロゼット过冬，春天再长茎开花。'));
+I('r1b','ロゼットの よさ|ロゼット的好处',
+ V('ロゼットの すがたには、冬を こすのに どんな よい点が ありますか。',['日光を 多く 受けられ、冷たい 風を さけられる','葉が 小さく まるまって、水が 外へ 出ない','葉が 土の 中に あるので、こおらない','高い ところで、ほかの 草より 先に 日光を 受けられる'],['葉は 広がっているよ。図を 見てみよう。|叶子是铺开的，看看图。','葉は 土の 中では なく、地面の 上だよ。|叶子不在土里，是在地面上。','ロゼットは 高く のびないよ。|ロゼット不往高处长。'],'図で、葉の 向きと 風の 通る 場所を 見てみよう。|看看图里叶子的方向和风经过的地方。','葉が 重ならないように 広がるので 日光が よく 当たる。地面の 近くは 風も 弱い。|叶子不重叠地铺开，能晒到很多阳光；地面附近风也小。',{fig:()=>rosette(1)}));
+I('r1c','種子で 冬ごし|用种子过冬',
+ V('ヒマワリや ヘチマは、どのような すがたで 冬を こしますか。',['種子','ロゼット','冬芽','地下の くき'],['葉は 秋に かれて しまうよ。|叶子秋天就枯了。','冬芽が できるのは 木だよ。|长冬芽的是树木。','地下の くきを のこすのは ススキなどだよ。|留下地下茎的是芒草等。'],'春に ヒマワリを 育てる とき、何を 土に まいたかな？|春天种向日葵时，往土里撒的是什么？','ヒマワリ・ヘチマ・アサガオは、実を つけると かれて、種子で 冬を こす。|向日葵、丝瓜、牵牛花结果后枯死，以种子过冬。'),
+ V('冬に 葉も くきも かれて、種子だけを のこす 植物の 組み合わせは どれですか。',['アサガオ・ホウセンカ','タンポポ・アサガオ','ススキ・ホウセンカ','サクラ・イチョウ'],['タンポポは、冬も 葉が のこっているよ。|蒲公英冬天还有叶子。','ススキは、地下の くきが 生きているよ。|芒草的地下茎还活着。','どちらも 木。かれては いないよ。|两个都是树，并没有枯死。'],'毎年、種を まいて 育てる 植物を 思い出そう。|想想每年要播种的植物。','アサガオと ホウセンカは 1年で かれて、種子を のこす。|牵牛花和凤仙花一年就枯，留下种子。'));
+I('r1d','冬芽の つくり|冬芽的样子',
+ V('サクラの 冬芽は、どのような つくりで 寒さを ふせいでいますか。',['うろこの ような 皮が 何まいも 重なっている','長い 毛で おおわれている','ねばねばした えきで おおわれている','緑色の 葉で つつまれている'],['毛で おおわれているのは コブシや モクレンだよ。|长绒毛的是辛夷和木兰。','ねばねばして いるのは トチノキだよ。|黏黏的是七叶树。','サクラは 冬に 葉を 落としているよ。|樱树冬天叶子都落了。'],'図の 3つの 冬芽の 表面を くらべてみよう。|比较图里三种冬芽的表面。','サクラの 冬芽は、かたい うろこの ような 皮（りん片）が 重なって、中の 葉や 花を 守る。|樱树的冬芽由一层层坚硬的鳞片包着，保护里面的叶和花。',{fig:()=>buds(1)}),
+ V('冬芽が やわらかい 毛で おおわれている 木は どれですか。',['コブシ','サクラ','トチノキ','イチョウの 葉'],['サクラは うろこの ような 皮だよ。|樱树是鳞片状的皮。','トチノキは ねばねばした えきだよ。|七叶树是黏黏的液。','葉は 芽では ないよ。イチョウは 冬に 葉を 落とす。|叶子不是芽，银杏冬天落叶。'],'毛皮の コートを 着ているような 芽だよ。|像穿了毛皮大衣一样的芽。','コブシや モクレンの 冬芽は、毛で おおわれて 寒さを ふせぐ。|辛夷和木兰的冬芽长满绒毛来防寒。'));
+I('r1e','常緑樹と 落葉樹|常绿树和落叶树',
+ V('冬でも 緑の 葉を つけている 木（常緑樹・じょうりょくじゅ）の 組み合わせは どれですか。',['スギ・ツバキ','ケヤキ・スギ','イチョウ・ツバキ','カエデ・サクラ'],['ケヤキは 秋に 葉が 落ちるよ。|榉树秋天落叶。','イチョウは 黄色に なって 葉が 落ちるよ。|银杏变黄后落叶。','どちらも 秋に 葉が 落ちるよ。|两个都在秋天落叶。'],'秋に 色が かわって 葉が 落ちる 木を、先に けそう。|先去掉秋天变色落叶的树。','スギ・マツ・ツバキ・クスノキなどは 一年中 緑の 葉が ある。ケヤキ・イチョウ・カエデ・サクラは 落葉樹（らくようじゅ）。|杉、松、山茶、樟树等一年四季有绿叶；榉树、银杏、枫、樱是落叶树。'),
+ V('秋から 冬に 葉を 落とす 木（落葉樹・らくようじゅ）の 組み合わせは どれですか。',['ケヤキ・イチョウ','マツ・イチョウ','ケヤキ・クスノキ','スギ・ツバキ'],['マツは 一年中 緑だよ。|松树一年四季都是绿的。','クスノキは 一年中 緑だよ。|樟树一年四季都是绿的。','どちらも 一年中 緑だよ。|两个都一年四季常绿。'],'一年中 緑の 木を 先に けそう。|先去掉常绿的树。','ケヤキ・イチョウは 落葉樹。マツ・スギ・ツバキ・クスノキは 常緑樹。|榉树、银杏是落叶树；松、杉、山茶、樟树是常绿树。'));
+I('r1f','卵で 冬ごし|以卵过冬',
+ V('オオカマキリは、どのような すがたで 冬を こしますか。',['卵','幼虫','さなぎ','成虫'],['幼虫が 出てくるのは 春だよ。|幼虫是春天才出来的。','カマキリは さなぎに ならない こん虫だよ。|螳螂是不变成蛹的昆虫。','成虫は 秋の おわりに 死んで しまうよ。|成虫在秋末就死了。'],'秋に、かれ草の くきに あわの ような かたまりを 産みつけるよ。|秋天会在枯草茎上产下泡沫一样的一团东西。','オオカマキリは 秋に あわの ような ふくろに 入った 卵を 産み、卵で 冬を こす。|大刀螳秋天产下包在泡沫状囊里的卵，以卵过冬。'),
+ V('卵で 冬を こす こん虫の 組み合わせは どれですか。',['トノサマバッタ・コオロギ','コオロギ・カブトムシ','トノサマバッタ・アゲハ','ミツバチ・アリ'],['カブトムシは、土の 中で べつの すがただよ。|独角仙在土里是另一种样子。','アゲハは、木の えだなどで べつの すがただよ。|凤蝶在树枝上是另一种样子。','どちらも、巣の 中で 成虫の まま すごすよ。|两个都在巢里以成虫过冬。'],'秋に 鳴く 虫や バッタは、土の 中に 何を 産むかな？|秋天会叫的虫和蝗虫，往土里产什么？','バッタや コオロギは 秋に 土の 中へ 卵を 産み、卵で 冬を こす。|蝗虫和蟋蟀秋天把卵产在土里，以卵过冬。'));
+I('r1g','幼虫で 冬ごし|以幼虫过冬',
+ V('カブトムシは、冬を どこで、どのような すがたで すごしますか。',['土の 中で、幼虫の すがた','土の 中で、さなぎの すがた','木の みきで、成虫の すがた','かれ草の くきで、卵の すがた'],['さなぎに なるのは 夏の はじめだよ。|变成蛹是初夏的事。','成虫が 見られるのは 夏だよ。|成虫是夏天才有的。','くきに 卵を 産むのは カマキリだよ。|在茎上产卵的是螳螂。'],'夏に 産まれた 卵は、すぐに かえって、落ち葉の 土を 食べて 大きく なるよ。|夏天产的卵很快孵化，吃腐叶土长大。','カブトムシは 土の 中で、幼虫の まま 冬を こす。|独角仙在土里以幼虫过冬。'),
+ V('アブラゼミは、冬を どこで、どのような すがたで すごしますか。',['土の 中で、幼虫の すがた','木の えだで、さなぎの すがた','落ち葉の 下で、成虫の すがた','水の 中で、幼虫の すがた'],['セミは さなぎに ならないよ。|蝉不变成蛹。','成虫は 夏の おわりに 死んで しまうよ。|成虫夏末就死了。','水の 中で すごすのは トンボの 幼虫（ヤゴ）だよ。|在水里的是蜻蜓的幼虫。'],'何年も 木の 根の しるを すって くらしているよ。|它要吸好几年树根的汁液。','アブラゼミの 幼虫は、土の 中で 木の 根の しるを すって、何年も すごす。|油蝉的幼虫在土里吸树根汁液，过好几年。'));
+I('r1h','さなぎで 冬ごし|以蛹过冬',
+ V('さなぎの すがたで 冬を こす こん虫は どれですか。',['アゲハ','オオカマキリ','ナナホシテントウ','カブトムシ'],['カマキリには、さなぎの 時期が ないよ。|螳螂没有蛹的阶段。','テントウムシは 落ち葉の 下などで 成虫の まま すごすよ。|瓢虫在落叶下以成虫过冬。','カブトムシは 土の 中の 幼虫だよ。|独角仙是土里的幼虫。'],'春の はじめに、チョウが 出てくるね。|早春时会有蝴蝶出来。','アゲハや モンシロチョウは さなぎで 冬を こし、春に 成虫に なる。|凤蝶和菜粉蝶以蛹过冬，春天变成成虫。'));
+I('r1i','成虫で 冬ごし|以成虫过冬',
+ V('冬に、落ち葉の 下で たくさん 集まって じっと している こん虫は どれですか。',['ナナホシテントウの 成虫','モンシロチョウの 成虫','アキアカネの 成虫','アブラゼミの 幼虫'],['モンシロチョウは さなぎで 冬を こすよ。|菜粉蝶以蛹过冬。','アキアカネの 成虫は 秋の おわりに 死んで しまうよ。|秋赤蜻的成虫秋末就死了。','セミの 幼虫は 土の 中だよ。|蝉的幼虫在土里。'],'赤い 体に、黒い 点が ある 虫だよ。|红色的身体上有黑点。','テントウムシは 成虫の まま、落ち葉の 下などに 集まって 冬を こす。|瓢虫以成虫聚在落叶下过冬。'),
+ V('成虫の すがたで 冬を こす こん虫の 組み合わせは どれですか。',['アリ・ミツバチ','アリ・アゲハ','ミツバチ・オオカマキリ','カブトムシ・アブラゼミ'],['アゲハは さなぎだよ。|凤蝶是蛹。','カマキリは 卵だよ。|螳螂是卵。','どちらも 土の 中の 幼虫だよ。|两个都是土里的幼虫。'],'大きな 巣で、なかまと いっしょに くらす こん虫だよ。|它们和同伴一起住在大巢里。','アリは 土の 中の 巣で、ミツバチは 巣の 中で 体を よせ合って、成虫の まま 冬を こす。|蚂蚁在地下巢里，蜜蜂在巢里挤在一起，以成虫过冬。'));
+I('r1j','冬鳥・夏鳥|冬候鸟、夏候鸟',
+ V('秋に 北の 国から 日本へ 来て、冬を すごす 鳥（冬鳥）の 組み合わせは どれですか。',['ハクチョウ・マガモ','ハクチョウ・ウグイス','ツバメ・マガモ','カッコウ・ツバメ'],['ウグイスは、一年中 日本に いる 鳥だよ。|黄莺一年四季都在日本。','ツバメは 春に 南から 来る 鳥だよ。|燕子是春天从南方来的。','どちらも 春から 夏に 南から 来る 鳥だよ。|两个都是春夏从南方来的。'],'冬の 池や みずうみで 見られる 鳥を 思い出そう。|想想冬天在池塘和湖上能看到的鸟。','ハクチョウ・マガモ・ツグミなどが 冬鳥。春に なると 北へ 帰る。|天鹅、绿头鸭、斑鸫等是冬候鸟，春天飞回北方。'),
+ V('秋に なると 日本から 南の 国へ わたっていく 鳥（夏鳥）は どれですか。',['カッコウ','ウグイス','スズメ','マガモ'],['ウグイスは 夏は 山、冬は 平地に いて、日本から 出ないよ。|黄莺夏天在山里、冬天在平地，不离开日本。','スズメは 一年中 同じ 場所に いるよ。|麻雀一年四季都在同一个地方。','マガモは 秋に 日本へ 来る 鳥だよ。|绿头鸭是秋天来日本的。'],'春に 南から 来て、日本で ひなを 育てる 鳥だよ。|春天从南方来、在日本养育雏鸟的鸟。','カッコウ・ツバメ・ホトトギスは 夏鳥。ウグイスは 日本の 中で 場所を かえるだけなので、夏鳥では ない。|布谷鸟、燕子、杜鹃是夏候鸟。黄莺只在日本国内换地方，不是夏候鸟。'));
+I('r1k','冬眠の わけ|冬眠的原因',
+ V('カエルや ヘビが、冬に 土の 中で 冬眠するのは なぜですか。',['まわりの 気温が 下がると 体温も 下がり、活動できなく なるから','冬は 昼が 短くて、ねむる 時間が 長くなるから','土の 中の ほうが、えさが たくさん あるから','体温を 上げる ために、たくさん 動く 必要が あるから'],['昼の 長さでは なく、温度が 関係しているよ。|和白天长短无关，和温度有关。','冬眠中は えさを ほとんど 食べないよ。|冬眠时几乎不吃东西。','冬眠は、動かないで すごす ことだよ。|冬眠是不活动地度过冬天。'],'カエルや ヘビの 体温は、わたしたちの 体温と どこが ちがうかな？|青蛙和蛇的体温，和我们的有什么不同？','カエル・ヘビ・カメなどは、まわりの 温度に よって 体温が かわる（変温動物）。寒いと 動けないので、温度の かわりにくい 土の 中で 冬眠する。|青蛙、蛇、龟等的体温随环境变化（変温動物）。天冷就动不了，所以在温度变化小的土里冬眠。'),
+ V('気温が 5℃の 日と 25℃の 日に、カエルと イヌの 体温を くらべました。正しいのは どれですか。',['カエルの 体温は 大きく かわり、イヌの 体温は ほとんど かわらない','カエルも イヌも、体温は 大きく かわる','カエルも イヌも、体温は ほとんど かわらない','イヌの 体温は 大きく かわり、カエルの 体温は ほとんど かわらない'],['イヌは 冬でも 元気に 走り回れるね。|狗冬天也能活蹦乱跳。','カエルが 冬に 動けなく なるのは なぜかな？|青蛙冬天为什么动不了？','ぎゃくだよ。冬眠するのは どちら？|反了。会冬眠的是哪个？'],'冬も 元気に 動けるのは どちらかな？|冬天也能活动的是哪个？','カエルは まわりの 温度で 体温が かわる。イヌや 鳥は 体温が ほぼ 一定（いってい）。|青蛙的体温随环境变化；狗和鸟的体温基本不变。'));
+I('r1l','冬眠しない 動物|不冬眠的动物',
+ V('次の うち、冬眠を <u>しない</u> 動物は どれですか。',['キツネ','ヤマネ','ヘビ','カメ'],['ヤマネは、体を まるめて 冬眠する 小さな 動物だよ。|睡鼠会蜷成一团冬眠。','ヘビは 土の 中で 冬眠するよ。|蛇在土里冬眠。','カメは 水の 底などで 冬眠するよ。|龟在水底等处冬眠。'],'「しない」ものを えらぶよ。雪の 中でも えさを さがしている 動物は？|要选「不冬眠」的。在雪里也找食物的是？','キツネは 冬毛に 生えかわり、冬も えさを とって くらす。|狐狸换上冬毛，冬天也觅食生活。'));
+I('r1n','春の 七草|春之七草',
+ V('春の 七草の「スズシロ」は、今の 何の ことですか。',['ダイコン','カブ','ハコベ','セリ'],['カブは「スズナ」だよ。|芜菁是「スズナ」。','ハコベは「ハコベラ」だよ。|繁缕是「ハコベラ」。','セリは、今も 同じ 名前だよ。|水芹现在也叫这个名字。'],'「シロ」が ついているね。白くて 長い 野菜だよ。|名字里有「シロ（白）」，是白白长长的蔬菜。','スズシロ＝ダイコン、スズナ＝カブ。名前が にているので、シロ＝白い ダイコンと おぼえよう。|スズシロ＝萝卜，スズナ＝芜菁。记住「シロ」＝白萝卜。'),
+ V('春の 七草の「スズナ」は、今の 何の ことですか。',['カブ','ダイコン','ナズナ','ハハコグサ'],['ダイコンは「スズシロ」だよ。|萝卜是「スズシロ」。','ナズナは べつの 七草（ペンペン草）だよ。|荠菜是另一种七草。','ハハコグサは「ゴギョウ」だよ。|鼠曲草是「ゴギョウ」。'],'「シロ」が つくほうが 白い ダイコン。では もう 1つは？|带「シロ」的是白萝卜，那另一个呢？','スズナ＝カブ、スズシロ＝ダイコン。|スズナ＝芜菁，スズシロ＝萝卜。'));
+I('r1o','育ち方の グラフ|生长图表',
+ V('図は、3しゅるいの こん虫の 1年間の すがたを 表しています。オオカマキリは どれですか。',['A','B','C','どれでもない'],['Bには さなぎの 時期が あるね。カマキリは さなぎに なるかな？|B有蛹的阶段。螳螂会变成蛹吗？','Cは 冬も 成虫だね。カマキリの 成虫は 秋に 死んで しまうよ。|C冬天也是成虫。螳螂的成虫秋天就死了。','1月の すがたと、さなぎが あるか どうかを 見よう。|看1月时的样子，还有有没有蛹。'],'2つの ことを 見よう。① 1月は 何の すがた？ ② さなぎの 時期は ある？|看两点：①1月是什么样子？②有没有蛹的阶段？','オオカマキリは 冬が 卵で、さなぎの 時期が ない。両方に 合うのは A。|大刀螳冬天是卵，而且没有蛹的阶段。两点都符合的是A。',{fig:life([['A',[[1,4,'e'],[5,8,'l'],[9,10,'a'],[11,12,'e']]],['B',[[1,5,'l'],[6,6,'p'],[7,8,'a'],[9,12,'l']]],['C',[[1,4,'a'],[5,5,'l'],[6,6,'p'],[7,12,'a']]]])}),
+ V('図は、3しゅるいの こん虫の 1年間の すがたを 表しています。カブトムシは どれですか。',['B','A','C','どれでもない'],['Aには さなぎの 時期が ないね。カブトムシは さなぎに なるよ。|A没有蛹。独角仙会变成蛹。','Cは 冬も 成虫だね。カブトムシは 冬、土の 中に いるよ。|C冬天也是成虫。独角仙冬天在土里。','成虫が 7・8月だけに 見られるのは どれかな？|成虫只在7、8月出现的是哪个？'],'カブトムシの 成虫を つかまえられるのは 何月ごろ？|几月能抓到独角仙的成虫？','カブトムシは 冬が 幼虫で、夏の はじめに さなぎ、7〜8月に 成虫。|独角仙冬天是幼虫，初夏成蛹，7〜8月是成虫。',{fig:life([['A',[[1,4,'e'],[5,8,'l'],[9,10,'a'],[11,12,'e']]],['B',[[1,5,'l'],[6,6,'p'],[7,8,'a'],[9,12,'l']]],['C',[[1,4,'a'],[5,5,'l'],[6,6,'p'],[7,12,'a']]]])}));
+I('r1p','冬芽の できる 時期|冬芽形成的时期',
+ V('サクラの 冬芽は、いつごろ できますか。',['葉が まだ ついている 夏から 秋','葉が 全部 落ちた あとの 真冬','花が さいている 春','新しい 葉が 開く 5月ごろ'],['真冬は 日光も 養分も 少ないよ。もっと 前から じゅんび しているんだ。|隆冬阳光和养分都少，它更早就开始准备了。','春は 冬芽が 開く とき だよ。|春天是冬芽打开的时候。','葉が 開くのは、冬芽が 育った あとだよ。|叶子展开是冬芽长大以后的事。'],'葉は 日光で 養分を 作るね。養分が 作れるのは、いつまで？|叶子靠阳光制造养分。能制造养分到什么时候？','葉が ある 夏から 秋に 冬芽を 作っておき、春に なると すぐに 花や 葉を 開く。|在还有叶子的夏秋就做好冬芽，春天马上开花长叶。'));
+I('r1q','冬に さく 花|冬天开的花',
+ V('冬に 花を さかせる 植物は どれですか。',['サザンカ','アジサイ','キキョウ','ヒマワリ'],['アジサイは つゆの ころ（6月）だよ。|绣球是梅雨时节（6月）。','キキョウは 秋の 七草の 1つだよ。|桔梗是秋之七草之一。','ヒマワリは 夏だよ。|向日葵是夏天。'],'歌にも 出てくる、かきねで さく 赤や 白の 花だよ。|开在篱笆上的红色或白色的花。','サザンカ・ツバキ・スイセン・ビワなどは、寒い 時期に 花を さかせる。|茶梅、山茶、水仙、枇杷等在寒冷时开花。'),
+ V('12月から 2月ごろに 花が さく 植物の 組み合わせは どれですか。',['スイセン・ツバキ','スイセン・ヒガンバナ','ツバキ・アサガオ','サクラ・アジサイ'],['ヒガンバナは 9月の お彼岸の ころだよ。|彼岸花是9月秋分前后。','アサガオは 夏だよ。|牵牛花是夏天。','サクラは 春、アジサイは つゆの ころだよ。|樱花是春天，绣球是梅雨时节。'],'お正月の ころ、庭で 見られる 花だよ。|过年时院子里能看到的花。','スイセンと ツバキは 冬に さく。|水仙和山茶在冬天开。'));
+I('r1r','冬の 観察記録|冬天的观察记录',
+ V('東京の 公園で、1月に した 観察の 記録です。<u>まちがっている</u>ものは どれですか。',['サクラの えだの 近くを、アゲハの 成虫が 飛んでいた。','落ち葉の 下に、テントウムシが 集まっていた。','池に、マガモが およいでいた。','かれ草の くきに、オオカマキリの 卵の かたまりが あった。'],['テントウムシは 成虫で 冬を こすから、正しいよ。|瓢虫以成虫过冬，这条是对的。','マガモは 冬鳥だから、正しいよ。|绿头鸭是冬候鸟，这条是对的。','カマキリは 卵で 冬を こすから、正しいよ。|螳螂以卵过冬，这条是对的。'],'1つずつ「1月に、その すがたで いるかな？」と たしかめよう。|逐条想想「1月时是这个样子吗？」','アゲハは 1月には さなぎ。成虫が 飛ぶのは 春から。|凤蝶1月是蛹，成虫春天才飞。'));
+ST.push({id:'r1',d:1,sb:'r',mon:'pm-r1',t:J('冬の生物','冬天的生物'),steps:[
+ card('冬は 気温が 下がり、食べ物も へる。生物は いろいろな すがたで 冬を こすよ（冬ごし）。まず、草の 3つの こし方。|冬天气温低，食物也少。生物用各种样子过冬。先看草的三种方法。',{fig:tb(['冬の すがた|冬天的样子','植物|植物'],[['種子だけ のこす|只留种子','ヒマワリ・ヘチマ・アサガオ・ホウセンカ|向日葵、丝瓜、牵牛花、凤仙花'],['ロゼット（葉を 地面に 広げる）|ロゼット（叶子铺在地面）','タンポポ・ナズナ・ハルジオン|蒲公英、荠菜、春飞蓬'],['地下の くきや 球根|地下茎、球根','ススキ・チューリップ|芒草、郁金香']])}),
+ card('ロゼットは、葉を 地面に 広げた すがた。日光を よく 受けて、冷たい 風を さけられる。|ロゼット是叶子铺在地面的样子。能多晒太阳，又能躲开冷风。',{fig:rosette,key:P2('冬を こす すがたには、かならず 寒さを のりこえる わけが ある！|过冬的样子，一定有它抵抗寒冷的理由！')}),
+ card('木は、葉を 落とす 木（落葉樹）と、一年中 緑の 木（常緑樹）が ある。|树分成落叶的树（落葉樹）和常绿的树（常緑樹）。',{fig:tb(null,[['落葉樹|落叶树','サクラ・イチョウ・カエデ・ケヤキ|樱、银杏、枫、榉'],['常緑樹|常绿树','スギ・マツ・ツバキ・クスノキ|杉、松、山茶、樟']])}),
+ card('木は、夏から 秋に「冬芽」を 作って おく。中には、春に 開く 葉や 花が 入っている。|树在夏秋做好「冬芽」，里面是春天要打开的叶和花。',{fig:buds}),
+ card('こん虫は、しゅるいによって 冬の すがたが ちがう。ここは よく 出る！|昆虫因种类不同，冬天的样子也不同。这里常考！',{fig:tb(['冬の すがた|冬天的样子','こん虫|昆虫'],[['卵','オオカマキリ・バッタ・コオロギ・アキアカネ|螳螂、蝗虫、蟋蟀、秋赤蜻'],['幼虫','カブトムシ・アブラゼミ（土の 中）、シオカラトンボ（水の 中）|独角仙、油蝉（土里），灰蜻（水里）'],['さなぎ|蛹','アゲハ・モンシロチョウ|凤蝶、菜粉蝶'],['成虫','テントウムシ・アリ・ミツバチ|瓢虫、蚂蚁、蜜蜂']]),key:P2('カマキリ・バッタ・コオロギ・トンボ・セミは、さなぎに ならない。|螳螂、蝗虫、蟋蟀、蜻蜓、蝉都没有蛹。')}),
+ card('カエルや ヘビは、まわりの 温度で 体温が かわる。寒いと 動けないので、土の 中で 冬眠する。|青蛙和蛇的体温随环境变化，天冷就动不了，所以在土里冬眠。',{fig:tb(null,[['体温が かわる|体温会变','カエル・ヘビ・カメ・トカゲ → 冬眠する|青蛙、蛇、龟、蜥蜴 → 冬眠'],['体温が ほぼ 一定|体温基本不变','鳥・イヌ・キツネなど。ヤマネや コウモリは 冬眠する|鸟、狗、狐狸等。睡鼠和蝙蝠会冬眠']])}),
+ card('鳥は、いつ・どこから 来るかで 分ける。ウグイスは 日本の 中だけで 動くので、夏鳥では ないよ。|鸟按什么时候、从哪里来分类。黄莺只在日本国内移动，不是夏候鸟。',{fig:tb(null,[['冬鳥（秋に 北から）|冬候鸟（秋天从北方来）','ハクチョウ・マガモ・ツグミ|天鹅、绿头鸭、斑鸫'],['夏鳥（春に 南から）|夏候鸟（春天从南方来）','ツバメ・カッコウ・ホトトギス|燕子、布谷鸟、杜鹃'],['一年中 日本に いる|一年四季在日本','スズメ・カラス・ウグイス|麻雀、乌鸦、黄莺']])}),
+ card('さいごに、1月に 食べる 春の 七草。スズナと スズシロを まちがえないで！|最后是1月吃的春之七草。别把スズナ和スズシロ弄混！',{fig:tb(null,[['スズナ','カブ|芜菁'],['スズシロ','ダイコン（白い！）|萝卜（白色！）'],['ほか 5つ|其他五种','セリ・ナズナ・ゴギョウ・ハコベラ・ホトケノザ']])})],
+ ck:V('冬の 間、オオカマキリと アゲハは、それぞれ どんな すがたですか。',['オオカマキリは 卵、アゲハは さなぎ','オオカマキリは さなぎ、アゲハは 卵','どちらも 成虫','どちらも 幼虫'],['カマキリは さなぎに ならない こん虫だよ。|螳螂是没有蛹的昆虫。','どちらも、冬に 飛んだり 歩いたり しないね。|冬天看不到它们飞或走。','表を もう一度 見てみよう。|再看看表。'],'',''),
+ prac:['r1a','r1b','r1c','r1d','r1e','r1f','r1g','r1h','r1i','r1j'],adv:['r1k','r1l','r1n','r1o','r1p','r1q','r1r'],mini:['r1c','r1e','r1f','r1g','r1i','r1j','r1n','r1q']});
+
+/* ===== 理科 2日目: 水溶液の分類 ===== */
+const cup=(x,c,t,o={})=>`<path d="M${x-22},24 V86 Q${x-22},92 ${x-16},92 H${x+16} Q${x+22},92 ${x+22},86 V24" fill="none" stroke="${KC}" stroke-width="2"/><path d="M${x-21},44 V85 Q${x-21},91 ${x-16},91 H${x+16} Q${x+21},91 ${x+21},85 V44Z" fill="${c}" fill-opacity=".7"/>${o.b?[[-8,80],[4,70],[-3,58],[10,82]].map(([a,y])=>`<circle cx="${x+a}" cy="${y}" r="3" fill="#fff" stroke="${KC}" stroke-width=".8"/>`).join(''):''}${tx(x,112,L2(t),{fs:13})}`;
+const wq=tb(['水溶液','とけている もの|溶质','すがた|状态'],[['食塩水','食塩|食盐','固体'],['砂糖水','砂糖|砂糖','固体'],['石灰水','水酸化カルシウム|氢氧化钙','固体'],['アルコール水','アルコール|酒精','液体'],['塩酸','塩化水素|氯化氢','気体'],['炭酸水','二酸化炭素|二氧化碳','気体'],['アンモニア水','アンモニア|氨','気体']]);
+const ltm=tb(['','酸性','中性','アルカリ性'],[['青色リトマス紙|蓝石蕊试纸','<i class="d r"></i>赤色','かわらない|不变','かわらない|不变'],['赤色リトマス紙|红石蕊试纸','かわらない|不变','かわらない|不变','<i class="d b"></i>青色'],['BTBよう液|BTB溶液','<i class="d y"></i>黄色','<i class="d g"></i>緑色','<i class="d b"></i>青色'],['フェノールフタレイン|酚酞','かわらない|不变','かわらない|不变','<i class="d r"></i>赤色'],['れい|例子','塩酸・炭酸水・す|盐酸、碳酸水、醋','食塩水・砂糖水・アルコール水|食盐水、砂糖水、酒精水','石灰水・アンモニア水・水酸化ナトリウム水よう液|石灰水、氨水、氢氧化钠溶液']]);
+const expT=tb(['','におい|气味','水を 蒸発させた あと|蒸干以后','赤色リトマス紙|红石蕊','青色リトマス紙|蓝石蕊'],[['A','ある|有','何も のこらない|什么都不剩','青色に なる|变蓝','かわらない|不变'],['B','ない|没有','白い 固体|白色固体','かわらない|不变','かわらない|不变'],['C','ある|有','何も のこらない|什么都不剩','かわらない|不变','赤色に なる|变红'],['D','ない|没有','白い 固体|白色固体','青色に なる|变蓝','かわらない|不变'],['E','ない|没有','何も のこらない|什么都不剩','かわらない|不变','少し 赤くなる|稍微变红']]);
+const exN='A〜Eは、食塩水・石灰水・塩酸・アンモニア水・炭酸水の どれかです。';
+I('r2a','水溶液とは|什么是水溶液',
+ V('次の うち、水溶液と <u>いえない</u>ものは どれですか。',['どろ水','食塩水','うすい 塩酸','コーヒーシュガーを とかした 茶色い 水'],['食塩は 水に とけて 見えなく なるね。|食盐溶在水里就看不见了。','塩酸は 気体が 水に とけた、すきとおった 液だよ。|盐酸是气体溶在水里的透明液体。','色が ついていても、すきとおって いれば 水溶液だよ。|就算有颜色，只要透明就是水溶液。'],'しばらく おくと、底に しずむ ものが あるのは どれ？|放一会儿，会有东西沉到底的是哪个？','水溶液は すきとおっていて、時間が たっても しずまない。どろ水は にごっていて、どろが しずむ。|水溶液是透明的，放久了也不沉淀。泥水浑浊，泥会沉底。'),
+ V('水溶液の 説明として 正しいものは どれですか。',['どこを とっても、同じ こさに なっている','下の ほうほど こくなっている','かならず 色が ない','ろ紙で こすと、とけた ものを とり出せる'],['しずまないから、上も 下も 同じ こさだよ。|不会沉淀，上下一样浓。','りゅう酸銅の 水溶液は 青いよ。色が ついた ものも ある。|硫酸铜溶液是蓝色的，也有带颜色的。','とけた ものは とても 小さく なって、ろ紙を 通りぬけるよ。|溶解的东西变得非常小，会穿过滤纸。'],'とけた ものは、目に 見えない ほど 小さく なって、全体に 広がっているよ。|溶解的东西变得看不见，散布在整个液体里。','水溶液は すきとおっていて、どこも 同じ こさ。ろ紙では 分けられない。|水溶液透明、处处一样浓，用滤纸分不开。'));
+I('r2b','とけている もの|溶质',
+ V('塩酸は、何が 水に とけた ものですか。',['塩化水素','食塩','二酸化炭素','アンモニア'],['「塩」の 字に だまされないで。食塩が とけた ものは 食塩水だよ。|别被「塩」字骗了，溶食盐的是食盐水。','二酸化炭素が とけた ものは 炭酸水だよ。|溶二氧化碳的是碳酸水。','アンモニアが とけた ものは アンモニア水だよ。|溶氨的是氨水。'],'つんと した においの ある 気体だよ。名前に「水素」が つくよ。|是有刺激气味的气体，名字里有「水素」。','塩酸は、塩化水素と いう 気体が 水に とけた もの。|盐酸是叫塩化水素（氯化氢）的气体溶在水里。'),
+ V('炭酸水は、何が 水に とけた ものですか。',['二酸化炭素','塩化水素','酸素','水酸化カルシウム'],['塩化水素が とけると 塩酸だよ。|溶氯化氢的是盐酸。','酸素は 水に ほとんど とけないよ。|氧气几乎不溶于水。','水酸化カルシウムが とけると 石灰水だよ。|溶氢氧化钙的是石灰水。'],'石灰水を 白く にごらせる 気体だよ。|是能让石灰水变浑的气体。','炭酸水は 二酸化炭素が とけた もの。あわの 正体も 二酸化炭素。|碳酸水溶的是二氧化碳，气泡也是二氧化碳。'));
+I('r2c','気体の とけた 水溶液|溶有气体的水溶液',
+ V('気体が とけている 水溶液の 組み合わせは どれですか。',['塩酸・アンモニア水','塩酸・食塩水','石灰水・炭酸水','アルコール水・砂糖水'],['食塩は 固体だよ。|食盐是固体。','石灰水には 水酸化カルシウムと いう 固体が とけているよ。|石灰水溶的是氢氧化钙，是固体。','アルコールは 液体、砂糖は 固体だよ。|酒精是液体，砂糖是固体。'],'とけている ものを 1つずつ「固体・液体・気体」に 分けよう。|把溶质逐个分成固体、液体、气体。','塩酸（塩化水素）・アンモニア水（アンモニア）・炭酸水（二酸化炭素）は 気体が とけている。|盐酸、氨水、碳酸水溶的都是气体。'),
+ V('固体が とけている 水溶液の 組み合わせは どれですか。',['石灰水・砂糖水','石灰水・炭酸水','食塩水・塩酸','アンモニア水・アルコール水'],['炭酸水には 気体が とけているよ。|碳酸水溶的是气体。','塩酸には 気体が とけているよ。|盐酸溶的是气体。','アンモニアは 気体、アルコールは 液体だよ。|氨是气体，酒精是液体。'],'石灰水の「石灰」は、白い こなだよ。|石灰水的「石灰」是白色粉末。','石灰水は 水酸化カルシウム、砂糖水は 砂糖。どちらも 固体。|石灰水溶氢氧化钙，砂糖水溶砂糖，都是固体。'));
+I('r2d','蒸発させると|蒸干以后',
+ V('それぞれの 水溶液を スライドガラスに 1てき とり、水を 蒸発させました。白い 固体が のこるのは どれですか。',['石灰水','塩酸','炭酸水','アンモニア水'],['塩化水素は 気体。空気中に にげて いくよ。|氯化氢是气体，会跑到空气里。','二酸化炭素は 気体。空気中に にげて いくよ。|二氧化碳是气体，会跑到空气里。','アンモニアは 気体。空気中に にげて いくよ。|氨是气体，会跑到空气里。'],'のこるのは、固体が とけている 水溶液だけだよ。|只有溶有固体的水溶液才会留下东西。','石灰水には 水酸化カルシウム（固体）が とけているので、白い 固体が のこる。|石灰水溶有氢氧化钙（固体），会留下白色固体。'),
+ V('水を 蒸発させると、あとに 何も のこらない 水溶液の 組み合わせは どれですか。',['炭酸水・アルコール水','炭酸水・食塩水','砂糖水・塩酸','石灰水・アンモニア水'],['食塩は 固体だから のこるよ。|食盐是固体，会留下。','砂糖は 固体だから のこるよ。|砂糖是固体，会留下。','石灰水は 白い 固体が のこるよ。|石灰水会留下白色固体。'],'気体や 液体が とけた 水溶液は、どうなるかな？|溶有气体或液体的水溶液会怎样？','二酸化炭素（気体）も アルコール（液体）も、空気中に 出ていって、何も のこらない。|二氧化碳（气体）和酒精（液体）都会跑到空气里，什么都不剩。'));
+I('r2e','においの ある 水溶液|有气味的水溶液',
+ V('つんと した においの ある 水溶液の 組み合わせは どれですか。',['塩酸・アンモニア水','アンモニア水・石灰水','塩酸・炭酸水','食塩水・砂糖水'],['石灰水には においが ないよ。|石灰水没有气味。','炭酸水には においが ないよ。|碳酸水没有气味。','どちらも においが ないよ。|两个都没有气味。'],'気体が 出てきて 鼻に とどくと、においを 感じるね。でも 二酸化炭素には においが ないよ。|气体跑出来到鼻子里才会闻到。不过二氧化碳没有气味。','塩酸・アンモニア水・す・アルコール水は においが ある。炭酸水は 気体が とけているが、においは ない。|盐酸、氨水、醋、酒精水有气味。碳酸水虽然溶有气体，但没有气味。'));
+I('r2f','においの かぎ方|闻气味的方法',
+ V('薬品の においを かぐときの 正しい やり方は どれですか。',['手で あおぐように して、少しずつ かぐ','ビーカーに 鼻を 近づけて、深く すいこむ','指に つけて、鼻に 近づける','温めて、ゆげを すいこむ'],['直接 たくさん すいこむと、とても きけんだよ。|直接大口吸入非常危险。','薬品を 手で さわっては いけないよ。|不能用手碰药品。','気体が たくさん 出て、きけんだよ。|会冒出大量气体，很危险。'],'あぶない 気体を、たくさん すわない ための やり方だよ。|是为了不吸入太多危险气体的方法。','手で あおいで、少しだけ かぐ。なめたり、さわったり しては いけない。|用手扇着闻一点点，不能尝也不能摸。'));
+I('r2g','酸性|酸性',
+ V('青色リトマス紙を 赤色に かえる 水溶液の 組み合わせは どれですか。',['塩酸・す','塩酸・石灰水','食塩水・す','アンモニア水・石灰水'],['石灰水は アルカリ性だよ。|石灰水是碱性。','食塩水は 中性。どちらの 色も かわらないよ。|食盐水是中性，两种试纸都不变。','どちらも アルカリ性だよ。|两个都是碱性。'],'青→赤は、すっぱい ものの なかまだよ。|蓝变红的是「酸」的伙伴。','青色→赤色は 酸性。塩酸・炭酸水・す・レモンの しるなど。|蓝变红是酸性：盐酸、碳酸水、醋、柠檬汁等。'),
+ V('炭酸水を 青色リトマス紙と 赤色リトマス紙に つけました。どうなりますか。',['青色リトマス紙が 赤っぽく なる','赤色リトマス紙が 青く なる','どちらも かわらない','どちらも 白く なる'],['それは アルカリ性の とき だよ。|那是碱性的时候。','炭酸水は 中性では ないよ。名前に「酸」が あるね。|碳酸水不是中性，名字里有「酸」。','リトマス紙は 白く ならないよ。|石蕊试纸不会变白。'],'炭「酸」水の「酸」に 注目。|注意碳「酸」水的「酸」字。','炭酸水は 弱い 酸性。青色リトマス紙が 少し 赤く なる。|碳酸水是弱酸性，蓝石蕊试纸稍微变红。'));
+I('r2h','アルカリ性|碱性',
+ V('赤色リトマス紙を 青色に かえる 水溶液は どれですか。',['アンモニア水','塩酸','食塩水','アルコール水'],['塩酸は 酸性。青→赤に なるよ。|盐酸是酸性，蓝变红。','食塩水は 中性だよ。|食盐水是中性。','アルコール水は 中性だよ。|酒精水是中性。'],'つんと においが して、石けん水と 同じ なかまの 性質だよ。|有刺激气味，和肥皂水是同类性质。','赤色→青色は アルカリ性。アンモニア水・石灰水・水酸化ナトリウム水よう液・石けん水など。|红变蓝是碱性：氨水、石灰水、氢氧化钠溶液、肥皂水等。'),
+ V('フェノールフタレインよう液を 入れると、赤色に なる 水溶液は どれですか。',['石灰水','塩酸','砂糖水','炭酸水'],['塩酸は 酸性。色は かわらないよ。|盐酸是酸性，不变色。','砂糖水は 中性。色は かわらないよ。|砂糖水是中性，不变色。','炭酸水は 酸性。色は かわらないよ。|碳酸水是酸性，不变色。'],'フェノールフタレインが 赤く なるのは、アルカリ性の ときだけ。|酚酞只有碰到碱性才变红。','石灰水は アルカリ性なので 赤色に なる。リトマス紙の「酸性＝赤」と まちがえやすいので 注意！|石灰水是碱性，所以变红。容易和石蕊的「酸性＝红」弄混，要小心！'));
+I('r2i','中性|中性',
+ V('赤色リトマス紙も 青色リトマス紙も、色が かわらない 水溶液は どれですか。',['砂糖水','す','石灰水','炭酸水'],['すは 酸性だよ。|醋是酸性。','石灰水は アルカリ性だよ。|石灰水是碱性。','炭酸水は 弱い 酸性だよ。|碳酸水是弱酸性。'],'台所に ある、あまい ものを とかした 水だよ。|是溶了厨房里甜甜的东西的水。','色が かわらないのは 中性。食塩水・砂糖水・アルコール水など。|都不变色的是中性：食盐水、砂糖水、酒精水等。'));
+I('r2j','BTBよう液|BTB溶液',
+ V('アンモニア水に BTBよう液を 入れると、何色に なりますか。',['青色','黄色','緑色','赤色'],['黄色は 酸性の とき だよ。|黄色是酸性的时候。','緑色は 中性の とき だよ。|绿色是中性的时候。','BTBよう液は 赤色には ならないよ。|BTB溶液不会变红。'],'BTBは「酸性 黄・中性 緑・アルカリ性 □」。信号の 色を 思い出そう。|BTB：酸性黄、中性绿、碱性□。想想红绿灯的颜色。','アンモニア水は アルカリ性だから 青色。|氨水是碱性，所以变蓝。'),
+ V('ある 水溶液に BTBよう液を 入れると、黄色に なりました。この 水溶液は どれですか。',['塩酸','食塩水','石灰水','アンモニア水'],['食塩水は 中性だから 緑色だよ。|食盐水是中性，变绿。','石灰水は アルカリ性だから 青色だよ。|石灰水是碱性，变蓝。','アンモニア水は アルカリ性だから 青色だよ。|氨水是碱性，变蓝。'],'まず、黄色は 何性の 色か 思い出そう。|先想想黄色代表什么性。','BTBが 黄色＝酸性。この中で 酸性なのは 塩酸。|BTB变黄＝酸性，这里只有盐酸是酸性。'));
+I('r2k','表から 見分ける 1|看表分辨 1',
+ V(exN+'アンモニア水は どれですか。',['A','C','D','E'],['Cも においが あるけれど、青色リトマス紙が 赤く なっているよ。|C也有气味，但它让蓝石蕊变红。','Dは アルカリ性だけれど、においが なくて 固体が のこるね。|D是碱性，但没气味，还留下固体。','Eには においが ないよ。|E没有气味。'],'アンモニア水は「においが ある」「アルカリ性」。2つとも 合うのは？|氨水「有气味」「碱性」，两点都符合的是？','においが あって、赤色リトマス紙が 青く なるのは A。|有气味、让红石蕊变蓝的是A。',{fig:expT}),
+ V(exN+'塩酸は どれですか。',['C','A','E','B'],['Aは 赤色リトマス紙が 青く なるから、アルカリ性だよ。|A让红石蕊变蓝，是碱性。','Eは 酸性だけれど、においが ないね。|E是酸性，但没有气味。','Bは リトマス紙が かわらないから 中性だよ。|B不让试纸变色，是中性。'],'酸性の ものは 2つ。においで 分けよう。|酸性的有两个，用气味来分。','酸性で においが あるのは C＝塩酸。においが ない Eは 炭酸水。|酸性又有气味的是C＝盐酸，没气味的E是碳酸水。',{fig:expT}));
+I('r2l','表から 見分ける 2|看表分辨 2',
+ V(exN+'石灰水は どれですか。',['D','A','B','E'],['Aも アルカリ性だけれど、においが あって 何も のこらないよ。|A也是碱性，但有气味，蒸干后什么都不剩。','Bは リトマス紙が かわらないから 中性だよ。|B不让试纸变色，是中性。','Eは 蒸発させると 何も のこらないよ。|E蒸干后什么都不剩。'],'石灰水は アルカリ性。とけている ものは 固体だったね。|石灰水是碱性，溶质是固体。','アルカリ性で、蒸発させると 白い 固体が のこるのは D。|碱性、蒸干后留下白色固体的是D。',{fig:expT}),
+ V(exN+'炭酸水は どれですか。',['E','C','B','D'],['Cには つんと した においが あるよ。|C有刺激气味。','Bは 白い 固体が のこるね。|B会留下白色固体。','Dは アルカリ性だよ。|D是碱性。'],'炭酸水は、気体が とけていて、においが なく、弱い 酸性だよ。|碳酸水溶的是气体，没气味，是弱酸性。','においが なく、何も のこらず、青色リトマス紙が 少し 赤く なるのは E。|没气味、什么都不剩、蓝石蕊稍微变红的是E。',{fig:expT}));
+I('r2m','食塩水と 砂糖水|食盐水和砂糖水',
+ V('食塩水と 砂糖水を 見分けるには、どうすれば よいですか。',['熱しつづけて、黒く こげるか どうかを 見る','赤色リトマス紙に つける','においを かぐ','BTBよう液を 入れる'],['どちらも 中性だから、同じ けっかに なるよ。|两个都是中性，结果一样。','どちらにも においが ないよ。|两个都没有气味。','どちらも 中性だから、同じ 緑色に なるよ。|两个都是中性，都变绿。'],'どちらも 中性で、においも ない。とけている ものの ちがいを 使おう。|都是中性、都没气味，要用溶质本身的不同。','砂糖は 熱しつづけると 黒く こげる。食塩は 白い つぶが のこる。|砂糖一直加热会焦黑，食盐留下白色颗粒。'));
+I('r2o','石灰水で 調べる|用石灰水检验',
+ V('ラベルの ない 2つの 水溶液は、塩酸と 炭酸水です。安全に 見分ける 方法として 正しいものは どれですか。',['出てきた 気体を 石灰水に 通し、白く にごるほうを 炭酸水と する','蒸発させて、固体が のこるほうを 塩酸と する','青色リトマス紙が 赤く なるほうを 塩酸と する','少し なめて、すっぱいほうを 塩酸と する'],['どちらにも 気体が とけているから、固体は のこらないよ。|两个溶的都是气体，不会留下固体。','どちらも 酸性だから、両方 赤く なるよ。|两个都是酸性，都会变红。','薬品を なめては ぜったいに いけないよ。|绝对不能尝药品。'],'炭酸水から 出る 気体は 何かな？ その 気体を 見つける 液は？|碳酸水冒出的是什么气体？用什么液体能检验它？','炭酸水から 出る 二酸化炭素は、石灰水を 白く にごらせる。|碳酸水冒出的二氧化碳会让石灰水变浑。'));
+I('r2p','2つの アルカリ性|两种碱性溶液',
+ V('石灰水と アンモニア水は、どちらも アルカリ性です。見分ける 方法として <u>正しくない</u>ものは どれですか。',['フェノールフタレインよう液の 色の かわり方を 見る','においを かぐ','水を 蒸発させて、のこる ものを 見る','二酸化炭素を ふきこんで、白く にごるか 見る'],['アンモニア水だけに においが あるから、見分けられるよ。|只有氨水有气味，能分辨。','石灰水だけに 白い 固体が のこるから、見分けられるよ。|只有石灰水留下白色固体，能分辨。','石灰水だけが 白く にごるから、見分けられるよ。|只有石灰水会变浑，能分辨。'],'「正しくない」ものを えらぶよ。2つとも 同じ けっかに なる 方法は？|要选「不正确」的。哪种方法两个结果一样？','どちらも アルカリ性なので、フェノールフタレインでは どちらも 赤く なり、見分けられない。|两个都是碱性，酚酞都变红，分不出来。'));
+I('r2q','あわの 出る 理由|冒泡的原因',
+ V('炭酸水を 温めると、あわが たくさん 出ます。それは なぜですか。',['気体は、水の 温度が 高いほど とけにくく なるから','気体は、水の 温度が 高いほど とけやすく なるから','水が 気体の 酸素に かわるから','二酸化炭素が 新しく 作られるから'],['とけやすく なるなら、あわは 出てこないはずだよ。|要是更容易溶，就不会冒泡了。','温めても、水は 酸素には ならないよ。|加热水也不会变成氧气。','はじめから とけていた 二酸化炭素が 出てくるんだよ。|是原来就溶着的二氧化碳跑出来。'],'とけきれなく なった 気体が、あわに なって 出てくるよ。|溶不下的气体变成气泡跑出来。','固体と ちがって、気体は 温度が 上がると とけにくく なる。だから 温めると あわが 出る。|和固体不同，气体温度越高越难溶，所以加热会冒泡。'),
+ V('炭酸飲料を、あわが ぬけにくいように しまって おくには、どう すれば よいですか。',['ふたを しめて、冷たい ところに おく','ふたを しめて、あたたかい ところに おく','ふたを あけて、冷たい ところに おく','よく ふってから、しまう'],['あたたかいと、気体は とけにくく なるよ。|温度高，气体更难溶。','ふたを あけると、気体が 外へ にげるよ。|打开盖子，气体会跑掉。','ふると、とけていた 気体が 出てきて しまうよ。|一摇，溶着的气体就跑出来了。'],'気体は、どんな 温度の とき、水に たくさん とけるかな？|气体在什么温度下溶得多？','二酸化炭素は 冷たい 水ほど よく とける。ふたを しめて 冷やすと よい。|二氧化碳在冷水里溶得更多，盖好盖子冷藏最好。'));
+ST.push({id:'r2',d:2,sb:'r',mon:'pm-r2',t:J('水溶液の分類','水溶液的分类'),steps:[
+ card('水に ものが とけて、すきとおった 液を「水溶液」と いう。どこも 同じ こさで、時間が たっても しずまない。|东西溶在水里、透明的液体叫「水溶液」。处处一样浓，放久了也不沉淀。',{fig:()=>sv(330,122,cup(60,'#d0ebff','食塩水')+cup(165,'#d9a066','コーヒーシュガー水')+cup(270,'#a08060','どろ水 ×',{b:1}),360)}),
+ card('とけている ものは、固体・液体・気体の 3しゅるい。塩酸は 食塩では ないよ！|溶质有固体、液体、气体三种。盐酸里溶的不是食盐哦！',{fig:wq,key:P2('気体が とけている 3つ：塩酸・炭酸水・アンモニア水|溶有气体的三种：盐酸、碳酸水、氨水')}),
+ card('水を 蒸発させると、固体が とけていた ものだけ あとに のこる。|把水蒸干，只有溶着固体的才会留下东西。',{fig:tb(null,[['固体','白い つぶが のこる（砂糖は 黒く こげる）|留下白色颗粒（砂糖会焦黑）'],['液体・気体|液体、气体','何も のこらない|什么都不剩']])}),
+ card('においが あるのは、塩酸・アンモニア水・す・アルコール水。かぐ ときは、手で あおいで 少しだけ。|有气味的是盐酸、氨水、醋、酒精水。闻的时候用手扇一点点。',{fig:tb(null,[['におい あり|有气味','塩酸・アンモニア水・す・アルコール水|盐酸、氨水、醋、酒精水'],['におい なし|没气味','食塩水・砂糖水・石灰水・炭酸水|食盐水、砂糖水、石灰水、碳酸水']])}),
+ card('リトマス紙などの 色で、酸性・中性・アルカリ性に 分ける。|用石蕊试纸等的颜色分成酸性、中性、碱性。',{fig:ltm,key:P2('青→赤は 酸性、赤→青は アルカリ性。BTBは 黄・緑・青。|蓝变红是酸性，红变蓝是碱性。BTB是黄、绿、蓝。')}),
+ card('二酸化炭素を 見つけるのは 石灰水。白く にごるよ。|检验二氧化碳用石灰水，会变白变浑。',{fig:()=>sv(300,122,cup(70,'#d0ebff','石灰水')+tx(150,64,'→',{fs:24})+cup(230,'#f1f3f5','白く にごる|变浑'),340)}),
+ card('見分ける 問題は、「におい → 蒸発 → リトマス紙」の 順に、1つずつ 表に まとめよう。|分辨题按「气味→蒸干→石蕊试纸」的顺序，一个个填进表里。',{fig:expT,key:P2('1つの 手がかりだけで 決めない。2つの 手がかりが 合うものを さがす！|不要只凭一条线索，要找两条都符合的！')})],
+ ck:V('塩酸を スライドガラスに とって、水を 蒸発させました。どうなりますか。',['何も のこらない','白い 食塩が のこる','黒い こげが のこる','青い 固体が のこる'],['塩酸に とけているのは、食塩では なくて 塩化水素だよ。|盐酸里溶的不是食盐，是氯化氢。','黒く こげるのは 砂糖水だよ。|焦黑的是砂糖水。','塩酸に 固体は とけていないよ。|盐酸里没有溶固体。'],'',''),
+ prac:['r2a','r2b','r2c','r2d','r2e','r2f','r2g','r2h','r2i','r2j'],adv:['r2k','r2l','r2m','r2o','r2p','r2q'],mini:['r2a','r2b','r2c','r2d','r2g','r2h','r2j','r2l']});
+/* ===== 理科 3日目: 棒のつり合い（予習） ===== */
+/* lever: marks are notch numbers. L,R: [[dist,label]], o:{n:notches each side, f: label at the support, bal:-1/0/1} */
+const lever=(Lw,Rw,o={})=>{const n=o.n||6,W=440,cx=220,y=70,u=190/n;let b='';const t=o.bal||0;
+ b+=`<path d="M${cx},${y+3} l-14,24 h28Z" fill="#868e96"/>`;
+ const g=[];g.push(`<rect x="${cx-196}" y="${y-5}" width="392" height="10" rx="4" fill="#d9a066" stroke="${KC}" stroke-width="1.6"/>`);
+ for(let i=1;i<=n;i++)for(const s of[-1,1])g.push(ln(cx+s*i*u,y-5,cx+s*i*u,y+5,{w:1.2})+tx(cx+s*i*u,y-11,i,{fs:12}));
+ const an=t*7*Math.PI/180;const wt=(d,s,l)=>{const x=cx+s*d*u*Math.cos(an),y=70+s*d*u*Math.sin(an);return ln(x,y+5,x,y+34,{w:1.5})+rc(x-22,y+34,44,28,{f:'#ffd8a8',c:KC,r:5,w:1.6})+tx(x,y+53,l,{fs:14,col:'#222'})};
+ const all=(o.bal?`<g transform="rotate(${t*7} ${cx} ${y})">${g.join('')}</g>`:g.join(''));b+=all+Lw.map(([d,l])=>wt(d,-1,l)).join('')+Rw.map(([d,l])=>wt(d,1,l)).join('');
+ b+=ln(cx,y+26,cx,y+94,{w:6,c:'#868e96'})+ln(cx-34,y+94,cx+34,y+94,{w:5,c:'#868e96'});
+ return sv(W,176,b,480)};
+/* bar hung from one string: positions in cm. o:{len,at,ws:[[pos,label]],q:label over string, seg:[[from,to,label]]} */
+const hang=(o)=>{const x0=40,w=360,y=64,X=p=>x0+w*p/o.len;let b=rc(x0-4,y-5,w+8,10,{f:'#d9a066',c:KC,w:1.6,r:4});
+ (o.up||[[o.at,o.q||'']]).forEach(([p,l])=>{b+=ln(X(p),y-5,X(p),20,{w:2})+(l?`<rect x="${X(p)-9}" y="18" width="18" height="22" rx="4" fill="#fff" stroke="${KC}" stroke-width="1.5"/>`+tx(X(p)+14,34,l,{al:'start',fs:15}):`<circle cx="${X(p)}" cy="18" r="4" fill="${KC}"/>`)});
+ if(o.fix!=null)b+=`<path d="M${X(o.fix)},${y+5} l-12,22 h24Z" fill="#868e96"/>`+tx(X(o.fix),y+44,L2('支点|支点'),{fs:13});
+ o.ws.forEach(([p,l])=>{b+=ln(X(p),y+5,X(p),y+32,{w:1.5})+rc(X(p)-25,y+32,50,28,{f:'#ffd8a8',c:KC,r:5,w:1.6})+tx(X(p),y+51,l,{fs:14,col:'#222'})});
+ (o.seg||[]).forEach(([a,c,l])=>{const yy=y+82;b+=ln(X(a),yy,X(c),yy,{w:1.4})+ln(X(a),yy-5,X(a),yy+5,{w:1.4})+ln(X(c),yy-5,X(c),yy+5,{w:1.4})+tx((X(a)+X(c))/2,yy+17,l,{fs:14})});
+ return sv(470,170,b,500)};
+const nope=J('棒の 重さは 考えません。');
+const mv=(w,d)=>`${w}×${d}`;
+const wn=(ans,l)=>x=>{for(const[v,s]of l)if(Math.abs(x-v)<1e-6&&Math.abs(v-ans)>1e-6)return P2(s);return null};
+const S=(j,e)=>({say:P2(j),eq:P2(e)});
+G('r3a','重さを 求める|求重量',[[20,6,4],[30,4,3],[40,3,5],[25,4,2],[60,2,3],[15,6,5]],([w,d,D])=>{const a=w*d/D;return{q:`図の てこが 水平に つり合っています。右の おもり □ は 何 g ですか。めもりの 間は どこも 同じ 長さです。${nope.ja}`,fig:()=>lever([[d,w+'g']],[[D,'□g']]),unit:'g',ans:a,
+ wf:wn(a,[[w,'きょりが ちがうと、同じ 重さでは つり合わないよ。|距离不同，同样重就不平衡。'],[w*d,'それは 左の「回す はたらき」。右の きょりで わろう。|那是左边的「转动作用」，再除以右边的距离。'],[fx(w*D/d)*1,'左と 右の きょりが ぎゃくだよ。|左右距离弄反了。'],[w+d-D,'たし算・ひき算では なく、かけ算で くらべるよ。|不是加减，要用乘法比较。']]),
+ h:J('左の「重さ×支点からの きょり」を 先に 出そう。','先求左边的「重量×到支点的距离」。'),sol:[S('左へ 回す はたらきは、重さ×支点からの きょり|向左转的作用是 重量×到支点的距离',`${w}×${d} ＝ ${w*d}`),S(`つり合うとき、右の はたらきも 同じ ${w*d}。だから 右の きょり ${D} で わる|平衡时右边的作用也是 ${w*d}，所以除以右边的距离 ${D}`,`${w*d}÷${D} ＝ <b>${a}</b>（g）`),S('たしかめ：右の はたらきは 左と 同じかな？|验算：右边的作用和左边一样吗？',`${a}×${D} ＝ ${w*d}`)]}});
+G('r3b','きょりを 求める|求距离',[[30,4,20],[20,3,10],[50,2,25],[40,3,30],[60,3,36],[45,2,30]],([w,d,W])=>{const a=w*d/W;return{q:`図の てこが 水平に つり合うように、右に ${W}g の おもりを 1つ つるします。支点から 何めもりの ところに つるせば よいですか。${nope.ja}`,fig:()=>lever([[d,w+'g']],[]),unit:'めもり',ans:a,
+ wf:wn(a,[[d,'重さが ちがうと、同じ きょりでは つり合わないよ。|重量不同，同样距离就不平衡。'],[w*d,'それは 左の「回す はたらき」。右の 重さで わろう。|那是左边的「转动作用」，再除以右边的重量。'],[fx(W*d/w)*1,'左と 右の 重さが ぎゃくだよ。|左右重量弄反了。']]),
+ h:J('軽い おもりほど、支点から 遠くに つるすよ。まず 左の「重さ×きょり」を 出そう。','越轻的砝码要挂得越远。先求左边的「重量×距离」。'),sol:[S('左へ 回す はたらきは、重さ×きょり|向左转的作用是 重量×距离',`${w}×${d} ＝ ${w*d}`),S(`右も ${w*d} に なればよい。重さ ${W}g で わると きょり|右边也要是 ${w*d}，除以重量 ${W}g 就是距离`,`${w*d}÷${W} ＝ <b>${a}</b>（めもり）`),S('たしかめ：右の はたらきは？|验算：右边的作用是？',`${W}×${a} ＝ ${w*d}`)]}});
+I('r3c','どちらに かたむく？|往哪边倾斜？',
+ V('図の てこは、手を はなすと どうなりますか。棒の 重さは 考えません。',['左に かたむく','右に かたむく','水平に つり合う','左右に ゆれつづける'],['右の おもりの ほうが 重いけれど、きょりも くらべよう。|右边虽然更重，还要比距离。','左右の「重さ×きょり」を 計算してみよう。同じかな？|算算左右的「重量×距离」，一样吗？','はたらきが 大きい ほうへ かたむいて 止まるよ。|会倒向作用大的一边停住。'],'左は 30×4、右は 50×2。どちらが 大きい？|左边 30×4，右边 50×2，哪个大？','左 30×4＝120、右 50×2＝100。左の ほうが 大きいので 左に かたむく。|左120，右100，左边大，所以向左倾斜。',{fig:()=>lever([[4,'30g']],[[2,'50g']])}),
+ V('図の てこは、手を はなすと どうなりますか。棒の 重さは 考えません。',['水平に つり合う','左に かたむく','右に かたむく','どちらとも いえない'],['左の おもりは 支点から 遠いけれど、軽いね。計算しよう。|左边离支点远，但是轻。算一算。','右の おもりは 重いけれど、支点に 近いね。計算しよう。|右边重，但离支点近。算一算。','「重さ×きょり」を くらべれば わかるよ。|比较「重量×距离」就知道。'],'左右の「重さ×きょり」を 1つずつ 計算しよう。|分别算左右的「重量×距离」。','左 20×6＝120、右 40×3＝120。同じなので つり合う。|左120，右120，一样，所以平衡。',{fig:()=>lever([[6,'20g']],[[3,'40g']])}));
+G('r3d','左に おもりが 2つ|左边有两个砝码',[[20,5,10,2,4],[10,6,30,2,3],[20,4,20,1,5],[30,3,10,3,6],[40,2,10,4,3],[20,6,15,2,5]],([a,p,b,q,D])=>{const s=a*p+b*q,x=s/D;return{q:`図の てこが 水平に つり合っています。右の おもり □ は 何 g ですか。${nope.ja}`,fig:()=>lever([[p,a+'g'],[q,b+'g']].sort((m,n)=>n[0]-m[0]).reduce((r,m)=>{r.push(m);return r},[]),[[D,'□g']]),unit:'g',ans:x,
+ wf:wn(x,[[a*p/D,'左には おもりが 2つ あるよ。両方 計算しよう。|左边有两个砝码，都要算。'],[b*q/D,'左には おもりが 2つ あるよ。両方 計算しよう。|左边有两个砝码，都要算。'],[a+b,'重さだけを たしても つり合わないよ。きょりも 使おう。|光把重量加起来不会平衡，还要用距离。'],[s,'それは 左の はたらきの 合計。右の きょりで わろう。|那是左边作用的总和，再除以右边的距离。']]),
+ h:J('左の 2つは、それぞれ「重さ×きょり」を 出してから たそう。','左边两个，先各自算「重量×距离」，再相加。'),sol:[S('左の 2つの はたらきを、1つずつ 出して たす|左边两个的作用分别求出来再相加',`${a}×${p}＋${b}×${q} ＝ ${a*p}＋${b*q} ＝ ${s}`),S(`右も ${s} に なるので、きょり ${D} で わる|右边也是 ${s}，除以距离 ${D}`,`${s}÷${D} ＝ <b>${x}</b>（g）`),S('たしかめ：右の はたらきは？|验算：右边的作用是？',`${x}×${D} ＝ ${s}`)]}});
+G('r3e','支点に かかる 重さ|支点承受的重量',[[40,60],[30,90],[50,25],[80,20],[45,75]],([a,b])=>{const L=60,p=L*b/(a+b),x=a+b;return{q:`長さ ${L}cm の 棒の 両はしに、${a}g と ${b}g の おもりを つるし、ばねばかりで 1か所を つるすと、水平に つり合いました。ばねばかりは 何 g を さしますか。${nope.ja}`,fig:()=>hang({len:L,at:p,q:'□g',ws:[[0,a+'g'],[L,b+'g']]}),unit:'g',ans:x,
+ wf:wn(x,[[a,'ばねばかりは、つるした もの 全部を ささえているよ。|弹簧秤撑着挂的所有东西。'],[b,'ばねばかりは、つるした もの 全部を ささえているよ。|弹簧秤撑着挂的所有东西。'],[Math.abs(a-b),'引き算では ないよ。下に 引く 力は 2つとも 下向き。|不是减法，两个都是往下拉的。'],[(a+b)/2,'半分に しなくて いいよ。つるしているのは 1か所だけ。|不用取一半，只有一处吊着。']]),
+ h:J('下へ 引っぱる ものを ぜんぶ、ばねばかり 1つで ささえているね。','往下拉的东西，全部由一个弹簧秤撑着。'),sol:[S('下向きの 重さの 合計を、上の ばねばかりが ささえている|向下的重量总和由上面的弹簧秤撑着',`${a}＋${b} ＝ <b>${x}</b>（g）`)]}});
+G('r3f','棒の 長さが cm の とき|用 cm 表示距离',[[30,20,40],[50,12,30],[40,15,20],[60,10,25],[24,25,40]],([w,d,D])=>{const a=w*d/D,L=d+D;return{q:`長さ ${L}cm の 棒を、左はしから ${d}cm の ところで つるしました。左はしに ${w}g の おもりを つるすと、右はしに 何 g の おもりを つるせば 水平に つり合いますか。${nope.ja}`,fig:()=>hang({len:L,at:d,ws:[[0,w+'g'],[L,'□g']],seg:[[0,d,d+'cm'],[d,L,D+'cm']]}),unit:'g',ans:a,
+ wf:wn(a,[[w,'支点からの きょりが ちがうよ。|到支点的距离不同。'],[fx(w*D/d)*1,'左と 右の きょりが ぎゃくだよ。|左右距离弄反了。'],[fx(w*d/L)*1,`右の きょりは、支点から はかって ${D}cm だよ。|右边的距离从支点量起，是 ${D}cm。`],[w*d,'右の きょりで わろう。|还要除以右边的距离。']]),
+ h:J('支点（つるした ところ）から おもりまでの きょりを、左右で たしかめよう。','确认从支点（吊着的地方）到两边砝码的距离。'),sol:[S('左へ 回す はたらき|向左转的作用',`${w}×${d} ＝ ${w*d}`),S(`右の きょりは ${D}cm。だから|右边的距离是 ${D}cm，所以`,`${w*d}÷${D} ＝ <b>${a}</b>（g）`),S('たしかめ：右の はたらきは？|验算：右边的作用是？',`${a}×${D} ＝ ${w*d}`)]}});
+I('r3g','支点・力点・作用点|支点、用力点、作用点',
+ V('長い 棒（てこ）を 使って、重い 石を 持ち上げます。小さい 力で 持ち上げるには、どうすれば よいですか。',['支点から 手までの きょりを 長くする','支点から 手までの きょりを 短くする','支点から 石までの きょりを 長くする','棒の まん中に 手を おく'],['手が 支点に 近いと、大きい 力が いるよ。|手离支点近，要用更大的力。','石が 支点から 遠いと、石の「回す はたらき」が 大きく なって しまうよ。|石头离支点远，石头的转动作用就变大了。','手は 支点から 遠いほど ラクだよ。まん中より 遠くへ。|手离支点越远越省力，要比中间更远。'],'シーソーで、軽い 子が 重い 子を 持ち上げるには、どこに すわる？|玩跷跷板时，轻的孩子要坐在哪里才能抬起重的孩子？','回す はたらき＝重さ（力）×きょり。支点から 手までが 長いほど、小さい 力で すむ。|转动作用＝力×距离。支点到手越远，用的力越小。',{fig:()=>sv(400,130,`<path d="M20,100 L370,46" stroke="#d9a066" stroke-width="9" stroke-linecap="round"/><path d="M120,92 l-16,30 h32Z" fill="#868e96"/><path d="M14,92 q-6,-40 30,-42 q34,2 30,38Z" fill="#adb5bd" stroke="${KC}" stroke-width="1.6"/>`+tx(44,76,L2('石|石头'),{fs:14,col:'#222'})+tx(170,120,L2('支点|支点'),{fs:14})+tx(352,30,L2('手で おす ↓|用手压 ↓'),{fs:14}),430)}));
+G('r3h','両側に 2つずつ|两边各两个',[[30,4,20,2,40,2,4],[20,6,10,3,30,3,2],[50,2,20,5,30,4,2],[10,6,40,3,20,3,4],[20,5,30,2,25,4,3]],([a,p,b,q,c,r,D])=>{const s=a*p+b*q,t=c*r,x=(s-t)/D;return{q:`図の てこが 水平に つり合っています。おもり □ は 何 g ですか。${nope.ja}`,fig:()=>lever([[p,a+'g'],[q,b+'g']],[[r,c+'g'],[D,'□g']]),unit:'g',ans:x,
+ wf:wn(x,[[s/D,`右には ${c}g の おもりも あるよ。その 分を ひこう。|右边还有 ${c}g 的砝码，要减掉它的作用。`],[s-t,'さいごに、□ の きょりで わろう。|最后还要除以 □ 的距离。'],[a+b-c,'重さだけで 計算していないかな？ きょりも 使うよ。|是不是只算了重量？还要用距离。'],[(s+t)/D,'右の おもりの 分は、たすのでは なく ひくよ。|右边砝码的作用是减，不是加。']]),
+ h:J('左の 合計を 出してから、右の わかっている おもりの 分を ひこう。','先求左边总和，再减去右边已知砝码的作用。'),sol:[S('左の 2つの はたらきの 合計|左边两个作用的总和',`${a}×${p}＋${b}×${q} ＝ ${s}`),S(`右の ${c}g の はたらき|右边 ${c}g 的作用`,`${c}×${r} ＝ ${t}`),S('□ が うけもつ 分は、その ちがい|□ 要承担的是它们的差',`${s}−${t} ＝ ${s-t}`),S(`□ の きょり ${D} で わる|除以 □ 的距离 ${D}`,`${s-t}÷${D} ＝ <b>${x}</b>（g）`),S('たしかめ：右の 合計は 左と 同じかな？|验算：右边总和和左边一样吗？',`${t}＋${x}×${D} ＝ ${s}`)]}});
+G('r3i','支点の 場所を 求める|求支点的位置',[[30,60,90],[20,80,50],[40,60,50],[25,75,60],[90,30,40],[20,30,60]],([a,b,L])=>{const g=gcd(a,b),A=a/g,B=b/g,u=L/(A+B),x=u*B;return{q:`長さ ${L}cm の 棒の 左はしに ${a}g、右はしに ${b}g の おもりを つるします。水平に つり合うように 糸で つるすには、左はしから 何 cm の ところを つるせば よいですか。${nope.ja}`,fig:()=>hang({len:L,at:x,ws:[[0,a+'g'],[L,b+'g']],seg:[[0,x,'□cm'],[0,L,'']].slice(0,1)}),unit:'cm',ans:x,
+ wf:wn(x,[[L-x,'それは 右はしからの きょり。重い ほうが 支点に 近く なるよ。|那是到右端的距离。重的一边离支点近。'],[L/2,'まん中に なるのは、左右の 重さが 同じ ときだけ。|只有两边一样重才是正中间。'],[u,'1つ分の 長さが 出たね。左は 何こ分かな？|求出了一份的长度，左边是几份？']]),
+ h:J('つり合うとき、重さの 比べ方と きょりの 比べ方は「ぎゃく」に なるよ。重い ほうが 支点に 近い。','平衡时，重量之比和距离之比正好相反，重的一边离支点近。'),sol:[S(`重さを くらべると|比较两边的重量`,`左 ${A}・右 ${B}`),S('きょりは ぎゃくに なる|距离正好相反',`左 ${B}・右 ${A}`),S(`棒 ${L}cm を ${A+B}つに 分けた 1つ分|把 ${L}cm 分成 ${A+B} 份，一份是`,`${L}÷(${A}＋${B}) ＝ ${fx(u)}（cm）`),S(`左は その ${B}つ分|左边是 ${B} 份`,`${fx(u)}×${B} ＝ <b>${x}</b>（cm）`),S('たしかめ：左右の はたらきは 同じかな？|验算：左右的作用一样吗？',`${a}×${x} ＝ ${a*x}、${b}×${fx(L-x)} ＝ ${fx(b*(L-x))}`)]}});
+const gcd=(a,b)=>{while(b){[a,b]=[b,a%b]}return a};
+G('r3j','はしが 支点の とき|支点在一端时',[[60,20,50],[80,30,60],[90,20,60],[50,40,100],[120,15,45]],([w,d,L])=>{const x=w*d/L;return{q:`長さ ${L}cm の 棒の 左はしを 支点に して、支点から ${d}cm の ところに ${w}g の おもりを つるしました。右はしを ばねばかりで 上に 引いて 水平に すると、ばねばかりは 何 g を さしますか。${nope.ja}`,fig:()=>hang({len:L,fix:0,up:[[L,'□g']],ws:[[d,w+'g']],seg:[[0,d,d+'cm']]}),unit:'g',ans:x,
+ wf:wn(x,[[w,'支点も ささえているので、おもりと 同じには ならないよ。|支点也在撑着，不会和砝码一样重。'],[fx(w*d/(L-d))*1,`ばねばかりの きょりは、支点から はかって ${L}cm だよ。|弹簧秤的距离从支点量起，是 ${L}cm。`],[w-x,'それは 支点が ささえている 分だよ。|那是支点承受的部分。'],[w/2,'半分に なるのは、おもりが まん中の ときだけ。|只有砝码在正中间才是一半。']]),
+ h:J('おもりは 棒を 下へ、ばねばかりは 上へ 回そうと しているよ。どちらも 支点からの きょりを 使おう。','砝码想把棒往下转，弹簧秤想往上转。两边都用到支点的距离。'),sol:[S('おもりが 下へ 回す はたらき|砝码向下转的作用',`${w}×${d} ＝ ${w*d}`),S(`ばねばかりは 支点から ${L}cm。上へ 回す はたらきも 同じに なればよい|弹簧秤离支点 ${L}cm，向上转的作用也要一样`,`${w*d}÷${L} ＝ <b>${x}</b>（g）`),S('たしかめ：上へ 回す はたらきは？|验算：向上转的作用是？',`${x}×${L} ＝ ${w*d}`)]}});
+G('r3k','おもりを 1つ たす|再加一个砝码',[[40,5,30,4,20],[60,3,20,6,10],[50,4,40,2,30],[30,6,50,3,10],[20,5,15,4,40]],([a,p,b,q,c])=>{const l=a*p,r=b*q,x=(l-r)/c;return{q:`図の てこは、このままでは 左に かたむきます。右に ${c}g の おもりを 1つ たして 水平に するには、支点から 何めもりの ところに つるせば よいですか。${nope.ja}`,fig:()=>lever([[p,a+'g']],[[q,b+'g']]),unit:'めもり',ans:x,
+ wf:wn(x,[[l/c,`右には もう ${b}g の おもりが あるよ。その 分を ひこう。|右边已经有 ${b}g 的砝码，要减掉它。`],[l-r,`それは たりない はたらき。${c}g で わろう。|那是缺少的作用，再除以 ${c}g。`],[(l+r)/c,'左右の「ちがい」を 出そう。|要求左右的「差」。']]),
+ h:J('左右の「重さ×きょり」の ちがいを 出そう。その 分を、たす おもりが うけもつよ。','求左右「重量×距离」的差，由新加的砝码来补上。'),sol:[S('左の はたらきと、右の はたらき|左边的作用和右边的作用',`${a}×${p} ＝ ${l}、${b}×${q} ＝ ${r}`),S('右に たりない 分は|右边还缺',`${l}−${r} ＝ ${l-r}`),S(`${c}g の おもりで うめるから|用 ${c}g 的砝码补上`,`${l-r}÷${c} ＝ <b>${x}</b>（めもり）`),S('たしかめ：右の 合計は 左と 同じかな？|验算：右边总和和左边一样吗？',`${r}＋${c}×${x} ＝ ${l}`)]}});
+ST.push({id:'r3',d:3,sb:'r',mon:'pm-r3',t:J('棒のつり合い','杠杆平衡'),steps:[
+ card('シーソーを 思い出そう。棒を ささえる 点が「支点」。支点から 遠いほど、棒を 回す はたらきが 大きい。|想想跷跷板。撑住棒的点叫「支点」。离支点越远，转动棒的作用越大。',{fig:()=>lever([[6,'20g']],[[2,'20g']],{bal:-1})}),
+ card('回す はたらきは「重さ×支点からの きょり」で くらべる。|转动作用用「重量×到支点的距离」来比较。',{fig:()=>lever([[4,'30g']],[[3,'40g']]),sol:[S('左へ 回す はたらき|向左转的作用','30×4 ＝ 120'),S('右へ 回す はたらき|向右转的作用','40×3 ＝ 120')],key:P2('左の「重さ×きょり」＝右の「重さ×きょり」なら、つり合う！|左边「重量×距离」＝右边「重量×距离」就平衡！')}),
+ card('わからない 重さは、わり算で 出せる。|不知道的重量用除法求。',{fig:()=>lever([[6,'10g']],[[3,'□g']]),sol:[S('左の はたらき|左边的作用','10×6 ＝ 60'),S('右も 60。きょり 3 で わる|右边也是 60，除以距离 3','60÷3 ＝ <b>20</b>（g）')]}),
+ card('おもりが 2つ ある ときは、1つずつ 計算して たす。|有两个砝码时，分别算再相加。',{fig:()=>lever([[5,'20g'],[2,'10g']],[[4,'□g']]),sol:[S('左の 2つを たす|左边两个相加','20×5＋10×2 ＝ 120'),S('右の きょり 4 で わる|除以右边的距离 4','120÷4 ＝ <b>30</b>（g）')]}),
+ card('棒を つるしている 糸（支点）には、つるした おもりの 合計が かかる。|吊着棒的线（支点）承受所有砝码的总重。',{fig:()=>hang({len:60,at:36,q:'100g',ws:[[0,'40g'],[60,'60g']]}),sol:[S('下向きの 重さの 合計|向下重量的总和','40＋60 ＝ <b>100</b>（g）')]}),
+ card('両はしの 重さが わかっていて、支点の 場所を 求める とき。重い ほうが 支点に 近い。|知道两端重量，求支点位置时：重的一边离支点近。',{fig:()=>hang({len:60,at:40,ws:[[0,'20g'],[60,'40g']],seg:[[0,40,'40cm'],[40,60,'20cm']]}),sol:[S('重さは 左 1・右 2。だから きょりは 左 2・右 1|重量是左1右2，所以距离是左2右1','60÷（1＋2） ＝ 20（cm）'),S('左は 2つ分|左边是 2 份','20×2 ＝ <b>40</b>（cm）')],key:P2('重さの 比べ方と きょりの 比べ方は ぎゃく！|重量之比和距离之比正好相反！')}),
+ card('はしが 支点の ときも 同じ。どの きょりも「支点から」はかる。|支点在一端时也一样，所有距离都「从支点」量起。',{fig:()=>hang({len:50,fix:0,up:[[50,'20g']],ws:[[20,'50g']],seg:[[0,20,'20cm']]}),sol:[S('おもりが 下へ 回す はたらき|砝码向下转的作用','50×20 ＝ 1000'),S('ばねばかりは 支点から 50cm|弹簧秤离支点 50cm','1000÷50 ＝ <b>20</b>（g）')]})],
+ ck:V('左の 3めもりに 40g、右の 6めもりに 20g の おもりを つるしました。どうなりますか。',['つり合う','左に かたむく','右に かたむく','これだけでは わからない'],['重い ほうが かならず 下がるとは かぎらないよ。きょりも かけよう。|不一定是重的一边下沉，还要乘距离。','遠い ほうが かならず 下がるとは かぎらないよ。重さも かけよう。|不一定是远的一边下沉，还要乘重量。','「重さ×きょり」を くらべれば わかるよ。|比较「重量×距离」就知道。'],'',''),
+ prac:['r3a','r3b','r3c','r3g','r3d','r3e','r3f'],adv:['r3h','r3i','r3j','r3k'],mini:['r3a','r3b','r3d','r3e','r3f','r3h','r3i','r3k']});
+
+/* ===== 社会 1日目: 生産を高めるくふう ===== */
+const kantaku=(q)=>{const one=(x,t,f)=>`<g transform="translate(${x},0)">${f}${tx(95,128,L2(t),{fs:14})}</g>`;const ld=`<path d="M0,96 V44 H40 L70,84 V110 H0Z" fill="#c9a27a" stroke="${KC}" stroke-width="1.5"/>`;
+ const a=ld+`<path d="M58,68 H190 V110 H70 V84Z" fill="#74c0fc" fill-opacity=".8"/><path d="M70,84 L190,96 V110 H70Z" fill="#a98467"/>`+tx(130,60,L2('浅い海|浅海'),{fs:13});
+ const b=ld+`<path d="M70,84 L150,92 V110 H70Z" fill="#a98467"/>`+[82,96,110,124].map(x=>`<path d="M${x},88 v-13 m0,6 l-5,-6 m5,6 l5,-6" stroke="#2f9e44" stroke-width="2" fill="none"/>`).join('')+rc(146,56,12,54,{f:'#868e96'})+`<path d="M158,68 H190 V110 H158Z" fill="#74c0fc" fill-opacity=".8"/>`+tx(152,126,L2('ていぼう|堤坝'),{fs:12})+`<path d="M120,66 q20,-26 48,-8 l-2,-8 m2,8 l-9,1" fill="none" stroke="#1971c2" stroke-width="2"/>`+tx(128,40,L2('水を ぬく|抽水'),{fs:13,col:'#1971c2'});
+ return sv(420,136,one(0,'はじめ|开始',a)+tx(210,80,'→',{fs:24})+one(228,q===1?'あと|以后':'干拓の あと|干拓以后',b).replace('x="95" y="128"','x="70" y="128"'),460)};
+const fields=()=>{let a='';[[10,20,60,30],[74,16,40,42],[118,22,50,26],[14,54,46,40],[64,62,58,34],[126,52,44,44]].forEach(([x,y,w,h],i)=>a+=`<path d="M${x+4},${y} l${w-8},${3+i%3} l6,${h-6} l${-w+4},${2+i%2}Z" fill="#8ce99a" stroke="#5c940d" stroke-width="2"/>`);
+ let b='';for(let r=0;r<2;r++)for(let c=0;c<3;c++)b+=rc(238+c*58,16+r*42,54,34,{f:'#8ce99a',c:'#5c940d'});b+=rc(236,52,176,4,{f:'#adb5bd'})+ln(236,98,412,98,{c:'#4dabf7',w:5});
+ return sv(424,128,a+tx(204,60,'→',{fs:24})+b+tx(90,122,L2('はじめ|整理前'),{fs:14})+tx(324,122,L2('広い 道と 水路も できる|还修了宽路和水渠'),{fs:13}),460)};
+const yosui=jmap([['北海道','石狩平野（客土）|石狩平原（客土）',-60,-40,'#5c940d'],['秋田','八郎潟（干拓）|八郎潟（干拓）',-60,20,'#5c940d'],['福島','安積疏水（猪苗代湖）|安积疏水（猪苗代湖）',46,40,'#1971c2'],['愛知','愛知用水（木曽川）|爱知用水（木曾川）',30,74,'#1971c2'],['香川','香川用水（吉野川）|香川用水（吉野川）',40,110,'#1971c2'],['佐賀','有明海（干拓）|有明海（干拓）',-10,100,'#5c940d']]);
+/* the question version does not name the rivers */
+const yosuiQ=jmap([['福島','安積疏水|安积疏水',46,40,'#1971c2'],['愛知','愛知用水|爱知用水',30,74,'#1971c2'],['香川','香川用水|香川用水',40,110,'#1971c2']]);
+I('s1a','干拓と うめ立て|干拓和填海',
+ V('浅い 海や みずうみを ていぼうで しきり、中の 水を ぬいて、新しい 土地を 作ることを 何と いいますか。',['干拓','うめ立て','客土','二毛作'],['うめ立ては、土や すなを 入れて うめる 方法だよ。|填海是往里填土填沙的方法。','客土は、よその 土を 運んで まぜる ことだよ。|客土是运来别处的土混进去。','二毛作は、1年に 2しゅるいの 作物を 作る ことだよ。|二毛作是一年种两种作物。'],'「水を ぬいて、ほす」と いう 意味の 漢字が 入るよ。|汉字里含有「抽水晒干」的意思。','水を ぬいて 土地を 作るのが 干拓（かんたく）。土を 入れて 作るのが うめ立て。|抽水造地是干拓，填土造地是填海。',{fig:()=>kantaku(1)}),
+ V('干拓と うめ立ての ちがいの 説明として、正しいものは どれですか。',['干拓は 水を ぬき、うめ立ては 土や すなを 入れる','干拓は 土や すなを 入れ、うめ立ては 水を ぬく','干拓は 海だけ、うめ立ては みずうみだけで 行う','干拓は 工場用、うめ立ては 田を 作る ために だけ 行う'],['ぎゃくだよ。漢字の 意味を 考えよう。|反了，想想汉字的意思。','干拓は、みずうみでも 行われたよ。|湖里也有过干拓。','干拓地は、おもに 田や 畑に 使われるよ。|干拓地主要用作田地。'],'「干」は「ほす」と 読むね。|「干」读作「ほす」（晒干）。','干＝ほす。水を ぬいて 底を 陸地に するのが 干拓。|干＝晒干。抽掉水让水底变成陆地就是干拓。'));
+I('s1b','干拓の 場所|干拓的地方',
+ V('日本で 2番目に 広かった みずうみを 干拓して、大潟村（おおがたむら）が できました。どの 県ですか。',['秋田県','青森県','滋賀県','佐賀県'],['青森県で 有名な みずうみは 十和田湖。干拓は していないよ。|青森有名的湖是十和田湖，没有干拓。','滋賀県の 琵琶湖は、日本で 1番 広い みずうみだよ。|滋贺的琵琶湖是日本最大的湖。','佐賀県で 干拓が さかんなのは、みずうみでは なく 有明海だよ。|佐贺干拓的不是湖，是有明海。'],'みずうみの 名前は 八郎潟（はちろうがた）。東北地方だよ。|湖的名字是八郎潟，在东北地方。','八郎潟は 秋田県。干拓されて、大きな 機械で 米を 作る 大潟村に なった。|八郎潟在秋田县，干拓后成了用大型机械种稻的大潟村。',{fig:kantaku}),
+ V('干拓が さかんで、のりの 養殖でも 有名な、九州の 海は どこですか。',['有明海','瀬戸内海','若狭湾','東京湾'],['瀬戸内海は、中国地方と 四国の 間だよ。|濑户内海在中国地方和四国之间。','若狭湾は、福井県と 京都府の 海だよ。|若狭湾在福井县和京都府。','東京湾は、関東地方だよ。|东京湾在关东地方。'],'福岡・佐賀・長崎・熊本の 4県に かこまれた 海だよ。|被福冈、佐贺、长崎、熊本四县围着的海。','有明海は 潮の みちひきの 差が 大きく、昔から 干拓で 田を 広げてきた。のりの 養殖も さかん。|有明海潮差大，自古以干拓扩大田地，紫菜养殖也很盛。'));
+I('s1c','客土|客土',
+ V('作物が 育ちにくい 土地に、よい 土を ほかから 運んで まぜる ことを 何と いいますか。',['客土','輪作','干拓','間伐'],['輪作は、同じ 畑で ちがう 作物を 順番に 作る ことだよ。|轮作是在同一块地轮流种不同作物。','干拓は、水を ぬいて 土地を 作る ことだよ。|干拓是抽水造地。','間伐は、森の 木を 間引く ことだよ。|间伐是间掉森林里的一些树。'],'「お客さん」の 土が やってくる、と 考えよう。|想成「客人」土来了。','客土（きゃくど）は、よその よい 土を 入れて 土地を 改良する こと。|客土是运来别处的好土改良土地。'),
+ V('泥炭地（でいたんち）が 広がっていたのに、客土などで 米どころに なった 北海道の 平野は どこですか。',['石狩平野','十勝平野','筑紫平野','庄内平野'],['十勝平野は、おもに 畑作の さかんな 平野だよ。|十胜平原主要是旱田。','筑紫平野は 九州だよ。|筑紫平原在九州。','庄内平野は 山形県だよ。|庄内平原在山形县。'],'札幌の ある 平野だよ。|札幌所在的平原。','石狩平野は 水はけの 悪い 泥炭地だったが、客土や はい水で 米が よく とれるように なった。|石狩平原原是排水差的泥炭地，靠客土和排水成了产米区。'));
+I('s1d','はい水の くふう|排水的办法',
+ V('水はけの 悪い 田の 地下に 管を うめて、いらない 水を 流し出す しくみを 何と いいますか。',['暗きょはい水','用水路','ていぼう','ビニルハウス'],['用水路は、田に 水を「引く」ための ものだよ。|用水路是往田里「引」水的。','ていぼうは、川や 海の 水が あふれるのを ふせぐよ。|堤坝是防止水溢出来的。','ビニルハウスは、作物を 温かく する ものだよ。|塑料大棚是给作物保温的。'],'「暗い 地下の みぞ」と いう 意味の 名前だよ。|名字的意思是「暗处的水沟」。','暗きょはい水で 地面が かわくと、大きな 機械が 入れ、田を 畑として 使う ことも できる。|暗渠排水让地面变干，大机械能开进去，水田也能当旱田用。'));
+I('s1e','田の 形を 整える|整理田地',
+ V('図のように、小さくて ばらばらな 形の 田を、広く 四角い 形に 整えました（ほ場整備）。いちばんの 目的は どれですか。',['大きな 機械を 使いやすくして、作業の 時間を へらす','田の 数を ふやして、多くの 人に 分ける','田の けしきを 美しくして、観光客を よぶ','水を 使わずに 米を 作れるように する'],['田の 数は、むしろ へっているよ。図を 見よう。|田的块数反而少了，看看图。','観光の ためでは ないよ。働く 人の ことを 考えよう。|不是为了观光，想想干活的人。','米作りには 水が いるよ。水路も 作っているね。|种稻需要水，还修了水渠。'],'せまい 田と 広い 田。トラクターが 動きやすいのは どちら？|窄田和宽田，拖拉机在哪边好开？','広く 四角い 田なら、大きな 機械が 入れて、少ない 人数・短い 時間で 作業できる。|又宽又方的田大机械能进去，人少时间短也能干完。',{fig:fields}),
+ V('佐賀県などの 筑紫平野では、「クリーク」と よばれる 水路の 一部を うめて、田の 形を 整えました。その 目的は どれですか。',['田を 広くして、機械を 入れやすく するため','海水を 引いて、のりを 育てるため','船で 米を 運びやすく するため','洪水を おこして、土を 新しく するため'],['のりは 有明海で 育てているよ。|紫菜是在有明海养的。','うめると、船は 通れなく なるね。|填掉以后船就过不去了。','洪水は ふせぎたい ものだよ。|洪水是要防止的。'],'まがりくねった 水路が 田を 小さく 分けていたよ。|弯弯曲曲的水路把田分得很小。','クリークを 整理して 田を 四角く 広く し、トラクターなどの 機械を 使えるように した。|整理水路，让田又方又大，好用拖拉机等机械。'));
+I('s1f','農業機械|农业机械',
+ V('いねを かり取りながら、もみを くきから はずす（だっこく）機械は どれですか。',['コンバイン','トラクター','田植え機','カントリーエレベーター'],['トラクターは、田を たがやす ときに 使うよ。|拖拉机用来耕田。','田植え機は、なえを 植える 機械だよ。|插秧机是插秧的。','カントリーエレベーターは、もみを かわかして ためておく しせつだよ。|这是烘干、储存稻谷的设施。'],'秋に 使う、2つの 仕事を 1度に する 機械だよ。|秋天用的，一次做两件事的机械。','コンバインは「かり取り」と「だっこく」を いっしょに 行う。|联合收割机同时收割和脱粒。'),
+ V('米作りの 機械と 作業の 組み合わせとして 正しいものは どれですか。',['トラクター ― 田おこし・しろかき','コンバイン ― なえを 植える','田植え機 ― もみを かわかす','トラクター ― いねを かり取る'],['コンバインは 秋に 使うよ。|联合收割机是秋天用的。','田植え機の 名前を よく 見よう。|看看插秧机的名字。','いねを かり取るのは コンバインだよ。|收割稻子的是联合收割机。'],'春に、うしろに 道具を つけて 田の 土を ほりおこす 機械は？|春天后面挂着农具翻土的是哪个机械？','トラクター＝たがやす、田植え機＝植える、コンバイン＝かり取り・だっこく。|拖拉机＝耕，插秧机＝插秧，联合收割机＝收割脱粒。'));
+I('s1g','品種改良|品种改良',
+ V('「寒さに 強い」「味が よい」など、よい 性質を もつ ものを かけ合わせて、新しい 品種を 作る ことを 何と いいますか。',['品種改良','土地改良','二期作','抑制栽培'],['土地改良は、田や 畑の 土や 形を よく する ことだよ。|土地改良是改善田地。','二期作は、同じ 作物を 1年に 2回 作る ことだよ。|二期作是一年种两次同一作物。','抑制栽培は、出荷を おくらせる 作り方だよ。|抑制栽培是推迟上市的种法。'],'「品種」を「よく する」。|把「品种」「变好」。','コシヒカリや ゆめぴりかなどは、品種改良で 生まれた。寒い 北海道でも おいしい 米が とれるように なった。|越光、梦美人等都是品种改良的成果，寒冷的北海道也能产好米了。'));
+I('s1h','有機農業|有机农业',
+ V('農薬や 化学肥料に たよらず、たい肥などを 使って 作物を 育てる 農業を 何と いいますか。',['有機農業','近郊農業','促成栽培','水田単作'],['近郊農業は、大都市の 近くで 野菜などを 作る 農業だよ。|近郊农业是在大城市附近种蔬菜。','促成栽培は、出荷を 早める 作り方だよ。|促成栽培是提早上市的种法。','水田単作は、1年に 米だけを 作る ことだよ。|水田单作是一年只种稻。'],'たい肥は、落ち葉や 牛の ふんなど、生き物から できた 肥料だよ。|堆肥是用落叶、牛粪等生物做的肥料。','有機農業は、たい肥などで 土を よくして 育てる。手間は かかるが、体や 自然に やさしい。|有机农业用堆肥改良土壤，费工夫，但对身体和自然友好。'),
+ V('田に アイガモを はなす 農法では、アイガモは おもに どんな はたらきを しますか。',['雑草や 害虫を 食べる','いねの 花粉を 運ぶ','いねの なえを 植える','もみを かわかす'],['いねの 花粉は、風で 運ばれるよ。|稻花粉是风传播的。','なえを 植えるのは 人や 機械だよ。|插秧的是人或机械。','かわかすのは 秋の 作業。機械で するよ。|烘干是秋天的工作，用机械。'],'農薬を 使う かわりに、アイガモが してくれる ことは？|鸭子代替农药做了什么？','アイガモが 雑草や 害虫を 食べ、ふんは 肥料に なるので、農薬や 化学肥料を へらせる。|鸭子吃杂草害虫，粪便成肥料，可以少用农药化肥。'));
+I('s1i','二毛作・二期作|二毛作、二期作',
+ V('同じ 田で、夏に 米、冬に 麦を 作ります。このように 1年に 2しゅるいの 作物を 作る ことを 何と いいますか。',['二毛作','二期作','単作','輪中'],['二期作は、「同じ」作物を 1年に 2回 作る ことだよ。|二期作是一年种两次「同一」作物。','単作は、1年に 1しゅるいだけ 作る ことだよ。|单作是一年只种一种。','輪中は、ていぼうで かこまれた 村の ことだよ。|轮中是被堤坝围起来的村子。'],'米と 麦。作物は「同じ」？「ちがう」？|米和麦，作物「一样」还是「不同」？','ちがう 作物→二毛作（にもうさく）、同じ 作物を 2回→二期作（にきさく）。|不同作物→二毛作，同一作物两次→二期作。'),
+ V('東北や 北陸の 平野のように、冬は 雪が 多く、1年に 米だけを 作る 地域を 何と いいますか。',['水田単作地帯','二期作地帯','近郊農業地帯','工芸作物地帯'],['冬は 雪で、2回目は 作れないよ。|冬天有雪，种不了第二次。','近郊農業は、大都市の 近くだよ。|近郊农业在大城市附近。','工芸作物は、茶や い草などだよ。|工艺作物是茶、灯心草等。'],'「水田」で「1しゅるいだけ」を 漢字に すると？|把「水田」「只有一种」写成汉字？','水田単作地帯（すいでんたんさくちたい）。冬の 雪で うら作が できない。前に 書けなかった ことばなので、紙に 3回 書いてみよう。|水田单作地带。冬天积雪不能种第二茬。这个词以前没写出来，在纸上写3遍吧。'));
+I('s1j','安心できる 作物|让人放心的作物',
+ V('食品が「いつ・どこで・だれが 作り、どこを 通って 店に 来たか」を 調べられる しくみを 何と いいますか。',['トレーサビリティ','フードマイレージ','カントリーエレベーター','ハザードマップ'],['フードマイレージは、食料の「重さ×運んだ きょり」だよ。|食物里程是「重量×运输距离」。','これは もみを ためておく しせつだよ。|这是储存稻谷的设施。','ハザードマップは、災害に そなえる 地図だよ。|这是防灾地图。'],'英語の「トレース（あとを たどる）」から できた ことばだよ。|来自英语「trace（追踪）」。','牛肉などには 番号が つき、作った 人や 運ばれた 道すじを 調べられる。|牛肉等有编号，可以查到生产者和运输路径。'));
+I('s1k','用水と 川|用水和河流',
+ V('雨の 少ない 讃岐平野に 水を 引く「香川用水」は、どの 川から 水を 引いていますか。',['吉野川','四万十川','木曽川','筑後川'],['四万十川は、高知県の 西がわを 流れるよ。|四万十川流过高知县西部。','木曽川の 水を 使うのは 愛知用水だよ。|用木曾川水的是爱知用水。','筑後川は 九州だよ。|筑后川在九州。'],'「四国三郎」と よばれる 川だよ。|被称为「四国三郎」的河。','香川用水は、徳島県を 流れる 吉野川から トンネルで 山を こえて 水を 引く。|香川用水从流经德岛县的吉野川，用隧道穿山引水。',{fig:yosuiQ}),
+ V('「吉野川」が 流れている 県の 組み合わせは どれですか。',['高知県・徳島県','香川県・徳島県','香川県・愛媛県','高知県・愛媛県'],['香川県は、吉野川の 水を 用水で「引いて」いるだけ。川は 流れていないよ。|香川县只是用用水「引」吉野川的水，河并不流过那里。','どちらも、吉野川の 本流は 流れていないよ。|吉野川的干流都不流过这两个县。','愛媛県は、本流が 流れていないよ。|干流不流过爱媛县。'],'「水を 引いている 県」と「川が 流れている 県」は ちがうよ。|「引水的县」和「河流经过的县」不一样。','吉野川は 高知県から 徳島県へ 流れ、紀伊水道に そそぐ。香川県は 用水で 水を もらっている 県。|吉野川从高知县流到德岛县，注入纪伊水道。香川县是靠用水得到水的县。'));
+I('s1l','愛知用水など|爱知用水等',
+ V('用水と、水の もとに なる 川や みずうみの 組み合わせとして 正しいものは どれですか。',['愛知用水 ― 木曽川','愛知用水 ― 信濃川','香川用水 ― 木曽川','安積疏水 ― 琵琶湖'],['信濃川は、長野県から 新潟県へ 流れるよ。|信浓川从长野县流到新潟县。','香川用水は 四国の 用水だよ。木曽川は 中部地方。|香川用水在四国，木曾川在中部地方。','安積疏水は 福島県の 郡山盆地に 水を 引くよ。近い みずうみは？|安积疏水引水到福岛县郡山盆地，附近的湖是？'],'用水が ある 場所と、川の 場所が 近いものを さがそう。|找用水和河流位置相近的。','愛知用水は 木曽川→知多半島。香川用水は 吉野川→讃岐平野。安積疏水は 猪苗代湖→郡山盆地。|爱知用水：木曾川→知多半岛；香川用水：吉野川→赞岐平原；安积疏水：猪苗代湖→郡山盆地。',{fig:yosuiQ}),
+ V('愛知用水が できて、水不足が 少なくなり、野菜や 花の 栽培が さかんに なった 半島は どこですか。',['知多半島','能登半島','紀伊半島','房総半島'],['能登半島は 石川県だよ。|能登半岛在石川县。','紀伊半島は 近畿地方だよ。|纪伊半岛在近畿地方。','房総半島は 千葉県だよ。|房总半岛在千叶县。'],'愛知県に ある 2つの 半島の うち、西がわだよ。|爱知县两个半岛中西边的那个。','木曽川の 水が 愛知用水で 知多半島へ。東がわの 渥美半島には 豊川用水。|木曾川的水经爱知用水到知多半岛；东边的渥美半岛是丰川用水。'));
+I('s1o','化学肥料の よい点・悪い点|化肥的利弊',
+ V('化学肥料を 使いすぎると、どんな 問題が おこりますか。',['土の 力が 弱く なり、作物が 育ちにくく なる','作物が まったく 育たなく なるので、すぐ 害虫が ふえる','土の 中の ミミズや び生物が ふえすぎる','田の 水が ぬけて、海の 水が 入ってくる'],['化学肥料は 作物を よく 育てるよ。でも「使いすぎる」と？|化肥能让作物长好，但「用太多」会怎样？','ぎゃくに、土の 中の 生き物が へって しまうよ。|相反，土里的生物会减少。','肥料と 海の 水は 関係ないよ。|肥料和海水没有关系。'],'たい肥を まぜて「土作り」を する 農家が ふえているのは なぜかな？|为什么越来越多的农家要混堆肥来「养土」？','化学肥料は 手軽で よく きくが、使いすぎると 土の 中の 生き物が へって 土が やせる。だから たい肥で 土作りを する。|化肥方便见效快，但用太多会让土里的生物减少、土变瘦，所以要用堆肥养土。'));
+I('s1p','資料：農家の 話|资料：农家的话',
+ V('次の 農家の 話から わかる ことは どれですか。',['機械を 共同で 買い、費用を へらしている','機械を 使わず、手作業だけで 米を 作っている','農薬を たくさん 使って、手間を へらしている','米作りを やめて、野菜だけを 作っている'],['「コンバイン」を 使っていると 話しているよ。|他说用了联合收割机。','農薬は、むしろ へらそうと しているよ。|农药反而在减少。','「米作り」の 話だよ。|讲的是种稻。'],'「1けんだけで 買うと 高い」の つづきを 読もう。|看「一家买太贵」后面的话。','機械は 高いので、近所の 農家と お金を 出し合って 共同で 使う くふうが ある。|机械很贵，所以和邻居凑钱共同使用。',{fig:psg('農家の 話',['コンバインは とても 高くて、1けんだけで 買うのは たいへんです。そこで、近所の 5けんで お金を 出し合い、順番に 使っています。たい肥も 入れて、農薬を へらす 努力も しています。'])}));
+I('s1q','地産地消・スマート農業|地产地消、智慧农业',
+ V('ドローンで 肥料を まいたり、人が 乗らない トラクターを 動かしたり する、新しい 技術を 使った 農業を 何と いいますか。',['スマート農業','有機農業','近郊農業','さとう農業'],['有機農業は、農薬や 化学肥料に たよらない 農業だよ。|有机农业是不依赖农药化肥。','近郊農業は、大都市の 近くの 農業だよ。|近郊农业是大城市附近的农业。','そのような 言い方は ないよ。|没有这种说法。'],'「スマートフォン」と 同じ ことばが つくよ。|和「スマートフォン（智能手机）」用同一个词。','スマート農業は、働く 人が へっている 農業を 助ける 技術として 期待されている。|智慧农业被期待能帮助人手越来越少的农业。'),
+ V('地元で とれた 作物を、地元で 食べる ことを 何と いいますか。',['地産地消','産地直送','二毛作','輪作'],['産地直送は、産地から 直接 送る こと。遠くへ 送る ことも あるよ。|产地直送是从产地直接寄送，也可能寄到远处。','二毛作は、1年に 2しゅるい 作る ことだよ。|二毛作是一年种两种。','輪作は、順番に ちがう 作物を 作る ことだよ。|轮作是轮流种不同作物。'],'「地元で 生産・地元で 消費」を ちぢめた ことばだよ。|是「地元で生産・地元で消費」的缩写。','地産地消（ちさんちしょう）は、新せんで、運ぶ きょりが 短く、作った 人の 顔が 見えて 安心。|地产地消：新鲜、运输距离短、知道是谁种的，放心。'));
+ST.push({id:'s1',d:1,sb:'s',mon:'pm-s1',t:J('生産を高める農業のくふう','提高产量的农业办法'),steps:[
+ card('日本は 山が 多く、田や 畑は 国土の 約1割しか ない。だから、昔から 土地を 広げたり、よくしたり してきた。|日本山多，田地只占国土约一成。所以自古就扩大、改良土地。',{fig:tb(['くふう|办法','れい|例子'],[['土地を 作る・よくする|造地、改良','干拓・用水・客土・ほ場整備|干拓、用水、客土、整理田地'],['作業を ラクに する|让干活轻松','機械化・共同作業|机械化、共同作业'],['作物を よくする|改良作物','品種改良・有機農業|品种改良、有机农业']])}),
+ card('干拓は、水を ぬいて 土地を 作る。秋田県の 八郎潟、九州の 有明海が 有名。|干拓是抽水造地，有名的有秋田县八郎潟、九州有明海。',{fig:kantaku,key:P2('干拓＝水を ぬく。うめ立て＝土を 入れる。|干拓＝抽水，填海＝填土。')}),
+ card('水の 少ない 土地には、遠くの 川から 用水で 水を 引く。地図で 場所を おぼえよう。|缺水的地方用「用水」从远处的河引水。看地图记位置。',{fig:yosui,key:P2('香川用水は、吉野川の 水を「引く」。吉野川は 香川県を 流れて いない！|香川用水是「引」吉野川的水，吉野川并不流过香川县！')}),
+ card('小さな 田を 広く 四角く 整えると、大きな 機械が 使える。地下に 管を うめて 水を ぬく「暗きょはい水」も ある。|把小田整理得又宽又方，就能用大机械。还有在地下埋管排水的「暗渠排水」。',{fig:fields}),
+ card('米作りの 機械は 3つ。どの 季節の 仕事かも いっしょに おぼえよう。|种稻机械有三种，连季节一起记。',{fig:tb(null,[['トラクター|拖拉机','春：たがやす、しろかき|春：耕地、耙田'],['田植え機|插秧机','春〜夏の はじめ：なえを 植える|春〜初夏：插秧'],['コンバイン|联合收割机','秋：かり取り＋だっこく|秋：收割＋脱粒']])}),
+ card('同じ 田畑の 使い方にも 名前が ある。|同一块地的不同用法也有名字。',{fig:tb(null,[['二毛作','1年に「ちがう」作物を 2回（米と 麦）|一年种两次「不同」作物（米和麦）'],['二期作','1年に「同じ」作物を 2回（米と 米）|一年种两次「同一」作物（米和米）'],['単作','1年に 1しゅるいだけ（東北・北陸の 米）|一年只种一种（东北、北陆的米）']])}),
+ card('農薬や 化学肥料に たよりすぎない、安心できる 作物作りも 大切。|不过分依赖农药化肥、让人放心的种法也很重要。',{fig:tb(null,[['有機農業','たい肥などで 育てる|用堆肥等种植'],['アイガモ農法','雑草や 害虫を 食べてもらう|让鸭子吃杂草害虫'],['トレーサビリティ','作った 人や 道すじが わかる|能查到生产者和路径'],['地産地消','地元で 作り、地元で 食べる|本地种本地吃']])})],
+ ck:V('香川用水の 説明として 正しいものは どれですか。',['吉野川の 水を、讃岐平野へ 引いている','吉野川は、香川県を 通って 海へ 流れる','木曽川の 水を、讃岐平野へ 引いている','讃岐平野の 水を、吉野川へ 流している'],['吉野川は 高知県から 徳島県へ 流れるよ。|吉野川从高知县流到德岛县。','木曽川は 中部地方の 川だよ。|木曾川是中部地方的河。','水が 足りないのは 讃岐平野の ほうだよ。|缺水的是赞岐平原。'],'',''),
+ prac:['s1a','s1b','s1c','s1d','s1e','s1f','s1g','s1h','s1i','s1j'],adv:['s1k','s1l','s1o','s1p','s1q'],mini:['s1a','s1b','s1e','s1f','s1i','s1k','s1l','s1q']});
+
+/* ===== 社会 2日目: 食料自給率 ===== */
+const SRC1='農林水産省 食料需給表（2024年度・重量で計算）';
+const itemB=bars('品目別の 食料自給率|各品目的自给率',[['米',97,'#ffd43b'],['鶏卵|鸡蛋',97,'#ffd43b'],['野菜|蔬菜',78,'#69db7c'],['牛乳・乳製品|奶制品',63,'#a5d8ff'],['肉類|肉类',53,'#ffa8a8'],['魚介類|水产',52,'#4dabf7'],['果実|水果',36,'#ffc078'],['小麦|小麦',16,'#d9a066'],['大豆|大豆',7,'#d9a066']],'%',100,SRC1);
+const abcB=bars('ある 品目の 食料自給率|某些品目的自给率',[['A',97],['B',78],['C',53],['D',16],['E',7]],'%',100,SRC1);
+const oldT=tb(['','1965年度','2024年度'],[['米','95%','97%'],['野菜|蔬菜','100%','78%'],['果実|水果','90%','36%'],['肉類|肉类','90%','53%'],['魚介類|水产','100%','52%'],['小麦|小麦','28%','16%'],['大豆|大豆','11%','7%']]);
+const farmer=()=>{const D=[['2000年',240],['2020年',136],['2025年',104]];let b=tx(8,18,L2('おもに 農業を して はたらく人（万人）|主要从事农业的人（万人）'),{al:'start',fs:14});D.forEach(([l,v],i)=>{const h=v*.38,x=60+i*110;b+=rc(x,140-h,60,h,{f:'#69db7c',c:KC,w:1.4})+tx(x+30,134-h,v,{fs:15})+tx(x+30,158,l,{fs:14})});return sv(380,184,b+ln(40,140,370,140)+tx(372,180,'農林水産省 農林業センサス',{al:'end',fs:11}),420)};
+I('s2a','食料自給率とは|什么是粮食自给率',
+ V('食料自給率の 説明として 正しいものは どれですか。',['国内で 食べられた 食料の うち、国内で 作られた 分の わりあい','国内で 作られた 食料の うち、外国へ 売った 分の わりあい','国民の うち、農業を している 人の わりあい','国土の うち、田や 畑の わりあい'],['外国へ 売るのは「輸出」。自給とは ちがうよ。|卖到外国是「出口」，和自给不同。','人の わりあいでは なく、食料の わりあいだよ。|不是人的比例，是粮食的比例。','土地の わりあいでは ないよ。|不是土地的比例。'],'「自給」は、自分で まかなう こと。|「自給」就是自己供给。','自給率＝国内の 生産量÷国内で 使われた 量。ひくいほど、外国に たよっている。|自给率＝国内产量÷国内消费量，越低越依赖外国。'),
+ V('ある国では、1年に 小麦を 200万トン 使い、その うち 50万トンを 国内で 作りました。小麦の 自給率は 何%ですか。',['25%','50%','75%','400%'],['50は 作った「量」だよ。使った 量の 何分の いくつかな？|50是产「量」，是用量的几分之几？','それは 輸入に たよっている 分だよ。|那是靠进口的部分。','わる 順番が ぎゃくだよ。|除的顺序反了。'],'200万トンの うちの 50万トン。何分の 1かな？|200万吨里的50万吨，是几分之一？','50÷200 で 4分の1。100%の 4分の1は 25%。|50÷200 是四分之一，100%的四分之一是25%。'));
+I('s2b','日本の 自給率|日本的自给率',
+ V('日本の 食料自給率（カロリーで 計算・2025年度）に、いちばん 近いのは どれですか。',['約40%','約20%','約70%','約100%'],['そこまで ひくくは ないよ。米が あるからね。|没那么低，因为有米。','70%近くに なるのは、カロリーでは なく「ねだん」で 計算した ときだよ。|接近70%的是按「价钱」算的时候。','自給できているなら、輸入は いらないね。|能全部自给就不用进口了。'],'半分より 少ないよ。|不到一半。','2025年度は 37%、2024年度は 38%。テキストでは 少し 前の 年の 数字かも しれないけれど、「約4わり」と おぼえれば だいじょうぶ。|2025年度37%，2024年度38%。课本可能是前几年的数字，记住「约四成」就行。'),
+ V('日本の 食料自給率は、60年ほど 前と くらべて、どう なりましたか（カロリーで 計算）。',['大きく 下がった','大きく 上がった','ほとんど かわらない','なくなった（0%）'],['昔は、米を たくさん 食べていたよ。|以前吃很多米。','パンや 肉を よく 食べるように なったね。|现在常吃面包和肉了。','米や 野菜は 国内で たくさん 作っているよ。|米和蔬菜国内种很多。'],'昔の 食事と 今の 食事を くらべよう。|比较以前和现在的饭菜。','1965年度は 73%だったが、今は 約4わり。先進国の 中でも ひくい。|1965年度是73%，现在约四成，在发达国家中也很低。'));
+I('s2c','ほぼ 自給できる 作物|基本能自给的作物',
+ V('次の うち、国内で ほぼ 100% 自給できている 作物は どれですか。',['米','小麦','大豆','とうもろこし（えさ用）'],['パンや うどんに 使う 小麦は、ほとんど 輸入だよ。|做面包乌冬的小麦几乎都靠进口。','とうふや みそに 使う 大豆は、ほとんど 輸入だよ。|做豆腐味噌的大豆几乎都靠进口。','家畜の えさの とうもろこしは、ほとんど 輸入だよ。|饲料玉米几乎都靠进口。'],'日本の 主食だよ。|是日本的主食。','米の 自給率は 97%（2024年度）。|米的自给率97%（2024年度）。',{fig:null}));
+I('s2d','自給率の ひくい 作物|自给率低的作物',
+ V('とうふ・しょうゆ・みその 原料で、日本の 自給率が とても ひくい（約7%）作物は どれですか。',['大豆','米','さつまいも','キャベツ'],['米は ほぼ 自給できているよ。|米基本能自给。','さつまいもは 鹿児島県などで たくさん 作っているよ。|红薯在鹿儿岛等地种很多。','キャベツなどの 野菜は、わりあい 高いよ。|卷心菜等蔬菜的自给率比较高。'],'「畑の 肉」とも よばれるよ。|也被叫做「田里的肉」。','大豆は 7%、小麦は 16%（2024年度）。和食の 原料なのに、ほとんどが 輸入。|大豆7%，小麦16%（2024年度）。是日式食品的原料，却大多靠进口。'),
+ V('日本が 輸入する 小麦の ほとんどは、3つの 国から 来ています。組み合わせとして 正しいものは どれですか。',['アメリカ・カナダ・オーストラリア','アメリカ・中国・タイ','ブラジル・フィリピン・インド','フランス・ロシア・韓国'],['タイは 米の 輸出で 有名な 国だよ。|泰国以出口大米闻名。','フィリピンは バナナで 有名だよ。|菲律宾以香蕉闻名。','この 3つの 国からは、ほとんど 輸入して いないよ。|几乎不从这三国进口。'],'広い 土地で、大きな 機械を 使って 作る 国だよ。|都是用大片土地和大机械种植的国家。','小麦の 輸入の 99%以上が アメリカ・カナダ・オーストラリア。少ない 国に たよっている。|小麦进口99%以上来自美国、加拿大、澳大利亚，依赖少数国家。'));
+I('s2e','肉と えさ|肉和饲料',
+ V('日本で 育てた 牛や ぶたの 肉でも、カロリーで 計算すると 自給率が ひくく なるのは なぜですか。',['家畜の えさの 多くを、輸入に たよっているから','日本で 育てた 肉は、ほとんど 外国に 売っているから','日本には 牧場が ないから','肉は カロリーが とても ひくいから'],['輸出している 肉は、ほんの 少しだよ。|出口的肉只是一点点。','北海道や 九州に、大きな 牧場が あるね。|北海道和九州有大牧场。','肉の カロリーは 高いよ。|肉的热量很高。'],'牛や ぶたは、何を 食べて 育つのかな？|牛和猪是吃什么长大的？','えさ（とうもろこしなど）の 自給率は 約24%（2025年度）。えさが 輸入だと、国産と して 数えられない。|饲料（玉米等）自给率约24%（2025年度）。饲料是进口的，就不算国产。'));
+I('s2f','自給率が 下がった わけ|自给率下降的原因',
+ V('日本の 食料自給率が 下がった 理由として、<u>正しくない</u>ものは どれですか。',['日本人が、昔より 米を たくさん 食べるように なった','肉や 油を 使った 料理を、よく 食べるように なった','外国の 安い 食料が、たくさん 入ってくるように なった','農業を する 人や 田畑が へった'],['肉の えさや 油の 原料は 輸入が 多いから、正しい 理由だよ。|饲料和油的原料多靠进口，这是正确的理由。','安い 輸入品が ふえると、国産が 売れにくく なるから、正しい 理由だよ。|便宜的进口货多了国产就难卖，这是正确的理由。','作る 人が へると 生産も へるから、正しい 理由だよ。|种的人少了产量也少，这是正确的理由。'],'「正しくない」ものを えらぶよ。1つずつ「自給率が 下がる？」と 考えよう。|要选「不正确」的，逐条想「会让自给率下降吗？」','米を 食べる 量は 昔の 半分ほどに へった。自給できる 米を 食べなく なった ことが、下がった 大きな 理由。|米的食用量减到以前的一半左右。少吃能自给的米，是下降的主要原因。'));
+I('s2g','フードマイレージ|食物里程',
+ V('食料の「重さ」と「運んだ きょり」を かけた 数字を 何と いいますか。',['フードマイレージ','トレーサビリティ','食料自給率','地産地消'],['これは、作った 人や 道すじを 調べる しくみだよ。|这是查生产者和路径的机制。','これは、国内で まかなえる わりあいだよ。|这是国内能供给的比例。','これは、地元の ものを 地元で 食べる ことだよ。|这是本地产本地吃。'],'「マイル」は きょりの たんいだよ。|「マイル（英里）」是距离单位。','フードマイレージが 大きいほど、運ぶ ときに たくさんの 燃料を 使い、二酸化炭素も 多く 出る。|食物里程越大，运输用的燃料越多，排的二氧化碳也越多。'),
+ V('フードマイレージが いちばん 小さく なるのは どれですか。',['地元で とれた 大根 1kg','北海道から 運んだ じゃがいも 1kg','オーストラリアから 運んだ 牛肉 1kg','アメリカから 運んだ 小麦 1kg'],['国内でも、北海道からは 少し 遠いね。|虽是国内，从北海道来还是有点远。','海を こえて、とても 遠くから 来るね。|漂洋过海，从很远来。','太平洋を こえて 来るね。|越过太平洋而来。'],'重さは どれも 同じ。では、きょりは？|重量都一样，那距离呢？','重さが 同じなら、運ぶ きょりが 短いほど 小さい。地産地消は 環境にも やさしい。|重量一样时，距离越短越小。地产地消也环保。'));
+I('s2h','輸入に たよる 問題|依赖进口的问题',
+ V('食料の 多くを 輸入に たよっていると、どんな 心配が ありますか。',['相手の 国が 不作に なると、食料が 入って こなく なる ことが ある','日本の 農家が いそがしく なりすぎる','日本の 人口が 急に ふえる','食料の ねだんが、かならず 安く なり続ける'],['輸入が ふえると、国産は 売れにくく なるよ。|进口多了，国产就难卖。','輸入と 人口は、直接 関係ないよ。|进口和人口没有直接关系。','不作や 戦争で、急に 高く なる ことも あるよ。|因歉收或战争也会突然涨价。'],'外国で 日でりや 戦争が おきたら、どうなるかな？|外国发生旱灾或战争会怎样？','不作・戦争・輸出の 制限などで、急に 手に 入らなく なったり、高く なったり する。|歉收、战争、限制出口等会让食物突然买不到或变贵。'));
+I('s2i','農業で はたらく 人|从事农业的人',
+ V('おもに 農業を して はたらく 人の うち、65歳以上の 人は どれくらい いますか（2025年）。',['約7わり','約1わり','約3わり','ほぼ 全員'],['もっと 多いよ。農業では、高れい化が 進んでいるよ。|比这多，农业的老龄化很严重。','もっと 多いよ。あとつぎが 足りないんだ。|比这多，缺少接班人。','わかい 人も、少しは いるよ。|年轻人也有一点。'],'半分より 多いよ。|超过一半。','2025年は 約70%が 65歳以上で、平均の 年れいは 約68歳。あとつぎ不足が 大きな 問題。|2025年约70%在65岁以上，平均约68岁，缺接班人是大问题。'),
+ V('作る 人が いなく なって、草が のびた ままに なっている 田や 畑が ふえています。その おもな 原因は どれですか。',['農業を する 人が 高れいに なり、あとつぎが いないから','米の ねだんが 高く なりすぎたから','雨が まったく ふらなく なったから','田を 広く しすぎたから'],['ねだんが 高ければ、作りたい 人は ふえるはずだよ。|价格高的话，想种的人应该会增加。','日本は、雨の 多い 国だよ。|日本是多雨的国家。','広い 田は、作業が しやすいよ。|宽的田好干活。'],'農業を している 人の 年れいを 思い出そう。|想想从事农业的人的年龄。','高れい化と あとつぎ不足で、使われない 田畑（耕作ほうき地）が ふえている。|老龄化和缺接班人，让弃耕地越来越多。'));
+I('s2j','食品ロス|食物浪费',
+ V('まだ 食べられるのに すてられて しまう 食べ物の ことを 何と いいますか。',['食品ロス','生産調整','輸入制限','品種改良'],['生産調整は、米を 作る 量を へらした ことだよ。|生产调整是减少种稻量。','輸入制限は、外国から 入れる 量を おさえる ことだよ。|进口限制是控制进口量。','品種改良は、よい 品種を 作る ことだよ。|品种改良是培育好品种。'],'「ロス」は「むだに なる」と いう 意味だよ。|「ロス」是「浪费掉」的意思。','たくさん 輸入しながら、まだ 食べられる ものを すてて いる。のこさず 食べる ことも、大切な 取り組み。|一边大量进口，一边扔掉还能吃的东西。不剩饭也是重要的行动。'));
+I('s2k','資料：品目を 当てる|资料：猜品目',
+ V('図の A〜Eは、米・野菜・肉類・小麦・大豆の どれかです。小麦は どれですか。',['D','A','C','E'],['Aは ほぼ 100%。日本の 主食だね。|A几乎100%，是日本的主食。','Cは 半分くらい。国産も 輸入も ある、肉類だよ。|C约一半，是肉类。','Eは いちばん ひくいね。とうふの 原料だよ。|E最低，是豆腐的原料。'],'ひくい 2つは 小麦と 大豆。より ひくいのは どちら？|低的两个是小麦和大豆，哪个更低？','A米 97%、B野菜 78%、C肉類 53%、D小麦 16%、E大豆 7%（2024年度）。|A米、B蔬菜、C肉类、D小麦、E大豆。',{fig:abcB}),
+ V('図の A〜Eは、米・野菜・肉類・小麦・大豆の どれかです。野菜は どれですか。',['B','A','C','D'],['Aは ほぼ 100%の 米だよ。|A是几乎100%的米。','Cは 半分くらい。野菜は もっと 高いよ。|C约一半，蔬菜更高。','Dは とても ひくいね。パンの 原料だよ。|D很低，是面包的原料。'],'野菜は いたみやすいので、国内で 作る ほうが 有利だよ。だから 自給率は？|蔬菜容易坏，国内种有优势，所以自给率？','野菜は 新せんさが 大切なので、米の つぎに 高い（78%）。|蔬菜讲究新鲜，仅次于米（78%）。',{fig:abcB}));
+I('s2l','資料：下がり方を くらべる|资料：比较下降幅度',
+ V('表を 見て 答えましょう。1965年度から 2024年度までに、自給率が いちばん 大きく 下がったのは どれですか。',['果実','野菜','肉類','大豆'],['野菜は 100−78＝22 だね。もっと 下がったものが あるよ。|蔬菜降了22，有降得更多的。','肉類は 90−53＝37 だね。もっと 下がったものが あるよ。|肉类降了37，有降得更多的。','大豆は、はじめから ひくいよ。下がったのは 4だけ。|大豆本来就低，只降了4。'],'「今 ひくいもの」では なく、「ひき算の 答えが 大きいもの」だよ。|不是「现在低的」，而是「相减结果大的」。','果実は 90−36＝54。外国の 安い くだもの（バナナなど）が たくさん 入ってきた。|水果 90−36＝54。外国便宜的水果（香蕉等）大量进来。',{fig:oldT}),
+ V('表から わかる こととして 正しいものは どれですか。',['米だけは、1965年度と くらべて 下がって いない','すべての 品目で、自給率が 下がった','魚介類は、今も ほぼ 100%を 自給している','小麦は、1965年度には 自給率が 90%だった'],['1つだけ、下がって いないものが あるよ。|有一个没有下降。','魚介類の 2024年度の 数字を 見よう。|看看水产2024年度的数字。','小麦の 行を、もう一度 横に 読もう。|再横着读一遍小麦那一行。'],'1行ずつ、左の 数字と 右の 数字を くらべよう。|一行一行比较左右的数字。','米は 95%→97%。ほかの 品目は どれも 下がっている。|米95%→97%，其他品目都下降了。',{fig:oldT}));
+I('s2m','カロリーと ねだん|热量和价钱',
+ V('2025年度の 自給率は、カロリーで 計算すると 37%、ねだん（生産額）で 計算すると 66%です。ねだんの ほうが 高く なる 理由は どれですか。',['野菜や くだものは、カロリーは ひくいが ねだんは 高めだから','野菜や くだものは、カロリーが とても 高いから','輸入した 小麦は、ねだんが とても 高いから','ねだんの 計算には、輸入品が 入って いないから'],['レタスや きゅうりは、たくさん 食べても カロリーは 少ないよ。|生菜黄瓜吃很多热量也少。','輸入の 小麦は、国産より 安いよ。|进口小麦比国产便宜。','どちらの 計算も、国内で 使われた 食料 全部で くらべるよ。|两种算法都是和国内使用的全部粮食比。'],'国産の 多い 野菜は、おなかは ふくらむ？ ねだんは？|国产多的蔬菜，热量高吗？价钱呢？','国産の 野菜・くだもの・肉は ねだんが 高め。だから ねだんで 計算すると 自給率が 高く なる。|国产蔬菜、水果、肉价钱较高，所以按价钱算自给率更高。'));
+I('s2o','グラフの 読み取り|读图表',
+ V('図から わかる こととして 正しいものは どれですか。',['2025年は、2000年の 半分より 少なく なった','2020年から 2025年の 間に、人数は ふえた','2025年は、2000年の 3倍に なった','2000年から 2025年まで、人数は 同じだった'],['2020年と 2025年の ぼうの 高さを くらべよう。|比较2020年和2025年柱子的高度。','ぼうは 高く なっている？ 低く なっている？|柱子变高了还是变低了？','数字は 240→136→104 だよ。|数字是240→136→104。'],'240万人の 半分は 何万人かな？|240万人的一半是多少？','240の 半分は 120。2025年は 104万人なので、半分より 少ない。|240的一半是120，2025年是104万人，不到一半。',{fig:farmer}));
+I('s2p','くだものの 輸入|水果的进口',
+ V('日本の くだものの 自給率が 下がった 理由として、正しいものは どれですか。',['外国の 安い くだものが 多く 輸入され、いろいろな 種類を 食べるように なった','日本では、くだものを 作っては いけなく なった','日本人が、くだものを まったく 食べなく なった','外国の くだものは、国産より いつも 高いから'],['青森の りんごや 和歌山の みかんは、今も さかんだよ。|青森的苹果、和歌山的蜜橘现在也很盛。','お店には たくさんの くだものが あるね。|店里有很多水果。','高ければ、あまり 売れないはずだよ。|要是贵就不太卖得动。'],'スーパーで いちばん よく 見る、フィリピンなどから 来る くだものは？|超市里最常见的、来自菲律宾等地的水果是？','安くて、国内では 作りにくい バナナなどが たくさん 輸入されている。輸入が いちばん 多い くだものは バナナ。|便宜又难在国内种的香蕉等大量进口。进口最多的水果是香蕉。'));
+I('s2q','これからの 取り組み|今后的行动',
+ V('食料自給率を 上げる ための 取り組みとして、<u>あてはまらない</u>ものは どれですか。',['外国の 安い 肉や 小麦を、もっと たくさん 輸入する','米の こなで 作った パンや めんを、食べるように する','地元で とれた 野菜を、学校の 給食に 使う','使われて いない 田畑で、えさ用の 米を 作る'],['国産の 米を 使うので、自給率は 上がるよ。|用国产米，自给率会上升。','地産地消は、国産を ふやすよ。|地产地消会增加国产。','えさが 国産に なると、肉の 自給率も 上がるよ。|饲料变国产，肉的自给率也会上升。'],'「国産を ふやす」ことに ならないのは どれ？|哪个不会「增加国产」？','輸入を ふやすと、自給率は 下がる。米粉・地産地消・えさ用の 米は、国産を ふやす 取り組み。|增加进口会让自给率下降。米粉、地产地消、饲料米都是增加国产的行动。'));
+ST.push({id:'s2',d:2,sb:'s',mon:'pm-s2',t:J('食料自給率とこれからの農業','粮食自给率和今后的农业'),steps:[
+ card('食料自給率は、国内で 使う 食料の うち、国内で 作った 分の わりあい。日本は 約4わりしか ない。|粮食自给率是国内使用的粮食里国内生产的比例。日本只有约四成。',{fig:()=>sv(400,110,rc(30,36,340,34,{f:'#ffe3e3',c:KC})+rc(30,36,126,34,{f:'#69db7c',c:KC})+tx(93,59,'国産 37%',{fs:15,col:'#222'})+tx(263,59,L2('輸入に たよる 63%|依赖进口 63%'),{fs:15,col:'#222'})+tx(200,22,L2('カロリーで 計算（2025年度）|按热量算（2025年度）'),{fs:14})+tx(392,98,'農林水産省（2026年8月）',{al:'end',fs:11}),440),key:P2('60年前は 73%。今は 約4わり。テキストの 数字は 年によって 少し ちがうよ。|60年前是73%，现在约四成。课本上的数字因年份会有点不同。')}),
+ card('品目に よって、大きく ちがう。米は ほぼ 100%、小麦と 大豆は とても ひくい。|不同品目差别很大。米几乎100%，小麦和大豆很低。',{fig:itemB,key:P2('高い 米・卵・野菜、ひくい 小麦・大豆。|高的：米、蛋、蔬菜；低的：小麦、大豆。')}),
+ card('なぜ 下がった？ 食事が かわり、米を 食べる 量が へって、パン・肉・油が ふえたから。外国の 安い 食料も ふえた。|为什么下降？饮食变了，米吃得少，面包、肉、油多了；外国便宜的食品也多了。',{fig:oldT,key:P2('米だけは 下がって いない！（農林水産省 食料需給表・重量で 計算）|只有米没有下降！（农林水产省 食料需给表，按重量计算）')}),
+ card('肉や 卵は 国内で 育てても、えさの とうもろこしは ほとんど 輸入。えさの 自給率は 約24%。|肉和蛋虽在国内养，饲料玉米却大多进口。饲料自给率约24%。',{fig:tb(null,[['小麦|小麦','アメリカ・カナダ・オーストラリア|美国、加拿大、澳大利亚'],['大豆|大豆','アメリカ・ブラジルなど|美国、巴西等'],['えさの とうもろこし|饲料玉米','アメリカ・ブラジルなど|美国、巴西等']])}),
+ card('輸入に たよりすぎると、相手の 国の 不作や 戦争で、急に 入って こなく なる ことが ある。運ぶ きょりも 長い（フードマイレージ）。|太依赖进口，对方国家歉收或战争时，会突然进不来。运输距离也长（食物里程）。',{fig:tb(null,[['フードマイレージ','食料の 重さ×運んだ きょり|粮食重量×运输距离'],['大きいと…|越大……','燃料を 多く 使い、二酸化炭素も 多く 出る|燃料用得多，二氧化碳排得多']])}),
+ card('農業を する 人は、25年で 半分より 少なく なった。65歳以上が 約7わりで、あとつぎが 足りない。|从事农业的人25年里减到不足一半，65岁以上约占七成，缺接班人。',{fig:farmer}),
+ card('自給率を 上げるために、いろいろな 取り組みが 始まっている。|为了提高自给率，已经开始了各种行动。',{fig:tb(null,[['作る 人|生产者','スマート農業・会社での 農業・えさ用の 米|智慧农业、公司化农业、饲料米'],['食べる 人|消费者','地産地消・米粉の パン・食品ロスを へらす|地产地消、米粉面包、减少浪费']])})],
+ ck:V('日本の 食料自給率が 60年前より 下がった、大きな 理由は どれですか。',['米を 食べる 量が へり、肉や 油を 使う 料理が ふえた','米を 食べる 量が ふえ、パンを 食べなく なった','日本の 食料が、ほとんど 外国へ 売られた','日本で、米が とれなく なった'],['パンや めんは、昔より ふえたよ。|面包和面比以前多了。','輸出は 少ないよ。|出口很少。','米は 今も ほぼ 100% 自給しているよ。|米现在也几乎100%自给。'],'',''),
+ prac:['s2a','s2b','s2c','s2d','s2e','s2f','s2g','s2h','s2i','s2j'],adv:['s2k','s2l','s2m','s2o','s2p','s2q'],mini:['s2a','s2b','s2d','s2g','s2i','s2k','s2l','s2e']});
+/* ===== 社会 3日目: 森林とともに生きる（予習） ===== */
+const forest=(q)=>{const tree=(x,s,w)=>`<path d="M${x},${100-s} l${w},${s*.55} h${-w*2}Z M${x},${100-s*.75} l${w*1.25},${s*.6} h${-w*2.5}Z" fill="#2b8a3e" stroke="${KC}" stroke-width="1"/>`+ln(x,100,x,86,{c:'#8a6d3b',w:Math.max(3,w*.35)});
+ let a='',b='';for(let i=0;i<9;i++)a+=tree(22+i*18,66,8);for(let i=0;i<5;i++)b+=tree(254+i*34,78,13);for(let i=0;i<10;i++)b+=`<path d="M${242+i*17},100 q-3,-10 -6,-10 M${242+i*17},100 q3,-9 6,-8" stroke="#51a35a" stroke-width="2.4" fill="none"/>`;
+ b+=`<g stroke="#f59f00" stroke-width="3">${[271,305,339,373].map(x=>ln(x,14,x-4,44,{c:'#f59f00',w:2.4})).join('')}</g>`;
+ return sv(420,128,a+tx(210,66,'→',{fs:24})+b+ln(8,100,176,100)+ln(240,100,412,100)+tx(92,122,L2(q===1?'はじめ|开始':'木が こみすぎ・暗い|太密、昏暗'),{fs:13})+tx(326,122,L2(q===1?'一部を 切った あと|砍掉一部分以后':'間伐の あと・光が 入る|间伐后，光照进来'),{fs:13}),460)};
+const birin=jmap([['青森','青森ヒバ|青森罗汉柏',46,-10,'#2b8a3e'],['秋田','秋田スギ|秋田杉',-50,10,'#2b8a3e'],['長野','木曽ヒノキ|木曾桧',-70,-60,'#2b8a3e'],['静岡','天竜スギ|天龙杉',50,50,'#e8590c'],['三重','尾鷲ヒノキ|尾鹫桧',50,70,'#e8590c'],['奈良','吉野スギ|吉野杉',-60,90,'#e8590c']]);
+const woodB=()=>{const D=[['2002年',18.8],['2024年',42.5]];let b=tx(8,18,L2('木材の 自給率（%）|木材自给率（%）'),{al:'start',fs:14});D.forEach(([l,v],i)=>{const h=v*2.2,x=80+i*130;b+=rc(x,140-h,64,h,{f:i?'#69db7c':'#ffa8a8',c:KC,w:1.4})+tx(x+32,134-h,v,{fs:15})+tx(x+32,158,l,{fs:14})});return sv(340,182,b+ln(50,140,320,140)+tx(334,178,'林野庁 木材需給表',{al:'end',fs:11}),380)};
+I('s3a','日本の 森林|日本的森林',
+ V('日本の 国土の うち、森林は どれくらいを しめていますか。',['約3分の2','約3分の1','約10分の1','約2分の1'],['もっと 広いよ。日本は 山の 多い 国だね。|更大，日本是多山的国家。','それは 田や 畑の わりあいに 近いよ。|那接近田地的比例。','半分より もっと 広いよ。|比一半还多。'],'日本は、国土の 約4分の3が 山地だよ。|日本约四分之三是山地。','約2500万haで、国土の 約3分の2（66%）。世界でも 森林の わりあいが 高い 国。|约2500万公顷，占国土约三分之二（66%），在世界上也算很高。'),
+ V('人が なえ木を 植えて 育てた 森林を 何と いいますか。',['人工林','天然林','国有林','広葉樹林'],['天然林は、自然の 力で 育った 森林だよ。|天然林是自然长成的森林。','国有林は、国が もっている 森林の ことだよ。|国有林是国家拥有的森林。','広葉樹林は、葉の 広い 木の 森林だよ。|阔叶林是阔叶树的森林。'],'「天然」の 反対の ことばは？|「天然」的反义词是？','人工林は 森林の 約4わり。スギ・ヒノキ・カラマツなどが 多い。|人工林约占森林的四成，多为杉、桧、落叶松。'));
+I('s3b','緑の ダム|绿色水坝',
+ V('森林が「緑の ダム」と よばれるのは なぜですか。',['ふった 雨水を 土に たくわえ、少しずつ 流すから','川を せき止めて、発電を するから','森の 中に、大きな ダムが あるから','木が、海の 水を すい上げるから'],['発電するのは、コンクリートの ダムだよ。|发电的是混凝土大坝。','本物の ダムが あるから では ないよ。|不是因为真有水坝。','木は、土の 中の 水を すうよ。|树吸的是土里的水。'],'森の 土は、スポンジのように やわらかいよ。|森林的土像海绵一样软。','落ち葉の つもった 土が 水を ためるので、洪水や 水不足を ふせぐ はたらきが ある。|积着落叶的土能存水，可以防止洪水和缺水。'),
+ V('森林の はたらきとして <u>正しくない</u>ものは どれですか。',['空気中の 酸素を へらし、二酸化炭素を ふやす','木の 根が 土を おさえ、土砂くずれを ふせぐ','雨水を たくわえて、少しずつ 流す','動物や こん虫の すみかに なる'],['根が 土を しっかり つかむので、正しいよ。|根牢牢抓住土，这是对的。','「緑の ダム」の はたらきで、正しいよ。|是「绿色水坝」的作用，这是对的。','えさも すみかも あるので、正しいよ。|有食物也有住处，这是对的。'],'「正しくない」ものを えらぶよ。植物の 光合成を 思い出そう。|要选「不正确」的，想想植物的光合作用。','木は 光合成で 二酸化炭素を すい、酸素を 出す。だから 地球温暖化を ふせぐ はたらきが ある。|树通过光合作用吸二氧化碳、放氧气，能防止全球变暖。'));
+I('s3c','防風林など|防风林等',
+ V('海の 近くで、すなが 田畑や 家に 飛んでくるのを ふせぐために 植えられた 林を 何と いいますか。',['防砂林','防雪林','人工林','原生林'],['防雪林は、線路や 道路を ふぶきから 守る 林だよ。|防雪林是保护铁路公路不受风雪的林子。','人工林は、人が 植えた 林 全体の よび名だよ。「すな」に 注目しよう。|人工林是所有人种的林子的总称，注意「沙」。','原生林は、昔から 人の 手が 入って いない 林だよ。|原始林是没有人碰过的林子。'],'「すなを ふせぐ」を 漢字に すると？|把「防沙」写成汉字？','海岸の マツ林などが 防砂林。風を ふせぐのは 防風林、雪を ふせぐのは 防雪林。|海边的松林等是防砂林；防风的是防风林，防雪的是防雪林。'));
+I('s3d','木を 育てる 順番|种树的顺序',
+ V('なえ木を 植えた あとの 数年間、夏に 行う「下草がり」は、何の ための 仕事ですか。',['まわりの 草を かって、なえ木に 日光が 当たるように する','木の えだを 切って、ふしの ない 木材に する','こみすぎた 木を 切って、のこした 木を 太く する','大きく なった 木を 切って、運び出す'],['それは「えだ打ち」だよ。|那是「修枝」。','それは「間伐」だよ。|那是「间伐」。','それは「主伐（ばっさい）」だよ。|那是「砍伐」。'],'小さな なえ木の まわりで、夏に ぐんぐん のびる ものは？|小树苗周围夏天长得很快的是什么？','なえ木は 草より 低いので、草に かくれると 育たない。暑い 夏の たいへんな 仕事。|树苗比草矮，被草盖住就长不大。是炎热夏天的辛苦活。'),
+ V('人工林で 木を 育てる 仕事の 順番として 正しいものは どれですか。',['植林 → 下草がり → えだ打ち・間伐 → ばっさい','植林 → ばっさい → 下草がり → 間伐','下草がり → 間伐 → 植林 → ばっさい','間伐 → 植林 → えだ打ち → 下草がり'],['切って しまうと、もう 育てられないね。|砍掉就没法再养了。','まず、木を 植えないと 始まらないよ。|得先种树才行。','こんで いない うちは、間伐は いらないよ。|还不密的时候不用间伐。'],'さいしょは「植える」、さいごは「切って 運び出す」。|最先是「种」，最后是「砍了运走」。','植えてから 切るまで、50年くらい かかる。親から 子、孫へと 受けつぐ 仕事。|从种到砍要50年左右，是代代相传的工作。'));
+I('s3e','間伐|间伐',
+ V('図のように、こみ合った 木の 一部を 切る 仕事を 何と いいますか。',['間伐','植林','えだ打ち','下草がり'],['植林は、なえ木を 植える ことだよ。|植林是种树苗。','えだ打ちは、木は そのままで、えだだけを 切るよ。|修枝是只剪枝，树留着。','下草がりは、草を かる 仕事だよ。|割草是割草的活。'],'「間」を あけるために「伐（き）る」。|为了留出「间隔」而「砍伐」。','間伐（かんばつ）を すると 日光が 地面まで とどき、のこった 木が 太く 育ち、下草も 生えて 土が 流れにくく なる。|间伐后阳光照到地面，留下的树长得粗，也长出草，土不易流失。',{fig:()=>forest(1)}),
+ V('間伐を しないで 人工林を ほうっておくと、どう なりますか。',['日光が 地面に とどかず、下草が 生えないので、土が 流れやすく なる','のこった 木が、どんどん 太く なる','地面まで 日光が とどき、いろいろな 草が 生える','木の 数が へって、草原に なる'],['日光や 養分を うばい合うので、木は 細く なるよ。|互相抢阳光养分，树会变细。','こみ合っていると、光は さえぎられるよ。|太密光会被挡住。','ほうっておくと、木は こんだ ままだよ。|不管的话树还是那么密。'],'図の 左の 森を 見よう。地面は 明るい？ 暗い？|看图左边的森林，地面亮还是暗？','暗い 森では 下草が 育たず、根も 弱い。大雨で 土砂くずれが おきやすく なる。|昏暗的森林长不出草，根也弱，大雨时容易发生滑坡。',{fig:forest}));
+I('s3f','三大美林|三大美林',
+ V('「天然の 三大美林」の 組み合わせとして 正しいものは どれですか。',['青森ヒバ・秋田スギ・木曽ヒノキ','吉野スギ・尾鷲ヒノキ・天竜スギ','青森ヒバ・吉野スギ・木曽ヒノキ','秋田スギ・屋久スギ・天竜スギ'],['これは「人工の 三大美林」だよ。|这是「人工三大美林」。','吉野スギは、人の 手で 育てた 美林だよ。|吉野杉是人工培育的美林。','天竜スギは 人工の 美林。屋久スギは 三大美林には 入らないよ。|天龙杉是人工美林，屋久杉不在三大美林里。'],'東北地方に 2つ、中部地方に 1つ あるよ。|东北地方两个，中部地方一个。','天然＝青森ヒバ・秋田スギ・木曽ヒノキ（長野県）。人工＝天竜スギ（静岡県）・尾鷲ヒノキ（三重県）・吉野スギ（奈良県）。|天然＝青森罗汉柏、秋田杉、木曾桧（长野）；人工＝天龙杉（静冈）、尾鹫桧（三重）、吉野杉（奈良）。',{fig:null}),
+ V('人工の 三大美林の 1つ「吉野スギ」の 産地は、どの 県ですか。',['奈良県','三重県','静岡県','秋田県'],['三重県は 尾鷲ヒノキだよ。|三重县是尾鹫桧。','静岡県は 天竜スギだよ。|静冈县是天龙杉。','秋田県の 秋田スギは、天然の 美林だよ。|秋田杉是天然美林。'],'紀伊山地の ある、海の ない 県だよ。|有纪伊山地、不靠海的县。','吉野は 奈良県。「スギ」は 吉野と 天竜、「ヒノキ」は 尾鷲。|吉野在奈良县。「杉」是吉野和天龙，「桧」是尾鹫。'));
+I('s3g','木材の 自給率|木材自给率',
+ V('日本の 木材の 自給率は、2002年ごろと くらべて、今は どう なっていますか。',['約2わりから 約4わりに 上がった','約4わりから 約2わりに 下がった','ほとんど かわらず、約2わりの まま','100%に なった'],['図の 左と 右を、もう一度 見よう。|再看看图的左边和右边。','図の ぼうの 高さは 同じかな？|图里柱子一样高吗？','今も、半分より 多くを 輸入しているよ。|现在还有一半以上靠进口。'],'図の ぼうが、高く なったか 低く なったかを 見よう。|看图里的柱子是变高还是变低。','植えた 木が 大きく 育ち、国産の 木を 使う 取り組みも 進んで、42.5%（2024年）まで 上がった。|种的树长大了，也在推进使用国产木材，升到42.5%（2024年）。',{fig:woodB}));
+I('s3h','林業の 問題|林业的问题',
+ V('今の 日本の 林業が かかえる 問題として 正しいものは どれですか。',['はたらく 人が へり、手入れの 行きとどかない 森が ふえている','木を 植える 山が、どこにも なくなった','はたらく 人が ふえすぎて、仕事が 足りない','木が 育つのが 早すぎて、切るのが 間に 合わない'],['国土の 約3分の2は、今も 森林だよ。|国土约三分之二现在也是森林。','林業で はたらく 人は、とても 少ないよ。|从事林业的人很少。','木が 育つには、50年くらい かかるよ。|树长大要50年左右。'],'山の 仕事は きけんで 体力も いる。わかい 人は？|山里的活危险又费体力，年轻人呢？','林業で はたらく 人は、日本全体で 約4万4千人（2020年）しか いない。手入れ不足は 災害にも つながる。|全日本从事林业的只有约4.4万人（2020年）。疏于管理还会引发灾害。'));
+I('s3i','世界自然遺産の 森|世界自然遗产的森林',
+ V('青森県と 秋田県に またがる、ブナの 原生林で 有名な 世界自然遺産は どこですか。',['白神山地','屋久島','知床','紀伊山地'],['屋久島は 鹿児島県。樹れい千年を こえる スギが 有名だよ。|屋久岛在鹿儿岛县，以千年以上的杉闻名。','知床は 北海道だよ。|知床在北海道。','紀伊山地は 近畿地方。世界「文化」遺産だよ。|纪伊山地在近畿，是世界「文化」遗产。'],'名前に「白」が つくよ。|名字里有「白」。','白神山地＝青森・秋田、ブナの 原生林。屋久島＝鹿児島、屋久スギ。|白神山地＝青森、秋田，山毛榉原始林；屋久岛＝鹿儿岛，屋久杉。'),
+ V('樹れい千年を こえる スギで 有名な 世界自然遺産の 島は どこですか。',['屋久島','佐渡島','種子島','淡路島'],['佐渡島は 新潟県。トキや 金山で 有名だよ。|佐渡岛在新潟县，以朱鹮和金山闻名。','種子島は 鹿児島県だけれど、ロケットの 基地で 有名だよ。|种子岛也在鹿儿岛县，但以火箭基地闻名。','淡路島は 兵庫県だよ。|淡路岛在兵库县。'],'鹿児島県の 島で、「月に 35日 雨が ふる」と いわれるほど 雨が 多いよ。|鹿儿岛县的岛，雨多得被说成「一个月下35天」。','屋久島の 古い スギは「屋久スギ」と よばれ、有名な 縄文スギも ある。|屋久岛的老杉叫「屋久杉」，著名的绳文杉也在那里。'));
+I('s3k','地図：美林の 場所|地图：美林的位置',
+ V('三重県で 育てられている、人工の 三大美林の 1つは どれですか。',['尾鷲ヒノキ','木曽ヒノキ','天竜スギ','吉野スギ'],['木曽は 長野県だよ。|木曾在长野县。','天竜は 静岡県だよ。|天龙在静冈县。','吉野は 奈良県だよ。|吉野在奈良县。'],'雨が とても 多い 町の 名前が つくよ。|名字来自一个雨特别多的城市。','尾鷲（おわせ）は 三重県。雨の 多い 気候が ヒノキを 育てる。|尾鹫在三重县，多雨的气候养育了桧树。'),
+ V('地図の 緑の 点（天然の 三大美林）と オレンジの 点（人工の 三大美林）から わかる ことは どれですか。',['人工の 三大美林は、どれも 太平洋に 近い 県に ある','天然の 三大美林は、すべて 東北地方に ある','人工の 三大美林は、すべて 九州地方に ある','天然の 三大美林は、すべて 太平洋に 面した 県に ある'],['1つは 長野県に あるよ。|有一个在长野县。','オレンジの 点は 静岡・三重・奈良だよ。|橙点在静冈、三重、奈良。','長野県には 海が ないよ。|长野县不靠海。'],'オレンジの 点の 県を 1つずつ 言ってみよう。|把橙点的县逐个说出来。','静岡・三重・奈良は、東海から 近畿の 太平洋がわ。温かく 雨が 多いので、木が よく 育つ。|静冈、三重、奈良在东海到近畿的太平洋一侧，温暖多雨，树长得好。',{fig:birin}));
+I('s3l','漁師と 森|渔民和森林',
+ V('海で カキを 育てる 漁師さんたちが、川の 上流の 山に 木を 植えています。それは なぜですか。',['森の 養分が 川を 通って 海へ 流れ、カキの えさが ふえるから','切った 木で、船を 作るため だけに 必要だから','山で カキを 育てるため','川の 水を 止めて、海へ 流れない ように するため'],['船の ためだけでは ないよ。海と 山の つながりを 考えよう。|不只是为了船，想想海和山的联系。','カキは 海で 育つよ。|牡蛎在海里长。','川の 水は、海に とどいて ほしいんだよ。|就是希望河水流到海里。'],'落ち葉の 養分は、雨水と いっしょに どこへ 行く？|落叶的养分跟着雨水去哪里？','森の 落ち葉から 出た 養分が 海の プランクトンを ふやし、それを カキが 食べる。山と 海は つながっている。|落叶的养分让海里浮游生物增多，牡蛎吃它们长大。山和海是相连的。'));
+I('s3m','資料：林業の 話|资料：林业的话',
+ V('次の 話から わかる ことは どれですか。',['木を 育てる 仕事は、長い 時間が かかり、次の 世代へ 受けつがれる','この人が 植えた 木は、来年 切る ことが できる','間伐した 木は、すべて すてられている','林業の 仕事は、機械だけで できる'],['「わたしが 切る ことは ないでしょう」と 言っているよ。|他说「大概轮不到我来砍」。','間伐した 木の 使い道も 話しているね。|也讲了间伐木的用处。','人の 手で 草を かっているよ。|是用人手割草的。'],'「おじいさん」と「孫」と いう ことばに 注目しよう。|注意「爷爷」和「孙子」这些词。','おじいさんが 植えた 木を 今 切り、今 植えた 木は 孫の 時代に 使う。50年、100年先を 考える 仕事。|现在砍的是爷爷种的，现在种的给孙子那代用。是考虑50年、100年后的工作。',{fig:psg('林業を する 人の 話',['今 切っている スギは、おじいさんが 植えた ものです。わたしが 今年 植えた なえ木を、わたしが 切る ことは ないでしょう。孫の ころに、りっぱな 木に なるはずです。夏は あせだくで 草を かります。間伐した 細い 木は、わりばしや 燃料に しています。'])}));
+I('s3n','国産材を 使う|使用国产木材',
+ V('国産の 木材を 使う ことが、森林を 守る ことに つながるのは なぜですか。',['木を 売った お金で、また 植えて 手入れが できるから','木を 切ると、森林は なくなって しまうから','外国の 森林が ふえるから','木材の ねだんが 0円に なるから'],['切った あとに 植えれば、森は つづくよ。|砍了再种，森林就能延续。','「日本の」森林を 守る 話だよ。|讲的是保护「日本的」森林。','ねだんが 0円だと、はたらく 人は 生活 できないね。|价格是0的话，工人就没法生活。'],'人工林は、植える→育てる→切る→また 植える、の くり返しだよ。|人工林是种→养→砍→再种的循环。','「切って、使って、植えて、育てる」を つづける ことで、人工林は 元気に たもたれる。|不断「砍、用、种、养」，人工林才能保持健康。'));
+I('s3o','計算：森林の 面積|计算：森林面积',
+ V('日本の 森林は 約2500万haで、その 約4わりが 人工林です。人工林は 約何万haですか。',['約1000万ha','約1500万ha','約625万ha','約400万ha'],['それは、のこりの 6わり（天然林など）だよ。|那是剩下的六成（天然林等）。','2500を 4で わると「4分の1」に なるよ。4わりは 10分の4だよ。|2500÷4是四分之一，四成是十分之四。','「4わり」を、400と かんちがいして いないかな？|是不是把「四成」当成400了？'],'まず 1わり（10分の1）を 求めよう。2500÷10＝？|先求一成（十分之一），2500÷10＝？','1わりは 2500÷10＝250（万ha）。4わりは 250×4＝1000（万ha）。|一成是2500÷10＝250（万公顷），四成是250×4＝1000（万公顷）。'),
+ V('日本の 国土は 約3800万ha、森林は 約2500万haです。森林 いがいの 土地は 約何万haですか。',['約1300万ha','約6300万ha','約2500万ha','約1900万ha'],['たし算に なっているよ。国土より 広く なるかな？|变成加法了，会比国土还大吗？','それは 森林の 面積だよ。|那是森林的面积。','半分に して いないかな？ 森林は 半分より 広いよ。|是不是除以2了？森林比一半还大。'],'国土 全体から、森林を ひこう。|用国土总面积减去森林。','3800−2500＝1300（万ha）。田畑・住宅地・道路・川などを 合わせても、国土の 約3分の1。|3800−2500＝1300（万公顷）。田地、住宅、道路、河流合起来约占国土三分之一。'));
+I('s3p','資料：2つの 山|资料：两座山',
+ V('次の 資料から 考えられる ことは どれですか。',['A山は 手入れが されず、土が 雨で 流れやすく なっている','A山は 手入れが されていて、大雨にも 強い','B山は 木が 少ないので、森とは いえない','B山は 間伐を した ために、木が 弱って いる'],['A山の 地面は、草が 生えて いなくて 暗いね。|A山地面没有草，很暗。','木の 数を へらして、のこした 木を 育てているんだよ。|是减少棵数，把留下的树养好。','B山の 木は 太いと 書いて あるよ。|写着B山的树很粗。'],'地面の 草と、雨の あとの 川の 色に 注目しよう。|注意地面的草和雨后河水的颜色。','A山は 間伐されず 暗い森。下草が なく、雨で 土が 流れて 川が にごる。B山は 光が 入り、土が 守られている。|A山没有间伐、昏暗，没有草，雨水冲走泥土使河水变浑；B山有光照，土被保护着。',{fig:tb(['','A山','B山'],[['木','細くて こみ合っている|又细又密','太くて 間が 空いている|粗、有间隔'],['地面','暗くて 草が ない|暗、没有草','明るくて 草が 生えている|亮、长着草'],['大雨の あとの 川','茶色く にごる|变浑变黄','あまり にごらない|不怎么浑']])}));
+ST.push({id:'s3',d:3,sb:'s',mon:'pm-s3',t:J('森林とともに生きる','与森林共生'),steps:[
+ card('日本の 国土の 約3分の2は 森林。自然に 育った「天然林」と、人が 植えた「人工林」が ある。|日本国土约三分之二是森林，有自然长成的「天然林」和人种的「人工林」。',{fig:()=>sv(400,104,rc(30,34,340,32,{f:'#ffe8cc',c:KC})+rc(30,34,226,32,{f:'#8ce99a',c:KC})+tx(143,56,L2('森林 約3分の2|森林 约三分之二'),{fs:15,col:'#222'})+tx(313,56,L2('そのほか|其他'),{fs:14,col:'#222'})+rc(30,72,90,16,{f:'#ffc078',c:KC,w:1.2})+rc(120,72,136,16,{f:'#69db7c',c:KC,w:1.2})+tx(75,101,L2('人工林 約4わり|人工林 约四成'),{fs:12})+tx(195,101,L2('天然林など 約6わり|天然林等 约六成'),{fs:12})+tx(200,22,L2('日本の 国土|日本国土'),{fs:14}),440)}),
+ card('森林には、たくさんの はたらきが ある。|森林有很多作用。',{fig:tb(null,[['水を たくわえる|存水','緑の ダム。洪水や 水不足を ふせぐ|绿色水坝，防洪、防缺水'],['土を おさえる|固土','根が 土砂くずれを ふせぐ|树根防止滑坡'],['空気を きれいに する|净化空气','二酸化炭素を すい、酸素を 出す|吸二氧化碳，放氧气'],['くらしを 守る|保护生活','防風林・防砂林・防雪林|防风林、防砂林、防雪林'],['すみかと 木材|住处和木材','動物の すみか、家や 紙の 材料|动物的家，房子和纸的材料']])}),
+ card('人工林では、植えてから 切るまで 約50年。順番を おぼえよう。|人工林从种到砍约50年，记住顺序。',{fig:tb(['仕事|工作','何の ため？|为了什么'],[['① 植林','なえ木を 植える|种树苗'],['② 下草がり','なえ木に 日光を 当てる|让树苗晒到太阳'],['③ えだ打ち','ふしの ない 木材に する|让木材没有节疤'],['④ 間伐','のこした 木を 太く する|让留下的树长粗'],['⑤ ばっさい','切って 運び出し、また 植える|砍了运走，再种']])}),
+ card('間伐を すると、森の 中に 光が 入る。しないと、木は 細く、土も 流れやすく なる。|间伐后光能照进森林；不间伐树会变细，土也容易流失。',{fig:forest,key:P2('間伐は「森を こわす」仕事では なく、「森を 育てる」仕事！|间伐不是「破坏森林」，是「养育森林」！')}),
+ card('有名な 森。緑の 点は 天然の 三大美林、オレンジの 点は 人工の 三大美林。|有名的森林。绿点是天然三大美林，橙点是人工三大美林。',{fig:birin}),
+ card('木材の 自給率は、2002年の 18.8%から 上がって きた。でも、まだ 半分より 多くを 輸入している。|木材自给率从2002年的18.8%开始上升，但仍有一半以上靠进口。',{fig:woodB}),
+ card('林業で はたらく 人は へって、約4万4千人（2020年）。手入れの できない 森が ふえている。|从事林业的人减少到约4.4万人（2020年），没法管理的森林越来越多。',{fig:tb(null,[['問題|问题','はたらく 人の 高れい化、手入れ不足|工人老龄化、管理不足'],['取り組み|行动','国産の 木を 使う、大きな 機械、植林の ボランティア|用国产木材、大型机械、植树志愿者']])}),
+ card('世界自然遺産に なった 森も ある。|还有成为世界自然遗产的森林。',{fig:tb(null,[['白神山地','青森・秋田。ブナの 原生林|青森、秋田，山毛榉原始林'],['屋久島','鹿児島。樹れい千年を こえる 屋久スギ|鹿儿岛，千年以上的屋久杉'],['知床','北海道。海と 森の つながり|北海道，海与森林相连']])})],
+ ck:V('間伐の 説明として 正しいものは どれですか。',['こみ合った 木の 一部を 切り、のこした 木を 育てる','森の 木を、すべて 切って しまう','なえ木の まわりの 草を かる','なえ木を 山に 植える'],['「間」の 字を 見て。全部は 切らないよ。|看「间」字，不是全砍。','それは 下草がりだよ。|那是割草。','それは 植林だよ。|那是植林。'],'',''),
+ prac:['s3a','s3b','s3c','s3d','s3e','s3f','s3g','s3h','s3i','s3n'],adv:['s3k','s3l','s3m','s3o','s3p'],mini:['s3a','s3b','s3d','s3e','s3f','s3i','s3k','s3g']});
+
+/* ===== 国語 ===== 詩・物語・説明文は すべて このページの ために 書いた もの ===== */
+const poem1=psg('霜柱（しもばしら）',['朝の 校庭は<br>白い ガラスの 森だ','土の 下から<br>小さな うでを のばして<br>だれかが 空を 持ち上げている','ふめば さくっ<br>ふめば さくっ<br>ぼくの くつが 歌いだす','待っていて くれたんだね<br>寒い 朝を ずっと'],{long:1});
+const poem2=psg('冬の 木',['葉を 全部 ぬいで<br>木は 冬の 前に 立つ','風が 北から どなっても<br>雪が 空から おしよせても<br>木は だまって うでを 広げる','だけど わたしは 見つけた<br>えだの 先の 小さな にぎりこぶし','その 中で<br>春が 眠っている'],{long:1});
+/* ---------- 1日目 ---------- */
+I('k1a','比喩|比喻',
+ V('「りんごのような ほっぺ」で 使われている 表現の くふうは どれですか。',['直喩（ちょくゆ）','隠喩（いんゆ）','擬人法（ぎじんほう）','倒置法（とうちほう）'],['隠喩は「ような」を 使わない たとえだよ。|隐喻是不用「像…一样」的比喻。','ほっぺは 人の もの。人では ないものを 人のように 言う わけでは ないよ。|脸本来就是人的，不是把物当人说。','ことばの 順番は、入れかわって いないよ。|词的顺序没有颠倒。'],'「ような」と いう ことばが あるね。|句子里有「ような（像……一样）」。','「〜のような」「〜みたいな」を 使って たとえるのが 直喩。|用「像……一样」来打比方的是直喻。'),
+ V('「朝の 校庭は 白い ガラスの 森だ」で 使われている 表現の くふうは どれですか。',['隠喩（いんゆ）','直喩（ちょくゆ）','反復法（はんぷくほう）','対句法（ついくほう）'],['直喩なら「ガラスの 森の ようだ」と なるよ。|直喻的话会说「像玻璃森林一样」。','同じ ことばの くり返しは ないよ。|没有重复相同的词。','形の にた 2つの 文が、ならんでは いないよ。|没有两个形式相似的句子并列。'],'本当に「森」なのかな？ それに「ような」は ある？|真的是「森林」吗？有没有「像」字？','「〜のようだ」を 使わずに「AはBだ」と 言い切る たとえが 隠喩。|不用「像」，直接说「A是B」的比喻是隐喻。'));
+I('k1b','擬人法|拟人',
+ V('擬人法が 使われている 文は どれですか。',['北風が 窓を たたいて、ぼくを よんでいる。','北風が ふいて、窓が がたがた 鳴った。','北風は、氷のように 冷たい。','妹が 窓を たたいて、ぼくを よんでいる。'],['風と 窓の 様子を、そのまま 書いているよ。|只是照实写了风和窗的样子。','これは「ように」を 使った 直喩だよ。|这是用了「ように」的直喻。','妹は 人だから、人のように たとえた わけでは ないよ。|妹妹本来就是人，不是比拟。'],'人では ないものが、人のように 動いているのは どれ？|哪句里不是人的东西像人一样动作？','風は 人では ないのに「たたいて」「よんでいる」と 人の 動きで 表している。|风不是人，却用了人的动作「敲」「叫」。'),
+ V('擬人法が 使われている 文は どれですか。',['山が 雪の ぼうしを かぶって、すまして いる。','山の 上に、雪が たくさん つもっている。','山のように たくさんの 宿題が ある。','父が ぼうしを かぶって、山に 登った。'],['見た ことを、そのまま 書いているね。|是照实写看到的东西。','「山のように」は 直喩だよ。|「像山一样」是直喻。','ぼうしを かぶったのは、人だね。|戴帽子的是人。'],'「だれが（何が）」を たしかめよう。人では ないものは？|看清「谁（什么）」，哪个不是人？','「ぼうしを かぶる」「すます」は 人の すること。山を 人に 見立てている。|「戴帽子」「装模作样」是人做的事，把山比作了人。'));
+I('k1c','倒置法・体言止め|倒装・体言结尾',
+ V('「待っていて くれたんだね 寒い 朝を ずっと」で 使われている 表現の くふうは どれですか。',['倒置法（とうちほう）','体言止め（たいげんどめ）','反復法（はんぷくほう）','対句法（ついくほう）'],['体言止めは、文の 終わりが 名詞に なるよ。「ずっと」は 名詞では ないね。|体言结尾是以名词收尾，「ずっと」不是名词。','同じ ことばは くり返して いないよ。|没有重复同样的词。','2つの 文が 対に なっては いないよ。|没有两句对仗。'],'ふつうの 順番に 直すと、どう なるかな？|改成平常的顺序会怎样？','ふつうは「寒い 朝を ずっと 待っていて くれたんだね」。順番を 入れかえて、気持ちを 強めている。|平常说「一直等着寒冷的早晨呢」，颠倒顺序来加强感情。'),
+ V('体言止めが 使われている 文は どれですか。',['窓の 外に、しずかに ふりつもる 雪。','雪が しずかに ふりつもる。','ふりつもったよ、雪が。','雪、雪、雪が ふる。'],['終わりの「ふりつもる」は 動きを 表す ことばだよ。|结尾「ふりつもる」是表示动作的词。','これは 順番を 入れかえた 倒置法だよ。|这是颠倒顺序的倒装。','同じ ことばの くり返し、反復法だよ。|重复同一个词，是反复。'],'文の いちばん さいごの ことばが、ものの 名前（名詞）に なっている 文を さがそう。|找最后一个词是名词的句子。','「雪」と いう 名詞で 終わっている。余韻（よいん）が のこる。|以名词「雪」结尾，留有余味。'));
+I('k1d','反復・対句|反复・对句',
+ V('対句法（ついくほう）が 使われている ところは どれですか。',['風が 北から どなっても／雪が 空から おしよせても','葉を 全部 ぬいで／木は 冬の 前に 立つ','ふめば さくっ／ふめば さくっ','だけど わたしは 見つけた／えだの 先の 小さな にぎりこぶし'],['2つの 行の 形が ちがうね。|两行的形式不一样。','まったく 同じ ことばの くり返しは、反復法だよ。|完全相同的重复是反复。','これは 順番を 入れかえた 倒置法だよ。|这是倒装。'],'「何が・どこから・どうしても」の ように、組み立てが そろっている 2行は？|哪两行的结构是对齐的？','「風が 北から どなっても」と「雪が 空から おしよせても」は、ことばは ちがうが 組み立てが 同じ。|用词不同但结构相同，是对句。',{fig:poem2}),
+ V('「ふめば さくっ／ふめば さくっ」のように 同じ ことばを くり返すと、どんな 効果が ありますか。',['リズムが 生まれ、ふんでいる 様子や 楽しさが 強まる','文が 短く なり、意味が わかりにくく なる','順番が 入れかわり、びっくりした 気持ちが 出る','ほかの ものに たとえられ、様子が 目に うかぶ'],['くり返すと、短くは ならないね。|重复不会变短。','順番を 入れかえるのは 倒置法だよ。|颠倒顺序的是倒装。','たとえるのは 比喩だよ。|打比方的是比喻。'],'声に 出して 2回 読んでみよう。どんな 感じが する？|出声读两遍，有什么感觉？','反復法は、リズムを 作り、くり返した ところを 強める。|反复能产生节奏，强调重复的地方。',{fig:poem1}));
+I('k1e','連と 行|诗节和行',
+ V('詩「霜柱」は、いくつの 連で できていますか。',['4つ','3つ','10','12'],['さいごの「待っていて…」の まとまりも 数えたかな？|最后「待っていて…」那一节数了吗？','行の 数に 近いね。「連」は、行の まとまりだよ。|接近行数了，「连」是几行组成的一段。','「連」は 行では なく、間を あけた まとまりを 数えるよ。|「连」不是数行，是数空开的段落。'],'1行 あいている ところで 区切って、まとまりを 数えよう。|按空行的地方分开，数有几段。','行の まとまりを「連（れん）」と いう。2行・3行・3行・2行の 4連。|几行组成的一段叫「连」。2、3、3、2行共4连。',{fig:poem1}),
+ V('詩「冬の 木」の 第3連は、どの ことばで 始まりますか。',['だけど わたしは','風が 北から','その 中で','葉を 全部'],['それは 第2連だよ。|那是第2连。','それは 第4連だよ。|那是第4连。','それは 第1連だよ。|那是第1连。'],'上から、まとまりを 1つずつ 指で おさえて 数えよう。|从上往下用手指一段一段数。','第1連「葉を…」、第2連「風が…」、第3連「だけど…」、第4連「その 中で…」。|第3连从「だけど」开始。',{fig:poem2}));
+I('k1f','詩を 読む：何を 表す？|读诗：表示什么',
+ V('詩「霜柱」の「だれかが 空を 持ち上げている」の「だれか」は、何の ことですか。',['霜柱','ぼく','先生','木の えだ'],['「ぼく」は ふむ がわだよ。「土の 下から」のびているのは？|「我」是踩的一方，从「土下面」伸出来的是？','先生は 詩に 出て こないよ。|诗里没有老师。','えだは 土の 下からは のびないね。|树枝不会从土下面伸出来。'],'「土の 下から」のびて くる、寒い 朝の ものは？ 題名も 見よう。|寒冷早晨从土里伸出来的是什么？看看题目。','霜柱が 土を おし上げる 様子を、人が うでで 持ち上げているように 表した（擬人法）。|把霜柱顶起土的样子写成人用手臂托举（拟人）。',{fig:poem1}),
+ V('詩「冬の 木」の「小さな にぎりこぶし」は、何を たとえた ものですか。',['えだの 先に ある 冬芽','わたしの 手','木の 実を 食べる 鳥','えだに つもった 雪'],['「えだの 先の」と 書いてあるよ。人の 手では ないね。|写着「树枝前端的」，不是人的手。','鳥は 詩に 出て こないよ。|诗里没有鸟。','雪の 中で 春は 眠らないね。第4連も 読もう。|春天不会睡在雪里，读读第4连。'],'「その 中で 春が 眠っている」と あるよ。春に なると、開く ものは？|写着「里面睡着春天」。到了春天会打开的是什么？','春に 葉や 花に なる 冬芽（ふゆめ）。かたく とじた 形を にぎりこぶしに たとえた（隠喩）。|春天会变成叶和花的冬芽，紧闭的样子像拳头（隐喻）。',{fig:poem2}));
+I('k1g','詩の 気持ち|诗的心情',
+ V('詩「霜柱」の「ぼく」の 気持ちに、いちばん 近いのは どれですか。',['霜柱に 出会えて うれしく、親しみを 感じている','寒い 朝が いやで、早く 家に 帰りたい','校庭が よごれて しまい、悲しんでいる','くつが こわれたので、おこっている'],['「待っていて くれたんだね」は、いやな ときの 言い方かな？|「你在等我呀」是讨厌时说的话吗？','よごれた とは、どこにも 書いて いないよ。|哪里也没写弄脏了。','「くつが 歌いだす」は、楽しい 音の たとえだよ。|「鞋子唱起歌」是形容欢快的声音。'],'「歌いだす」「くれたんだね」と いう ことばに 注目しよう。|注意「唱起来」「等着我呀」这些词。','「くつが 歌いだす」「待っていて くれたんだね」から、楽しさと 親しみが わかる。|从这两句能看出欢快和亲切。',{fig:poem1}),
+ V('詩「冬の 木」で、作者が いちばん 伝えたい ことに 近いのは どれですか。',['冬の 木は、寒さに たえながら 春の じゅんびを している','冬の 木は、葉が なくて みすぼらしい','冬の 風や 雪は、とても おそろしい','木は、葉を ぬぐと すぐに かれて しまう'],['「見つけた」の あとに、明るい ものが 書かれているよ。|「发现了」后面写的是明亮的东西。','風や 雪は、木の 強さを 引き立てる ために 出てくるよ。|写风雪是为了衬托树的坚强。','「春が 眠っている」から、木は 生きているね。|「睡着春天」说明树活着。'],'作者の 思いは、「だけど」の あとに 出てくることが 多いよ。|作者的想法常出现在「だけど（但是）」后面。','「だけど」の あとで、冬芽の 中に 春を 見つけた。きびしい 冬の 中の 希望を えがいている。|「但是」之后在冬芽里发现了春天，描写严冬中的希望。',{fig:poem2}));
+I('k1h','接続語（説明）①|接续词（说明）①',
+ V('（　）に 入る ことばは どれですか。<br>父の 姉、（　）わたしの おばは、京都に 住んでいる。',['つまり','ただし','たとえば','なぜなら'],['「ただし」は、例外や 条件を つけ足す ときだよ。|「ただし（但是）」用来补充例外或条件。','「おば」は「父の 姉」の 例では なく、同じ 人だよ。|「姑妈」不是「爸爸的姐姐」的例子，是同一人。','うしろに 理由は 来て いないよ。|后面没有写理由。'],'「父の 姉」と「わたしの おば」は、同じ 人？ ちがう 人？|「爸爸的姐姐」和「我的姑妈」是同一个人吗？','前の ことを 言いかえる ときは「つまり」「すなわち」。|换一种说法时用「つまり」「すなわち」。'),
+ V('（　）に 入る ことばは どれですか。<br>この プールは だれでも 入れます。（　）、ぼうしを かぶって ください。',['ただし','つまり','なぜなら','たとえば'],['言いかえでは なく、条件を つけ足して いるよ。|不是换个说法，是补充条件。','うしろは 理由では ないね。「〜から」が ないよ。|后面不是理由，没有「〜から」。','ぼうしは、「だれでも」の 例では ないね。|泳帽不是「任何人」的例子。'],'うしろの 文は、理由？ 例？ それとも 条件？|后面的句子是理由、例子，还是条件？','例外や 条件を つけ足す ときは「ただし」。|补充例外或条件时用「ただし」。'));
+I('k1i','接続語（説明）②|接续词（说明）②',
+ V('（　）に 入る ことばは どれですか。<br>今日は 外で 遊べない。（　）、かぜを ひいて いるからだ。',['なぜなら','だから','つまり','しかし'],['「だから」の うしろは 結果だよ。ここは 理由が うしろに あるね。|「だから」后面是结果，这里后面是理由。','言いかえでは なく、理由を 言っているよ。|不是换说法，是说理由。','反対の 内容では ないね。|不是相反的内容。'],'文の 終わりの「〜からだ」に 注目！|注意句尾的「〜からだ（因为）」！','「なぜなら〜からだ」は セット。前が 結果、うしろが 理由。|「なぜなら……からだ」是一套，前面是结果，后面是理由。'),
+ V('（　）に 入る ことばは どれですか。<br>冬に かれない 木も ある。（　）、マツや ツバキだ。',['たとえば','ただし','なぜなら','ところが'],['例外や 条件の つけ足しでは ないよ。|不是补充例外或条件。','「〜からだ」が ないので、理由では ないよ。|没有「〜からだ」，不是理由。','反対の ことを 言っているのでは ないよ。|不是说相反的事。'],'マツや ツバキは、「冬に かれない 木」の 何かな？|松树和山茶是「冬天不枯的树」的什么？','例を あげる ときは「たとえば」。|举例子时用「たとえば」。'));
+I('k1j','外来語|外来语',
+ V('外来語だけを 集めた ものは どれですか。',['ガラス・ボタン・スープ','いす・つくえ・本','空・山・川','読書・学校・電話'],['どれも、漢字で 書ける ことばだよ。|都是能用汉字写的词。','「そら」「やま」は 訓読みの 和語だよ。|「天空」「山」是训读的和语。','音読みの 漢字の ことばは、漢語だよ。|音读的汉字词是汉语。'],'外国（おもに ヨーロッパや アメリカ）から 入った ことばは、何で 書く？|从外国（主要是欧美）传来的词用什么写？','外来語は ふつう カタカナで 書く。ガラスは オランダ語、ボタンは ポルトガル語から。|外来语一般用片假名写。「玻璃」来自荷兰语，「纽扣」来自葡萄牙语。'),
+ V('「規則（漢語）」と 同じ 意味の 外来語は どれですか。',['ルール','マナー','きまり','チャンス'],['マナーは「行儀・作法」の 意味だよ。|マナー是「礼貌」的意思。','意味は 同じだけれど、「きまり」は 和語だよ。|意思一样，但「きまり」是和语。','チャンスは「機会」の 意味だよ。|チャンス是「机会」。'],'カタカナで 書く ことばで、スポーツでも よく 使うよ。|是用片假名写的词，体育里也常用。','きまり（和語）＝規則（漢語）＝ルール（外来語）。意味は 同じでも 感じが かわる。|和语、汉语、外来语意思相同，但语感不同。'));
+I('k1k','外来語を 言いかえる|换说外来语',
+ V('「この 計画の <u>メリット</u>を 考える」の「メリット」を 言いかえると どれですか。',['よい 点','悪い 点','目的','順番'],['それは「デメリット」だよ。|那是「デメリット（缺点）」。','「目的」は「ゴール」に 近いね。|「目的」接近「ゴール」。','順番は「オーダー」などだよ。|顺序是「オーダー」等。'],'反対の ことばは「デメリット」だよ。|反义词是「デメリット」。','メリット＝利点・よい 点。デメリット＝欠点・悪い 点。|メリット＝优点，デメリット＝缺点。'),
+ V('「くじけずに <u>チャレンジ</u>する」の「チャレンジ」を 漢字 2字の 熟語で 言いかえると どれですか。',['挑戦','機会','成功','練習'],['「機会」は「チャンス」だよ。|「机会」是「チャンス」。','「成功」は うまく いく ことだよ。|「成功」是做成了的意思。','「練習」は「トレーニング」に 近いね。|「练习」接近「トレーニング」。'],'「むずかしい ことに いどむ」と いう 意味だよ。|意思是「向难事发起挑战」。','チャレンジ＝挑戦（ちょうせん）。「挑」は「いどむ」。|チャレンジ＝挑战。'));
+I('k1l','組分け型：表現と 効果|组分考型：手法和效果',
+ V('詩「冬の 木」に 使われて <u>いない</u> 表現の くふうは どれですか。',['直喩（〜のような）','擬人法','倒置法','対句法'],['「風が どなる」「木は うでを 広げる」は 擬人法だよ。|「风怒吼」「树张开手臂」是拟人。','「見つけた／えだの 先の 小さな にぎりこぶし」は 倒置に なっているよ。|「发现了／枝头的小拳头」是倒装。','第2連の「風が 北から…」と「雪が 空から…」が 対句だよ。|第2连的「风从北…」「雪从天…」是对句。'],'詩の 中に「ような」「みたいな」は あるかな？|诗里有「像……一样」吗？','「ような」「みたいな」は 1つも ない。「にぎりこぶし」は 隠喩。|一个「像」都没有，「拳头」是隐喻。',{fig:poem2}),
+ V('詩「霜柱」の 第1連「朝の 校庭は 白い ガラスの 森だ」は、どんな 様子を 表していますか。',['一面に 立った 霜柱が、日光で きらきら 光っている 様子','校庭に、ガラスの かけらが 落ちている 様子','校庭の まわりに、高い 木が たくさん ある 様子','雪が ふって、校庭が 見えなく なった 様子'],['本物の ガラスでは なく、たとえだよ。|不是真玻璃，是比喻。','「森」も たとえだよ。題名を 思い出そう。|「森林」也是比喻，想想题目。','雪の 話は 出て こないよ。|没有写雪。'],'「ガラス」と「森」は、何の たとえかな？ 題名を 見よう。|「玻璃」和「森林」比喻什么？看题目。','たくさん 立ちならぶ 細い 霜柱を「森」、すき通って 光る 様子を「ガラス」に たとえた。|把林立的霜柱比作「森林」，把透明发光比作「玻璃」。',{fig:poem1}));
+I('k1m','接続語を 選ぶ（文章）|选接续词（文章）',
+ V('□に 入る ことばの 組み合わせは どれですか。',['A なぜなら・B たとえば','A つまり・B ただし','A たとえば・B なぜなら','A ただし・B つまり'],['Aの 文の 終わりは「〜からです」だよ。|A句尾是「〜からです」。','Aの うしろは 理由、Bの うしろは 動物の 名前だよ。|A后面是理由，B后面是动物名。','Bの うしろは、言いかえでは なく 具体的な 動物だよ。|B后面不是换说法，是具体的动物。'],'Aは 文の 終わり「〜からです」、Bは うしろの 動物の 名前が ヒント。|A看句尾「〜からです」，B看后面的动物名。','A「なぜなら〜からです」（理由）、B「たとえば」（例）。|A是理由，B是举例。',{fig:psg(null,['冬の 間、土の 中で 眠って すごす 動物が います。□A、冬は えさが 少なく、体温も 下がって しまう からです。□B、カエルや ヘビが そうです。'])}),
+ V('□に 入る ことばの 組み合わせは どれですか。',['A つまり・B ただし','A ただし・B つまり','A なぜなら・B たとえば','A たとえば・B なぜなら'],['Bの うしろは、まとめでは なく「雨の 日は のぞく」と いう 例外だよ。|B后面不是总结，是「雨天除外」。','Aの うしろに「〜から」が ないので、理由では ないよ。|A后面没有「〜から」，不是理由。','「毎日」は「月曜から 日曜まで」の 例では なく、言いかえだよ。|「每天」不是「周一到周日」的例子，是换个说法。'],'「月曜から 日曜まで」と「毎日」は 同じ こと？|「周一到周日」和「每天」是一回事吗？','A 言いかえ＝つまり、B 例外の つけ足し＝ただし。|A换说法＝「つまり」，B补充例外＝「ただし」。',{fig:psg(null,['兄は 月曜から 日曜まで、□A 毎日 走っています。□B、雨の 日は のぞきます。'])}));
+W('kw1',['先生の <u>きょか</u>を もらう。','許可','「許」の 右がわは「午」。「牛」に しない。|「許」右边是「午」，不是「牛」。'],['母の <u>ゆるし</u>を もらう。','許し','ごんべん＋午。|言字旁＋午。'],['入国を <u>きょか</u>する。','許可','「可」は「口」を 先に 書くのでは なく、横ぼうから。|「可」从横开始写。']);
+W('kw2',['<u>ひたい</u>の あせを ふく。','額','「客」＋「頁」。「がく」とも 読む。|「客」＋「頁」，也读「がく」。'],['お金の <u>がく</u>が 大きい。','額','お金の 量も 同じ 字。|金额也用这个字。'],['<u>がく</u>に 入れた 絵。','額','絵を 入れる「がく」も 同じ 字。|画框也用这个字。']);
+W('kw3',['<u>めいかい</u>な 答えを 出す。','明快','「快」は りっしんべん。はっきりして 気持ちが よい 意味。|「快」是竖心旁，意思是清楚痛快。'],['大臣は、はっきりと <u>めいげん</u>した。','明言','はっきり「言う」から「言」。「名言」は りっぱな ことば。|是明确地「说」，所以用「言」；「名言」是名句。'],['事件を <u>めいかい</u>に 説明する。','明快','「明解」と いう ことばも あるが、説明の しかたは「明快」。|也有「明解」一词，形容讲法痛快用「明快」。']);
+W('kw4',['試験に <u>ごうかく</u>する。','合格','「格」は きへん。|「格」是木字旁。'],['体力テストの <u>きろく</u>を とる。','記録','「録」は かねへん。「緑」に しない。|「録」是金字旁，别写成「緑」。'],['<u>ごうかく</u>の 知らせ。','合格','「各」の 形に 注意。|注意「各」的写法。']);
+W('kw5',['新しい <u>きろく</u>を 作る。','記録','「記」は ごんべん＋己。|「記」是言字旁＋己。'],['世界<u>きろく</u>を やぶる。','記録','「録」の 右下は「氺」。|「録」右下是「氺」。']);
+W('kw6',['牛を <u>ぼくじょう</u>に 放す。','牧場','「牧」の 左は「牛」の へん。|「牧」左边是牛字旁。'],['羊を <u>ほうぼく</u>する。','放牧','「放」と「牧」は どちらも 右が「攵」。|两个字右边都是「攵」。'],['<u>ぼくじょう</u>の 朝。','牧場','「場」の 右に 横ぼうを わすれない。|「場」右边别漏了横。']);
+W('kw7',['クラスで <u>じんぼう</u>が ある。','人望','「望」は「のぞむ」。人から したわれる こと。|「望」是「盼望」，指受人爱戴。'],['<u>きぼう</u>を すてない。','希望','「望」の 右上は「月」。|「望」右上是「月」。'],['遠くの 山を <u>のぞむ</u>。','望む','見わたす 意味の「望む」。|眺望的意思。']);
+W('kw8',['大切な 点を <u>きょうちょう</u>する。','強調','「調」は ごんべん＋周。|「調」是言字旁＋周。'],['<u>たいちょう</u>を ととのえる。','体調','体の 調子。「隊長」と まちがえない。|身体状况，别写成「隊長」。'],['<u>ちょうし</u>が よい。','調子','「子」を わすれずに。|别忘了「子」。']);
+W('kw9',['計画を <u>あらためる</u>。','改める','「己」＋「攵」。送りがなは「める」。|「己」＋「攵」，送假名是「める」。'],['文章を <u>かいりょう</u>する。（ヒント：よく する）','改良','「良」は 7画。「食」と にているので 注意。|「良」是7画，和「食」相似，要注意。'],['心を <u>あらためる</u>。','改める','「新ためる」とは 書かない。|不能写成「新ためる」。']);
+W('kw10',['犬と <u>さんぽ</u>する。','散歩','「散」の 右は「攵」。「歩」の 下は「少」。右の 点を わすれない。|「散」右边是「攵」。日语的「歩」下面是「少」，比中文的「步」多右边一点！'],['花びらが <u>ちる</u>。','散る','「散」の 訓読み。|「散」的训读。'],['公園を <u>さんぽ</u>する。','散歩','「歩」＝「止」＋「少」で 8画。|「歩」＝「止」＋「少」，共8画，和中文的「步」不同。']);
+W('kw11',['全員で <u>がっしょう</u>する。','合唱','「唱」は 口へん＋昌。|「唱」是口字旁＋昌。'],['九九を <u>となえる</u>。','唱える','送りがなは「える」。|送假名是「える」。'],['<u>がっしょう</u>コンクール','合唱','「合奏」は 楽器の とき。|「合奏」是乐器。']);
+W('kw12',['科学が <u>しんぽ</u>する。','進歩','「進」は「隹」＋しんにょう。|「進」是「隹」＋走之。'],['前へ <u>すすむ</u>。','進む','送りがなは「む」。|送假名是「む」。'],['大きな <u>しんぽ</u>が 見られる。','進歩','「歩」の 下は「少」。|「歩」下面是「少」，右边有一点。']);
+const KS1={sb:'k'};
+K('k1z','記述：詩の 表現|记述：诗的手法',{q:'詩「冬の 木」の「その 中で 春が 眠っている」とは、どういう ことですか。25字から 40字で 書きましょう。',fig:poem2,pts:['「その 中」＝冬芽（えだの 先の 芽）の 中、と わかるように 書いた|写清「里面」＝冬芽里面','春に 開く 葉や 花が、もう できている（じゅんびしている）ことを 書いた|写了春天要开的叶和花已经在准备','「〜と いう こと。」で 終わった|以「〜ということ。」结尾'],h:'「その」は 何を さす？ 「春」は 本当の 春では なく、春に なると 出てくる 何か だよ。|「その」指什么？「春天」不是真的春天，是到了春天会出来的东西。',e:'たとえの ことば（にぎりこぶし・春・眠る）を、ふつうの ことばに 直すのが コツ。|诀窍是把比喻的词（拳头、春天、睡着）换成平常的话。',model:'冬芽の 中で、春に なると 開く 葉や 花が、じっと 育つのを 待っていると いう こと。（39字くらい）'});
+ST.push({id:'k1',d:1,sb:'k',mon:'pm-k1',t:J('詩・接続語（説明）・外来語','诗・接续词（说明）・外来语'),steps:[
+ card('詩では、短い ことばで 強く 伝えるために「表現の くふう」を 使う。まず 7つ おぼえよう。|诗用「表现手法」把短短的话说得有力，先记住七种。',{fig:tb(['名前|名称','どんな くふう？|什么手法？','例|例子'],[['直喩','「ような」を 使う たとえ|用「像」的比喻','雪のような 花'],['隠喩','「ような」を 使わない たとえ|不用「像」的比喻','校庭は ガラスの 森だ'],['擬人法','人では ないものを 人のように|把物当作人','風が どなる'],['反復法','同じ ことばを くり返す|重复同一个词','さくっ さくっ'],['対句法','組み立ての 同じ 文を ならべる|并列结构相同的句子','山は 高く、海は 深い'],['倒置法','順番を 入れかえる|颠倒顺序','見つけたよ、春を'],['体言止め','名詞で 終わる|以名词结尾','ふりつもる 雪。']])}),
+ card('詩の 行の まとまりを「連」と いう。1行 あいた ところが 区切り。|诗的一段叫「连」，空一行的地方就是分界。',{fig:()=>poem1,key:P2('まず 題名、つぎに 連ごとに「何が 書いて あるか」を 考えると 読みやすい。|先看题目，再逐连想「写了什么」，就好读了。')}),
+ card('詩の 気持ちは、「うれしい」と 書いて いなくても、ことばから わかる。|诗里不写「高兴」，也能从用词看出心情。',{fig:tb(null,[['くつが 歌いだす','楽しい・はずむ 気持ち|欢快、雀跃'],['待っていて くれたんだね','親しみ・うれしさ|亲切、高兴'],['だけど','この あとに 作者の 思いが 来やすい|后面常是作者的想法']])}),
+ card('接続語（説明）は 4つ。うしろに「何が 来るか」で えらぶ。|说明的接续词有四个，看后面「来什么」来选。',{fig:tb(['接続語|接续词','うしろに 来る もの|后面是'],[['つまり・すなわち','言いかえ・まとめ|换说法、总结'],['なぜなら','理由（〜からだ）|理由'],['たとえば','例|例子'],['ただし','例外・条件|例外、条件']])}),
+ card('ことばには 3つの 種類が ある。|词语有三种。',{fig:tb(['和語','漢語','外来語'],[['きまり','規則','ルール'],['速さ','速度','スピード'],['くだもの','果実','フルーツ'],['宿屋','旅館','ホテル']],{nh:1}),key:P2('和語＝訓読み・ひらがな、漢語＝音読みの 漢字、外来語＝カタカナ。|和语＝训读、平假名；汉语＝音读汉字；外来语＝片假名。')}),
+ card('漢字の 書き取りは、紙に ゆっくり 大きく 書いてから、答えを 見よう。へん・つくり・送りがなを 1つずつ 見くらべる。|汉字先在纸上慢慢写大，再看答案。偏旁、送假名逐个对照。')],
+ ck:V('「風が 北から どなる」は、どの くふうですか。',['擬人法','直喩','体言止め','反復法'],['「ような」は ないね。|没有「像」。','「どなる」は 名詞では ないよ。|「どなる」不是名词。','くり返しは ないね。|没有重复。'],'',''),
+ prac:['k1a','k1b','k1c','k1d','k1e','k1h','k1i','k1j','k1k','kw1','kw2','kw3','kw4','kw5','kw6'],adv:['k1f','k1g','k1l','k1m','k1z'],mini:['k1a','k1c','k1f','k1h','k1i','k1j','kw7','kw8','kw9','kw10','kw11','kw12']});
+
+/* ---------- 2日目：物語 ---------- */
+const story=psg('河原の たすき',[
+'①「<ruby>補欠<rt>ほけつ</rt></ruby>のおまえが走るんだってな。」<br>大地はそう言うと、<ruby>包帯<rt>ほうたい</rt></ruby>をまいた足を引きずって、教室を出ていった。ぼくは、何も言えなかった。',
+'② 町内<ruby>駅伝<rt>えきでん</rt></ruby>の一週間前、エースの大地が足首をねんざした。代わりに、メンバーの中でいちばん走るのがおそいぼくが、最後の区間を走ることになったのだ。<u>㋐窓の外には、灰色の雲が重くたれこめていた。</u>',
+'③ 次の日の夕方、ぼくは一人で河原を走った。五分もしないうちに息が切れ、足が<ruby>鉛<rt>なまり</rt></ruby>のように重くなる。<br>「やっぱり、ぼくにはむりだ。」<br>土手にすわりこんだとき、後ろから声がした。',
+'④「うでをもっと後ろに引け。下を見るな、前を見ろ。」<br>大地だった。つえをついたまま、こわい顔で立っている。',
+'⑤「どうして、ここに。」<br>「……おれのたすきだからな。変な走り方をされたら、こまるんだよ。」<br>大地はそっぽを向いた。けれども、<u>㋑その耳は真っ赤だった。</u>',
+'⑥ それから毎日、大地は河原に来た。口は悪いが、ぼくの足がもつれると、いちばんに気づくのは大地だった。',
+'⑦ 駅伝の日、ぼくは三位でたすきを受け取った。とちゅうで二人にぬかれた。苦しい。足が止まりそうになったそのとき、<br>「うで！」<br>という大声が聞こえた。ぼくは思いきりうでを引き、顔を上げた。',
+'⑧ 結果は五位だった。<br>「ごめん。」と頭を下げるぼくのかたを、大地がぽんとたたいた。<br><u>㋒「ばか。最後まで、下を見なかったじゃないか。」</u><br>大地は、あせでぬれたたすきをていねいにたたむと、自分のポケットにしまった。',
+'⑨ <u>㋓見上げた空は、どこまでも青くすんでいた。</u>'],{long:1});
+const FS={fig:story};
+I('k2a','情景と 気持ち|景物与心情',
+ V('㋐「灰色の 雲が 重く たれこめていた」は、「ぼく」の どんな 気持ちを 表していますか。',['自分に 走れるだろうかと いう、不安で 暗い 気持ち','エースに えらばれた、うれしい 気持ち','雨で 駅伝が 中止に なるのを 喜ぶ 気持ち','大地の けがを、おもしろがる 気持ち'],['うれしいなら、明るい 空が 書かれるはずだよ。|高兴的话应该写明亮的天空。','中止の 話は、どこにも ないよ。|哪里都没写要取消。','そんな ようすは、本文に ないよ。|原文没有这种样子。'],'重い・暗い 空。「ぼく」は 何を 言えなかった？|沉重灰暗的天空，「我」当时什么也没说出来……','物語では、空や 天気が 気持ちを 表す ことが 多い（情景描写）。|故事里常用天空、天气来表现心情（情景描写）。',FS),
+ V('㋓「見上げた 空は、どこまでも 青く すんでいた」は、「ぼく」の どんな 気持ちを 表していますか。',['せいいっぱい やりきった、晴れ晴れと した 気持ち','五位だった ことが くやしくて たまらない 気持ち','もう 走らなくて よいと、ほっと しただけの 気持ち','大地を こわいと 思う 気持ち'],['くやしさだけなら、空は「青く すんで」とは 書かないね。|只有不甘的话，不会写天「蓝而清澈」。','「だけ」に 注意。大地の ことばも 受けとめているよ。|注意「只是」，还接受了大地的话。','かたを ぽんと たたかれた あとだよ。|这是被轻拍肩膀之后。'],'㋐の 空と くらべよう。灰色 → 青。気持ちは どう かわった？|和㋐的天空比，灰色→蓝色，心情怎么变了？','灰色の 雲（不安）→ 青く すんだ 空（晴れ晴れ）。はじめと 終わりの 空が 対に なっている。|灰云（不安）→清澈蓝天（晴朗），首尾的天空相互对照。',FS));
+I('k2b','行動から わかる 気持ち|从行动看心情',
+ V('㋑「その 耳は 真っ赤だった」から わかる、大地の 気持ちは どれですか。',['本当は「ぼく」を 助けに 来たので、てれくさい','「ぼく」の 走り方に、はげしく おこっている','寒い 中を 歩いて きて、つかれている','たすきを とられて、悲しんでいる'],['おこっているなら、走り方を 教えたり しないよ。|生气的话就不会教怎么跑。','つかれは「そっぽを 向く」と つながらないね。|疲劳和「扭过头去」联系不上。','「けれども」に 注目。ことばと 本心が ちがうよ。|注意「けれども（可是）」，话和真心不一样。'],'言った ことばと、体の 様子が ちがうよ。本心は どっち？|说的话和身体的样子不同，哪个是真心？','口では「こまるんだよ」と 言うが、本当は 心配で 来た。それが ばれそうで てれている。|嘴上说「会很麻烦」，其实是担心才来的，怕被看出来而害羞。',FS),
+ V('①で、大地が「補欠の おまえが 走るんだってな」と 言ったのは、どんな 気持ちからですか。',['自分が 走れなく なった くやしさ','「ぼく」が えらばれた ことを 喜ぶ 気持ち','足が なおった うれしさ','駅伝を わすれて いた おどろき'],['喜んでいるなら、すぐに 教室を 出て いくかな？|高兴的话会马上走出教室吗？','まだ 包帯を まいて、足を 引きずっているよ。|还缠着绷带拖着脚呢。','大地は エースだったね。わすれるかな？|大地是王牌，会忘记吗？'],'大地は エースだったのに、足首を…。|大地本来是王牌，可是脚踝……','エースなのに けがで 走れない。その くやしさが、きつい 言い方に 出た。|身为王牌却因伤跑不了，不甘心就说了重话。',FS));
+I('k2c','理由を さがす|找理由',
+ V('「ぼく」が 最後の 区間を 走る ことに なったのは なぜですか。',['大地が 足首を ねんざして、走れなく なったから','走るのが いちばん 速かったから','自分から 走りたいと 言ったから','大地が「ぼく」を すいせんしたから'],['②に「いちばん 走るのが おそい」と あるよ。|②写着「跑得最慢」。','自分で 言ったとは 書いて いないよ。|没写是自己要求的。','すいせんしたとは、どこにも 書いて いないよ。|哪里都没写推荐。'],'②の「代わりに」の 前を 読もう。|读②里「代わりに（代替）」前面的话。','「代わりに」の 前に、理由が 書いて ある。|「代わりに」前面写着理由。',FS),
+ V('⑦で、「ぼく」が 顔を 上げて また 走れたのは なぜですか。',['大地の「うで！」と いう 声で、練習を 思い出したから','三位で たすきを 受け取ったから','二人に ぬかれて、らくに なったから','ゴールが、すぐ 目の前に 見えたから'],['受け取ったのは、もっと 前の ことだよ。|接过绶带是更早的事。','「苦しい」と 書いて あるよ。|写着「好难受」。','ゴールが 見えたとは 書いて いないよ。|没写看到终点。'],'足が 止まりそうに なった「その とき」、何が あった？|脚快停下的「那时」发生了什么？','「うで！」は ④で 教わった こと。二人で 練習した 日々と つながっている。|「手臂！」是④里教的，和两人练习的日子相连。',FS));
+I('k2d','気持ちの 変化|心情变化',
+ V('「ぼく」の 気持ちの 変化として 正しいものは どれですか。',['不安・あきらめ → 前を 向いて がんばる → 晴れ晴れ','自信 → いかり → くやしさ','喜び → 不安 → 悲しみ','たいくつ → おどろき → いかり'],['はじめは「何も 言えなかった」だよ。自信は あったかな？|一开始「什么也没说出来」，有自信吗？','さいごの 空は「青く すんで」いたね。|最后的天空「蓝而清澈」。','「むりだ」は たいくつの ことばでは ないよ。|「不行」不是无聊的话。'],'②の 空、③の ことば、⑦の 動き、⑨の 空を 順番に 見よう。|按顺序看②的天空、③的话、⑦的动作、⑨的天空。','「むりだ」（あきらめ）→「うでを 引き、顔を 上げた」（がんばる）→「青く すんだ 空」（晴れ晴れ）。|「不行」→「抬起头」→「清澈蓝天」。',FS),
+ V('大地の「ぼく」に 対する 気持ちは、どう かわりましたか。',['くやしくて きつく 当たった → がんばりを みとめた','みとめていた → きらいに なった','はじめから さいごまで、ずっと おこっていた','はじめから さいごまで、まったく 関心が なかった'],['さいごに、かたを ぽんと たたいているよ。|最后轻拍了肩膀。','たすきを ていねいに たたんだのは、おこっている 人かな？|仔细叠好绶带的人是在生气吗？','毎日 河原に 来ていたね。|他每天都来河边。'],'①の ことばと、⑧の ことばと 行動を くらべよう。|比较①的话和⑧的言行。','「最後まで、下を 見なかった」は、「ぼく」の がんばりを 見ていて、みとめた ことば。|「到最后都没低头」说明他一直看着并认可了。',FS));
+I('k2e','セリフに こめた 気持ち|台词里的心情',
+ V('㋒「ばか。最後まで、下を 見なかったじゃないか。」に こめられた 気持ちは どれですか。',['あやまる ことは ない、よく がんばったと たたえる 気持ち','五位に 落ちた ことを せめる 気持ち','下を 見なかった ことを しかる 気持ち','「ぼく」を ばかに して わらう 気持ち'],['せめるなら「ぬかれた じゃないか」と 言うよね。|责备的话会说「被超过了吧」。','「下を 見るな」と 教えたのは 大地だよ。|教他「别低头」的就是大地。','かたを ぽんと たたき、たすきを ていねいに あつかっているよ。|轻拍肩膀，还仔细对待绶带。'],'「下を 見るな」は だれが 教えた こと？ それが できたんだね。|「别低头」是谁教的？他做到了呢。','ことばは「ばか」でも、中身は ほめことば。前後の 行動と いっしょに 読もう。|虽然说「笨蛋」，内容却是夸奖，要结合前后动作读。',FS));
+I('k2f','人物の 人がら|人物性格',
+ V('大地は、どんな 人物だと 考えられますか。',['口は 悪いが、仲間思いの 人物','いつも にこにこして、だれにでも やさしい ことばを かける 人物','人の 失敗を 喜ぶ、いじわるな 人物','駅伝には、まったく きょうみの ない 人物'],['「こわい 顔で 立っている」と あったね。|写着「板着脸站着」。','毎日 練習に つきあったのは、いじわるかな？|每天陪练是坏心眼吗？','「おれの たすき」と 言っているよ。|他说「我的绶带」。'],'⑥に、大地の 人がらが わかる 1文が あるよ。|⑥里有一句能看出大地的性格。','「口は 悪いが、…いちばんに 気づくのは 大地だった」が 手がかり。|⑥的「嘴虽坏……最先发现的是大地」是线索。',FS));
+I('k2g','主題|主题',
+ V('この 物語の 主題（いちばん 伝えたい こと）に 近いものは どれですか。',['仲間に ささえられて、苦手な ことに 向き合う 強さ','一位に ならなければ、努力は むだだと いう こと','けがを しないように、気を つける 大切さ','補欠は、試合に 出ない ほうが よいと いう こと'],['五位でも、さいごの 空は 青かったね。|虽是第五名，最后天空是蓝的。','ねんざは きっかけで、中心では ないよ。|扭伤只是起因，不是中心。','「ぼく」は 走って、よかったと 思っているね。|「我」觉得跑了很好。'],'「ぼく」は 何を のりこえた？ だれの おかげ？|「我」克服了什么？多亏了谁？','主題は、主人公の 変化と、その きっかけから 考える。|主题要从主人公的变化和契机来想。',FS),
+ V('⑧で、大地が たすきを ていねいに たたみ、ポケットに しまったのは なぜですか。',['「ぼく」が がんばって 運んだ たすきを、大切に 思ったから','あせで よごれたので、すてようと 思ったから','「ぼく」に、もう 二度と さわらせたく ないから','たすきを、だれかに 売ろうと 思ったから'],['すてる ものを、ていねいに たたむかな？|要扔的东西会仔细叠吗？','かたを たたいて みとめた あとだよ。|这是拍肩认可之后。','そんな 話は 本文に ないよ。|原文没有这种内容。'],'「ていねいに」と いう ことばから、気持ちを 考えよう。|从「仔细地」这个词想心情。','「ていねいに」に、「ぼく」の がんばりと 仲間の たすきを 大切に する 気持ちが 出ている。|「仔细地」表现出珍惜「我」的努力和大家的绶带。',FS));
+I('k2h','接続語（並立・添加）|接续词（并列・添加）',
+ V('（　）に 入る ことばは どれですか。<br>兄は 足が 速い。（　）、泳ぎも とくいだ。',['しかも','しかし','だから','なぜなら'],['反対の ことでは ないね。どちらも とくいな ことだよ。|不是相反的事，两个都是擅长的。','足が 速い「から」泳げる わけでは ないね。|不是「因为」跑得快所以会游泳。','うしろは 理由では ないよ。|后面不是理由。'],'前の ことに、もう 1つ つけ加えているよ。|在前面的事上又加了一个。','つけ加える＝添加「そして・それに・しかも・そのうえ・さらに」。|表示添加：「そして・それに・しかも・そのうえ・さらに」。'),
+ V('（　）に 入る ことばは どれですか。<br>道に まよった。（　）、雨まで ふって きた。',['そのうえ','ところが','だから','つまり'],['「ところが」は、思っていた ことと 反対の ことが 来るよ。悪い ことに、悪い ことが 重なっているね。|「ところが」后面是出乎意料的相反情况，这里是坏事加坏事。','まよった「から」雨が ふった わけでは ないよ。|不是「因为」迷路才下雨。','言いかえでは ないね。|不是换个说法。'],'「雨<u>まで</u>」の「まで」が ヒント。|「雨<u>まで</u>」的「まで（连……都）」是提示。','同じ 方向の ことが 重なる ときは「そのうえ」「しかも」。|同方向的事叠加时用「そのうえ」「しかも」。'));
+I('k2i','並立と 逆接|并列与转折',
+ V('（　）に 入る ことばは どれですか。<br>この 図書館では、本を 借りられます。（　）、CDを 聞く ことも できます。',['また','けれども','すると','ただし'],['反対の ことでは ないね。|不是相反的事。','「すると」は、つぎに おきた ことを 言う ときだよ。|「すると」用来说接着发生的事。','条件や 例外では ないよ。|不是条件或例外。'],'2つの できる ことを、同じように ならべているよ。|把两件能做的事并排说。','ならべる＝並立「また・および・ならびに」。|表示并列：「また・および・ならびに」。'),
+ V('「（　）」に「しかも」を <u>入れられない</u> 文は どれですか。',['一生けんめい 練習した。（　）、負けてしまった。','この 店は 安い。（　）、とても おいしい。','今日は 寒い。（　）、風も 強い。','この 本は おもしろい。（　）、ためになる。'],['「安い」と「おいしい」は、どちらも よい 点。つけ加えられるね。|「便宜」和「好吃」都是优点，可以添加。','「寒い」と「風が 強い」は、同じ 方向だよ。|「冷」和「风大」是同一方向。','「おもしろい」と「ためになる」は、どちらも よい 点だよ。|「有趣」和「有用」都是优点。'],'前と うしろが、反対の 内容に なっている 文を さがそう。|找前后内容相反的句子。','「練習した」のに「負けた」は 反対なので、逆接「しかし・けれども・ところが」。|「练习了」却「输了」是相反，用转折「しかし」等。'));
+I('k2j','主語を さがす|找主语',
+ V('「主語」は どれですか。<br>ぼくの 妹も 先週から ピアノを 習っている。',['妹も','ぼくの','ピアノを','先週から'],['「ぼくの」は「妹」を くわしく する ことばだよ。|「我的」是修饰「妹妹」的。','「ピアノを」は「何を」だよ。|「钢琴」是「什么（宾语）」。','「先週から」は「いつから」だよ。|「从上周」是「从什么时候」。'],'まず 述語「習っている」を 見つけて、「だれが？」と 聞こう。|先找谓语「习っている」，再问「谁？」','主語は「〜は」「〜が」だけでは ない。「〜も」も 主語に なる。|主语不只是「〜は」「〜が」，「〜も」也能做主语。'),
+ V('「主語」は どれですか。<br>とても きれいだね、山から 見る 朝日は。',['朝日は','山から','とても','きれいだね'],['「山から」は「見る」を くわしく する ことばだよ。|「从山上」修饰「看」。','「とても」は「きれいだ」を くわしく する ことばだよ。|「很」修饰「漂亮」。','「きれいだね」は「どんなだ」、つまり 述語だよ。|「漂亮」是「怎么样」，是谓语。'],'順番が 入れかわっているよ。「何が きれい？」と 聞こう。|顺序颠倒了，问「什么漂亮？」','倒置の 文は、ふつうの 順番に 直す。「山から 見る 朝日は、とても きれいだね」。|倒装句先改回正常顺序。'));
+I('k2k','主語が ない 文・述語|没有主语的句子・谓语',
+ V('「主語」が 書かれて <u>いない</u> 文は どれですか。',['昨日、おばあちゃんに 手紙を 書いた。','昨日、おばあちゃんから 手紙が とどいた。','おばあちゃんは、手紙を 書くのが 好きだ。','わたしも、おばあちゃんに 手紙を 書いた。'],['「手紙が」が 主語だよ。|「手紙が」是主语。','「おばあちゃんは」が 主語だよ。|「おばあちゃんは」是主语。','「わたしも」が 主語だよ。|「わたしも」是主语。'],'述語を 見つけて、「だれが・何が」に 当たる ことばが あるか たしかめよう。|找到谓语，看有没有「谁／什么」。','「書いた」のは「わたし」だが、書かれて いない。日本語では よく 省略される。|写的人是「我」但没写出来，日语里常省略。'),
+ V('線の ことばが くわしく している（かかる）のは どれですか。<br><u>もし</u> 明日 雨が ふったら、遠足は 中止です。',['ふったら','明日','雨が','中止です'],['「もし 明日」だけでは、意味が 通らないね。|只有「如果明天」意思不通。','「もし 雨が」だけでは、まだ 足りないよ。|只有「如果雨」还不够。','「もし 中止です」と つなげて 読んでみよう。変だね。|连起来读「如果取消」很奇怪。'],'すぐ となりの ことばとは かぎらないよ。1つずつ つなげて 読もう。|不一定是紧挨着的词，逐个连起来读。','「もし〜たら」は セット。決まった 言い方に なる 副詞は、遠くに かかる ことが 多い。|「もし……たら」是一套。有固定搭配的副词常修饰远处的词。'));
+I('k2l','ことわざ①|谚语①',
+ V('（　）に 入る ことばは どれですか。<br>（　）取らず（ちがう ものを 両方 ねらって、どちらも 手に 入らない こと）',['虻蜂（あぶはち）','二兎（にと）','猫に（ねこに）','花より（はなより）'],['「二兎を 追う 者は 一兎をも 得ず」と 意味は 同じだけれど、形が ちがうよ。|和「追两兔者一兔不得」意思一样，但形式不同。','「猫に 小判」だね。|那是「猫に小判」。','「花より だんご」だね。|那是「花より団子」。'],'さす 虫が 2ひき 入るよ。|放进两只会蜇人的虫。','「虻蜂取らず」＝「二兎を 追う 者は 一兎をも 得ず」。よくばると 両方 失う。|虻蜂取らず＝二兔を追う者は一兔をも得ず，贪心就两头落空。'),
+ V('（　）に 入る ことばは どれですか。<br>瓜の つるに（　）は ならぬ（ふつうの 親から、とびぬけた 子は 生まれない）',['なすび','きゅうり','かぼちゃ','すいか'],['きゅうりは 瓜の なかまだから、「ならぬ」とは 言えないね。|黄瓜是瓜类，不能说「不结」。','かぼちゃも 瓜の なかまだよ。|南瓜也是瓜类。','すいかも 瓜の なかまだよ。|西瓜也是瓜类。'],'瓜の なかまでは ない、むらさき色の 野菜だよ。|不是瓜类、紫色的蔬菜。','「かえるの 子は かえる」と にた 意味。反対の 意味は「とびが たかを 生む」。|和「青蛙的孩子是青蛙」相近；相反的是「鸢生鹰」。'));
+I('k2m','ことわざ②|谚语②',
+ V('「まだ 手に 入って いない ものを あてに して、計画を 立てる こと」を 表す ことわざは どれですか。',['とらぬ たぬきの 皮算用','火中の くりを 拾う','ねこの 手も 借りたい','おにに 金棒'],['これは「他人の ために、きけんを おかす」だよ。|这是「为别人冒险」。','これは「とても いそがしい」だよ。|这是「忙得不可开交」。','これは「強い ものが、さらに 強く なる」だよ。|这是「如虎添翼」。'],'まだ つかまえて いない 動物の 話だよ。|说的是还没抓到的动物。','つかまえる 前から、皮を 売った お金を 計算している 様子。|还没抓到就在算卖皮的钱。'),
+ V('「火中の くりを 拾う」の 意味は どれですか。',['他人の ために、きけんな ことを する','よくばって、どちらも 手に 入らない','小さい ころの くせは、年を とっても なおらない','中途半端で、役に 立たない'],['それは「虻蜂取らず」だよ。|那是「虻蜂取らず」。','それは「すずめ 百まで おどり わすれず」だよ。|那是「すずめ百まで踊り忘れず」。','それは「帯に 短し たすきに 長し」だよ。|那是「帯に短したすきに長し」。'],'火の 中に 手を 入れたら、どうなる？ しかも、くりを 食べるのは 別の 人だよ。|把手伸进火里会怎样？而且吃栗子的是别人。','さるに おだてられた ねこが、火の 中の くりを 拾って やけどを した お話から。|来自猫被猴子哄着从火里取栗而烫伤的故事。'));
+I('k2n','ことわざ③|谚语③',
+ V('「この 箱は 本を 入れるには 小さく、筆箱に するには 大きい。」に 合う ことわざは どれですか。',['帯に 短し たすきに 長し','すずめ 百まで おどり わすれず','石の 上にも 三年','ちりも つもれば 山と なる'],['これは「小さい ころの くせは ぬけない」だよ。|这是「小时候的习惯改不掉」。','これは「がまんすれば、いつか 成功する」だよ。|这是「坚持终会成功」。','これは「小さな ことも、重なれば 大きく なる」だよ。|这是「积少成多」。'],'「どちらにも ちょうど よく ない」と いう ことだね。|意思是「两边都不合适」。','中途半端で、何の 役にも 立たない こと。|不上不下，哪样都用不上。'),
+ V('「すずめ 百まで おどり わすれず」と、にた 意味の ことわざは どれですか。',['三つ子の たましい 百まで','さるも 木から 落ちる','急がば 回れ','犬も 歩けば ぼうに 当たる'],['これは「名人でも 失敗する」だよ。|这是「高手也会失误」。','これは「あわてず、たしかな 方法が よい」だよ。|这是「欲速则不达」。','これは「何かを すると、思わぬ ことに 出会う」だよ。|这是「做点什么就会遇到意外的事」。'],'同じ「百まで」が つくよ。|同样带有「百まで」。','どちらも「小さい ころに 身に ついた ことは、年を とっても かわらない」。|都是「小时候养成的，老了也不会变」。'));
+W('kw13',['こん虫<u>さいしゅう</u>に 行く。','採集','「採」は てへん。「菜」「彩」と まちがえない。|「採」是提手旁，别和「菜」「彩」混。'],['山で きのこを <u>とる</u>。（ヒント：さいしゅう）','採る','採集の「採」。「取る」と 使い分け。|采集的「採」，和「取る」区分。'],['植物を <u>さいしゅう</u>する。','採集','「集」は「隹」＋「木」。|「集」是「隹」＋「木」。']);
+W('kw14',['2つの 液を <u>こんごう</u>する。','混合','「混」は さんずい＋昆。|「混」是三点水＋昆。'],['道が <u>こんざつ</u>する。','混雑','「雑」の 右は「隹」。|「雑」右边是「隹」。'],['赤と 白を <u>まぜる</u>。（ヒント：こんごう）','混ぜる','送りがなは「ぜる」。|送假名是「ぜる」。']);
+W('kw15',['<u>かいてい</u>の トンネル','海底','「底」は まだれ。下の 横ぼうを わすれない。|「底」是广字头，别漏了下面的横。'],['箱の <u>そこ</u>を 見る。','底','「低」（にんべん）と まちがえない。|别写成单人旁的「低」。'],['<u>かいてい</u>火山','海底','「底」の さいごの 横ぼうに 注意。|注意「底」最后一横。']);
+W('kw16',['クラスが <u>けっそく</u>する。','結束','「束」の まん中は「口」。|「束」中间是「口」。'],['<u>はなたば</u>を おくる。','花束','「束」は「たば」とも 読む。|「束」也读「たば」。'],['チームの <u>けっそく</u>が 強い。','結束','「結」は いとへん＋吉。|「結」是绞丝旁＋吉。']);
+W('kw17',['雨でも 試合を <u>ぞっこう</u>する。','続行','「続」は いとへん＋売。|「続」是绞丝旁＋売。'],['<u>れんぞく</u>して 勝つ。','連続','「続」と「読」を まちがえない。|别把「続」写成「読」。'],['会議を <u>ぞっこう</u>する。','続行','「行」を わすれずに。|别忘了「行」。']);
+W('kw18',['消息を <u>たつ</u>。（ヒント：つづいていた ものが なくなる）','絶つ','「絶」は いとへん＋色。|「絶」是绞丝旁＋色。'],['あまい ものを <u>たつ</u>。（ヒント：やめる・ことわる）','断つ','「断」は 自分から やめる とき。|「断」是自己主动戒掉。'],['連絡を <u>たつ</u>。（ヒント：ぜつ）','絶つ','「絶対」の「絶」。|「絶対」的「絶」。']);
+W('kw19',['薬が <u>きく</u>。','効く','効果の「効」。「聞く」では ない。|效果的「効」，不是「聞く」。'],['<u>こうか</u>が ある。','効果','「効」は「交」＋「力」。|「効」是「交」＋「力」。'],['かぜに <u>きく</u> 薬。','効く','右は「力」。「刀」に しない。|右边是「力」，不是「刀」。']);
+W('kw20',['教えを <u>とく</u>。','説く','説明の「説」。「解く」は 問題の とき。|说明的「説」；解题用「解く」。'],['くわしく <u>せつめい</u>する。','説明','ごんべん＋兌の 形。|言字旁。'],['大切さを <u>とく</u>。','説く','話して 聞かせる「説く」。|讲给人听的「説く」。']);
+W('kw21',['長い 年月を <u>へる</u>。','経る','時間が すぎる「経る」。|时间经过的「経る」。'],['体重が <u>へる</u>。','減る','少なく なる「減る」。さんずい。|变少的「減る」，三点水。'],['京都を <u>へて</u> 大阪に 行く。','経て','通っていく「経る」。いとへん。|经过的「経る」，绞丝旁。']);
+W('kw22',['<u>じんこう</u>の 湖。（ヒント：人が 作った）','人工','「人口」は 人の 数。|「人口」是人数。'],['町の <u>じんこう</u>が ふえる。','人口','「人工」と 使い分け。|和「人工」区分。'],['<u>じんこう</u>えい星','人工','人が 作った 星だから「工」。|人造的，所以用「工」。']);
+K('k2z','記述：気持ちの 理由|记述：心情的理由',{q:'㋑「その 耳は 真っ赤だった」と ありますが、それは なぜですか。「心配」と いう ことばを 使って、30字から 45字で 書きましょう。',fig:story,pts:['大地の 本心（「ぼく」が 心配で 見に 来た・助けに 来た）を 書いた|写了大地的真心（担心「我」才来的）','てれくさい・はずかしい気持ちを 書いた|写了害羞的心情','「〜から。」で 終わった|以「〜から。」结尾','「心配」と いう ことばを 使った|用了「心配」这个词'],h:'理由は 2つに 分けて 考えよう。「なぜ 河原に 来た？」と「それを かくしたい 気持ちは？」|分两部分想：「为什么来河边？」和「想隐藏它的心情是？」',e:'「なぜですか」には「〜から。」で 答える。気持ちの ことば（てれくさい）を かならず 入れる。|「为什么」用「〜から。」回答，一定要写上表示心情的词（害羞）。',model:'本当は「ぼく」が 心配で 河原に 来たのに、それを 知られるのが てれくさかったから。（36字くらい）'});
+ST.push({id:'k2',d:2,sb:'k',mon:'pm-k2',t:J('物語・接続語（並立・添加）・ことわざ','故事・接续词（并列、添加）・谚语'),steps:[
+ card('物語は「だれが・いつ・どこで・何を した」を おさえながら 読む。場面が かわる ところに 線を 引こう。|读故事要抓住「谁、何时、何地、做了什么」，在场面变化处画线。',{fig:tb(['見る ところ|看哪里','目じるし|标志'],[['場面の 変わり目|场面变化','次の 日・駅伝の 日・それから 毎日|第二天、比赛那天、从那以后每天'],['気持ちの ことば|心情词','うれしい・くやしい・ほっと する|高兴、不甘、松口气'],['行動・表情|行动、表情','うつむく・顔を 上げる・耳が 赤い|低头、抬头、耳朵红'],['情景（空・天気）|景物','灰色の 雲・青く すんだ 空|灰云、清澈蓝天']])}),
+ card('気持ちは「きっかけ → 気持ち → 行動」の 順番で 考える。|心情按「起因→心情→行动」来想。',{fig:()=>sv(440,84,[['きっかけ|起因',74,'#a5d8ff'],['気持ち|心情',220,'#ffd43b'],['行動・ことば|行动、话语',366,'#b2f2bb']].map(([t,x,c],i)=>rc(x-62,22,124,40,{f:c,c:KC,r:8,w:1.6})+tx(x,48,L2(t),{fs:15,col:'#222'})+(i<2?tx(x+73,49,'→',{fs:20}):'')).join(''),500),key:P2('記述では「きっかけ」と「気持ち」の 両方を 書くと、点が もらえる！|记述题把「起因」和「心情」都写上才能得分！')}),
+ card('接続語（並立・添加）は、同じ 方向の ことを ならべたり、つけ加えたり する。|并列、添加的接续词把同方向的事并排或加上去。',{fig:tb(null,[['並立（ならべる）|并列','また・および・ならびに'],['添加（つけ加える）|添加','そして・それに・しかも・そのうえ・さらに'],['くらべよう：逆接|对比：转折','しかし・けれども・ところが']])}),
+ card('ことわざは、絵を 思いうかべて、意味と いっしょに おぼえる。|谚语要想象画面，连意思一起记。',{fig:tb(null,[['虻蜂取らず','よくばって、両方 失う|贪心两头空'],['瓜の つるに なすびは ならぬ','ふつうの 親から、とびぬけた 子は 生まれない|平凡父母生不出超凡孩子'],['とらぬ たぬきの 皮算用','手に 入る 前から あてに する|还没到手就盘算'],['火中の くりを 拾う','他人の ために きけんを おかす|为别人冒险'],['すずめ 百まで おどり わすれず','小さい ころの くせは かわらない|小时候的习惯不会变'],['帯に 短し たすきに 長し','中途半端で 役に 立たない|不上不下用不上']])}),
+ card('主語・述語は、かならず「述語」から さがす。それから「だれが？ 何が？」と 聞く。|找主语谓语，一定从「谓语」开始，再问「谁？什么？」',{fig:tb(null,[['「〜も」も 主語|「〜も」也是主语','妹<b>も</b> 習っている'],['倒置|倒装','きれいだね、<b>朝日は</b>。'],['省略|省略','昨日 手紙を 書いた。（わたしが）|昨天写了信。（我）']])})],
+ ck:V('物語で、登場人物の 気持ちが わかる 手がかりに <u>ならない</u>ものは どれですか。',['本文の 文字の 大きさ','行動や 表情','セリフ（話した ことば）','空や 天気の 様子'],['「耳が 赤い」から 気持ちが わかるね。|「耳朵红」就能看出心情。','話し方にも 気持ちが 出るよ。|说话方式也会流露心情。','灰色の 雲と 青い 空を 思い出そう。|想想灰云和蓝天。'],'',''),
+ prac:['k2a','k2b','k2c','k2h','k2i','k2j','k2k','k2l','k2m','k2n','kw13','kw14','kw15','kw16','kw17'],adv:['k2d','k2e','k2f','k2g','k2z'],mini:['k2h','k2i','k2j','k2k','k2l','k2m','kw18','kw19','kw20','kw21','kw22','kw13']});
+/* ---------- 3日目：説明文（予習） ---------- */
+const setsu=psg('ふくらすずめの ひみつ',[
+'① 冬の朝、すずめがまるくふくらんでいるのを見たことがあるだろうか。太ったのではない。羽を立て、羽と羽の間に空気をためこんでいるのだ。このようなすずめを「ふくらすずめ」とよぶ。',
+'② では、空気をためると、なぜあたたかいのだろうか。',
+'③ そのひみつは、空気の<ruby>性質<rt>せいしつ</rt></ruby>にある。空気は、鉄や水とくらべて、熱をとても伝えにくい。だから、体のまわりに空気のかべがあれば、体の熱は外ににげにくくなる。',
+'④ ただし、<u>㋐それ</u>は空気が動かないときの話である。風がふくと、体のまわりであたためられた空気がどこかへ行き、代わりに冷たい空気がやってくる。風の強い日に、気温以上に寒く感じるのは、<u>㋑そのため</u>だ。',
+'⑤ つまり、大切なのは「動かない空気」をつくることなのである。すずめの細かい羽は、空気を小さく区切って、動けなくしている。',
+'⑥ わたしたちのくらしにも、<u>㋒この仕組み</u>は生かされている。たとえば、セーターやふとんは、細いせんいの間に空気をとじこめている。二重まどは、二まいのガラスの間に、うすい空気の<ruby>層<rt>そう</rt></ruby>をはさんでいる。',
+'⑦ 目に見えない空気は、ふだんは気にもとめられない。しかし、その空気をうまくつかまえることで、鳥も人も、冬の寒さをのりこえてきたのである。'],{long:1});
+const FT={fig:setsu};
+I('k3a','問いの 段落|提问的段落',
+ V('この 文章で、「問い」を 出している 段落は どれですか。',['②','①','③','⑦'],['①にも「だろうか」が あるけれど、話の 始まりの よびかけだよ。文章の 中心に なる「なぜ」は？|①也有「だろうか」，但只是开头的招呼。成为中心的「为什么」在哪？','③は、答えの 始まりだよ。|③是回答的开始。','⑦は、まとめの 段落だよ。|⑦是总结段。'],'「なぜ〜だろうか」と いう 文を さがそう。|找「なぜ……だろうか」的句子。','説明文は「問い → 答え → 例 → まとめ」の 順番が 多い。問いを 見つけると、答えも さがしやすい。|说明文常按「提问→回答→例子→总结」，找到问题就容易找答案。',FT),
+ V('②の 問い「空気を ためると、なぜ あたたかいのだろうか」の 答えの 中心は どれですか。',['空気は 熱を 伝えにくく、動かない 空気が 体の 熱を にがさないから','空気は、鉄や 水より 熱を よく 伝えるから','すずめが、冬に なると 太るから','風が、体の まわりに あたたかい 空気を 運んで くるから'],['③を もう一度 読もう。「伝えにくい」だよ。|再读③，是「不易传热」。','①に「太ったのでは ない」と あるよ。|①写着「不是变胖了」。','④に、風が ふくと どう なるか 書いて あるよ。|④写了刮风会怎样。'],'③と ⑤を 合わせて 考えよう。|把③和⑤合起来想。','③「熱を 伝えにくい」＋⑤「動かない 空気を つくる」。|③「不易传热」＋⑤「制造不动的空气」。',FT));
+I('k3b','指示語|指示词',
+ V('㋐「それ」は、何を さしていますか。',['体の まわりに 空気の かべが あれば、体の 熱が にげにくい こと','すずめが まるく ふくらんで いる こと','空気が 動くと、冷たい 空気が やって くる こと','鉄や 水が、熱を 伝えにくい こと'],['もっと すぐ 前を 見よう。③の さいごの 文だよ。|看更近的前面，③的最后一句。','それは ㋐の あとに 出てくる 内容だよ。|那是㋐后面才出现的内容。','伝えにくいのは「空気」だよ。|不易传热的是「空气」。'],'指示語の 答えは、すぐ 前に ある ことが 多いよ。|指示词的答案多在紧挨着的前面。','㋐に 入れて 読んで たしかめる：「体の 熱が にげにくい のは、空気が 動かない ときの 話で ある」。|把答案代入㋐读一读来验证。',FT),
+ V('㋒「この 仕組み」は、何を さしていますか。',['空気を 小さく 区切って、動けなく する 仕組み','風で あたたかい 空気を 運ぶ 仕組み','羽を 広げて、速く 飛ぶ 仕組み','鉄で 熱を 伝える 仕組み'],['風で 動くと、あたためられた 空気は にげて しまうよ。|被风吹动，热空气就跑了。','飛ぶ 話は 出て こないよ。|没提到飞。','鉄は、くらべる ために 出てきただけだよ。|铁只是用来比较的。'],'すぐ 前の 段落⑤の、すずめの 羽の はたらきを 読もう。|读前一段⑤，羽毛的作用。','⑤「空気を 小さく 区切って、動けなく している」。セーターや ふとんも 同じ。|⑤「把空气分成小块，让它动不了」，毛衣和被子也一样。',FT));
+I('k3c','段落の 要点|段落要点',
+ V('④の 段落の 要点は どれですか。',['空気が 動くと、あたためられた 空気が にげて 寒く なる','風の 強い 日は、いつもより 気温が 高い','空気は、鉄や 水より 熱を 伝えにくい','すずめは、風の 日には 飛ばない'],['「気温以上に 寒く 感じる」と 書いて あるよ。|写着「感觉比气温还冷」。','それは ③の 要点だよ。|那是③的要点。','本文に 書いて いないよ。|原文没有写。'],'④は「ただし」で 始まるね。どんな 条件の 話かな？|④以「ただし（不过）」开头，说的是什么条件？','要点は、くり返される ことばと、中心の 文で とらえる。④は「空気が 動くと」の 話。|要点看反复出现的词和中心句，④讲「空气一动」。',FT),
+ V('⑤の 段落の はたらきは どれですか。',['③と ④を まとめて、大切な ことを 言っている','新しい 問いを 出している','くらしの 中の 例を あげている','文章 全体を しめくくっている'],['問いを 出しているのは ②だよ。|提问的是②。','例を あげているのは ⑥だよ。|举例的是⑥。','しめくくりは ⑦だよ。|结尾是⑦。'],'⑤は「つまり」で 始まるよ。「つまり」の はたらきは？|⑤以「つまり」开头，它有什么作用？','「つまり」は、前の 内容を まとめる・言いかえる 接続語。|「つまり」用来总结、换说前面的内容。',FT));
+I('k3d','例の 段落|举例的段落',
+ V('⑥の 段落で、あげられて <u>いない</u> 例は どれですか。',['ストーブ','セーター','ふとん','二重まど'],['「細い せんいの 間に」の 前に 出てくるよ。|出现在「细纤维之间」前面。','セーターと いっしょに 出てくるよ。|和毛衣一起出现。','「二まいの ガラスの 間に」の ところだよ。|在「两块玻璃之间」那里。'],'⑥を もう一度 読んで、1つずつ 見つけよう。|再读⑥，一个个找。','どれも「空気を とじこめる」もの。ストーブは 熱を 出す もので、仕組みが ちがう。|都是「关住空气」的东西；暖炉是发热的，原理不同。',FT),
+ V('⑥の「二重まど」の 例は、何を 説明する ために 出されていますか。',['動かない 空気が、くらしの 中でも 役立っている こと','ガラスは、熱を まったく 通さない こと','昔の 家が、とても 寒かった こと','まどは、大きい ほうが よい こと'],['ガラスでは なく、間の「空気の 層」が 主役だよ。|主角不是玻璃，是中间的「空气层」。','昔の 家の 話は 出て こないよ。|没提以前的房子。','大きさの 話は 出て こないよ。|没提大小。'],'⑥の さいしょの 1文を 読もう。|读⑥的第一句。','例は、すぐ 前や さいしょの 文（中心の 文）を 説明する ために ある。|例子是用来说明中心句的。',FT));
+I('k3e','要旨|主旨',
+ V('この 文章の 要旨（筆者が いちばん 言いたい こと）は どれですか。',['鳥も 人も、動かない 空気を 利用して 寒さを ふせいで きた','すずめは、冬に なると 太るので かわいらしい','二重まどは、とても ねだんが 高い','風の 強い 日は、外に 出ない ほうが よい'],['①に「太ったのでは ない」と あるね。|①写着「不是变胖了」。','ねだんの 話は 出て こないよ。|没提价钱。','そのような すすめは 書いて いないよ。|没有这样的建议。'],'まとめの 段落⑦を 読もう。くり返し 出る ことばは？|读总结段⑦，反复出现的词是？','要旨は、まとめの 段落（多くは さいご）に 出やすい。くり返し 出る「空気」が キーワード。|主旨多在总结段（常是最后），反复出现的「空气」是关键词。',FT),
+ V('この 文章の 内容に <u>合わない</u>ものは どれですか。',['空気が 動く ほど、体の 熱は にげにくく なる','すずめは、羽を 立てて 空気を ためる','空気は、水より 熱を 伝えにくい','ふとんは、せんいの 間に 空気を とじこめる'],['①に 書いて あるよ。|①里写着。','③に 書いて あるよ。|③里写着。','⑥に 書いて あるよ。|⑥里写着。'],'1つずつ、本文の どの 段落に あるか さがそう。「合わない」ものだよ。|逐条找在原文哪一段，要选「不符合」的。','④「風が ふくと、あたためられた 空気が どこかへ 行く」。動くと、熱は にげやすく なる。|④写着风一吹热空气就跑了，空气一动热更容易散失。',FT));
+I('k3g','接続語（選択）|接续词（选择）',
+ V('（　）に 入る ことばは どれですか。<br>電車で 行きますか。（　）、バスで 行きますか。',['それとも','そして','だから','たとえば'],['「そして」だと、両方に 乗る ことに なるよ。|用「そして」就变成两个都坐了。','前が 理由には なって いないね。|前面不是理由。','バスは 電車の 例では ないよ。|公交不是电车的例子。'],'どちらか 1つを えらぶ 聞き方だよ。|是让人二选一的问法。','質問の 文で どちらかを えらぶ＝「それとも」。|疑问句里二选一用「それとも」。'),
+ V('（　）に 入る ことばは どれですか。<br>黒（　）青の ペンで 書いて ください。',['または','しかし','つまり','すると'],['反対の ことを 言っているのでは ないよ。|不是说相反的事。','黒と 青は、同じ 色では ないね。|黑和蓝不是同一种颜色。','「すると」は、つぎに おきた ことを 言う ときだよ。|「すると」是说接着发生的事。'],'「どちらでも よい」と いう 意味に なるように しよう。|要表达「哪个都行」。','えらぶ＝選択「または・あるいは・もしくは・それとも」。|表示选择：「または・あるいは・もしくは・それとも」。'));
+I('k3h','接続語（転換）|接续词（转换）',
+ V('（　）に 入る ことばは どれですか。<br>宿題は 終わったね。（　）、明日の 天気は どうかな。',['ところで','ところが','だから','しかも'],['1字 ちがい！「ところが」は、反対の ことが 来るよ。|只差一个字！「ところが」后面是相反的事。','宿題が 終わった「から」天気が 決まる わけでは ないよ。|不是「因为」作业做完天气才怎样。','つけ加えでは なく、別の 話に なったね。|不是补充，是换了话题。'],'宿題の 話から、天気の 話に かわったよ。|从作业换到了天气的话题。','話題を かえる＝転換「さて・ところで・では・それでは」。|换话题：「さて・ところで・では・それでは」。'),
+ V('（　）に 入る ことばは どれですか。<br>みなさん、そろいましたね。（　）、これから 出発しましょう。',['では','けれども','なぜなら','または'],['反対の ことでは ないね。|不是相反的事。','うしろに 理由は 書かれて いないよ。|后面没写理由。','えらぶ 文では ないよ。|不是选择的句子。'],'つぎの 話・つぎの 動きに うつる ときの ことばだよ。|是转入下一件事时用的词。','「では」「それでは」「さて」は、つぎの 話に うつる ときに 使う。|这些词用来转入下一个话题。'));
+I('k3i','接続語の まとめ|接续词总结',
+ V('「ところで」と「ところが」。正しく 使えている 文は どれですか。',['空は 晴れていた。ところが、急に 雨が ふり出した。','空は 晴れていた。ところで、急に 雨が ふり出した。','いい 天気だね。ところが、弟さんは 元気？','のどが かわいた。ところで、水を 飲んだ。'],['「晴れ」と「雨」は 反対だから、話題は かわって いないよ。|「晴」和「雨」是相反，没换话题。','天気の 話から 弟さんの 話に かわったね。ここは「ところで」だよ。|从天气换到弟弟，应该用「ところで」。','のどが かわいた → 飲んだ。これは「だから」だよ。|口渴→喝水，应该用「だから」。'],'「が」は 反対、「で」は 話題が かわる、だよ。|「が」是相反，「で」是换话题。','ところ<b>が</b>＝逆接（予想と 反対）、ところ<b>で</b>＝転換（話題が かわる）。|「ところが」＝转折，「ところで」＝换话题。'),
+ V('接続語と はたらきの 組み合わせが 正しいものは どれですか。',['あるいは ― どちらかを えらぶ','さて ― 理由を のべる','または ― 話題を かえる','それとも ― 反対の ことを のべる'],['「さて」は 話題を かえる ことばだよ。|「さて」是换话题。','「または」は えらぶ ことばだよ。|「または」是选择。','「それとも」は えらぶ ことばだよ。|「それとも」是选择。'],'それぞれ、短い 文を 作って たしかめよう。|各造一个短句来验证。','選択＝または・あるいは・それとも。転換＝さて・ところで・では。|选择＝または・あるいは・それとも；转换＝さて・ところで・では。'));
+I('k3j','秋の ことば|秋天的词语',
+ V('秋の ことばだけを 集めた ものは どれですか。',['いね刈り・もみじ・虫の 声','入道雲・せみ・夕立','つくし・桜・ひな祭り','霜柱・こたつ・初雪'],['どれも 夏の ことばだよ。|都是夏天的词。','どれも 春の ことばだよ。|都是春天的词。','どれも 冬の ことばだよ。|都是冬天的词。'],'米が 実り、夜に すずむしが 鳴く 季節だよ。|稻子成熟、夜里铃虫鸣叫的季节。','ほかに、名月・いわし雲・さんま・読書の 秋・夜長 なども 秋。|还有名月、卷积云、秋刀鱼、读书之秋、长夜等。'),
+ V('「秋の 夜長」の 意味は どれですか。',['秋に なると、夜が 長く 感じられる こと','秋の 夜は、短くて すぐ 明ける こと','秋の 夜に、長い 道を 歩く こと','秋の 夜は、とても 寒い こと'],['それは 夏の 夜（短夜）だよ。|那是夏夜（短夜）。','「長」は 道の 長さでは ないよ。|「长」不是路的长度。','「寒い」とは 言って いないよ。|没说「冷」。'],'夏と くらべて、日の 入りは 早い？ おそい？|和夏天比，太阳落得早还是晚？','秋分を すぎると、昼より 夜の ほうが 長く なっていく。|过了秋分，夜比昼越来越长。'));
+I('k3k','冬の ことば|冬天的词语',
+ V('「小春日和（こはるびより）」は、いつごろの どんな 日ですか。',['冬の はじめの、春のように あたたかい 日','春の はじめの、あたたかい 日','春の 終わりの、すずしい 日','秋の はじめの、雨の 多い 日'],['「春」の 字に だまされないで！ 春の ことばでは ないよ。|别被「春」字骗了，不是春天的词。','「春」が ついても、季節は 春では ないよ。|虽有「春」字，季节不是春。','「日和」は、よい 天気の ことだよ。|「日和」是好天气。'],'「小さな 春のような」日。本当の 春では ないよ。|「像小春天一样」的日子，不是真的春天。','旧暦の 10月（今の 11月ごろ）を「小春」と いう。冬の はじめの ことば。|旧历十月（现在11月左右）叫「小春」，是初冬的词。'),
+ V('秋の 終わりから 冬の はじめに ふく、冷たく 強い 風を 何と いいますか。',['木枯らし（こがらし）','春一番','そよ風','夕立'],['「春一番」は、春の はじめに ふく 強い 南風だよ。|「春一番」是初春的强南风。','「そよ風」は、そよそよと ふく やさしい 風だよ。|「微风」是轻柔的风。','「夕立」は、夏の 夕方の 雨だよ。|「夕立」是夏天傍晚的雨。'],'木の 葉を 落とし、木を「枯らす」ような 風だよ。|是把树叶吹落、像要让树「枯萎」的风。','木を 枯らすように ふく 北風なので「木枯らし」。|像要把树吹枯的北风，所以叫「木枯らし」。'));
+I('k3l','季節の なかま分け|按季节分类',
+ V('冬の ことばは どれですか。',['寒つばき','つばめ','かわせみ','もみじ狩り'],['つばめは 春に 日本へ 来る 鳥。春の ことばだよ。|燕子春天来日本，是春天的词。','かわせみは、水べの 鳥で 夏の ことばだよ。|翠鸟是夏天的词。','もみじを 見に 行くのは 秋だよ。|看红叶是秋天。'],'名前の 中に、寒さを 表す 字が あるよ。|名字里有表示寒冷的字。','つばめ＝春、かわせみ＝夏、もみじ狩り＝秋、寒つばき＝冬。|燕子＝春，翠鸟＝夏，赏红叶＝秋，寒山茶＝冬。'),
+ V('季節の 順番（春→夏→秋→冬）に ならんで いるものは どれですか。',['つばめ → かわせみ → いわし雲 → 木枯らし','かわせみ → つばめ → 木枯らし → いわし雲','いわし雲 → 木枯らし → つばめ → かわせみ','つばめ → いわし雲 → かわせみ → 木枯らし'],['さいしょは 春の ことばだよ。春に 来る 鳥は？|开头是春天的词，春天来的鸟是？','秋から 始まっているよ。|是从秋天开始的。','2番目は 夏だよ。水べで 魚を とる 青い 鳥は？|第二个是夏天，水边抓鱼的蓝鸟是？'],'1つずつ、季節を 横に 書いて みよう。|在每个旁边写上季节。','つばめ（春）→ かわせみ（夏）→ いわし雲（秋）→ 木枯らし（冬）。|春→夏→秋→冬。'));
+I('k3m','かかる ことば|修饰关系',
+ V('線の ことばが かかるのは どれですか。<br><u>まるで</u> 山の ように 大きな ふねが 見えた。',['山の ように','大きな','ふねが','見えた'],['「まるで 大きな」だけでは、つながらないね。|只有「简直大的」连不上。','「まるで ふねが」だけでは、おかしいね。|只有「简直船」很奇怪。','「まるで 見えた」だけでは、おかしいね。|只有「简直看见了」很奇怪。'],'「まるで」と セットに なる 言い方は？|和「まるで」搭配的说法是？','「まるで〜ようだ（ように）」は セット。|「まるで……ようだ」是一套。'),
+ V('線の ことばが かかるのは どれですか。<br><u>けっして</u> 友だちに うそを つかない。',['つかない','友だちに','うそを','（どこにも かからない）'],['すぐ となりだけれど、「けっして 友だちに」では 意味が 通らないよ。|虽然紧挨着，但意思不通。','「けっして うそを」だけでは、まだ 足りないよ。|只有「绝对谎话」还不够。','かならず、どこかに かかるよ。|一定会修饰某个词。'],'「けっして」と セットに なるのは「〜ない」。|和「けっして」搭配的是「〜ない」。','「けっして〜ない」は セット。遠くに ある 述語に かかる。|「けっして……ない」是一套，修饰远处的谓语。'));
+W('kw25',['くらやみに <u>こうみょう</u>を 見る。（ヒント：明るい 光）','光明','「明」を「みょう」と 読む。|「明」读「みょう」。'],['<u>みょうじょう</u>が 光る。（ヒント：金星の こと）','明星','「明」の 音読みは「めい・みょう」。|「明」的音读有两个。'],['一すじの <u>こうみょう</u>が さす。','光明','「功名」（てがら）と まちがえない。|别写成「功名」（功劳）。']);
+W('kw26',['お金を <u>せいさん</u>する。（ヒント：きれいに すませる）','清算','「清」は さんずい＋青。|「清」是三点水＋青。'],['米を <u>せいさん</u>する。（ヒント：作る）','生産','作るのは「生産」。|制造是「生産」。'],['<u>せいけつ</u>な 部屋','清潔','「潔」も さんずい。|「潔」也是三点水。']);
+W('kw27',['病気が <u>かいほう</u>に 向かう。（ヒント：よく なる 方）','快方','「開放」「解放」と まちがえない。|别写成「開放」「解放」。'],['校庭を <u>かいほう</u>する。（ヒント：開く）','開放','開いて 自由に 使える ように する。|打开让人自由使用。'],['けがが <u>かいほう</u>に 向かう。','快方','「快」い「方」。|变「快（舒服）」的「方（方向）」。']);
+W('kw28',['南極の <u>きち</u>','基地','「基」の 下は「土」。|「基」下面是「土」。'],['<u>きほん</u>を 大切に する。','基本','「基」と「墓」を まちがえない。|别把「基」写成「墓」。'],['ひみつ<u>きち</u>を 作る。','基地','「地」は つちへん。|「地」是土字旁。']);
+W('kw29',['池の <u>まわり</u>を 歩く。','周り','その ものの まわりは「周り」。|事物周围用「周り」。'],['家の <u>しゅうい</u>','周囲','「囲」は くにがまえ＋井。|「囲」是口字框＋井。'],['<u>まわり</u>の 人に 聞く。','周り','「回り」は くるくる「回る」とき。|「回り」是转圈时用。']);
+W('kw30',['年賀状を <u>いんさつ</u>する。','印刷','「印」の 左の 形に 注意。「刷」は りっとう。|注意「印」左边的形状，「刷」是立刀旁。'],['<u>しるし</u>を つける。','印','「印」の 訓読み。|「印」的训读。'],['新聞を <u>いんさつ</u>する。','印刷','「刷」の 左は「尸」＋「巾」。|「刷」左边是「尸」＋「巾」。']);
+W('kw31',['決勝で <u>はいぼく</u>する。','敗北','「敗」は 貝＋攵。|「敗」是贝＋攵。'],['<u>しっぱい</u>は 成功の もと。','失敗','「失」は 上に つき出る。「矢」と ちがう。|「失」上面出头，和「矢」不同。'],['試合に <u>やぶれる</u>。（ヒント：負ける）','敗れる','「破れる」は 紙や 服。|纸和衣服用「破れる」。']);
+W('kw32',['<u>しき</u>の うつりかわり（ヒント：春夏秋冬）','四季','「季」の 上は「禾」。「委」と ちがう。|「季」上面是「禾」，和「委」不同。'],['<u>きせつ</u>が かわる。','季節','「節」は 竹かんむり。|「節」是竹字头。'],['<u>しき</u>の 花','四季','「子」の 上に「禾」。|「子」上面是「禾」。']);
+K('k3z','記述：理由を まとめる|记述：归纳理由',{q:'④「風の 強い 日に、気温以上に 寒く 感じる」のは なぜですか。本文の ことばを 使って、30字から 45字で 書きましょう。',fig:setsu,pts:['「あたためられた 空気が どこかへ 行く」ことを 書いた|写了「变暖的空气跑掉」','「代わりに 冷たい 空気が やって くる」ことを 書いた|写了「冷空气代替进来」','本文の ことばを 使った|用了原文的词','「〜から。」で 終わった|以「〜から。」结尾'],h:'㋑「そのため」の、すぐ 前の 1文に 線を 引こう。大切な ことは 2つ あるよ。|在㋑「そのため」前面那句画线，要点有两个。',e:'2つの こと（行く・来る）の 片方だけだと、半分の 点（△）に なる。両方 書こう。|只写一半（跑掉或进来）只能得半分（△），两个都要写。',model:'体の まわりの あたためられた 空気が どこかへ 行き、代わりに 冷たい 空気が やって くるから。（40字くらい）'});
+ST.push({id:'k3',d:3,sb:'k',mon:'pm-k3',t:J('説明文・接続語（選択・転換）・四季の ことば','说明文・接续词（选择、转换）・四季词语'),steps:[
+ card('説明文は「問い → 答え → 例 → まとめ」の 形が 多い。段落ごとに、どの はたらきか 考えながら 読もう。|说明文多是「提问→回答→例子→总结」，边读边想每段的作用。',{fig:()=>sv(440,76,[['問い|提问',54,'#ffd43b'],['答え|回答',164,'#a5d8ff'],['例|例子',274,'#b2f2bb'],['まとめ|总结',384,'#ffc9c9']].map(([t,x,c],i)=>rc(x-44,18,88,38,{f:c,c:KC,r:8,w:1.6})+tx(x,43,L2(t),{fs:15,col:'#222'})+(i<3?tx(x+55,44,'→',{fs:18}):'')).join(''),500)}),
+ card('段落の さいしょの ことばが、はたらきを 教えて くれる。|段落开头的词会告诉你它的作用。',{fig:tb(null,[['では、なぜ〜だろうか','問い|提问'],['ただし','条件や 例外|条件、例外'],['つまり・このように','まとめ・大切な こと|总结、重点'],['たとえば','例|例子'],['しかし','うしろが 大切|后面更重要']])}),
+ card('指示語（それ・この・そのため）は、すぐ 前を さがす。見つけたら、入れかえて 読んで たしかめる。|指示词先在紧前面找，找到后代入读一遍来验证。',{fig:tb(null,[['① 前の 文を 見る|看前一句','「それ」の すぐ 前|「それ」的紧前面'],['② 当てはまる ところに 線|在对应处画线','短く まとめる|概括成短句'],['③ 入れかえて 読む|代入读','意味が 通れば 正かい|通顺就对了']])}),
+ card('接続語（選択・転換）。これで 接続語は 全部 そろったよ！|选择、转换的接续词，到这里接续词就全了！',{fig:tb(['はたらき|作用','接続語|接续词'],[['順接|顺接','だから・それで・すると'],['逆接|转折','しかし・けれども・ところが'],['並立・添加|并列、添加','また・そして・しかも・そのうえ'],['説明|说明','つまり・なぜなら・たとえば・ただし'],['選択|选择','または・あるいは・それとも'],['転換|转换','さて・ところで・では']])}),
+ card('四季の ことばは、見た目に だまされやすい ものに 注意。|四季词语，要小心容易被字面骗的。',{fig:tb(null,[['春','つばめ・つくし・春一番'],['夏','かわせみ・入道雲・夕立'],['秋','いわし雲・いね刈り・夜長'],['冬','木枯らし・霜柱・小春日和・寒つばき']]),key:P2('小春日和は「春」と 書くけれど 冬の ことば！|小春日和虽写着「春」，却是冬天的词！')}),
+ card('記述の コツ。大切な ことが 2つ あったら、両方 書く。文の 終わりは、聞かれ方に 合わせる。|记述的诀窍：要点有两个就都写，句尾要配合提问方式。',{fig:tb(['聞かれ方|怎么问','文の 終わり|句尾'],[['なぜですか','〜から。'],['どういう ことですか','〜と いう こと。'],['どんな 気持ちですか','〜気持ち。']])})],
+ ck:V('「それ」が 何を さすか 考える とき、さいしょに 見る ところは どこですか。',['すぐ 前の 文','文章の さいごの 段落','題名だけ','いちばん 長い 文'],['まとめを 読むのは、要旨の とき だよ。|找主旨时才看总结。','題名だけでは わからないね。|只看题目不知道。','長さは 関係ないよ。|和长短没关系。'],'',''),
+ prac:['k3a','k3b','k3c','k3d','k3g','k3h','k3i','k3j','k3k','k3l','k3m','kw25','kw26','kw27','kw28'],adv:['k3e','k3z'],mini:['k3g','k3h','k3i','k3j','k3k','k3l','kw29','kw30','kw31','kw32','kw25','kw26']});
+
+const ROSTER={
+ 'pm-r1':{ja:'フユメン',zh:'冬芽怪',b:'blob',c:'#a9713f',g:'芽'},
+ 'pm-r1k':{ja:'オリオンコウモリ',zh:'猎户蝙蝠',b:'wing',c:'#364fc7',g:'☆'},
+ 'pm-s1':{ja:'スイデンガニ',zh:'水田蟹',b:'crab',c:'#40c057',g:'田'},
+ 'pm-s1k':{ja:'ヨウスイヘビ',zh:'水渠蛇',b:'serp',c:'#228be6',g:'水'},
+ 'pm-k1':{ja:'ポエムゴースト',zh:'诗歌幽灵',b:'ghost',c:'#e599f7',g:'詩'},
+ 'pm-k1k':{ja:'タトエフクロウ',zh:'比喻猫头鹰',b:'owl',c:'#be4bdb',g:'例'},
+ 'pm-b1':{ja:'コオリヤマオウ',zh:'冰山大王',b:'beast',c:'#4dabf7',g:'冬',boss:1},
+ 'pm-r2':{ja:'リトマスクラゲ',zh:'石蕊水母',b:'jelly',c:'#f06595',g:'液'},
+ 'pm-r2k':{ja:'アワアワブロブ',zh:'泡泡怪',b:'blob',c:'#3bc9db',g:'○'},
+ 'pm-s2':{ja:'オコメブロック',zh:'大米方块',b:'block',c:'#ffe066',g:'米'},
+ 'pm-s2k':{ja:'ユニュウロボ',zh:'进口机器人',b:'robo',c:'#fd7e14',g:'％'},
+ 'pm-k2':{ja:'モノガタリネコ',zh:'故事兽',b:'beast',c:'#ff8787',g:'話'},
+ 'pm-k2k':{ja:'コトワザバット',zh:'谚语蝙蝠',b:'wing',c:'#c2255c',g:'石'},
+ 'pm-b2':{ja:'タスキドラゴン',zh:'绶带龙',b:'serp',c:'#e8590c',g:'走',boss:1},
+ 'pm-r3':{ja:'テコロボ',zh:'杠杆机器人',b:'robo',c:'#748ffc',g:'⚖'},
+ 'pm-r3k':{ja:'オモリキューブ',zh:'砝码方块',b:'cube',c:'#868e96',g:'g'},
+ 'pm-s3':{ja:'モリモリゴーレム',zh:'森林石像',b:'block',c:'#2f9e44',g:'木'},
+ 'pm-s3k':{ja:'スギノフクロウ',zh:'杉树猫头鹰',b:'owl',c:'#8d6e63',g:'杉'},
+ 'pm-k3':{ja:'セツメイクラゲ',zh:'说明水母',b:'jelly',c:'#20c997',g:'文'},
+ 'pm-k3k':{ja:'ツマリゴースト',zh:'总结幽灵',b:'ghost',c:'#94d82d',g:'要'},
+ 'pm-b3':{ja:'モリノオウ',zh:'森林之王',b:'owl',c:'#2b8a3e',g:'王',boss:1},
+ 'pm-w':{ja:'ゴゴノシャドウ',zh:'下午暗影',b:'cube',c:'#495057',g:'？',boss:1}};
+
+/* ===== app: afternoon, 3 days x 理科・社会・国語 ===== */
+(()=>{
+const SK='quest-janpm-v1',HK='quest-hero-v1',SJ='janpm';
+let S={m:'mix',seen:{},gate:{},rec:{},bs:{},mn:{},mh:{},un:0,br:{},q:{}};
+try{const x=JSON.parse(localStorage.getItem(SK)||'null');if(x)S=Object.assign(S,x)}catch(e){}
+if(S.m!='ja')S.m='mix';
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
+/* ---------- language: questions are always Japanese, explanations follow the mode ---------- */
+const JAM=()=>S.m=='ja';
+const bx=s=>typeof s=='string'?s.replace(/□([AB])/g,'<span class="bxl">$1</span>').replace(/□/g,'<span class="bx"></span>'):s;
+const pick=(o,k)=>bx(o==null?'':typeof o!='object'?String(o):(o[k]!=null?o[k]:o.ja));
+const Q=o=>pick(o,'ja'),EQ=Q;
+const X=o=>pick(o,JAM()?'ja':'zh');
+const L=(ja,zh)=>JAM()?ja:`${ja}<small class="zs">${zh}</small>`;
+const L1=(ja,zh)=>ja;
+let CARD=0;
+window.PM_L=(ja,zh)=>ja;
+window.PM_L3=(ja,zh)=>CARD&&!JAM()&&zh!=ja?`${ja}<small class="zs">${zh}</small>`:ja;
+const $=s=>document.querySelector(s);
+/* ---------- hero (shared save) ---------- */
+let H={snd:0,s:{}};
+const hload=()=>{try{const x=JSON.parse(localStorage.getItem(HK)||'null');if(x&&x.s){const me=H.s[SJ];H=Object.assign({snd:0},x);if(me)H.s[SJ]=me}}catch(e){}};
+const hsave=()=>{const me=H.s[SJ],sn=H.snd;hload();H.s[SJ]=me;H.snd=sn;try{localStorage.setItem(HK,JSON.stringify(H))}catch(e){}};
+hload();if(!H.s[SJ])H.s[SJ]={exp:0,dex:{}};H.s[SJ].n=Object.keys(ROSTER).length;
+const need=Lv=>80+40*Lv;
+function lv(){let x=Object.values(H.s).reduce((a,o)=>a+(o&&o.exp||0),0),Lv=1;while(x>=need(Lv)){x-=need(Lv);Lv++}return{Lv,x,n:need(Lv)}}
+function gain(n){if(!n)return;const a=lv().Lv;H.s[SJ].exp=(H.s[SJ].exp||0)+n;hsave();const b=lv().Lv;hero();if(b>a)toast(L1(`レベルアップ！ Lv.${b}`,`升级了！Lv.${b}`),1)}
+function dexAdd(id){if(!H.s[SJ].dex[id]){H.s[SJ].dex[id]=Date.now();hsave();hero()}}
+/* ---------- sound (off by default) ---------- */
+let AC=null;
+function beep(k){if(!H.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+ const f={hit:[520,780],ko:[392,784],miss:[220,160]}[k]||[440,440];o.frequency.setValueAtTime(f[0],t);o.frequency.linearRampToValueAtTime(f[1],t+.18);
+ g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.32)}catch(e){}}
+let tt=0;function toast(s,big){const el=$('#toast');el.innerHTML=s;el.hidden=false;el.classList.toggle('big',!!big);clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,2400)}
+/* ---------- helpers ---------- */
+const mon=(id,sz,cls)=>GMON.svg(ROSTER[id],sz,cls);
+const monName=id=>ROSTER[id].ja;
+const T=id=>ST.find(s=>s.id==id);
+const dayS=d=>['r','s','k'].map(b=>ST.find(s=>s.d==d&&s.sb==b));
+const dayT=d=>dayS(d).flatMap(s=>s.prac.concat(s.adv));
+const SB={r:['理科','#457b9d'],s:['社会','#8e6c8a'],k:['国語','#2a9d8f']};
+const DN=['1日目','2日目','3日目'],KAI=['第16回','第17回','第18回'];
+const nv=t=>ITEMS[t].n;
+const rec=id=>S.rec[id]||{};
+const setRec=(id,o)=>{S.rec[id]=Object.assign({},rec(id),o);save()};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const beh=()=>reduce?'auto':'smooth';
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const allT=()=>{const o=[];for(const s of ST)for(const t of s.prac.concat(s.adv,s.mini))if(!o.includes(t))o.push(t);return o};
+const wrongT=ts=>ts.filter(t=>rec(t).tw&&ITEMS[t]);
+const nextV=t=>((rec(t).vc||0)+1)%nv(t);
+const figOf=q=>{const f=q.fig?(typeof q.fig=='function'?q.fig():q.fig):'';return/^<svg/.test(f)?f:bx(f)};
+/* ---------- battle state ---------- */
+const lsOf=(s,lv)=>lv?s.adv:s.prac;
+function bst(s,lv){const ls=lsOf(s,lv),rs=ls.map(rec);let dealt=0,lost=0;
+ rs.forEach((r,i)=>{if(r.ok)dealt+=r.first?(i>0&&rs[i-1].ok&&rs[i-1].first?20:10):10;if(r.wrong)lost++});
+ const done=rs.every(r=>r.ok),mx=15*rs.length,rvl=ls.filter((t,i)=>rs[i].wrong&&!rs[i].rvok);let combo=0;for(const r of rs){if(!r.ok)break;combo=r.first?combo+1:0}
+ return{rs,done,hp:done?0:Math.max(1,mx-dealt),max:mx,sh:Math.max(0,3-lost),cur:rs.findIndex(r=>!r.ok),rvl,combo,ok:rs.filter(r=>r.ok).length}}
+const stDone=s=>bst(s).done,advDone=s=>bst(s,1).done,MH=s=>S.mh[s.id]||[];
+const mnOpen=s=>S.un||(stDone(s)&&advDone(s))||MH(s).length>0;
+const full=s=>stDone(s)&&advDone(s)&&MH(s).length>0;
+const bossOpen=d=>S.un||!!S.bs[d]||dayS(d).every(s=>stDone(s)&&advDone(s));
+/* rough minutes: cards, then each kind of question */
+const qMin=(t,lv)=>{const q=ITEMS[t].get(0);return q.k=='k'?5:q.k=='w'?.7:q.k=='n'?(lv?2.5:1.8):lv?1.8:1.1};
+const stMin=s=>s.steps.length*.8+1+s.prac.reduce((a,t)=>a+qMin(t),0)+s.adv.reduce((a,t)=>a+qMin(t,1),0)+s.mini.reduce((a,t)=>a+qMin(t)*.7,0)+(s.sb=='k'?4:0);
+const r5=n=>Math.max(5,Math.round(n/5)*5);
+const qn=s=>s.prac.length+s.adv.length+s.mini.length;
+function plan(d){const[r,s,k]=dayS(d),st=x=>({v:'S'+x.id,k:'s',s:x,min:r5(stMin(x)),done:full(x),open:true});
+ return[st(r),st(s),{v:'K'+d,k:'k',min:10,done:!!S.br[d],open:true},st(k),{v:'B'+d,k:'b',min:5,done:!!S.bs[d],open:bossOpen(d)}]}
+const begun=x=>x.k=='s'?!!S.seen[x.s.id]||bst(x.s).ok>0:x.done;
+function resume(){for(const d of[1,2,3]){const p=plan(d),n=p.find(x=>!x.done&&x.open&&x.k!='k');if(p.some(begun)&&n)return{d,x:n}}
+ for(const d of[1,2,3])if(!plan(d).some(x=>x.done))return{d,x:plan(d)[0]};return null}
+/* ---------- header ---------- */
+const HOMEIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>';
+function header(){
+ $('#homeb').innerHTML=`<a class="homeb" href="index.html">${HOMEIC}${L('ホームへもどる','返回主页')}</a>`;
+ $('#ttl').innerHTML=`1月テスト対策クエスト 理科・社会・国語 <span class="try">試し</span>`;
+ $('#sub').innerHTML=L('カリテ（第16〜18回）と 組分けテストに むけた 3日間の 午後。','为 カリテ（第16〜18回）和 組分けテスト 准备的 3 天下午。');
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==S.m));hero()}
+function hero(){const v=lv(),got=Object.keys(ROSTER).filter(id=>H.s[SJ].dex[id]).length;
+ $('#hero').innerHTML=`<div class="gm-hero"><span class="gm-lv">Lv.<b>${v.Lv}</b></span><div class="gm-xpw"><div class="gm-xpt">${L1('ゆうしゃ','勇者')}　EXP ${v.x} / ${v.n}</div><div class="gm-lvb"><i style="width:${v.x/v.n*100}%"></i></div></div>
+ <button class="gm-dexb" type="button" id="dexb">${mon('pm-b1',36)}<span>${L1('図鑑','图鉴')}<br><b>${got} / ${Object.keys(ROSTER).length}</b></span></button>
+ <button class="gm-snd" type="button" id="sndb" aria-label="${H.snd?L1('音：オン','声音：开'):L1('音：オフ','声音：关')}">${H.snd?'🔊':'🔈'}</button></div>`;
+ $('#dexb').onclick=dex;$('#sndb').onclick=()=>{H.snd=H.snd?0:1;hsave();hero()}}
+function dex(){const d=$('#gmdex');d.hidden=false;
+ d.innerHTML=`<div class="gm-dbox" role="dialog" aria-modal="true"><h2>${L1('モンスター図鑑','怪物图鉴')}</h2><p>${L1('たおしたモンスターが ここに集まるよ。','打倒的怪物都会收在这里。')}</p><div class="gm-dg">${Object.keys(ROSTER).map(id=>{const ok=H.s[SJ].dex[id];return`<div class="gm-dc">${mon(id,72,ok?'':'sil')}<b>${ok?ROSTER[id].ja:'？？？'}</b>${ok?`<small>${ROSTER[id].zh}</small>`:''}</div>`}).join('')}</div><button class="gm-x" type="button">${L('とじる','关闭')}</button></div>`;
+ d.querySelector('.gm-x').onclick=()=>d.hidden=true;d.onclick=e=>{if(e.target===d)d.hidden=true}}
+
+/* ---------- views: menu | S<station> | M<station> mini | K<day> break | B<day> boss | rv ---------- */
+let view='menu',Z=null,tick=0;
+function go(v){view=v;Z=null;clearInterval(tick);render();window.scrollTo(0,0)}
+function render(){clearInterval(tick);header();CARD=0;const a=$('#app'),c=view[0],r=view.slice(1);
+ if(view=='menu')menu(a);else if(view=='rv')queue(a,rvCfg());else if(c=='K')brk(a,+r);else if(c=='B')queue(a,bossCfg(+r));else if(c=='M')mini(a,T(r));else station(a,r)}
+const back=()=>`<nav class="pnav"><button class="sb" type="button" id="toMenu">← ${L1('もくじ','目录')}</button></nav>`;
+const mins=n=>`<i class="mi">${`約${n}分`}</i>`;
+const tag=b=>`<i class="sbj" style="background:${SB[b][1]}">${SB[b][0]}</i>`;
+const stepName=x=>x.k=='s'?`${SB[x.s.sb][0]}　${x.s.t.ja}`:x.k=='b'?'弱点BOSS':'きゅうけい';
+function menu(app){const wl=wrongT(allT()),rs=resume();
+ const day=d=>{const pn=plan(d),ss=dayS(d),all=ss.reduce((a,s)=>a+qn(s),0),okn=ss.reduce((a,s)=>a+bst(s).ok+bst(s,1).ok+(MH(s).length?s.mini.length:0),0),tot=pn.reduce((a,x)=>a+x.min,0);
+  let out='<div class="pgrid">';let n=0;
+  pn.forEach(x=>{if(x.k=='s'){const s=x.s,b=bst(s),e=bst(s,1),h=MH(s);n++;
+    out+=`<button class="pc${x.done?' done':''}" type="button" data-v="${x.v}"><span class="pn">${tag(s.sb)}</span><span class="pm">${mon(s.mon,54)}${mon(s.mon+'k',40,b.done?'':'sil')}</span><b>${s.t.ja}</b>
+    <span class="pst"><i class="${S.gate[s.id]?'y':''}">説明 ${S.gate[s.id]?'✓':'・'}</i><i class="${b.done?'y':''}">練習 ${b.ok}/${s.prac.length}</i><i class="${e.done?'y':''}">レベル2 ${e.ok}/${s.adv.length}</i><i class="${h.length?'y':''}">ミニテスト ${h.length?h[h.length-1].ok:'・'}/${s.mini.length}</i>${mins(x.min)}</span></button>`}
+   else if(x.k=='k')out+=`<button class="wu br${x.done?' done':''}" type="button" data-v="${x.v}"><span class="bi">☕</span><span><b>きゅうけい</b> 目と 体を 休めよう。とばしても いいよ${x.done?' ✓':''}</span>${mins(10)}</button>`;
+   else out+=`<button class="wu bo${x.done?' done':''}${x.open?'':' lk'}" type="button" ${x.open?'':'disabled'} data-v="${x.v}">${mon('pm-b'+d,44,x.open?'':'sil')}<span><b>弱点BOSS</b> ${x.open?(x.done?'たおした ✓':'きょうの まちがいで さいごの たたかい'):'3教科の レベル2の あとで 🔒'}</span>${mins(x.min)}</button>`});
+  out+='</div>';
+  return`<section class="day d${d}"><h2><span class="dayn">${DN[d-1]}</span><span>${KAI[d-1]} 理科・社会・国語</span></h2>
+  <p class="dm">ぜんぶで 約${tot>=110&&tot<=135?'2時間':tot+'分'}（きゅうけいも 入れて）。とちゅうで やめても、つづきから できるよ。<span class="pb"><i style="width:${okn/all*100}%"></i></span><b>${okn}/${all}問</b></p>
+  ${d==3?`<p class="note">${X(J('まだ 習っていない 回の 予習だよ。説明カードを ゆっくり 読もう。','这一回课上还没学，是预习。讲解卡慢慢看。'))}</p>`:''}${out}</section>`};
+ app.innerHTML=`<p class="lead">${X(J('教科ごとに：説明 → 練習 → レベル2 → ミニテスト。紙と えんぴつも 用意しよう！','每科：讲解 → 练习 → 等级2 → 小测。先准备好纸和铅笔！'))}</p>${rs?`<button class="big rs" type="button" data-v="${rs.x.v}">ここから ▶ ${DN[rs.d-1]}「${stepName(rs.x)}」</button>`:''}${[1,2,3].map(day).join('')}
+ <div class="rvbox">${wl.length?`<button class="big b2" type="button" data-v="rv">${mon('pm-w',40)}${L('まちがえた問題 ぜんぶもう一度','错题全部再练')}（${wl.length}）</button><p class="mut">${X(J('にた 問題が 出たり、えらぶ ものの 順番が かわったり するよ。1回に 15問まで。','会出相似的题，选项顺序也会变。一次最多 15 题。'))}</p>`:`<p class="mut">${X(J('まちがえた問題は まだ ないよ。','还没有错题。'))}</p>`}</div>${logTable()}`;
+ app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+ $('#unl').onchange=e=>{S.un=e.target.checked?1:0;save();menu(app);const g=app.querySelector('details.log');if(g)g.open=true}}
+const BR=600,mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+function brk(app,d){const nx='S'+dayS(d)[2].id,on=S.br[d]>1;
+ app.innerHTML=`${back()}<section class="card brk"><div class="ql">きゅうけい</div><p class="bk">☕</p><p class="score"><b id="btm">10:00</b></p><p id="bm">${X(J('ここまで よく がんばったね！ 10分 休もう。','到这里辛苦啦！休息 10 分钟吧。'))}</p>
+ <ul class="bl"><li>${X(J('水を 飲む','喝点水'))}</li><li>${X(J('まどの 外の、遠くを 見る','看看窗外远处'))}</li><li>${X(J('立って 体を のばす','站起来伸展一下'))}</li></ul>
+ <div class="row">${on?'':`<button class="big" type="button" id="bs">10分 休む</button>`}<button class="${on?'big':'sb'}" type="button" id="bx">${on?'国語へ':'とばして 国語へ'} ▶</button></div></section>`;
+ $('#toMenu').onclick=()=>go('menu');$('#bx').onclick=()=>{if(!S.br[d])S.br[d]=1;save();go(nx)};
+ if($('#bs'))$('#bs').onclick=()=>{S.br[d]=Date.now();save();render()};
+ if(on){let rung=0;const show=()=>{const l=Math.max(0,BR-Math.floor((Date.now()-S.br[d])/1000)),e=$('#btm');if(!e)return;e.textContent=mm(l);if(!l){$('#bm').innerHTML=X(J('10分 たったよ。さあ、つづきを 始めよう！','10 分钟到了，继续吧！'));if(!rung){rung=1;beep('hit')}clearInterval(tick)}};tick=setInterval(show,1000);show()}}
+function logTable(){let rows='';const seen={};const row=(c,t)=>{if(seen[t])return;seen[t]=1;const r=rec(t);if(!r.ok&&!r.tw&&!r.rc)return;const w=ITEMS[t].get(0);rows+=`<tr><td>${c}</td><td>${bx(ITEMS[t].name.ja)}${w.k=='w'?'：'+w.ans:''}</td><td>${r.ok?(r.first?'◎':'○'):r.rc?'○':'—'}</td><td>${r.tw||0}</td><td>${r.tw?(r.rc?`○ ${r.rc}`:'—'):''}</td></tr>`};
+ for(const s of ST){const c=`${s.d}-${SB[s.sb][0]}`;s.prac.forEach(t=>row(c,t));s.adv.forEach(t=>row(c+' L2',t));s.mini.forEach(t=>row(c+' テスト',t))}
+ const mh=ST.map(s=>MH(s).length?`<p><b>${DN[s.d-1]} ${SB[s.sb][0]} ミニテスト</b>：${MH(s).map((x,i)=>`${i+1}回目 ${x.ok}/${s.mini.length}（${Math.floor(x.sec/60)}分${x.sec%60}秒）`).join('、')}</p>`:'').join('');
+ return`<details class="log"><summary>${L('きろく','记录')}</summary>${mh}${rows?`<div class="scroll"><table><tr><th></th><th>問題</th><th>結果</th><th>まちがい</th><th>やり直し 正解</th></tr>${rows}</table></div><p class="mut">◎ 1回で正解　○ 正解</p>`:`<p class="mut">といた 問題が ここに 出るよ。</p>`}
+ <label class="unl"><input type="checkbox" id="unl" ${S.un?'checked':''}> ${L('大人の方：順番のロックを外す','家长用：解除顺序锁')}</label></details>`}
+
+/* ---------- station page ---------- */
+let cur={s:null,k:0};
+function station(app,id){const s=T(id),ss=dayS(s.d);cur={s,k:0};
+ app.innerHTML=`<nav class="pnav"><button class="sb" type="button" id="toMenu">← もくじ</button><span class="pg">${ss.map(x=>`<button type="button" class="sdot${x.id==id?' on':''}" data-p="S${x.id}" style="--c:${SB[x.sb][1]}">${SB[x.sb][0]}</button>`).join('')}</span></nav>
+ <h2 class="sth"><span class="dayn">${DN[s.d-1]}</span>${tag(s.sb)}${s.t.ja}</h2>
+ <section class="card play" id="play"><div class="ql">説明カード</div><p class="cap" id="cap"></p><div class="cfig" id="cfig"></div><div class="key" id="key" hidden></div>
+  <div class="ctl"><button type="button" class="sb" id="prev">◀ もどる</button><span class="steps" id="stp"></span><button type="button" class="big" id="next">つぎへ ▶</button></div></section>
+ <section class="card" id="gate"></section><section class="card" id="bt"></section><section class="card lv2" id="bt2"></section><section class="card" id="mt"></section>`;
+ $('#toMenu').onclick=()=>go('menu');app.querySelectorAll('.pg .sdot').forEach(b=>b.onclick=()=>go(b.dataset.p));
+ $('#prev').onclick=()=>step(cur.k-1);$('#next').onclick=()=>{if(cur.k<s.steps.length-1)step(cur.k+1);else{fin(s);$('#gate').scrollIntoView({behavior:beh()})}};
+ step(0);gate(s);battle(s);battle(s,1);mbox(s)}
+function fin(s){if(!S.seen[s.id]){S.seen[s.id]=1;save();gain(20);toast('+20 EXP');gate(s)}}
+function step(k){const s=cur.s;if(k<0||k>=s.steps.length)return;cur.k=k;const st=s.steps[k];
+ $('#cap').innerHTML=JAM()?bx(st.cap.ja):`${bx(st.cap.ja)}<span class="czh">${bx(st.cap.zh)}</span>`;
+ CARD=1;$('#cfig').innerHTML=st.fig?st.fig():'';CARD=0;
+ const sl=st.sol?`<div class="sol">${st.sol.map((l,i)=>lineHTML(l,'',0,NO[i])).join('')}</div>`:'';if(sl)$('#cfig').insertAdjacentHTML('beforeend',sl);
+ const ky=$('#key');ky.hidden=!st.key;if(st.key)ky.innerHTML=`<b>ポイント</b>${JAM()?bx(st.key.ja):`${bx(st.key.ja)}<span class="czh">${bx(st.key.zh)}</span>`}`;
+ $('#stp').innerHTML=s.steps.map((_,i)=>`<i class="${i==k?'on':i<k?'dn':''}"></i>`).join('')+`<span>${k+1} / ${s.steps.length}</span>`;
+ $('#prev').disabled=k==0;$('#next').innerHTML=k<s.steps.length-1?'つぎへ ▶':'確認問題へ ▼';
+ if(k==s.steps.length-1)fin(s)}
+/* choices of a question as shuffled {t,ok,fb} */
+const mix=q=>shuffle(q.ch.map((c,i)=>({t:c,ok:i==0,fb:i?q.fb[i-1]:null})));
+function gate(s){const g=$('#gate');if(!g)return;const hd=`<div class="ql">確認問題${S.gate[s.id]?' ✓':''}</div>`;
+ if(!S.seen[s.id]){g.innerHTML=`${hd}<p class="mut lock">🔒 ${X(J('説明を さいごまで 見ると ひらくよ。','看完讲解就能解锁。'))}</p>`;return}
+ const ch=g._ch||mix(s.ck);g._ch=ch;
+ g.innerHTML=`${hd}<p class="gq">${bx(s.ck.q)}</p>${s.ck.fig?`<div class="qf wd">${figOf(s.ck)}</div>`:''}<div class="chs lst">${ch.map((c,i)=>`<button type="button" class="ch${S.gate[s.id]&&c.ok?' ok':''}" data-i="${i}">${bx(c.t)}</button>`).join('')}</div><p class="fb" id="gfb" aria-live="polite"></p>`;
+ g.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i],fb=$('#gfb');
+  if(c.ok){b.classList.add('ok');fb.className='fb good';fb.innerHTML=X(J('せいかい！ 練習で モンスターと たたかおう！','答对了！去做练习打怪兽吧！'));
+   if(!S.gate[s.id]){S.gate[s.id]=1;save();gain(10);battle(s);setTimeout(()=>{const e=$('#bt');if(e)e.scrollIntoView({behavior:beh()})},500)}}
+  else{b.classList.add('ng');fb.className='fb bad';fb.innerHTML=X(c.fb)}})}
+
+/* ---------- station battle ---------- */
+let A=null,PS=0;
+const gmBox=(id,o)=>`<div class="gm${o.boss?' boss':''}${o.won?' won':''}" id="gm"><div class="gm-mon" id="gmon">${mon(id,52)}${o.won?'<span class="gm-ok">✓</span>':''}</div>
+  <div class="gm-mid"><div class="gm-nm"><b>${monName(id)}</b>${o.tag?`<span class="gm-tag">${o.tag}</span>`:''}${o.cb?`<span class="gm-cb">${L1('連続','连对')} ${o.cb}</span>`:''}</div>
+  <div class="gm-hp"><i style="width:${o.hp/o.mx*100}%"></i><span>${o.hp} / ${o.mx}</span></div><div class="gm-msg" id="gmsg">${o.msg}</div></div>
+  ${o.sh==null?'':`<div class="gm-sh" aria-label="shield">${[0,1,2].map(k=>`<i class="${k<o.sh?'':'x'}">🛡</i>`).join('')}</div>`}</div>`;
+
+function battle(s,lv){const el=$(lv?'#bt2':'#bt');if(!el)return;
+ const hd=`<div class="ql">${lv?`レベル2<span class="lvt">${s.d==3?'もっと 練習':'カリテ型・組分け型'}</span>`:'練習バトル'}</div>`;
+ const lock=m=>{el.innerHTML=`${hd}<p class="mut lock">🔒 ${X(m)}</p>`};
+ if(lv&&!S.un&&(!stDone(s)||bst(s).rvl.length))return lock(J('上の 練習バトルを クリアすると ひらくよ。','通关上面的练习对战就能解锁。'));
+ if(!lv&&!S.un&&!S.gate[s.id]&&!stDone(s))return lock(J('確認問題に 正解すると たたかえるよ。','答对确认题就能开打。'));
+ const b=bst(s,lv),id=s.mon+(lv?'k':''),nm=monName(id),ls=lsOf(s,lv);
+ const box=o=>hd+gmBox(id,o)+'<div class="qa"></div>';
+ if(b.done&&!b.rvl.length){
+  el.innerHTML=box({won:1,hp:0,mx:b.max,sh:b.sh,msg:`${nm}を たおした！`});
+  el.querySelector('.qa').innerHTML=`<div class="won"><p>${lv?X(J('レベル2も クリア！ さいごは ミニテスト。','等级2也通关了！最后是小测。')):X(J('練習は クリア！ つぎは レベル2だよ。','练习通关！接下来是等级2。'))}</p><div class="row"><button class="big nx" type="button">${lv?'ミニテストへ':'レベル2に ちょうせん'} ▼</button><button class="sb mnb" type="button">もくじ</button><button class="sb ag" type="button">もう一度 たたかう</button></div></div>`;
+  el.querySelector('.nx').onclick=()=>$(lv?'#mt':'#bt2').scrollIntoView({behavior:beh()});el.querySelector('.mnb').onclick=()=>go('menu');
+  el.querySelector('.ag').onclick=()=>{ls.forEach(t=>setRec(t,{ok:0,first:0,wrong:0,rvok:0,vn:nextV(t)}));battle(s,lv);if(!lv)battle(s,1);mbox(s)};return}
+ const rv=b.done,t=rv?b.rvl[0]:ls[b.cur],i=ls.indexOf(t),nw=b.rs.filter(r=>r.wrong).length;
+ el.innerHTML=box({boss:rv||lv,tag:rv?'リベンジ':lv?'Lv.2':'',cb:rv?0:b.combo,hp:rv?b.rvl.length*15:b.hp,mx:rv?nw*15:b.max,sh:b.sh,
+  msg:rv?`${nm}が ふっかつ！ まちがえた問題で リベンジだ`:`${nm}が あらわれた！ 答えて こうげき！`});
+ ask(el.querySelector('.qa'),{t,mode:rv?'r':'n',s,lv,ls,mid:id,i,vi:rv?nextV(t):(rec(t).vn||0),n:rv?`のこり ${b.rvl.length}`:`${i+1} / ${ls.length}`,next:()=>{battle(s,lv);if(!lv&&stDone(s))battle(s,1);mbox(s);el.scrollIntoView({behavior:beh()})}})}
+
+/* ---------- one question ---------- */
+const padHTML=`<div class="pad">${['7','8','9','4','5','6','1','2','3','.','0','⌫'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`;
+const keyIn=(s,k)=>k=='⌫'?s.slice(0,-1):k=='.'?(s.includes('.')?s:(s||'0')+'.'):s.length>=8?s:s=='0'?k:s+k;
+
+/* long passages sit in their own scroll box beside the question, and keep their place */
+const qBody=(q,t,n,inner)=>{const f=figOf(q),lg=/class="psg lg"/.test(f);
+ const sb=(ST.find(s=>s.prac.concat(s.adv,s.mini).includes(t))||{}).sb;
+ return`<div class="ql2"><b>${sb?SB[sb][0]:''}</b><span>${n||''}</span></div><div class="qwrap${lg?' lgw':''}">${f?`<div class="qf${lg?' lgf':/tbw|psg|map/.test(f)?' wd':''}">${f}</div>`:''}<div class="qr"><div class="qt">${bx(q.q)}</div>${inner}</div></div>`};
+const keepPS=box=>{const p=box.querySelector('.lgf');if(p){p.scrollTop=PS;p.onscroll=()=>PS=p.scrollTop}};
+const chHTML=ch=>`<div class="chs lst">${ch.map((c,i)=>`<button type="button" class="ch" data-i="${i}"><i>${'アイウエ'[i]}</i><span>${bx(c.t)}</span></button>`).join('')}</div>`;
+const ansN=q=>`<div class="ans"><button type="button" class="fld wide on" id="fld" aria-label="答え"></button>${q.unit?`<span class="un">${bx(q.unit)}</span>`:''}</div>${padHTML}`;
+const expl=q=>`${q.k=='n'?`<div class="sol"><b>とき方</b>${solHTML(q)}</div>`:q.k=='k'?'':q.e&&(q.e.ja||q.e.zh)?`<p class="ex"><b>かいせつ</b>${JAM()?bx(q.e.ja):`${bx(q.e.ja)}<span class="czh">${bx(q.e.zh)}</span>`}</p>`:''}`;
+/* o:{t,vi,mode:'n'|'r'|'g',next,n} */
+function ask(box,o){const q=ITEMS[o.t].get(o.vi),ch=q.k=='c'?mix(q):null;const R=box.closest('.card');A={o,q,ch,tries:0,done:0,v:'',R,box};const $b=x=>box.querySelector(x);
+ let inner='';
+ if(q.k=='c')inner=chHTML(ch);
+ if(q.k=='n')inner=ansN(q);
+ if(q.k=='w')inner=`<p class="mut">✏️ ${X(J('紙に 大きく 書いてから、答えを 見よう。','先在纸上写大一点，再看答案。'))}</p><div class="kbox" hidden><span class="kj">${q.ans}</span></div>`;
+ if(q.k=='k')inner=`<p class="mut">✏️ ${X(J('ノートに 書いてから、ポイントを たしかめよう。','先写在本子上，再对照要点。'))}</p><div class="kk" hidden></div>`;
+ const sh=q.k=='w'||q.k=='k';
+ box.innerHTML=`<div class="pq">${qBody(q,o.t,o.n,`${inner}<div class="row act">${q.k=='n'?'<button type="button" class="big atk">⚔ こうげき</button>':sh?`<button type="button" class="big shw">${q.k=='w'?'答えを 見る':'書けた！ ポイントを 見る'}</button>`:''}${q.h&&(q.h.ja||q.h.zh)?'<button type="button" class="sb hnt">💡 ヒント</button>':''}</div><div class="hints"></div><div class="fb" aria-live="polite"></div><div class="exb"></div>`)}</div>`;
+ keepPS(box);
+ if($b('.hnt'))$b('.hnt').onclick=()=>{$b('.hints').innerHTML=`<p>💡 ${X(q.h)}</p>`;$b('.hnt').disabled=true};
+ if(q.k=='c')box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(A.done||b.disabled)return;const c=ch[+b.dataset.i];if(c.ok){b.classList.add('ok');right()}else{b.classList.add('ng');b.disabled=true;wrong(c.fb)}});
+ if(q.k=='n'){box.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{if(A.done)return;A.v=keyIn(A.v,b.dataset.k);$b('.fld').textContent=A.v});
+  $b('.atk').onclick=()=>{if(A.done)return;if(A.v===''){$b('.fb').innerHTML=X(J('答えを 入れてね。','请先输入答案。'));return}const x=+A.v;if(Math.abs(x-q.ans)<1e-6){$b('.atk').disabled=true;right()}else{wrong(q.wf?q.wf(x):null);if(A.tries>=2)$b('.exb').innerHTML=expl(q)}}}
+ if(q.k=='w')$b('.shw').onclick=()=>{$b('.kbox').hidden=false;$b('.exb').innerHTML=`<p class="ex">${X(q.e)}</p>`;$b('.act').innerHTML='<button type="button" class="big gd">⭕ 書けた</button><button type="button" class="sb bd">❌ ちがった</button>';
+  $b('.gd').onclick=()=>{$b('.act').innerHTML='';right()};
+  $b('.bd').onclick=()=>{$b('.act').innerHTML='';wrong(J('正しい 字を 3回 書いて みよう。へん・つくり・送りがなを 見くらべてね。','把正确的字写 3 遍，对照偏旁和送假名。'));$b('.act').innerHTML='<button type="button" class="big gd">3回 書いた</button>';$b('.gd').onclick=()=>{$b('.act').innerHTML='';right()}}};
+ if(q.k=='k')$b('.shw').onclick=()=>{const kk=$b('.kk');kk.hidden=false;$b('.act').innerHTML='';
+  kk.innerHTML=`<b>${X(J('書けた ポイントに チェック','写到的要点打勾'))}</b>${q.pts.map((p,i)=>`<label><input type="checkbox" data-i="${i}"><span>${JAM()?p.ja:`${p.ja}<span class="czh">${p.zh}</span>`}</span></label>`).join('')}<div class="row"><button type="button" class="big gd">たしかめた</button></div>`;
+  kk.querySelector('.gd').onclick=()=>{const n=kk.querySelectorAll('input:checked').length,all=n==q.pts.length;kk.querySelectorAll('input').forEach(i=>i.disabled=true);kk.querySelector('.row').remove();
+   const ex=`<p class="ex"><b>書き方の れい</b>${q.model}</p><p class="ex"><b>コツ</b>${JAM()?q.e.ja:`${q.e.ja}<span class="czh">${q.e.zh}</span>`}</p>`;
+   if(all){right();$b('.exb').insertAdjacentHTML('afterbegin',ex)}
+   else{wrong(J(`${n} / ${q.pts.length} 書けたね。たりない ポイントを、ノートに 書きたそう。`,`写到了 ${n} / ${q.pts.length} 个。把缺的要点补写在本子上。`));$b('.exb').innerHTML=ex+'<div class="row"><button type="button" class="big gd2">書きたした</button></div>';$b('.gd2').onclick=()=>{right();$b('.exb').innerHTML=ex}}}}}
+function right(){const{o,q,box}=A,t=o.t,$b=x=>box.querySelector(x);A.tries++;A.done=1;const first=A.tries==1;if(first)setRec(t,{vc:o.vi});beep('hit');if($b('.hnt'))$b('.hnt').remove();
+ let dmg=10,xp=0,ko=0;
+ if(o.mode=='n'){const pv=o.i>0?rec(o.ls[o.i-1]):null;if(first&&pv&&pv.ok&&pv.first)dmg=20;setRec(t,{ok:1,first:first?1:0});xp=dmg;if(bst(o.s,o.lv).done){xp+=50;ko=1;dexAdd(o.mid)}}
+ else{const r=rec(t);setRec(t,{rc:(r.rc||0)+(first?1:0),rvok:o.mode=='r'?1:r.rvok});xp=first?10:5;if(o.mode=='r')dmg=15}
+ const fb=$b('.fb');fb.className='fb good';fb.innerHTML=`⭕ ${first?X(J('せいかい！','答对了！')):X(J('よし、これで だいじょうぶ！','好，这下没问题了！'))} <span class="gm-fb">⚔ ${dmg==20?'連続 ダメージ×2！':dmg}</span>`;
+ pop(dmg,ko);gain(xp);if(q.k!='w')$b('.exb').innerHTML=expl(q);
+ const nb=document.createElement('div');nb.className='row';nb.innerHTML='<button type="button" class="big nxq">つぎへ ▶</button>';(box.querySelector('.qr')).appendChild(nb);nb.firstChild.onclick=o.next;
+ if(ko){const m=A.R.querySelector('#gmon');if(m)m.classList.add('ko');beep('ko');toast(`${monName(o.mid)}を たおした！ +${xp} EXP`,1)}}
+function wrong(msg){const{o,box}=A,t=o.t,fb=box.querySelector('.fb');A.tries++;const first=A.tries==1;if(first)setRec(t,{vc:o.vi});beep('miss');
+ if(first){const r=rec(t);setRec(t,Object.assign({tw:(r.tw||0)+1},o.mode=='n'?{wrong:(r.wrong||0)+1}:{}))}
+ const slf=A.q.k=='w'||A.q.k=='k';
+ fb.className='fb bad';fb.innerHTML=`${slf?'✏️':'❌'} ${msg?X(msg):X(J('ちがうよ。ヒントを 見て、もう一度！','不对哦。看看提示，再来一次！'))}${o.mode=='n'&&first?`<br><small>はんげきされた！ シールド −1</small>`:''}`;
+ const sh=A.R.querySelector('.gm-sh');if(sh&&first&&o.mode=='n'){const ic=[...sh.querySelectorAll('i:not(.x)')].pop();if(ic)ic.classList.add('x');sh.classList.add('brk');setTimeout(()=>sh.classList.remove('brk'),500)}
+ const m=A.R.querySelector('#gmon');if(m){m.classList.remove('atk');void m.offsetWidth;m.classList.add('atk')}}
+const NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
+/* one line = a short sentence (what and why) + the equation */
+const lineHTML=(l,cls,dl,no)=>`<div class="eq${l.say?' st':''}${l.ck?' ck':''}${cls}" style="animation-delay:${dl}s">${l.say?`<p class="say">${l.ck?`<i>${L1('たしかめ','验算')}</i>`:no?`<i class="no">${no}</i>`:''}${X(l.say)}</p><div class="qe">${EQ(l.eq)}</div>`:EQ(l)}</div>`;
+const solHTML=(q,an)=>q.sol.map((l,i)=>lineHTML(l,an?' in':'',reduce||!an?0:(i*.45).toFixed(2),NO[i])).join('');
+
+function pop(d,ko){const m=A.R.querySelector('#gmon');if(!m)return;m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
+ const s=document.createElement('span');s.className='gm-pop'+(d>=20?' cb':'');s.textContent=d>=20?`${d}!!`:String(d);m.appendChild(s);setTimeout(()=>s.remove(),1000);
+ const hp=A.R.querySelector('.gm-hp i'),sp=A.R.querySelector('.gm-hp span');if(hp&&sp){const[a,b]=sp.textContent.split('/').map(x=>+x);const n=ko?0:Math.max(0,a-d);hp.style.width=n/b*100+'%';sp.textContent=`${n} / ${b}`}}
+
+
+/* ---------- finite queues: day boss, all wrong ---------- */
+function bossCfg(d){return{v:'b'+d,id:'pm-b'+d,xp:50,t:`${DN[d-1]}の 弱点BOSS`,
+ list:()=>{const ts=[...new Set(dayS(d).flatMap(s=>s.prac.concat(s.adv,s.mini)))].filter(t=>ITEMS[t].get(0).k!='k'),l=shuffle(wrongT(ts)).sort((a,b)=>rec(b).tw-rec(a).tw).slice(0,6);const rest=shuffle(ts.filter(t=>!l.includes(t)&&ITEMS[t].get(0).k!='w')).sort((a,b)=>(rec(a).rc||0)-(rec(b).rc||0));while(l.length<5&&rest.length)l.push(rest.shift());return shuffle(l)},
+ end:()=>{S.bs[d]=1;save()},fin:d==3?X(J('3日間 ぜんぶ クリア！ 本番も この ちょうしで いこう。','三天全部通关！考试也保持这个状态。')):X(J(`${DN[d-1]} クリア！ よく がんばったね。`,`第 ${d} 天通关！真努力。`))}}
+const rvCfg=()=>({id:'pm-w',xp:30,t:'まちがえた問題 ぜんぶもう一度',list:()=>shuffle(shuffle(wrongT(allT())).sort((a,b)=>(rec(a).rc||0)-(rec(b).rc||0)).slice(0,15)),end:()=>{}});
+function queue(app,c){if(!Z){const o=c.v&&S.q[c.v];Z=o&&o.l.every(t=>ITEMS[t])?{l:o.l,k:o.k,end:0}:{l:c.list(),k:0,end:0}}const n=Z.l.length,nm=monName(c.id);
+ app.innerHTML=`${back()}<section class="card" id="bq"><div class="ql">${c.t}</div>${gmBox(c.id,{boss:1,tag:'ボス',hp:(n-Z.k)*10,mx:Math.max(1,n)*10,won:Z.k>=n||!n,msg:Z.k>=n||!n?`${nm}を たおした！`:`${nm}が あらわれた！ ぜんぶで ${n}問`})}<div class="qa"></div></section>`;
+ $('#toMenu').onclick=()=>go('menu');
+ if(Z.k>=n){if(!Z.end){Z.end=1;if(c.v)delete S.q[c.v];c.end();save();if(n){dexAdd(c.id);gain(c.xp);beep('ko');toast(`${nm}を たおした！ +${c.xp} EXP`,1)}}
+  $('.qa').innerHTML=`<div class="won"><p>${c.fin||X(J('ぜんぶ おわったよ！','全部做完了！'))}</p><div class="row"><button class="big" type="button" id="mnb">もくじへ</button></div></div>`;$('#mnb').onclick=()=>go('menu');return}
+ const t=Z.l[Z.k];
+ ask($('.qa'),{t,mode:'g',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;if(c.v&&Z.k<n){S.q[c.v]={l:Z.l,k:Z.k};save()}queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
+
+/* ---------- mini test: one try, no hints, clock counts up ---------- */
+const mVar=(t,r)=>r==0?nv(t)-1:r%nv(t);
+const GOAL=s=>Math.ceil(s.mini.reduce((a,t)=>a+qMin(t)*.7,0));
+function mbox(s){const el=$('#mt');if(!el)return;const h=MH(s),o=mnOpen(s),go1=S.mn[s.id]&&!S.mn[s.id].done;
+ el.innerHTML=`<div class="ql">ミニテスト</div>${o?`<p class="gq">${s.mini.length}問・ヒントなし・目安 ${GOAL(s)}分${h.length?`　<span class="scr2">前回 ${h[h.length-1].ok}/${s.mini.length}</span>`:''}</p><div class="row"><button type="button" class="big" id="mgo">${go1?'つづきから':h.length?'もう一度 テスト':'はじめる'} ▶</button></div>`:`<p class="mut lock">🔒 ${X(J('レベル2を クリアすると ひらくよ。','通关等级2就能解锁。'))}</p>`}`;
+ if(o)$('#mgo').onclick=()=>{const m=S.mn[s.id];if(m&&m.done)delete S.mn[s.id];go('M'+s.id)}}
+const mItem=(mn,s,i)=>{const t=s.mini[i],q=ITEMS[t].get(mVar(t,mn.r));return{t,q,ch:q.k=='c'?mn.o[i].map(j=>({t:q.ch[j],ok:j==0,fb:j?q.fb[j-1]:null})):null}};
+function mini(app,s){const n=s.mini.length,hs=MH(s);let mn=S.mn[s.id];
+ if(!mn){mn=S.mn[s.id]={r:hs.length,k:0,a:s.mini.map(()=>''),o:s.mini.map(()=>shuffle([0,1,2,3])),sec:0,done:0};save()}
+ if(mn.done)return miniEnd(app,mn,s);if(mn.chk)return miniSelf(app,mn,s);
+ const{t,q,ch}=mItem(mn,s,mn.k),ttl=`${DN[s.d-1]} ${SB[s.sb][0]} ミニテスト`;
+ const inner=q.k=='c'?chHTML(ch):q.k=='n'?ansN(q):`<p class="mut">✏️ ${X(J(`紙に「${mn.k+1}」と 番号を つけて、漢字を 書こう。答えは さいごに 見るよ。`,`在纸上写上题号「${mn.k+1}」和汉字，最后再对答案。`))}</p><button type="button" class="sb wr${mn.a[mn.k]!==''?' on':''}" id="wr">${mn.a[mn.k]!==''?'✓ 書いた':'書いた'}</button>`;
+ app.innerHTML=`<nav class="pnav"><button class="sb" type="button" id="toSt">← ${SB[s.sb][0]}へ もどる</button></nav><section class="card"><div class="mtop"><span class="ql">${ttl}</span><span class="clk" id="clk">⏱ ${mm(mn.sec)}<small> / 目安 ${GOAL(s)}:00</small></span></div>
+ <div class="pg mdots">${s.mini.map((_,i)=>`<button type="button" class="dot${i==mn.k?' on':mn.a[i]!==''?' fl':''}" data-i="${i}">${i+1}</button>`).join('')}</div>
+ <div class="pq">${qBody(q,t,`${mn.k+1} / ${n}`,inner)}</div>
+ <div class="row"><button type="button" class="sb" id="mp" ${mn.k==0?'disabled':''}>◀ 前の 問題</button>${mn.k<n-1?'<button type="button" class="big" id="mx">つぎの 問題 ▶</button>':''}<button type="button" class="${mn.k<n-1?'sb':'big'}" id="mz">答え合わせ</button></div><div class="fb" id="mfb"></div></section>`;
+ keepPS(app);$('#toSt').onclick=()=>go('S'+s.id);const mv=i=>{mn.k=i;save();render()};
+ if(q.k=='c')app.querySelectorAll('.ch').forEach((b,i)=>{b.classList.toggle('sel',mn.a[mn.k]===i);b.onclick=()=>{mn.a[mn.k]=i;save();app.querySelectorAll('.ch').forEach((x,j)=>x.classList.toggle('sel',i==j))}});
+ if(q.k=='n'){$('#fld').textContent=mn.a[mn.k];app.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{mn.a[mn.k]=keyIn(mn.a[mn.k],b.dataset.k);$('#fld').textContent=mn.a[mn.k];save()})}
+ if(q.k=='w')$('#wr').onclick=()=>{mn.a[mn.k]=mn.a[mn.k]===''?1:'';save();render()};
+ app.querySelectorAll('.mdots .dot').forEach(b=>b.onclick=()=>mv(+b.dataset.i));$('#mp').onclick=()=>mv(mn.k-1);if($('#mx'))$('#mx').onclick=()=>mv(mn.k+1);
+ let sure=0;$('#mz').onclick=()=>{const e=mn.a.filter(x=>x==='').length;if(!sure){sure=1;$('#mfb').className='fb bad';$('#mfb').innerHTML=(e?`まだ ${e}問 空いているよ。`:'ぜんぶ できたね。')+' もう一度 おすと 答え合わせを するよ。';return}
+  mn.res=s.mini.map((_,i)=>{const{q,ch}=mItem(mn,s,i),a=mn.a[i];return a===''?0:q.k=='c'?(ch[a].ok?1:0):q.k=='n'?(Math.abs(+a-q.ans)<1e-6?1:0):-1});
+  if(mn.res.includes(-1)){mn.chk=1;save();render();window.scrollTo(0,0)}else miniDone(mn,s)};
+ tick=setInterval(()=>{if(document.hidden)return;mn.sec++;if(mn.sec%5==0)save();const c=$('#clk');if(c)c.firstChild.textContent=`⏱ ${mm(mn.sec)}`},1000)}
+/* 漢字 are marked by himself */
+function miniSelf(app,mn,s){const ix=mn.res.map((x,i)=>i).filter(i=>mItem(mn,s,i).q.k=='w'&&mn.a[i]!=='');
+ app.innerHTML=`${back()}<section class="card"><div class="ql">漢字の 答え合わせ</div><p class="gq">${X(J('紙の 字と 見くらべて、⭕か ❌を おそう。','和纸上的字对照，按 ⭕ 或 ❌。'))}</p>${ix.map(i=>{const{q}=mItem(mn,s,i);return`<div class="ks"><span class="n">${i+1}</span><span class="kq">${q.q}</span><span class="kj sm">${q.ans}</span><span class="kb"><button type="button" class="sb${mn.res[i]===1?' on':''}" data-i="${i}" data-r="1" aria-label="せいかい">⭕</button><button type="button" class="sb${mn.res[i]===0?' on':''}" data-i="${i}" data-r="0" aria-label="ちがった">❌</button></span></div>`}).join('')}<div class="row"><button type="button" class="big" id="mok" ${mn.res.includes(-1)?'disabled':''}>結果を 見る ▶</button></div></section>`;
+ $('#toMenu').onclick=()=>go('menu');app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{mn.res[+b.dataset.i]=+b.dataset.r;save();const y=scrollY;render();window.scrollTo(0,y)});$('#mok').onclick=()=>miniDone(mn,s)}
+function miniDone(mn,s){let ok=0;mn.res.forEach((y,i)=>{const t=s.mini[i],r=rec(t);setRec(t,Object.assign({vc:mVar(t,mn.r)},y?{}:{tw:(r.tw||0)+1}));if(y)ok++});
+ mn.done=1;mn.chk=0;mn.ok=ok;(S.mh[s.id]=S.mh[s.id]||[]).push({ok,sec:mn.sec});save();gain(20+ok*10);render();window.scrollTo(0,0)}
+function miniEnd(app,mn,s){const n=s.mini.length,ss=dayS(s.d),nx=s.sb=='s'&&!S.br[s.d]?['K'+s.d,'きゅうけいへ']:(()=>{const x=ss.find(x=>!full(x));return x?['S'+x.id,`${SB[x.sb][0]}へ`]:S.bs[s.d]?null:['B'+s.d,'さいごは 弱点BOSS！']})();
+ app.innerHTML=`${back()}<section class="card"><div class="ql">${DN[s.d-1]} ${SB[s.sb][0]} ミニテスト 結果</div><p class="score"><b>${mn.ok}</b> / ${n}<small>⏱ ${mm(mn.sec)}</small></p><p>${mn.ok==n?X(J('全問正解！ すごい！','全部答对！太厉害了！')):X(J('まちがえた 問題は「まちがえた問題 ぜんぶもう一度」に 入ったよ。下で かいせつを 読もう。','做错的题已经放进「错题全部再练」。先看看下面的解说。'))}</p>
+ ${s.mini.map((_,i)=>{const{t,q,ch}=mItem(mn,s,i),a=mn.a[i],y=mn.res[i],ans=q.k=='c'?q.ch[0]:q.k=='n'?q.ans+q.unit:q.ans,me=a===''?'空らん':q.k=='c'?ch[a].t:q.k=='n'?a:'';
+  return`<details class="mr ${y?'y':'n'}"><summary><span class="mk">${y?'⭕':'❌'}</span><b>${i+1}</b> ${bx(ITEMS[t].name.ja)}</summary>${/psg lg/.test(figOf(q))?'':q.fig?`<div class="qf wd">${figOf(q)}</div>`:''}<div class="qt">${bx(q.q)}</div><p class="ma2">答え：<b>${bx(String(ans))}</b>${y||!me?'':`<br>きみの答え：${bx(String(me))}`}</p>${!y&&a!==''&&q.k=='c'&&ch[a].fb?`<p class="fb bad">${X(ch[a].fb)}</p>`:!y&&a!==''&&q.k=='n'&&q.wf(+a)?`<p class="fb bad">${X(q.wf(+a))}</p>`:''}${expl(q)}</details>`}).join('')}
+ <div class="row">${nx?`<button class="big" type="button" id="mnx">${nx[1]} ▶</button>`:''}${mn.ok<n?'<button class="sb" type="button" id="mrv">まちがえた問題を もう一度 ▶</button>':''}<button class="sb" type="button" id="mag">もう一度 テスト</button><button class="sb" type="button" id="mnb">もくじ</button></div></section>`;
+ $('#toMenu').onclick=$('#mnb').onclick=()=>go('menu');if($('#mrv'))$('#mrv').onclick=()=>go('rv');$('#mag').onclick=()=>{delete S.mn[s.id];save();go('M'+s.id)};if($('#mnx'))$('#mnx').onclick=()=>go(nx[0])}
+/* ---------- init ---------- */
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.m=b.dataset.m;save();const k=cur.k,y=scrollY;render();if(view[0]=='S'&&k)step(k);window.scrollTo(0,y)});
+window.PM={go,S:()=>S,step,A:()=>A,Z:()=>Z,v:()=>view,ST,ITEMS,plan,stMin};
+render();
+})();
+
+</script>
+<!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
+addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
+if(!document.querySelector('meta[name=quest-home]'))return;
+var d=document.createElement('div');d.id='pwa-st';d.style.cssText='text-align:center;font-size:12px;color:#8a94a6;margin:18px 0 26px';document.body.appendChild(d);
+function chk(n){if(!window.caches){return}caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf('wq-')===0}).sort().pop();if(!k)return null;return caches.open(k).then(function(c){return c.keys()})}).then(function(r){
+var t=r?r.filter(function(q){return /\.html$/.test(q.url)}).length:0,T=window.__PWA_N||0;
+if(T&&t>=T){d.textContent='✈️ オフラインでも使えます（'+t+'/'+T+'）';}else{d.textContent='⏳ オフラインの準備中…（'+t+'/'+T+'）';if(n<30)setTimeout(function(){chk(n+1)},2000)}})}
+chk(0)})})();</script><!--/pwa--></body>
+</html>

@@ -15,7 +15,7 @@ h3{margin:18px 0 8px;font-size:16px}.dg{display:grid;grid-template-columns:repea
 </style><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
 <body><h1>冬休みクエスト</h1>
 <div id="hero"></div>
-<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a><a class="t j" href="jan.html">1月テスト対策 算数（試し）<small id="n-jan"></small></a>
+<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a><a class="t j" href="jan.html">1月テスト対策 算数（試し）<small id="n-jan"></small></a><a class="t j" href="jan-pm.html">1月テスト対策 理科・社会・国語（試し）<small id="n-janpm"></small></a>
 <details id="dex"><summary></summary><div id="dg"></div></details>
 <script>
 {
@@ -164,7 +164,30 @@ RS.jan={
  'jan-32k':{ja:'カズノレツバット',zh:'数列蝙蝠',b:'wing',c:'#40c057',g:'□'},
  'jan-33k':{ja:'クリカエシロボ',zh:'循环机器人',b:'robo',c:'#f59f00',g:'∞'},
  'jan-c1':{ja:'ケイサンスライム',zh:'计算史莱姆',b:'blob',c:'#ffd43b',g:'＋'}}
-const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会',t17:'第17回 アニメ',jan:'1月テスト対策'};
+RS.janpm={
+ 'pm-r1':{ja:'フユメン',zh:'冬芽怪',b:'blob',c:'#a9713f',g:'芽'},
+ 'pm-r1k':{ja:'オリオンコウモリ',zh:'猎户蝙蝠',b:'wing',c:'#364fc7',g:'☆'},
+ 'pm-s1':{ja:'スイデンガニ',zh:'水田蟹',b:'crab',c:'#40c057',g:'田'},
+ 'pm-s1k':{ja:'ヨウスイヘビ',zh:'水渠蛇',b:'serp',c:'#228be6',g:'水'},
+ 'pm-k1':{ja:'ポエムゴースト',zh:'诗歌幽灵',b:'ghost',c:'#e599f7',g:'詩'},
+ 'pm-k1k':{ja:'タトエフクロウ',zh:'比喻猫头鹰',b:'owl',c:'#be4bdb',g:'例'},
+ 'pm-b1':{ja:'コオリヤマオウ',zh:'冰山大王',b:'beast',c:'#4dabf7',g:'冬',boss:1},
+ 'pm-r2':{ja:'リトマスクラゲ',zh:'石蕊水母',b:'jelly',c:'#f06595',g:'液'},
+ 'pm-r2k':{ja:'アワアワブロブ',zh:'泡泡怪',b:'blob',c:'#3bc9db',g:'○'},
+ 'pm-s2':{ja:'オコメブロック',zh:'大米方块',b:'block',c:'#ffe066',g:'米'},
+ 'pm-s2k':{ja:'ユニュウロボ',zh:'进口机器人',b:'robo',c:'#fd7e14',g:'％'},
+ 'pm-k2':{ja:'モノガタリネコ',zh:'故事兽',b:'beast',c:'#ff8787',g:'話'},
+ 'pm-k2k':{ja:'コトワザバット',zh:'谚语蝙蝠',b:'wing',c:'#c2255c',g:'石'},
+ 'pm-b2':{ja:'タスキドラゴン',zh:'绶带龙',b:'serp',c:'#e8590c',g:'走',boss:1},
+ 'pm-r3':{ja:'テコロボ',zh:'杠杆机器人',b:'robo',c:'#748ffc',g:'⚖'},
+ 'pm-r3k':{ja:'オモリキューブ',zh:'砝码方块',b:'cube',c:'#868e96',g:'g'},
+ 'pm-s3':{ja:'モリモリゴーレム',zh:'森林石像',b:'block',c:'#2f9e44',g:'木'},
+ 'pm-s3k':{ja:'スギノフクロウ',zh:'杉树猫头鹰',b:'owl',c:'#8d6e63',g:'杉'},
+ 'pm-k3':{ja:'セツメイクラゲ',zh:'说明水母',b:'jelly',c:'#20c997',g:'文'},
+ 'pm-k3k':{ja:'ツマリゴースト',zh:'总结幽灵',b:'ghost',c:'#94d82d',g:'要'},
+ 'pm-b3':{ja:'モリノオウ',zh:'森林之王',b:'owl',c:'#2b8a3e',g:'王',boss:1},
+ 'pm-w':{ja:'ゴゴノシャドウ',zh:'下午暗影',b:'cube',c:'#495057',g:'？',boss:1}};
+const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会',t17:'第17回 アニメ',jan:'1月テスト対策 算数',janpm:'1月テスト対策 理科・社会・国語'};
 let H={s:{}};try{const x=JSON.parse(localStorage.getItem('quest-hero-v1')||'null');if(x&&x.s)H=x}catch(e){}
 const need=L=>80+40*L;let x=0,L=1;for(const k in H.s)x+=H.s[k].exp||0;while(x>=need(L)){x-=need(L);L++}
 const got=k=>Object.keys(RS[k]).filter(id=>H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);
@@ -174,7 +197,7 @@ document.querySelector('#dex summary').textContent=`モンスター図鑑・怪�
 document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
 }
 </script>
-<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=7;</script><!--/pwa--><!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
+<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=8;</script><!--/pwa--><!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
 addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
 if(!document.querySelector('meta[name=quest-home]'))return;
 var d=document.createElement('div');d.id='pwa-st';d.style.cssText='text-align:center;font-size:12px;color:#8a94a6;margin:18px 0 26px';document.body.appendChild(d);
