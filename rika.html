@@ -925,7 +925,7 @@ function answer(q,mode,ok,onWrong,msg){const key=mode+':'+q.id,u=ui[key],r=R(q.i
 function nextAfter(q,mode,key){const u=ui[key],r=R(q.id);delete ui[key];
   if(mode==='main'){ui._scroll=true;const {si}=QI[q.id];openS(si);const s=S[si];if(sDone(s))party(s);else if(mainDone(s)&&rvQueue(s).length&&!ui._rvToast){ui._rvToast=true;toast(lab('つぎはリベンジ！','接下来是再挑战！'))}return}
   if(mode==='rv'){const {s,si}=QI[q.id];const qq=rvQueue(s);qq.splice(qq.indexOf(q.id),1);if(u.rvPass){r.rvOk=true}else qq.push(q.id);st.rvQ[s.id]=qq;save();ui._scroll=true;openS(si);if(sDone(s))party(s);return}
-  if(mode==='rev'){const i=revQ.indexOf(q.id);revQ.splice(i,1);if(!u.rvPass)revQ.push(q.id);else r.again=false;save();ui._scroll=true;openRev()}
+  if(mode==='rev'){const i=revQ.indexOf(q.id);revQ.splice(i,1);if(!u.rvPass)revQ.push(q.id);else r.again=false;save();openRev('next');window.scrollTo(0,0)}
   if(mode==='wu'){const s=S[view.i],w=st.wu[s.id];w.q.shift();w.f=w.f||{};if(!u.wuPass){w.f[q.id]=(w.f[q.id]||0)+1;if(w.f[q.id]<2)w.q.push(q.id)}save();if(!w.q.length)toast(lab('ウォームアップ完了！','热身完成！'));ui._scroll=true;openS(view.i)}
 }
 function party(s){const p=$('#party');let c='';const cols=['#ff5a3c','#ffd23f','#16a34a','#2563eb','#c99bff'];for(let i=0;i<60;i++)c+=`<i class="cf" style="left:${Math.random()*100}%;background:${cols[i%5]};animation-delay:${(Math.random()*1.2).toFixed(2)}s"></i>`;
