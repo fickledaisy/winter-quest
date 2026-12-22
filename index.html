@@ -15,7 +15,7 @@ h3{margin:18px 0 8px;font-size:16px}.dg{display:grid;grid-template-columns:repea
 </style><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
 <body><h1>冬休みクエスト</h1>
 <div id="hero"></div>
-<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a>
+<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a><a class="t j" href="jan.html">1月テスト対策 算数（試し）<small id="n-jan"></small></a>
 <details id="dex"><summary></summary><div id="dg"></div></details>
 <script>
 {
@@ -138,7 +138,22 @@ RS.t17={
  't17-4':{ja:'エンチュウロボ',zh:'圆柱机器人',b:'robo',c:'#5b8def',g:'円'},
  't17-5':{ja:'カイテンドラゴン',zh:'旋转龙',b:'serp',c:'#e76f51',g:'↻',boss:1},
  't17-w':{ja:'ニガテキング',zh:'弱点大王',b:'cube',c:'#7b2ff7',g:'？',boss:1}}
-const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会',t17:'第17回 アニメ'};
+RS.jan={
+ 'jan-11':{ja:'コップゴースト',zh:'杯子幽灵',b:'ghost',c:'#74c0fc',g:'⅓'},
+ 'jan-12':{ja:'オウギバット',zh:'扇形蝙蝠',b:'wing',c:'#845ef7',g:'扇'},
+ 'jan-13':{ja:'エンピツロボ',zh:'铅笔机器人',b:'robo',c:'#fcc419',g:'↻'},
+ 'jan-b1':{ja:'スイスイドラゴン',zh:'锥锥龙',b:'serp',c:'#e8590c',g:'△',boss:1},
+ 'jan-21':{ja:'デシリットル',zh:'分升怪',b:'blob',c:'#4dabf7',g:'dL'},
+ 'jan-22':{ja:'スイソウクラブ',zh:'水槽蟹',b:'crab',c:'#22b8cf',g:'水'},
+ 'jan-23':{ja:'グラフウル',zh:'图像猫头鹰',b:'owl',c:'#fab005',g:'／'},
+ 'jan-24':{ja:'オレセンジェリー',zh:'折线水母',b:'jelly',c:'#f783ac',g:'∠'},
+ 'jan-b2':{ja:'タキツボキング',zh:'瀑布国王',b:'beast',c:'#1971c2',g:'滝',boss:1},
+ 'jan-31':{ja:'マッチブロック',zh:'火柴方块',b:'block',c:'#d9a066',g:'＋3'},
+ 'jan-32':{ja:'カイダンキューブ',zh:'楼梯方块',b:'cube',c:'#51cf66',g:'□'},
+ 'jan-33':{ja:'グルグルゴースト',zh:'转圈幽灵',b:'ghost',c:'#ff922b',g:'∞'},
+ 'jan-b3':{ja:'キマリオウ',zh:'规律大王',b:'owl',c:'#2b8a3e',g:'王',boss:1},
+ 'jan-w':{ja:'ニガテシャドウ',zh:'弱点暗影',b:'cube',c:'#495057',g:'？',boss:1}}
+const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会',t17:'第17回 アニメ',jan:'1月テスト対策'};
 let H={s:{}};try{const x=JSON.parse(localStorage.getItem('quest-hero-v1')||'null');if(x&&x.s)H=x}catch(e){}
 const need=L=>80+40*L;let x=0,L=1;for(const k in H.s)x+=H.s[k].exp||0;while(x>=need(L)){x-=need(L);L++}
 const got=k=>Object.keys(RS[k]).filter(id=>H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);
@@ -148,7 +163,7 @@ document.querySelector('#dex summary').textContent=`モンスター図鑑・怪�
 document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
 }
 </script>
-<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=6;</script><!--/pwa--><!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
+<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=7;</script><!--/pwa--><!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
 addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
 if(!document.querySelector('meta[name=quest-home]'))return;
 var d=document.createElement('div');d.id='pwa-st';d.style.cssText='text-align:center;font-size:12px;color:#8a94a6;margin:18px 0 26px';document.body.appendChild(d);
