@@ -216,6 +216,19 @@ details.log summary{font-weight:700;min-height:44px;display:flex;align-items:cen
 .qe{padding-left:4px;overflow-wrap:anywhere}.sol .eq.st{font-size:20px}.nocv .eq.st{font-size:21px}.eq.ck{background:color-mix(in srgb,var(--ok) 9%,var(--bg))!important}
 @media(max-width:600px){.say{font-size:15px}.sol .eq.st,.nocv .eq.st{font-size:18px}}
 
+.pst i.mi,.wu .mi{background:none;color:var(--mut);font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.wu .mi{margin-left:auto}.wu>span:not(.bi){flex:1}.wu.lk{opacity:.5;cursor:default}
+.wu.br{border-color:#0ca678}.wu.mt{border-style:solid;border-color:#1c7ed6}.wu.bo{border-style:solid;border-color:#e03131;background:color-mix(in srgb,#ff3c3c 12%,var(--bg))}
+.wu .bi{font-size:28px;line-height:1;width:36px;text-align:center}.wu .scr{background:#1c7ed6;color:#fff;margin-left:6px}
+.day>.pgrid{margin-bottom:12px}
+.dm{margin:0 0 10px;font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}.dm .pb{flex:1 1 120px;max-width:240px;height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.dm .pb i{display:block;height:100%;background:var(--ok)}
+.big.rs{margin:0 0 16px}
+.day .pc .pm{display:flex;align-items:flex-end}
+.lvt{margin-left:8px;font-weight:700;opacity:.85}
+.lb{font-style:normal;font-size:12px;font-weight:800;border-radius:999px;padding:2px 9px;color:#fff;margin-left:8px;white-space:nowrap}.lb.k{background:#1971c2}.lb.m{background:#c2255c}
+.brk{text-align:center}.brk .row{justify-content:center}.bk{font-size:64px;line-height:1;margin:6px 0}.bl{list-style:none;padding:0;margin:10px auto 16px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.bl li{background:var(--bg);border-radius:14px;padding:8px 16px}
+.brk .score b{font-variant-numeric:tabular-nums}
+
 </style>
 <!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
 <body>
@@ -536,7 +549,7 @@ const FIG=(()=>{
 const K='currentColor',f1='var(--f3)',f2='var(--f1)',f3='var(--f2)';
 const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||15}" text-anchor="${o.al||'middle'}" font-weight="700" fill="${o.col||K}" class="ft">${s}</text>`;
 const svg=(vb,body,w)=>`<svg class="fig" viewBox="${vb}" role="img" ${w?`style="max-width:${w}px"`:''}>${body}</svg>`;
-const D=Math.PI/180;
+const D=Math.PI/180,ln0=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${K}" stroke-width="1.2"/>`;
 /* cone net. o: {a, L:'label'|'', r:'label', line:'label', x:bool, q:'L'|'r'} */
 function net(o){const a=o.a,Lp=110,rp=Lp*a/360,ts=-12,tc=ts+Math.min(a*.28,32),ax=30,ay=40;
  const P=(ang,d)=>[ax+d*Math.cos(ang*D),ay+d*Math.sin(ang*D)];
@@ -565,7 +578,7 @@ function pyrNet(o){const q=56,h=44,x=100,y=78;let b='';
  const tri=(p1,p2,p3)=>`<path d="M${p1} L${p2} L${p3} Z" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
  b+=tri([x,y],[x+q,y],[x+q/2,y-h])+tri([x+q,y],[x+q,y+q],[x+q+h,y+q/2])+tri([x,y+q],[x+q,y+q],[x+q/2,y+q+h])+tri([x,y],[x,y+q],[x-h,y+q/2]);
  b+=`<rect x="${x}" y="${y}" width="${q}" height="${q}" fill="${f2}" stroke="${K}" stroke-width="2"/>`;
- b+=`<line x1="${x+q/2}" y1="${y}" x2="${x+q/2}" y2="${y-h}" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="4 3"/>`+t(x+q/2+6,y-h/2+4,o.s,{fs:13,col:'#2b8a3e',al:'start'});
+ b+=`<line x1="${x+q/2}" y1="${y}" x2="${x+q/2}" y2="${y-h}" stroke="#2b8a3e" stroke-width="2" stroke-dasharray="4 3"/>`+t(x+q/2+20,y-h/2-2,o.s,{fs:14,col:'#2b8a3e',al:'start'});
  b+=t(x+q/2,y+q-8,o.b,{fs:13});
  return svg(`${x-h-10} ${y-h-10} ${q+2*h+20} ${q+2*h+20}`,b,240)}
 /* cylinder (optionally with cone hole from top). o:{R,H,r,h (labels), hole:bool, cone:bool} */
@@ -577,11 +590,11 @@ function cyl(o){const cx=110,rx=80,ry=22,top=40,bot=150;let b='';
  b+=`<path d="M${cx-rx},${top} L${cx-rx},${bot} A${rx},${ry} 0 0 0 ${cx+rx},${bot} L${cx+rx},${top}" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
  b+=`<path d="M${cx-rx},${bot} A${rx},${ry} 0 0 1 ${cx+rx},${bot}" fill="none" stroke="${K}" stroke-width="2" stroke-dasharray="5 4"/>`;
  b+=`<ellipse cx="${cx}" cy="${top}" rx="${rx}" ry="${ry}" fill="${f1}" stroke="${K}" stroke-width="2"/>`;
- b+=`<line x1="${cx}" y1="${bot}" x2="${cx+rx}" y2="${bot}" stroke="${K}" stroke-width="2"/>`+t(cx+rx/2,bot+16,o.R,{fs:14})+t(cx+rx+6,(top+bot)/2,o.H,{fs:14,al:'start'});
+ b+=`<line x1="${cx}" y1="${bot}" x2="${cx+rx}" y2="${bot}" stroke="${K}" stroke-width="2"/>`+t(cx+rx/2,bot+ry+14,o.R,{fs:14})+t(cx+rx+6,(top+bot)/2,o.H,{fs:14,al:'start'});
  if(o.hole){const r=rx*(o.rr||.5),dep=(bot-top)*(o.dd||1);b+=`<ellipse cx="${cx}" cy="${top}" rx="${r}" ry="${ry*r/rx}" fill="${f3}" stroke="${K}" stroke-width="2"/><path d="M${cx-r},${top} L${cx},${top+dep} L${cx+r},${top}" fill="${f3}" fill-opacity=".85" stroke="#e03131" stroke-width="2"/>`;
-  b+=`<line x1="${cx}" y1="${top}" x2="${cx+r}" y2="${top}" stroke="${K}" stroke-width="2"/>`+t(cx+r/2,top-ry*r/rx-6,o.r,{fs:13});
-  if(o.h)b+=`<line x1="${cx}" y1="${top}" x2="${cx}" y2="${top+dep}" stroke="#e03131" stroke-width="1.5" stroke-dasharray="4 3"/>`+t(cx-6,top+dep/2+8,o.h,{fs:13,col:'#e03131',al:'end'})}
- return svg('0 0 250 185',b,270)}
+  b+=`<line x1="${cx}" y1="${top}" x2="${cx+r}" y2="${top}" stroke="${K}" stroke-width="2"/>`+t(cx+r/2,top-ry-7,o.r,{fs:14})+ln0(cx+r/2,top-ry-4,cx+r/2,top-2);
+  if(o.h)b+=`<line x1="${cx}" y1="${top}" x2="${cx}" y2="${top+dep}" stroke="#e03131" stroke-width="1.5" stroke-dasharray="4 3"/>`+t(cx-r*.42-6,top+dep*.62+4,o.h,{fs:13,col:'#e03131',al:'end'})}
+ return svg('0 -2 250 194',b,270)}
 /* shapes next to axis l. kind: rect {w,h} | tri {a,h,s} | pent {S,a,h,s,lo} ; labels are strings */
 function axis(k,o){const X=190,Y=150,u=o.u||22;let b='',pts;
  if(k=='rect'){const w=o.W*u,h=o.H*u;pts=[[X-w,Y],[X,Y],[X,Y-h],[X-w,Y-h]];b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`+t(X-w/2,Y+18,o.w)+t(X-w-6,Y-h/2+5,o.h,{al:'end'})}
@@ -613,11 +626,11 @@ function rocket(o){const cx=110,rx=60,ry=16,k=130/(o.nH+o.nh),y0=22,y1=y0+Math.m
 /* shapes next to the axis: rect with a gap | pencil */
 function axis(k,o){const X=190,Y=160;let b='',pts,top;
  if(k=='gap'){const u=Math.min(24,120/Math.max(o.g+o.w,o.h)),g=o.g*u,w=o.w*u,h=o.h*u;pts=[[X-g-w,Y],[X-g,Y],[X-g,Y-h],[X-g-w,Y-h]];top=Y-h;
-  b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`+ln(X-g,Y,X,Y,{d:'4 3',w:1.5})+t(X-g-w/2,Y+18,`${o.w}cm`,{fs:14})+t(X-g/2,Y+18,`${o.g}cm`,{fs:14})+t(X-g-w-6,Y-h/2+5,`${o.h}cm`,{fs:14,al:'end'})}
+  b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`+ln(X-g,Y,X,Y,{d:'4 3',w:1.5})+t(X-g-w/2,Y+18,`${o.w}cm`,{fs:14})+t(X-g/2,Y+(g<44?40:18),`${o.g}cm`,{fs:14})+t(X-g-w-6,Y-h/2+5,`${o.h}cm`,{fs:14,al:'end'})}
  if(k=='pen'){const u=Math.min(24,130/(o.H+o.h)),r=o.r*u,H=o.H*u,h=o.h*u;pts=[[X-r,Y],[X,Y],[X,Y-H-h],[X-r,Y-H]];top=Y-H-h;
   b+=`<polygon points="${pts.join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2"/>`+ln(X-r,Y-H,X,Y-H,{d:'4 3',w:1.5})+t(X-r/2,Y+18,`${o.r}cm`,{fs:14})+t(X-r-6,Y-H/2+5,`${o.H}cm`,{fs:14,al:'end'})+t(X+8,Y-H-h/2+5,`${o.h}cm`,{fs:14,al:'start'})+t(X-r/2-8,Y-H-h/2-2,`${o.s}cm`,{fs:14,al:'end'})}
  b+=ln(X,top-20,X,Y+26,{w:1.6,d:'10 4 2 4'})+`<text x="${X+6}" y="${top-10}" font-size="16" font-style="italic" font-weight="700" fill="${K}">ℓ</text>`;
- const left=Math.min(...pts.map(p=>p[0]));return svg(`${(left-58).toFixed(0)} ${(top-30).toFixed(0)} ${(X-left+118).toFixed(0)} ${(Y-top+64).toFixed(0)}`,b,270)}
+ const left=Math.min(...pts.map(p=>p[0]));return svg(`${(left-58).toFixed(0)} ${(top-30).toFixed(0)} ${(X-left+118).toFixed(0)} ${(Y-top+78).toFixed(0)}`,b,270)}
 /* box tank. o:{a,b,h (numbers), la,lb,lh, d (fraction 0..1), ld} */
 function box(o,ox=0){const m=Math.max(o.a,o.h,o.b*.8),u=104/m,w=o.a*u,h=o.h*u,q=o.b*u*.38,dx=q,dy=q*.72,x=34+ox,y=26+dy,Y=y+h;
  const z=Y-h*o.d;let b='';
@@ -664,6 +677,89 @@ function stones(sz){let b='',x=16;const u=13;sz.forEach((n,i)=>{const y=78-u*(n-
 function rows(a,d){let b='';const u=15,m=4,mx=a+d*(m-1),cx=20+mx*u/2+42;for(let i=0;i<m;i++){const n=a+d*i,y=18+i*18;for(let c=0;c<n;c++)b+=`<circle cx="${(cx+(c-(n-1)/2)*u).toFixed(1)}" cy="${y}" r="6.4" fill="#ffa94d" stroke="${K}" stroke-width="1.2"/>`;b+=t(8,y+5,`${i+1}だん目`,{fs:11,al:'start'})}
  b+=t(cx,94,'…',{fs:18});return svg(`0 4 ${cx+mx*u/2+14} 96`,b,300)}
 return{cone,rocket,axis,tank,two,graph,step,chain,stones,rows}})();
+
+/* ===== figures for the second level ===== */
+const FIG3=(()=>{const K='currentColor',f1='var(--f3)',f2='var(--f1)',f3='var(--f2)',W='#4dabf7',RD='#e03131',GN='#2b8a3e';
+const t=(x,y,s,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||14}" text-anchor="${o.al||'middle'}" font-weight="700" fill="${o.col||K}" class="ft">${s}</text>`;
+const ln=(x1,y1,x2,y2,o={})=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${o.c||K}" stroke-width="${o.w||2}" ${o.d?`stroke-dasharray="${o.d}"`:''}/>`;
+const svg=(vb,b,w,c)=>`<svg class="fig${c?' '+c:''}" viewBox="${vb}" role="img" style="max-width:${w}px">${b}</svg>`;
+/* cone with the top cut off. big radius R, big height H, small r,h */
+function cut(o){const cx=112,rx=76,ry=20,y0=24,y2=176,k=o.r/o.R,yc=y0+(y2-y0)*k,rs=rx*k,rys=ry*k;
+ let b=`<path d="M${cx-rs},${yc} L${cx},${y0} L${cx+rs},${yc}" fill="none" stroke="${K}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+ b+=`<path d="M${cx-rs},${yc} L${cx-rx},${y2} A${rx},${ry} 0 0 0 ${cx+rx},${y2} L${cx+rs},${yc}" fill="${f1}" stroke="${K}" stroke-width="2"/><path d="M${cx-rx},${y2} A${rx},${ry} 0 0 1 ${cx+rx},${y2}" fill="none" stroke="${K}" stroke-width="1.6" stroke-dasharray="5 4"/><ellipse cx="${cx}" cy="${yc}" rx="${rs}" ry="${rys}" fill="${f3}" stroke="${K}" stroke-width="2"/>`;
+ b+=ln(cx,yc,cx+rs,yc)+ln(cx,y2,cx+rx,y2)+t(cx+rx/2,y2+ry+15,`${o.R}cm`)+t(cx+rs+8,yc+5,`${o.r}cm`,{al:'start'});
+ b+=ln(cx,y0,cx,yc,{c:RD,d:'4 3'})+t(cx-rs/2-10,(y0+yc)/2+2,`${o.h}cm`,{col:RD,al:'end'});
+ b+=ln(14,y0,14,y2,{c:GN})+ln(9,y0,19,y0,{c:GN})+ln(9,y2,19,y2,{c:GN})+t(8,(y0+y2)/2+5,`${o.H}cm`,{col:GN,al:'end'});
+ return svg(`-40 8 250 208`,b,270)}
+/* cylinder with a cone bored out from the top; o:{r,h,l} whole top */
+function bore(o){const cx=112,rx=70,ry=18,k=112/Math.max(o.h,o.r*1.1),H=Math.max(56,o.h*k),y0=34,y1=y0+H;
+ let b=`<path d="M${cx-rx},${y0} V${y1} A${rx},${ry} 0 0 0 ${cx+rx},${y1} V${y0}" fill="${f1}" stroke="${K}" stroke-width="2"/><path d="M${cx-rx},${y1} A${rx},${ry} 0 0 1 ${cx+rx},${y1}" fill="none" stroke="${K}" stroke-width="1.6" stroke-dasharray="5 4"/>`;
+ b+=`<ellipse cx="${cx}" cy="${y0}" rx="${rx}" ry="${ry}" fill="${f3}" stroke="${K}" stroke-width="2"/><path d="M${cx-rx},${y0} L${cx},${y1} L${cx+rx},${y0}" fill="${f3}" fill-opacity=".6" stroke="${RD}" stroke-width="2" stroke-dasharray="6 4"/>`;
+ b+=ln(cx,y0,cx+rx,y0)+t(cx+rx/2,y0-ry-6,`${o.r}cm`)+ln(cx+rx/2,y0-ry-3,cx+rx/2,y0-1,{w:1.2})+t(cx+rx+7,(y0+y1)/2+5,`${o.h}cm`,{al:'start'})+t(cx-rx*.36,y0+H*.42,`${o.l}cm`,{col:RD,al:'start'});
+ return svg(`20 -6 205 ${y1+ry+14}`,b,260)}
+/* upside-down cone of water -> cylinder */
+function pour(o){const c1=74,rx=52,ry=13,y0=30,y1=138,c2=236,r2=Math.max(26,Math.min(48,rx*o.R/o.r)),e2=r2*.25,z=78,s=3;
+ let b=`<path d="M${c1-rx},${y0} L${c1},${y1} L${c1+rx},${y0}Z" fill="${W}" fill-opacity=".45" stroke="${K}" stroke-width="2"/><ellipse cx="${c1}" cy="${y0}" rx="${rx}" ry="${ry}" fill="${W}" fill-opacity=".6" stroke="${K}" stroke-width="2"/>`+ln(c1,y0,c1+rx,y0)+t(c1+rx/2,y0-ry-6,`${o.r}cm`)+ln(c1+rx/2,y0-ry-3,c1+rx/2,y0-1,{w:1.2})+ln(c1,y0,c1,y1,{c:RD,d:'5 4'})+t(c1-rx/2-16,98,`${o.h}cm`,{col:RD,al:'end'});
+ b+=t(152,92,'→',{fs:24});
+ b+=`<path d="M${c2-r2},${z} V${y1} A${r2},${e2} 0 0 0 ${c2+r2},${y1} V${z}" fill="${W}" fill-opacity=".45"/><ellipse cx="${c2}" cy="${z}" rx="${r2}" ry="${e2}" fill="${W}" fill-opacity=".6" stroke="#1971c2" stroke-width="1.4"/><path d="M${c2-r2},${y0} V${y1} A${r2},${e2} 0 0 0 ${c2+r2},${y1} V${y0}" fill="none" stroke="${K}" stroke-width="2"/><ellipse cx="${c2}" cy="${y0}" rx="${r2}" ry="${e2}" fill="none" stroke="${K}" stroke-width="2"/>`;
+ b+=ln(c2,y1,c2+r2,y1)+t(c2+r2/2,y1+e2+15,`${o.R}cm`)+ln(c2-r2-7,z,c2-r2-7,y1,{c:'#1971c2'})+t(c2-r2-11,(z+y1)/2+5,'？',{col:'#1971c2',al:'end'});
+ return svg('-6 -6 312 178',b,430,'two')}
+/* shapes beside an axis */
+const AX=(X,top,Y)=>ln(X,top-20,X,Y+26,{w:1.6,d:'10 4 2 4'})+`<text x="${X+6}" y="${top-9}" font-size="16" font-style="italic" font-weight="700" fill="${K}">ℓ</text>`;
+const pg=p=>`<polygon points="${p.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${f2}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`;
+function axis(k,o){const X=190,Y=176;let b='',L=0,T=0;
+ if(k=='L'){const u=Math.min(22,140/(o.h1+o.h2),130/o.R),R=o.R*u,r=o.r*u,a=o.h1*u,c=o.h2*u;L=X-R;T=Y-a-c;
+  b=pg([[X-R,Y],[X,Y],[X,T],[X-r,T],[X-r,Y-a],[X-R,Y-a]])+t(X-R/2,Y+18,`${o.R}cm`)+t(X-R-6,Y-a/2+5,`${o.h1}cm`,{al:'end'})+(r<56?t(X-7,T-7,`${o.r}cm`,{al:'end'}):t(X-r/2,T-7,`${o.r}cm`))+t(X-r-6,Y-a-c/2+5,`${o.h2}cm`,{al:'end'})}
+ if(k=='kite'){const s=o.h1+o.h2,u=Math.min(20,140/s,120/o.r),r=o.r*u;T=Y-s*u;const m=T+o.h1*u;L=X-r;
+  b=pg([[X-r,m],[X,Y],[X,T]])+ln(X-r,m,X,m,{d:'4 3',w:1.6})+`<path d="M${X-8},${m} v-8 h8" fill="none" stroke="${K}" stroke-width="1.2"/>`+t(X-r-7,m+5,`${o.r}cm`,{al:'end'})+t(X+8,T+o.h1*u/2+5,`${o.h1}cm`,{al:'start'})+t(X+8,m+o.h2*u/2+5,`${o.h2}cm`,{al:'start'})}
+ if(k=='dent'){const u=Math.min(20,140/o.H,130/o.r),r=o.r*u,H=o.H*u,h=o.h*u;L=X-r;T=Y-H;
+  b=pg([[X-r,Y],[X,Y],[X,T+h],[X-r,T]])+ln(X-r,T,X,T,{d:'4 3',w:1.5})+t(X-r/2,Y+18,`${o.r}cm`)+t(X-r-6,Y-H/2+5,`${o.H}cm`,{al:'end'})+t(X+8,Y-(H-h)/2+5,`${o.H-o.h}cm`,{al:'start'})}
+ return svg(`${(L-54).toFixed(0)} ${(T-30).toFixed(0)} ${(X-L+112).toFixed(0)} ${(Y-T+62).toFixed(0)}`,b+AX(X,T,Y),270)}
+/* the same right triangle, turned about each of its two sides (a: short, b: long) */
+function twoTri(a,b){const u=Math.min(18,96/b),A=a*u,B=b*u;const one=(X,Y,w,h,la,lh,tg)=>pg([[X-w,Y],[X,Y],[X,Y-h]])+`<path d="M${X-9},${Y} v-9 h9" fill="none" stroke="${K}" stroke-width="1.2"/>`+t(X-w/2,Y+17,la)+t(X+7,Y-h/2+5,lh,{al:'start'})+AX(X,Y-h,Y)+t(X-w/2-4,Y+42,tg,{fs:16});
+ const Y=136,X1=26+A+10,X2=X1+66+B+10;return svg(`0 ${Y-B-34} ${X2+58} ${B+84}`,one(X1,Y,A,B,`${a}cm`,`${b}cm`,'ア')+one(X2,Y,B,A,`${b}cm`,`${a}cm`,'イ'),420,'two')}
+/* two containers with base areas: o:{SA,dA,SB,dB,hA,hB} */
+function pair(o){const Y=140,k=112/Math.max(o.dA,o.dB)/1.18,wd=S=>Math.sqrt(S)*3.7;const one=(x,S,d,tg)=>{const w=wd(S),z=Y-d*k,T=Y-124;
+  return{w,b:`<path d="M${x},${z} H${x+w} V${Y} H${x}Z" fill="${W}" fill-opacity=".45"/>`+ln(x,z,x+w,z,{c:'#1971c2'})+`<path d="M${x},${T} V${Y} H${x+w} V${T}" fill="none" stroke="${K}" stroke-width="2.4"/>`+ln(x-8,z,x-8,Y,{c:'#1971c2'})+t(x-12,(z+Y)/2+5,`${d}cm`,{al:'end',col:'#1971c2',fs:13})+t(x+w/2,Y+18,window.JAN_L('底面積','底面积'),{fs:12})+t(x+w/2,Y+34,`${S}cm²`,{fs:13})+t(x+w/2,T-7,tg,{fs:16})}};
+ const A=one(56,o.SA,o.dA,'A'),B=one(56+A.w+84,o.SB,o.dB,'B');return svg(`0 -4 ${56+A.w+84+B.w+30} 184`,A.b+B.b,430,'two')}
+/* tilted tank, front view: water depths p (left) and q (right) along the sides */
+function tilt(o){const u=Math.min(5.4,120/Math.max(o.a,o.p*1.35)),a=o.a*u,p=o.p*u,q=o.q*u,H=p*1.35,th=Math.atan((p-q)/a),c=Math.cos(th),s=Math.sin(th);
+ /* local (x right, y up) rotated so that the water line is level: right side goes up */
+ const P=(x,y)=>[x*c-y*s*-1*-1,-(x*s+y*c)];const R=(x,y)=>{const X=x*c-y*s,Yy=x*s+y*c;return[X,-Yy]};
+ const A=R(0,0),B=R(a,0),C1=R(a,H),D1=R(0,H),w1=R(0,p),w2=R(a,q);const xs=[A,B,C1,D1].map(v=>v[0]),ys=[A,B,C1,D1].map(v=>v[1]);
+ let b=`<polygon points="${[A,B,w2,w1].map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="${W}" fill-opacity=".45"/>`+ln(...w1,...w2,{c:'#1971c2'})+`<polyline points="${[D1,A,B,C1].map(v=>v.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/>`;
+ const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2],ml=m(A,w1),mr=m(B,w2),mb=m(A,B);
+ b+=ln(Math.min(...xs)-26,2,Math.max(...xs)+26,2,{w:1.6});
+ b+=t(ml[0]-9,ml[1]+6,`${o.p}cm`,{al:'end',col:'#1971c2'})+t(mr[0]+9,mr[1]+8,`${o.q}cm`,{al:'start',col:'#1971c2'})+t(mb[0]-4,mb[1]-10,`${o.a}cm`);
+ const x0=Math.min(...xs)-52,x1=Math.max(...xs)+54,y0=Math.min(...ys)-10;return svg(`${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1-x0).toFixed(0)} ${(-y0+26).toFixed(0)}`,b,300)}
+/* graph with two lines. o:{A:[[t,z]..],B:[..],T,Z,xs,ys,dots} */
+function graph2(o){const x0=46,y0=176,w=210,h=134,X=v=>x0+w*v/o.T,Y=v=>y0-h*v/o.Z;let b='';
+ o.dots.forEach(([a,c])=>b+=ln(X(a),y0,X(a),Y(c),{d:'5 4',w:1.2})+ln(x0,Y(c),X(a),Y(c),{d:'5 4',w:1.2}));
+ const pl=(p,c)=>`<polyline points="${p.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="3.2"/>`;
+ b+=pl(o.A,'#e8590c')+pl(o.B,'#1971c2');const ea=o.A[o.A.length-1],eb=o.B[o.B.length-1];
+ b+=t(X(ea[0])+8,Y(ea[1])+(ea[1]>eb[1]?1:9),'A',{col:'#e8590c',al:'start',fs:16})+t(X(eb[0])+8,Y(eb[1])+(ea[1]>eb[1]?9:1),'B',{col:'#1971c2',al:'start',fs:16});
+ b+=`<path d="M${x0},${y0-h-14} V${y0} H${x0+w+14}" fill="none" stroke="${K}" stroke-width="2"/>`+t(x0-6,y0+16,'0',{fs:13});
+ o.xs.forEach(v=>b+=t(X(v),y0+17,v,{fs:13}));o.ys.forEach(v=>b+=t(x0-6,Y(v)+5,v,{fs:13,al:'end'}));
+ b+=t(x0-8,y0-h-22,'深さ(cm)',{fs:12,al:'start'})+t(x0+w+14,y0+34,'時間(分)',{fs:12,al:'end'});
+ return svg('6 12 280 204',b,340)}
+/* tank with a partition, front view. o:{wA,wB,p,h} */
+function wall(o){const k=Math.min(150/(o.wA+o.wB),104/o.h),a=o.wA*k,c=o.wB*k,p=o.p*k,h=o.h*k,x=48,y=46,Y=y+h;
+ let b=`<path d="M${x},${y} V${Y} H${x+a+c} V${y}" fill="${f1}" stroke="none"/><path d="M${x},${y} V${Y} H${x+a+c} V${y}" fill="none" stroke="${K}" stroke-width="2.4"/>`+ln(x+a,Y,x+a,Y-p,{w:5,c:'#868e96'});
+ b+=`<path d="M${x-14},${y-26} H${x+a/2} V${y-12}" fill="none" stroke="${K}" stroke-width="7"/><path d="M${x+a/2},${y-10} v${Math.min(26,h*.3)}" stroke="${W}" stroke-width="4" stroke-dasharray="6 3"/>`;
+ b+=t(x+a/2,Y-8,'A',{fs:15})+t(x+a+c-13,Y-8,'B',{fs:15})+t(x+a/2,Y+17,`${o.wA}cm`)+t(x+a+c/2,Y+17,`${o.wB}cm`)+t(x+a+6,Y-p/2-2,`${o.p}cm`,{al:'start',fs:13})+t(x-6,(y+Y)/2+5,`${o.h}cm`,{al:'end'});
+ return svg(`0 8 ${x+a+c+18} ${Y+16}`,b,260)}
+/* tables with chairs, n shown */
+function desks(){let b='';const u=44;[1,2,3].reduce((x,n)=>{const w=u*n;b+=`<rect x="${x}" y="30" width="${w}" height="26" fill="${f1}" stroke="${K}" stroke-width="2"/>`;for(let i=0;i<n;i++){if(i)b+=ln(x+u*i,30,x+u*i,56,{w:1.6});for(const d of[12,32])for(const y of[21,65])b+=`<circle cx="${x+u*i+d}" cy="${y}" r="6" fill="#ffa94d" stroke="${K}" stroke-width="1.2"/>`}
+  b+=`<circle cx="${x-9}" cy="43" r="6" fill="#ffa94d" stroke="${K}" stroke-width="1.2"/><circle cx="${x+w+9}" cy="43" r="6" fill="#ffa94d" stroke="${K}" stroke-width="1.2"/>`+t(x+w/2,90,`${n}${window.JAN_L('台','张')}`,{fs:13});return x+w+46},24);
+ return svg('4 8 424 88',b+t(416,49,'…',{fs:20}),470,'two')}
+/* hollow triangles of stones */
+function tris(sz){let b='',x=14;const u=16;sz.forEach(n=>{for(let r=0;r<n;r++)for(let c=0;c<=r;c++)if(r==n-1||c==0||c==r)b+=`<circle cx="${x+(n-1)*u/2+(c-r/2)*u}" cy="${80-(n-1-r)*u*.87}" r="6.2" fill="#343a40" stroke="${K}" stroke-width="1"/>`;b+=t(x+(n-1)*u/2,104,`${n}こ`,{fs:12});x+=n*u+24});
+ return svg(`2 ${80-u*.87*(sz[sz.length-1]-1)-14} ${x+14} ${u*.87*(sz[sz.length-1]-1)+42}`,b+t(x,66,'…',{fs:20}),310)}
+/* stairs made of squares: 1,2,3 steps */
+function stair(s){let b='',x=30;const u=24;[1,2,3].forEach(n=>{for(let c=0;c<n;c++)for(let r=0;r<=c;r++)b+=`<rect x="${x+c*u}" y="${92-(r+1)*u}" width="${u}" height="${u}" fill="${f1}" stroke="${K}" stroke-width="1.8"/>`;b+=t(x+n*u/2,112,`${n}だん`,{fs:13});if(n==1)b+=t(x-5,92-u/2+5,`${s}cm`,{fs:13,al:'end'});x+=n*u+28});
+ return svg(`-8 12 ${x+30} 106`,b+t(x+4,82,'…',{fs:20}),330)}
+const marks=(p,n)=>{let b='';const u=21;for(let i=0;i<n;i++)b+=t(14+i*u,26,p[i%p.length],{fs:20});return svg(`0 4 ${n*u+34} 32`,b+t(16+n*u,24,'…',{fs:18}),470,'two')};
+return{cut,bore,pour,axis,twoTri,pair,tilt,graph2,wall,desks,tris,stair,marks}})();
 
 /* ===== content: stations (explanation + check) ===== */
 const J=(ja,zh)=>({ja,zh});const U=J;
@@ -1313,10 +1409,488 @@ SOL.q33c=([a,n])=>{const k=a.length,s=a.reduce((x,y)=>x+y,0),q=Math.floor(n/k),r
  hint:[U('くり返しの 1グループの 和を 先に 出そう。つぎに、グループが いくつ できるかを わり算で 出すよ。','先求循环一组的和，再用除法求能分成几组。'),U('わり算の あまりは「あまった 数字の こ数」。グループの はじめから その こ数だけ たそう。','除法的余数是「余下的数字的个数」。从一组的开头起，加上这么多个数字。')]}};
 for(const t of TYPES){const g=gen[t.id],f=SOL[t.id];gen[t.id]=v=>Object.assign(g(v),f(v))}
 
+/* ===== second level (カリテ型 / 組分け型) and warm-up types ===== */
+const LV={};
+const def=(id,ja,zh,vars,fn,lv)=>{const t=N(id,ja,zh,vars);TYPES.push(t);TY[id]=t;gen[id]=v=>Object.assign({t:'num'},fn(v));LV[id]=lv||'k'};
+const H2=(a,b,c,d)=>[U(a,b),U(c,d)];
+const p3=c=>`${c}×3.14`;
+/* ---------- 1日目 11 ---------- */
+def('k11a','体積から 高さを 求める','由体积求高',[[6,8],[3,7],[5,6],[9,4],[4,9],[3,11]],([r,h])=>{const c=r*r*h/3,s=r*r;return{
+ q:U(`底面の 半径が ${r}cm で、体積が（${p3(c)}）cm³ の 円すいが あります。高さは 何 cm ですか。`,`有一个底面半径 ${r}cm、体积是（${p3(c)}）cm³ 的圆锥。高是多少 cm？`),fig:FIG2.cone({r:`${r}cm`,h:'？'}),unit:'cm',ans:h,
+ wf:W(h,[[+fx(c/s),'円すいの 体積の まま わっているよ。同じ 底面の 円柱に もどすには？','直接用圆锥的体积去除了。怎么变回同底的圆柱？'],[+fx(c*3/r),'半径は 2回 かけた数で わるよ。底面積は 半径×半径×3.14。','要除以 半径×半径。底面积是 半径×半径×3.14。'],[+fx(c/r),'底面積（半径×半径×3.14）で わろう。3倍するのも わすれずに。','要除以底面积（半径×半径×3.14），也别忘了乘 3。'],[c*3,'それは 円柱の 体積の、3.14 の 前の 数。底面積で わろう。','那是圆柱体积里 3.14 前面的数，再除以底面积。'],[+fx(c/s/3),'÷3 では なく、3倍して 円柱に もどそう。','不是 ÷3，要乘 3 变回圆柱。']]),
+ sol:[R('円すいは、同じ 底面と 高さの 円柱の 3つに 1つ分。だから 3倍すると 円柱の 体積に もどる','圆锥是同底同高圆柱的三分之一，所以乘 3 就变回圆柱的体积',`${p3(c)}×3 ＝ ${p3(c*3)}`),
+  R('円柱の 底面積は 半径×半径×3.14','圆柱的底面积是 半径×半径×3.14',`${r}×${r}×3.14 ＝ ${p3(s)}`),
+  R('円柱の 体積は 底面積×高さ。だから、体積を 底面積で わると 高さ。3.14 は どちらにも あるので、前の 数だけで わればいい','圆柱的体积是 底面积×高，所以体积除以底面积就是高。两边都有 3.14，只用前面的数来除就行',`${c*3}÷${s} ＝ <b>${h}</b>（cm）`),
+  C('この 高さで 円すいの 体積を 計算すると、問題と 同じに なるかな？','用这个高算圆锥的体积，和题目一样吗？',`${r}×${r}×${h}÷3 ＝ ${c}`)],
+ hint:H2('体積が わかっている 円すいを、同じ 底面と 高さの 円柱に もどすと、体積は 何倍に なるかな？','把这个圆锥变回同底同高的圆柱，体积会变成几倍？','円柱の 体積 ＝ 底面積×高さ。3.14 は 両方に あるので、のこしたまま 考えよう。','圆柱的体积 ＝ 底面积×高。两边都有 3.14，先留着不算。')}});
+def('k11b','円すいを くりぬいた 円柱','挖掉圆锥的圆柱',[[6,10,3,8],[5,8,3,6],[4,9,2,9],[10,6,6,5],[6,5,4,3]],([R1,H,r,h])=>{const A=R1*R1*H,B=r*r*h/3,c=A-B,v=+fx(c*3.14);return{
+ q:U(`底面の 半径が ${R1}cm、高さが ${H}cm の 円柱から、図のように 底面の 半径が ${r}cm、高さが ${h}cm の 円すいを くりぬきました。のこった 立体の 体積は 何 cm³ ですか。${pj}`,`从底面半径 ${R1}cm、高 ${H}cm 的圆柱里，像图那样挖掉一个底面半径 ${r}cm、高 ${h}cm 的圆锥。剩下的立体的体积是多少 cm³？${pz}`),
+ fig:FIG.cyl({R:`${R1}cm`,H:`${H}cm`,r:`${r}cm`,h:`${h}cm`,hole:1,rr:r/R1,dd:h/H}),unit:V3,ans:v,
+ wf:W(v,[[+fx((A+B)*3.14),'くりぬいた 分は、たすのでは なく ひくよ。','挖掉的部分是减，不是加。'],[+fx((A-r*r*h)*3.14),'くりぬいたのは 円すい。底面積×高さの 3つに 1つ分だよ。','挖掉的是圆锥，是 底面积×高 的三分之一。'],[+fx(A*3.14),'くりぬいた 円すいの 分を ひこう。','要减掉挖去的圆锥。'],[+fx(B*3.14),'それは くりぬいた 円すいの 体積だね。','那是挖掉的圆锥的体积。'],[c,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx((A-r*h/3)*3.14),'円すいの 底面積は 半径×半径×3.14 だよ。','圆锥的底面积是 半径×半径×3.14。']],1),
+ sol:[R('のこった 立体は、円柱から 円すいを ひいたもの。まず 円柱の 体積は 底面積×高さ','剩下的立体是圆柱减去圆锥。先求圆柱的体积，底面积×高',`${R1}×${R1}×3.14×${H} ＝ ${p3(A)}`),
+  R('くりぬいた 円すいの 体積は、底面積×高さの 3つに 1つ分','挖掉的圆锥的体积，是 底面积×高 的三分之一',`${r}×${r}×3.14×${h}×${th} ＝ ${p3(B)}`),
+  R(`円柱から 円すいを ひこう。3.14 が ${A}こから ${B}こ へって、${c}こ`,`圆柱减去圆锥。${A} 个 3.14 减去 ${B} 个 3.14，剩 ${c} 个`,`${p3(A)}−${p3(B)} ＝ ${p3(c)}`),
+  ...X314(c,'のこった 立体の 体積','剩下的立体的体积','cm³'),
+  C('くりぬいた 円すいを もどすと、円柱に なるかな？','把挖掉的圆锥放回去，能变回圆柱吗？',j2(`${v}＋${fx(B*3.14)} ＝ ${fx(v+B*3.14)}`,`${A}×3.14 ＝ ${fx(A*3.14)}`))],
+ hint:H2('のこった 立体の 体積は、「もとの 円柱」から「くりぬいた 円すい」を ひくと 出るよ。','剩下的体积，就是「原来的圆柱」减去「挖掉的圆锥」。','2つの 体積を □×3.14 の 形で 書いて ひき算し、×3.14 は さいごに 1回だけ しよう。','两个体积都写成 □×3.14 的形式相减，×3.14 最后只算一次。')}});
+def('k11c','円すいの 水を 円柱へ','圆锥里的水倒进圆柱',[[6,12,4],[6,9,3],[10,12,5],[8,6,4],[4,15,2],[9,8,6]],([r,h,R1])=>{const a=r*r*h,c=a/3,s=R1*R1,v=c/s;return{
+ q:U(`底面の 半径が ${r}cm、高さが ${h}cm の 円すいの 形の 入れものに、水が いっぱい 入っています。この 水を ぜんぶ、底面の 半径が ${R1}cm の 空の 円柱の 入れものに うつすと、水の 深さは 何 cm に なりますか。`,`底面半径 ${r}cm、高 ${h}cm 的圆锥形容器装满了水。把水全部倒进底面半径 ${R1}cm 的空圆柱容器里，水深是多少 cm？`),
+ fig:FIG3.pour({r,h,R:R1}),unit:'cm',ans:v,
+ wf:W(v,[[+fx(a/s),'入れものは 円すい。水の 体積は 底面積×高さの 3つに 1つ分だよ。','容器是圆锥，水的体积是 底面积×高 的三分之一。'],[+fx(h/3),'円柱の 底面は、円すいの 底面と 大きさが ちがうよ。','圆柱的底面和圆锥的底面大小不同。'],[+fx(c/R1),'円柱の 底面積は 半径×半径×3.14。半径は 2回 かけよう。','圆柱的底面积是 半径×半径×3.14，半径要乘两次。'],[c,'それは 水の 体積の、3.14 の 前の 数。円柱の 底面積で わろう。','那是水的体积里 3.14 前面的数，再除以圆柱的底面积。'],[+fx(r*h/3/R1),'底面積は 半径×半径×3.14。半径を 2回 かけたかな？','底面积是 半径×半径×3.14。半径乘了两次吗？']]),
+ sol:[R('うつしても 水の 体積は かわらない。まず 円すいの 入れものの 水の 体積を 出そう','倒过去水的体积不变。先求圆锥容器里水的体积',`${r}×${r}×3.14×${h}×${th} ＝ ${p3(c)}`),
+  R('つぎに、円柱の 入れものの 底面積','再求圆柱容器的底面积',`${R1}×${R1}×3.14 ＝ ${p3(s)}`),
+  R('水の 体積を 底面積で わると 深さ。3.14 は どちらにも あるので、前の 数だけで わればいい','水的体积除以底面积就是深度。两边都有 3.14，只用前面的数来除就行',`${c}÷${s} ＝ <b>${v}</b>（cm）`),
+  C('円柱に 入った 水の 体積は、円すいの 水と 同じかな？','圆柱里水的体积，和圆锥里的一样吗？',`${R1}×${R1}×${v} ＝ ${c}`)],
+ hint:H2('入れものを かえても、水の 体積は 同じ。まず 円すいに 入っていた 水の 体積を 出そう。','换了容器，水的体积不变。先求圆锥里水的体积。','深さ ＝ 水の 体積÷底面積。3.14 は 計算しないで のこしておくと ラクだよ。','水深 ＝ 水的体积÷底面积。3.14 先留着不算更轻松。')}});
+def('m11','上を 切り取った 円すい','切掉顶部的圆锥',[[6,12,3,6],[6,9,2,3],[9,12,3,4],[4,12,2,6],[10,6,5,3],[6,6,3,3]],([R1,H,r,h])=>{const A=R1*R1*H/3,B=r*r*h/3,c=A-B;return{
+ q:U(`底面の 半径が ${R1}cm、高さが ${H}cm の 円すいから、図のように 上の 小さい 円すい（底面の 半径 ${r}cm、高さ ${h}cm）を 切り取りました。のこった 立体の 体積は □×3.14（cm³）と 表せます。□ に あてはまる 数は？`,`从底面半径 ${R1}cm、高 ${H}cm 的圆锥上，像图那样切掉上面的小圆锥（底面半径 ${r}cm、高 ${h}cm）。剩下的立体的体积可以写成 □×3.14（cm³）。□ 是多少？`),
+ fig:FIG3.cut({R:R1,H,r,h}),pre:'□ ＝',ans:c,
+ wf:W(c,[[R1*R1*H-r*r*h,'大きい 円すいも 小さい 円すいも、3つに 1つ分に するよ。','大圆锥和小圆锥都要取三分之一。'],[A,'切り取った 小さい 円すいを ひこう。','要减掉切去的小圆锥。'],[B,'それは 切り取った 小さい 円すいだね。','那是切掉的小圆锥。'],[A+B,'切り取った 分は たさないで ひくよ。','切掉的部分是减，不是加。'],[+fx(R1*R1*(H-h)/3),'のこった 立体は 円すいの 形では ないよ。大きい 円すい − 小さい 円すいで 考えよう。','剩下的不是圆锥。用 大圆锥−小圆锥 来想。'],[+fx(R1*R1*(H-h)),'のこった 立体は 円柱の 形では ないよ。','剩下的不是圆柱。']]),
+ sol:[R('のこった 立体は、もとの 大きい 円すいから 小さい 円すいを ひいたもの。まず 大きい 円すい','剩下的立体，是原来的大圆锥减去小圆锥。先求大圆锥',`${R1}×${R1}×3.14×${H}×${th} ＝ ${p3(A)}`),
+  R('つぎに、切り取った 小さい 円すい','再求切掉的小圆锥',`${r}×${r}×3.14×${h}×${th} ＝ ${p3(B)}`),
+  R('大きい 円すいから 小さい 円すいを ひくと、のこりの 体積','大圆锥减去小圆锥，就是剩下的体积',`${p3(A)}−${p3(B)} ＝ ${p3(c)}`),
+  R('□ は 3.14 の 前の 数','□ 是 3.14 前面的数',`□ ＝ <b>${c}</b>`),
+  C('小さい 円すいを もどすと、大きい 円すいに なるかな？','把小圆锥放回去，能变回大圆锥吗？',`${c}＋${B} ＝ ${A}`)],
+ hint:H2('点線の ところまで のばすと、大きい 円すいに なるね。のこりは「大きい 円すい − 小さい 円すい」。','补上虚线部分，就是一个大圆锥。剩下的是「大圆锥 − 小圆锥」。','円すいが 2つ 出てくるよ。どちらも 底面積×高さの 3つに 1つ分。','有 2 个圆锥，都是 底面积×高 的三分之一。')}},'m');
+/* ---------- 12 ---------- */
+def('k12a','展開図から 表面積','由展开图求表面积',[[12,90],[18,120],[15,120],[10,144],[20,72],[12,150]],([L,a])=>{const r=L*a/360,A=L*r,B=r*r,c=A+B,v=+fx(c*3.14),g=gcd(a,360);return{
+ q:U(`図は 円すいの 展開図です。おうぎ形の 半径は ${L}cm、中心角は ${a}度です。この 円すいの 表面積は 何 cm² ですか。${pj}`,`图是圆锥的展开图。扇形半径 ${L}cm，圆心角 ${a} 度。这个圆锥的表面积是多少 cm²？${pz}`),fig:FIG.net({a,L:`${L}cm`}),unit:V2,ans:v,
+ wf:W(v,[[+fx(A*3.14),'それは 側面だけ。底面の 円も たそう。','那只是侧面，还要加底面的圆。'],[+fx(B*3.14),'それは 底面だけだよ。','那只是底面。'],[c,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx((A+4*B)*3.14),'底面の「半径」は、母線×（中心角の 分数）。2倍しなくて いいよ。','底面的「半径」是 母线×（圆心角的分数），不用乘 2。'],[+fx((L*L+B)*3.14),'側面は 円 まるごとでは なくて、おうぎ形だよ。','侧面不是整个圆，是扇形。']],1),
+ sol:[R(`まず 底面の 半径を 出そう。おうぎ形は 円の 何分の いくつかな？`,'先求底面的半径。扇形是整个圆的几分之几？',`${F(a,360)} ＝ ${F(a/g,360/g)}`),
+  R('底面の 半径も、母線の 同じ 分だけ','底面半径也是母线的同样几分之几',`${L}×${F(a/g,360/g)} ＝ ${r}（cm）`),
+  R('側面積は 母線×半径×3.14','侧面积是 母线×半径×3.14',`${L}×${r}×3.14 ＝ ${p3(A)}`),
+  R('底面積は 半径×半径×3.14','底面积是 半径×半径×3.14',`${r}×${r}×3.14 ＝ ${p3(B)}`),
+  R('側面と 底面を たすと 表面積','侧面加底面就是表面积',`${p3(A)}＋${p3(B)} ＝ ${p3(c)}`),...X314(c,'円すいの 表面積','圆锥的表面积','cm²'),
+  C('側面積を、おうぎ形の 面積として 出しても 同じかな？','把侧面积当成扇形面积来算，也一样吗？',`${L}×${L}×${F(a/g,360/g)} ＝ ${A}`)],
+ hint:H2('表面積には 底面の 半径が いるね。中心角が 360度の 何分の いくつかを 見れば、半径が わかるよ。','求表面积需要底面半径。看圆心角是 360 度的几分之几，就能知道半径。','半径が 出たら、側面積（母線×半径×3.14）と 底面積（半径×半径×3.14）を たそう。','求出半径后，侧面积（母线×半径×3.14）加底面积（半径×半径×3.14）。')}});
+def('k12b','表面積から 母線を 求める','由表面积求母线',[[12,4],[8,3],[10,5],[9,6],[13,2],[11,7]],([L,r])=>{const B=r*r,A=L*r,S1=A+B;return{
+ q:U(`底面の 半径が ${r}cm で、表面積が（${p3(S1)}）cm² の 円すいが あります。母線の 長さは 何 cm ですか。`,`有一个底面半径 ${r}cm、表面积是（${p3(S1)}）cm² 的圆锥。母线长多少 cm？`),fig:FIG2.cone({r:`${r}cm`,l:'？'}),unit:'cm',ans:L,
+ wf:W(L,[[+fx(S1/r),'表面積には 底面も 入っているよ。先に 底面を ひこう。','表面积里还包括底面，先减掉底面。'],[A,'それは 側面積の、3.14 の 前の 数。半径で わると 母線だよ。','那是侧面积里 3.14 前面的数，再除以半径就是母线。'],[+fx((S1-2*B)/r),'円すいの 底面は 1つだけだよ。','圆锥只有一个底面。'],[+fx(A/r/2),'÷2 は いらないよ。側面積は 母線×半径×3.14。','不需要 ÷2。侧面积是 母线×半径×3.14。'],[+fx(S1/B),'表面積から 底面積を「ひく」ところから 始めよう。','先从表面积「减去」底面积开始。']]),
+ sol:[R('表面積は 側面と 底面を 合わせたもの。まず 底面積を 出そう','表面积是侧面加底面。先求底面积',`${r}×${r}×3.14 ＝ ${p3(B)}`),
+  R('表面積から 底面積を ひくと、のこりは 側面積','表面积减去底面积，剩下的就是侧面积',`${p3(S1)}−${p3(B)} ＝ ${p3(A)}`),
+  R('側面積は 母線×半径×3.14。だから、3.14 の 前の 数を 半径で わると 母線','侧面积是 母线×半径×3.14，所以 3.14 前面的数除以半径就是母线',`${A}÷${r} ＝ <b>${L}</b>（cm）`),
+  C('この 母線で 表面積を 計算すると、問題と 同じかな？','用这条母线算表面积，和题目一样吗？',`${L}×${r}＋${r}×${r} ＝ ${S1}`)],
+ hint:H2('円すいの 表面は「側面」と「底面」の 2つ。底面積は 半径から すぐ 出せるね。','圆锥的表面有「侧面」和「底面」。底面积从半径马上就能算出来。','のこった 側面積は 母線×半径×3.14。半径は わかっているよ。','剩下的侧面积是 母线×半径×3.14，半径已经知道了。')}});
+def('k12c','四角すいの 表面積','四角锥表面积',[[6,5],[10,12],[5,8],[4,7],[12,10],[8,9]],([b,s])=>{const t=b*s/2,A=t*4,B=b*b,v=A+B;return{
+ q:U(`図は、底面が 1辺 ${b}cm の 正方形で、側面が どれも 高さ ${s}cm の 二等辺三角形に なっている 四角すいの 展開図です。この 四角すいの 表面積は 何 cm² ですか。`,`图是四角锥的展开图：底面是边长 ${b}cm 的正方形，侧面都是高 ${s}cm 的等腰三角形。这个四角锥的表面积是多少 cm²？`),fig:FIG.pyrNet({b:`${b}cm`,s:`${s}cm`}),unit:V2,ans:v,
+ wf:W(v,[[A,'それは 側面 4つ分。底面の 正方形も たそう。','那是 4 个侧面，还要加底面的正方形。'],[B+b*s*4,'側面は 三角形。底辺×高さ÷2 だよ。','侧面是三角形，是 底×高÷2。'],[t+B,'側面の 三角形は 1つでは ないよ。図で 数えよう。','侧面的三角形不止一个，数一数图。'],[t*3+B,'側面の 三角形は いくつ？ 図で 数えよう。','侧面的三角形有几个？数一数图。'],[+fx(B*s/3),'それは 体積の 求め方。表面積は 面を ぜんぶ たすよ。','那是求体积的方法。表面积是把所有的面加起来。']]),
+ sol:[R('展開図の 面を 1つずつ 見よう。側面の 三角形 1つは 底辺×高さ÷2','一个一个看展开图的面。一个侧面三角形是 底×高÷2',`${b}×${s}÷2 ＝ ${t}（cm²）`),
+  R('同じ 三角形が 4つ ある','同样的三角形有 4 个',`${t}×4 ＝ ${A}（cm²）`),
+  R('底面は 正方形だから 1辺×1辺','底面是正方形，边长×边长',`${b}×${b} ＝ ${B}（cm²）`),
+  R('側面と 底面を ぜんぶ たすと 表面積','侧面和底面全部加起来就是表面积',`${A}＋${B} ＝ <b>${v}</b>（cm²）`),
+  C('三角形を 2つずつ くっつけると、同じ 長方形が 2つ できる。それで 計算しても 同じかな？','把三角形两两拼起来，能拼成 2 个一样的长方形。这样算也一样吗？',`${b}×${s}×2＋${b}×${b} ＝ ${v}`)],
+ hint:H2('表面積は、展開図の 面積 ぜんぶ。どんな 形が いくつ あるか 数えよう。','表面积就是展开图的全部面积。数一数有什么形状、各有几个。','側面は 三角形だから 底辺×高さ÷2。さいごに 正方形の 底面も わすれずに。','侧面是三角形，用 底×高÷2。最后别忘了正方形的底面。')}});
+def('m12','くりぬいた 立体の 表面積','挖空的立体的表面积',[[6,8,10],[3,4,5],[5,12,13],[4,3,5],[8,6,10],[9,12,15]],([r,h,l])=>{const A=r*r,B=2*r*h,D=l*r,c=A+B+D;return{
+ q:U(`底面の 半径が ${r}cm、高さが ${h}cm の 円柱から、図のように、底面と 高さが 円柱と 同じ 円すい（母線 ${l}cm）を くりぬきました。のこった 立体の 表面積は □×3.14（cm²）と 表せます。□ に あてはまる 数は？`,`从底面半径 ${r}cm、高 ${h}cm 的圆柱里，像图那样挖掉一个和圆柱同底同高的圆锥（母线 ${l}cm）。剩下的立体的表面积可以写成 □×3.14（cm²）。□ 是多少？`),fig:FIG3.bore({r,h,l}),pre:'□ ＝',ans:c,
+ wf:W(c,[[c+A,'上は あなが 空いているから、上の 円の 面は もう ないよ。','上面已经是洞了，上面那个圆已经没有了。'],[A+B,'くりぬいた あなの 内がわも 表面だよ。','挖出来的洞的内侧也是表面。'],[B+D,'下の 底面も 表面だよ。','下面的底面也是表面。'],[2*A+B,'それは もとの 円柱の 表面積。くりぬくと 面が かわるよ。','那是原来圆柱的表面积。挖掉以后面变了。'],[A+r*h+D,'円柱の 側面の よこの 長さは「円周」（直径×3.14）だよ。','圆柱侧面的长是「圆周」（直径×3.14）。'],[A+B+h*r,`あなの 内がわは 円すいの 側面。高さでは なく、母線の ${l}cm を 使うよ。`,`洞的内侧是圆锥的侧面，用的不是高，是母线 ${l}cm。`]]),
+ sol:[R('外から さわれる 面を 数えよう。1つ目は 下の 底面の 円','数一数从外面能摸到的面。第一个是下面的圆',`${r}×${r}×3.14 ＝ ${p3(A)}`),
+  R('2つ目は 円柱の 側面。開くと 長方形で、円周×高さ','第二个是圆柱的侧面。展开是长方形，圆周×高',`${r}×2×3.14×${h} ＝ ${p3(B)}`),
+  R('3つ目は くりぬいた あなの 内がわ。円すいの 側面と 同じ 形だから 母線×半径×3.14','第三个是洞的内侧。和圆锥的侧面一样，母线×半径×3.14',`${l}×${r}×3.14 ＝ ${p3(D)}`),
+  R('上の 円は、くりぬかれて もう ない。3つの 面を たそう','上面的圆被挖掉，已经没有了。把 3 个面加起来',`${A}＋${B}＋${D} ＝ ${c}`),
+  R('□ は 3.14 の 前の 数','□ 是 3.14 前面的数',`□ ＝ <b>${c}</b>`),
+  C('もとの 円柱の 表面積から、上の 円を ひいて あなの 内がわを たしても 同じかな？','从原来圆柱的表面积减去上面的圆，再加洞的内侧，也一样吗？',`${2*A+B}−${A}＋${D} ＝ ${c}`)],
+ hint:H2('外から さわれる 面は いくつ あるかな？ あなの 内がわも さわれるよ。','从外面能摸到的面有几个？洞的内侧也能摸到哦。','あなの 内がわは、円すいの 側面と 同じ形（母線×半径×3.14）。上の 円は のこっているかな？','洞的内侧和圆锥的侧面一样（母线×半径×3.14）。上面的圆还在吗？')}},'m');
+/* ---------- 13 ---------- */
+def('k13a','軸を かえた 回転体','换一条轴来旋转',[[3,6],[3,5],[4,6],[6,9],[3,4],[6,8]],([a,b])=>{const A=a*a*b/3,B=b*b*a/3,c=B-A,v=+fx(c*3.14);return{
+ q:U(`直角を はさむ 2つの 辺が ${a}cm と ${b}cm の 直角三角形が あります。図の ア、イ のように、直線 ℓ を 軸にして 1回転 させます。できる 2つの 立体の 体積の 差は 何 cm³ ですか。${pj}`,`有一个直角三角形，夹直角的两条边是 ${a}cm 和 ${b}cm。像图的 ア 和 イ 那样，以直线 ℓ 为轴旋转一周。得到的两个立体的体积相差多少 cm³？${pz}`),fig:FIG3.twoTri(a,b),unit:V3,ans:v,
+ wf:W(v,[[+fx((b*b*a-a*a*b)*3.14),'できるのは 円すい。3つに 1つ分に しよう。','得到的是圆锥，要取三分之一。'],[+fx(A*3.14),'それは ア の 体積だね。イ との 差を 出そう。','那是 ア 的体积。要求和 イ 的差。'],[+fx(B*3.14),'それは イ の 体積だね。ア との 差を 出そう。','那是 イ 的体积。要求和 ア 的差。'],[c,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx((A+B)*3.14),'「差」だから ひき算だよ。','问的是「差」，用减法。']],1),
+ sol:[R(`ア は 底面の 半径が ${a}cm、高さが ${b}cm の 円すい`,`ア 是底面半径 ${a}cm、高 ${b}cm 的圆锥`,`${a}×${a}×3.14×${b}×${th} ＝ ${p3(A)}`),
+  R(`イ は 軸が かわるので、半径が ${b}cm、高さが ${a}cm の 円すい`,`イ 的轴变了，是半径 ${b}cm、高 ${a}cm 的圆锥`,`${b}×${b}×3.14×${a}×${th} ＝ ${p3(B)}`),
+  R('差だから、大きい 方から 小さい 方を ひこう','求差，用大的减小的',`${p3(B)}−${p3(A)} ＝ ${p3(c)}`),...X314(c,'体積の 差','体积的差','cm³'),
+  C('ア の 体積に 差を たすと、イ の 体積に なるかな？','ア 的体积加上差，等于 イ 的体积吗？',j2(`${fx(A*3.14)}＋${v} ＝ ${fx(A*3.14+v)}`,`${B}×3.14 ＝ ${fx(B*3.14)}`))],
+ hint:H2('どちらも 円すいに なるよ。軸に 重なっている 辺が 高さ、もう 1つの 辺が 底面の 半径。','两个都是圆锥。和轴重合的边是高，另一条边是底面半径。','2つの 体積を □×3.14 の 形で 書いて、ひき算してから 3.14 を かけよう。','两个体积都写成 □×3.14，先相减，再乘 3.14。')}});
+def('k13b','L字の 回転体','L 形旋转',[[6,3,3,4],[5,2,3,5],[4,3,2,6],[5,4,2,5],[6,2,4,5],[7,2,3,8]],([R1,h1,r,h2])=>{const A=R1*R1*h1,B=r*r*h2,c=A+B,v=+fx(c*3.14);return{
+ q:U(`右の図の 形を、直線 ℓ を 軸にして 1回転 させて できる 立体の 体積は 何 cm³ ですか。${pj}`,`把右图的图形以直线 ℓ 为轴旋转一周，得到的立体的体积是多少 cm³？${pz}`),fig:FIG3.axis('L',{R:R1,h1,r,h2}),unit:V3,ans:v,
+ wf:W(v,[[+fx(R1*R1*(h1+h2)*3.14),'上の だんは 下より 半径が 小さいよ。2つの 円柱に 分けよう。','上面一层的半径比下面小，分成两个圆柱。'],[+fx(A*3.14),'上の 円柱も たそう。','上面的圆柱也要加。'],[+fx(B*3.14),'下の 円柱も たそう。','下面的圆柱也要加。'],[+fx((A+(R1-r)*(R1-r)*h2)*3.14),'半径は 軸から はかるよ。','半径要从轴量起。'],[c,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx((A+R1*R1*h2-B)*3.14),'上の だんは あなの ない 円柱だよ。','上面一层是没有洞的圆柱。']],1),
+ sol:[R('回すと、大きい 円柱の 上に 小さい 円柱が のった 形に なる。まず 下の 円柱','转出来是大圆柱上面放一个小圆柱。先求下面的圆柱',`${R1}×${R1}×3.14×${h1} ＝ ${p3(A)}`),
+  R('つぎに 上の 円柱。半径は 軸から はかって','再求上面的圆柱。半径从轴量起',`${r}×${r}×3.14×${h2} ＝ ${p3(B)}`),
+  R('2つの 円柱を たそう','把两个圆柱加起来',`${p3(A)}＋${p3(B)} ＝ ${p3(c)}`),...X314(c,'この 立体の 体積','这个立体的体积','cm³'),
+  C('2つの 円柱を べつべつに 計算して たしても 同じかな？','分别算出两个圆柱再相加，也一样吗？',`${fx(A*3.14)}＋${fx(B*3.14)} ＝ ${v}`)],
+ hint:H2('回した ところを 思いうかべよう。長方形を 回すと 円柱。図の 形は 長方形 2つに 分けられるね。','想象旋转的样子。长方形转出来是圆柱。这个图形可以分成 2 个长方形。','上の 円柱と 下の 円柱の 半径を、それぞれ 軸から はかろう。','上下两个圆柱的半径，都从轴量起。')}});
+def('k13c','三角形の 1辺が 軸の とき','三角形的一条边是轴',[[3,4,6],[6,5,4],[4,2,7],[5,4,8],[6,3,7],[3,5,9]],([r,h1,h2])=>{const A=r*r*h1,B=r*r*h2,c=(A+B)/3,v=+fx(c*3.14);return{
+ q:U(`右の図の 三角形を、直線 ℓ を 軸にして 1回転 させて できる 立体の 体積は 何 cm³ ですか。${pj}`,`把右图的三角形以直线 ℓ 为轴旋转一周，得到的立体的体积是多少 cm³？${pz}`),fig:FIG3.axis('kite',{r,h1,h2}),unit:V3,ans:v,
+ wf:W(v,[[+fx((A+B)*3.14),'上も 下も 円すい。3つに 1つ分だよ。','上下都是圆锥，要取三分之一。'],[+fx(A/3*3.14),'下の 円すいも たそう。','下面的圆锥也要加。'],[+fx(B/3*3.14),'上の 円すいも たそう。','上面的圆锥也要加。'],[c,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx((A+B)/2*3.14),'÷2 は 三角形の 面積の とき。円すいの 体積は？','÷2 是三角形面积。圆锥的体积呢？']],1),
+ sol:[R('回すと、同じ 底面の 円すいが 上と 下に 2つ くっついた 形に なる。底面の 半径は どちらも 同じ','转出来是上下两个同底的圆锥合在一起。底面半径都一样',`${r}×${r}×3.14`),
+  R(`2つの 円すいは 底面が 同じだから、高さを たして まとめて 計算できる`,`两个圆锥底面相同，可以把高加起来一起算`,`${h1}＋${h2} ＝ ${h1+h2}（cm）`),
+  R('円すいだから、底面積×高さの 3つに 1つ分','因为是圆锥，所以是 底面积×高 的三分之一',`${r}×${r}×3.14×${h1+h2}×${th} ＝ ${p3(c)}`),...X314(c,'この 立体の 体積','这个立体的体积','cm³'),
+  C('円柱 2つ分の 体積の、3つに 1つに なっているかな？','是两个圆柱合起来的三分之一吗？',j2(`${r}×${r}×${h1}＋${r}×${r}×${h2} ＝ ${A+B}`,`${c}×3 ＝ ${A+B}`))],
+ hint:H2('点線の ところで 上と 下に 分けると、直角三角形が 2つ。それぞれ 回すと 何に なるかな？','在虚线处分成上下两块，就是 2 个直角三角形。各自旋转会变成什么？','できるのは 円すい 2つ。底面の 円は 同じで、高さだけ ちがうよ。','转出来是 2 个圆锥，底面的圆一样，只有高不同。')}});
+def('k13d','へこんだ 回転体','有凹陷的旋转体',[[3,8,5],[6,7,3],[5,9,6],[4,10,6],[6,10,4],[3,10,6]],([r,H,h])=>{const A=r*r*H,B=r*r*h/3,c=A-B,v=+fx(c*3.14);return{
+ q:U(`右の図の 台形を、直線 ℓ を 軸にして 1回転 させて できる 立体の 体積は 何 cm³ ですか。${pj}`,`把右图的梯形以直线 ℓ 为轴旋转一周，得到的立体的体积是多少 cm³？${pz}`),fig:FIG3.axis('dent',{r,H,h}),unit:V3,ans:v,
+ wf:W(v,[[+fx(A*3.14),'上が へこんでいるよ。へこんだ 円すいの 分を ひこう。','上面是凹下去的，要减掉凹下去的圆锥。'],[+fx((A-r*r*h)*3.14),'へこみは 円すいの 形。3つに 1つ分だけ ひくよ。','凹陷是圆锥形，只减三分之一。'],[+fx((A+B)*3.14),'へこんだ 分は たさないで ひくよ。','凹下去的部分是减，不是加。'],[+fx((r*r*(H-h)+B)*3.14),'軸の がわが 低いので、まん中は とがらずに へこむよ。','靠轴的一侧低，所以中间不是尖起来，而是凹下去。'],[c,'さいごに ×3.14 を しよう。','最后还要 ×3.14。']],1),
+ sol:[R('軸の がわが 低いから、回すと 円柱の 上が へこんだ 形に なる。へこみの 深さは','靠轴的一侧低，所以转出来是圆柱上面凹下去的形状。凹陷的深度是',`${H}−${H-h} ＝ ${h}（cm）`),
+  R('まず、へこむ 前の 円柱の 体積','先求没有凹陷时圆柱的体积',`${r}×${r}×3.14×${H} ＝ ${p3(A)}`),
+  R('へこみは、さかさまの 円すい。底面積×高さの 3つに 1つ分','凹陷是一个倒过来的圆锥，是 底面积×高 的三分之一',`${r}×${r}×3.14×${h}×${th} ＝ ${p3(B)}`),
+  R('円柱から へこみを ひこう','圆柱减去凹陷',`${p3(A)}−${p3(B)} ＝ ${p3(c)}`),...X314(c,'この 立体の 体積','这个立体的体积','cm³'),
+  C('へこみを うめると、円柱に もどるかな？','把凹陷填上，能变回圆柱吗？',j2(`${c}＋${B} ＝ ${A}`,`${r}×${r}×${H} ＝ ${A}`))],
+ hint:H2('外がわの 辺と、軸に 重なる 辺では、どちらが 長いかな？ まん中は とがる？ へこむ？','外侧的边和与轴重合的边，哪个长？中间是尖起来还是凹下去？','点線まで うめると 円柱に なるね。円柱から、さかさまの 円すいを ひこう。','补到虚线就是圆柱。用圆柱减去倒过来的圆锥。')}});
+def('m13','あなの 空いた 立体の 表面積','中空立体的表面积',[[1,2,4],[2,3,5],[2,2,6],[3,2,6],[1,3,5],[2,4,7]],([g,w,h])=>{const R1=g+w,A=2*R1*h,B=2*g*h,D=(R1*R1-g*g)*2,c=A+B+D;return{
+ q:U(`右の図の 長方形を、${g}cm はなれた 直線 ℓ を 軸にして 1回転 させます。できる 立体の 表面積は □×3.14（cm²）と 表せます。□ に あてはまる 数は？`,`右图的长方形离直线 ℓ 有 ${g}cm。以 ℓ 为轴旋转一周，得到的立体的表面积可以写成 □×3.14（cm²）。□ 是多少？`),fig:FIG2.axis('gap',{g,w,h}),pre:'□ ＝',ans:c,
+ wf:W(c,[[A+D,'あなの 内がわの 面も 表面だよ。','洞的内侧也是表面。'],[A+B+D/2,'上と 下に、同じ 面が 1つずつ あるよ。','上面和下面各有一个同样的面。'],[A+B,'上と 下の 面も たそう。','上面和下面也要加。'],[A+B+2*R1*R1,'上と 下の 面は、まん中に あなが 空いているよ。','上下的面中间有洞。'],[A+B+2*w*w,'上の 面は「大きい 円 − 小さい 円」。幅だけでは 出せないよ。','上面是「大圆 − 小圆」，只用宽度算不出来。'],[+fx(A/2+B/2+D),'側面の よこの 長さは 円周（直径×3.14）だよ。','侧面的长是圆周（直径×3.14）。']]),
+ sol:[R(`できるのは、まん中に あなの 空いた 円柱。外がわの 半径は 軸から はかって`,`得到的是中间有洞的圆柱。外侧的半径从轴量起`,`${g}＋${w} ＝ ${R1}（cm）`),
+  R('外がわの 側面は、円周×高さ','外侧的侧面是 圆周×高',`${R1}×2×3.14×${h} ＝ ${p3(A)}`),
+  R('あなの 内がわの 側面も、円周×高さ','洞的内侧也是 圆周×高',`${g}×2×3.14×${h} ＝ ${p3(B)}`),
+  R('上の 面は、大きい 円から 小さい 円を ひいた 形','上面是大圆减去小圆的形状',`${R1}×${R1}×3.14−${g}×${g}×3.14 ＝ ${p3(D/2)}`),
+  R('下にも 同じ 面が あるから 2つ分','下面也有同样的面，所以是 2 个',`${p3(D/2)}×2 ＝ ${p3(D)}`),
+  R('ぜんぶ たして、3.14 の 前の 数を 答えよう','全部加起来，答 3.14 前面的数',`${A}＋${B}＋${D} ＝ <b>${c}</b>`),
+  C('側面 2つを まとめると、(外の 直径＋内の 直径)×高さ。それで 計算しても 同じかな？','两个侧面合起来是 (外直径＋内直径)×高。这样算也一样吗？',`(${2*R1}＋${2*g})×${h}＋${D} ＝ ${c}`)],
+ hint:H2('できる 立体は トイレットペーパーの ような 形。さわれる 面は「外がわ・内がわ・上・下」の 4つ。','得到的立体像卷纸。能摸到的面有「外侧、内侧、上面、下面」4 个。','上と 下の 面は、大きい 円から 小さい 円を ひいて 出そう。半径は 軸から はかるよ。','上下的面用大圆减去小圆。半径要从轴量起。')}},'m');
+
+/* ---------- 2日目 21 ---------- */
+def('k21a','お茶の のこり（多い手順）','剩下的茶（多步）',[[1.6,3.4,2,9,70],[1.5,4.2,1,4,90],[2,5.6,3,8,150],[1.8,2.7,2,5,80],[1.2,3,1,3,120],[2.4,4.8,3,4,60]],([A,B,n,d,m])=>{const a=+fx(A*1000),b=+fx(B*100),r=a-b,x=r*n/d,y=r-x,v=y-m;return{
+ q:U(`お茶が ${A}L あります。兄が ${B}dL 飲み、妹が のこりの ${F(n,d)} と、あと ${m}mL 飲みました。お茶は 何 mL のこっていますか。`,`有 ${A}L 茶。哥哥喝了 ${B}dL，妹妹喝了剩下的 ${F(n,d)}，又喝了 ${m}mL。茶还剩多少 mL？`),unit:'mL',ans:v,
+ wf:W(v,[[x+m,'それは 妹が 飲んだ 量。のこりを 答えよう。','那是妹妹喝的量，问的是剩下的。'],[y,`さいごの ${m}mL も ひこう。`,`最后的 ${m}mL 也要减。`],[y+m,`あと ${m}mL 飲んだから、ひくよ。`,`又喝了 ${m}mL，所以是减。`],[x-m,`${F(n,d)} は「飲んだ」分。のこりは 1 から ひいた 分だよ。`,`${F(n,d)} 是「喝掉」的部分，剩下的要从 1 里减。`],[+fx((a-B*10)*(d-n)/d-m),'1dL は 100mL だよ。','1dL 是 100mL。'],[+fx(a*(d-n)/d-b-m),`「のこりの ${F(n,d)}」だから、先に 兄の 分を ひこう。`,`是「剩下的 ${F(n,d)}」，先减掉哥哥的部分。`],[+fx((r-m)*(d-n)/d),`順番に 気をつけて。${F(n,d)} は ${m}mL を ひく 前の のこりに かけるよ。`,`注意顺序。${F(n,d)} 要乘在减掉 ${m}mL 之前的量上。`]]),
+ sol:[R('答えは mL。まず 単位を ぜんぶ mL に そろえよう','答案要 mL，先把单位都换成 mL',j2(`${A}L ＝ ${a}mL`,`${B}dL ＝ ${b}mL`)),
+  R('兄が 飲んだあとの のこり','哥哥喝完后剩下的量',`${a}−${b} ＝ ${r}（mL）`),
+  R(`妹は この のこりの ${F(n,d)} を 飲んだ`,`妹妹喝了剩下的 ${F(n,d)}`,`${r}×${F(n,d)} ＝ ${x}（mL）`),
+  R('妹は、あと 少し 飲んだ。だから 妹が 飲んだ 量は','妹妹又喝了一点，所以妹妹一共喝了',`${x}＋${m} ＝ ${x+m}（mL）`),
+  R('兄の あとの のこりから、妹の 分を ひこう','从哥哥喝完后剩下的量里，减掉妹妹喝的',`${r}−${x+m} ＝ <b>${v}</b>（mL）`),
+  C('飲んだ 分と のこりを ぜんぶ たすと、はじめの 量に なるかな？','喝掉的和剩下的全加起来，等于一开始的量吗？',`${b}＋${x+m}＋${v} ＝ ${a}`)],
+ hint:H2('先に 単位を mL に そろえよう。1L は 1000mL、1dL は 100mL。','先把单位统一成 mL。1L 是 1000mL，1dL 是 100mL。',`「のこりの ${F(n,d)}」は、兄が 飲んだあとの 量に かけるよ。1つ ひくたびに「いま 何 mL？」と 書いておこう。`,`「剩下的 ${F(n,d)}」要乘在哥哥喝完后的量上。每减一次，就写下「现在是多少 mL」。`)}});
+def('k21b','コップで 何ばい？','要倒几杯？',[[25,12,14,3],[30,20,9,4.5],[24,15,10,2],[40,14,10,3.5],[20,18,15,6],[35,16,12,2.8]],([a,b,d,c])=>{const w=a*b*d,m=+fx(c*100),v=w/m,H=d*1.5;return{
+ q:U(`たて ${b}cm、よこ ${a}cm の 直方体の 水そうに、${c}dL 入る コップで 水を 入れます。深さ ${d}cm まで 入れるには、コップで 何ばい 入れれば よいですか。`,`有一个宽 ${b}cm、长 ${a}cm 的长方体水槽，用能装 ${c}dL 的杯子倒水。要倒到深 ${d}cm，需要倒几杯？`),fig:FIG2.tank({a,b,h:H,la:`${a}cm`,lb:`${b}cm`,ld:`${d}cm`,d:d/H}),unit:U('ぱい','杯'),ans:v,
+ wf:W(v,[[+fx(v*10),'1dL は 100cm³。0 の 数を たしかめて。','1dL 是 100cm³，检查 0 的个数。'],[+fx(v/10),'1dL は 100cm³。1000 では ないよ。','1dL 是 100cm³，不是 1000。'],[+fx(w/c),'単位が ちがうまま わっているよ。dL を cm³ に なおそう。','单位没统一就除了，先把 dL 换成 cm³。'],[w,'それは 水の 体積（cm³）。コップ 1ぱい分で わろう。','那是水的体积（cm³），再除以一杯的量。'],[+fx(a*b/m),'深さも かけよう。','还要乘深度。']]),
+ sol:[R('まず 入れたい 水の 体積。たて×よこ×深さ','先求要倒的水的体积，宽×长×深',`${b}×${a}×${d} ＝ ${w}（cm³）`),
+  R('コップ 1ぱいの 量も cm³ に そろえよう。1dL は 100cm³','一杯的量也换成 cm³。1dL 是 100cm³',`${c}dL ＝ ${m}cm³`),
+  R('ぜんぶの 水を コップ 1ぱい分で わると、何ばいか わかる','全部的水除以一杯的量，就知道要几杯',J(`${w}÷${m} ＝ <b>${v}</b>（ぱい）`,`${w}÷${m} ＝ <b>${v}</b>（杯）`)),
+  C('コップの 量に この 回数を かけると、水の 体積に もどるかな？','一杯的量乘这个次数，等于水的体积吗？',`${m}×${v} ＝ ${w}`)],
+ hint:H2('ぜんぶの 水は 何 cm³ かな？ たて×よこ×深さで 出そう。','全部的水是多少 cm³？用 宽×长×深 来求。','水の 体積と コップの 量の 単位を そろえてから わろう。1dL ＝ 100cm³。','把水的体积和杯子的量统一单位再除。1dL ＝ 100cm³。')}});
+/* ---------- 22 ---------- */
+const eqq=(o)=>U(`図のように、底面積 ${o.SA}cm² の 水そう A に 深さ ${o.dA}cm まで、底面積 ${o.SB}cm² の 水そう B に 深さ ${o.dB}cm まで 水が 入っています。A から B へ 水を うつして、2つの 深さを 同じに します。`,`如图，底面积 ${o.SA}cm² 的水槽 A 里水深 ${o.dA}cm，底面积 ${o.SB}cm² 的水槽 B 里水深 ${o.dB}cm。从 A 往 B 倒水，让两边的深度一样。`);
+def('k22a','深さを 同じに する','让深度一样',[[300,20,200,5],[400,15,200,3],[250,24,350,12],[180,30,120,10],[500,12,300,4],[240,25,160,10]],([SA,dA,SB,dB])=>{const o={SA,dA,SB,dB},a=SA*dA,b=SB*dB,s=SA+SB,v=(a+b)/s,t=eqq(o);return{
+ q:U(t.ja+'深さは 何 cm に なりますか。',t.zh+'深度变成多少 cm？'),fig:FIG3.pair(o),unit:'cm',ans:v,
+ wf:W(v,[[(dA+dB)/2,'底面積が ちがうから、深さの まん中には ならないよ。','底面积不同，不是两个深度的正中间。'],[a+b,'それは 水 ぜんぶの 体積。底面積の 合計で わろう。','那是全部水的体积，再除以底面积的总和。'],[+fx((a+b)/SA),'水は A と B の 両方に 入っているよ。','水在 A 和 B 两边都有。'],[+fx((a+b)/SB),'水は A と B の 両方に 入っているよ。','水在 A 和 B 两边都有。'],[+fx(a/s),'B に はじめから 入っていた 水も たそう。','B 里原来的水也要加。'],[dA-dB,'それは はじめの 深さの 差だよ。','那是一开始的深度差。']]),
+ sol:[R('うつしても、水 ぜんぶの 量は かわらない。A の 水は 底面積×深さ','倒来倒去，水的总量不变。A 的水是 底面积×深度',`${SA}×${dA} ＝ ${a}（cm³）`),
+  R('B の 水も 同じように','B 的水也一样算',`${SB}×${dB} ＝ ${b}（cm³）`),
+  R('水は ぜんぶで','水一共有',`${a}＋${b} ＝ ${a+b}（cm³）`),
+  R('深さが 同じに なったら、底面が 1つに つながった 大きい 水そうと 同じ。底面積も たそう','深度一样了，就像底面连成一个大水槽。底面积也加起来',`${SA}＋${SB} ＝ ${s}（cm²）`),
+  R('水の 体積を 底面積で わると 深さ','水的体积除以底面积就是深度',`${a+b}÷${s} ＝ <b>${v}</b>（cm）`),
+  C('A で へった 水と、B で ふえた 水は 同じかな？','A 减少的水和 B 增加的水一样多吗？',j2(`${SA}×${dA-v} ＝ ${SA*(dA-v)}`,`${SB}×${v-dB} ＝ ${SB*(v-dB)}`))],
+ hint:H2('A と B の 水を ぜんぶ 合わせた 量は、うつしても かわらないよ。','A 和 B 的水加起来的总量，倒来倒去也不变。','深さが 同じに なったら、2つを くっつけて 1つの 大きい 水そうと 考えよう。底面積は 何 cm²？','深度一样以后，可以看成拼在一起的一个大水槽。底面积是多少 cm²？')}});
+def('k22b','うつした 水の 量','倒过去多少水',[[400,18,200,6],[600,10,400,5],[350,16,150,6],[200,30,300,10],[450,14,150,6]],([SA,dA,SB,dB])=>{const o={SA,dA,SB,dB},a=SA*dA,b=SB*dB,s=SA+SB,D=(a+b)/s,m=SA*(dA-D),v=+fx(m/1000),t=eqq(o);return{
+ q:U(t.ja+'A から B へ 何 L うつせば よいですか。',t.zh+'要从 A 往 B 倒多少 L？'),fig:FIG3.pair(o),unit:'L',ans:v,
+ wf:W(v,[[m,'それは cm³ の 数。L に なおそう。','那是 cm³ 的数，换成 L。'],[+fx(m/100),'÷100 すると dL に なるよ。','÷100 得到的是 dL。'],[D,'それは 同じに なった ときの 深さ（cm）。うつした 量は？','那是一样深时的深度（cm）。倒过去的量呢？'],[+fx(SA*D/1000),'それは A に のこる 水。へった 分を 出そう。','那是 A 里留下的水，要求减少的部分。'],[+fx((a-b)/2000),'うつしたあとに 同じに なるのは、水の 量では なく 深さだよ。','倒完以后一样的不是水量，是深度。'],[+fx(SA*(dA-dB)/2000),'底面積が ちがうから、深さは まん中には ならないよ。','底面积不同，深度不会正好在中间。']]),
+ sol:[R('まず 同じに なったときの 深さを 出そう。水は ぜんぶで','先求一样深时的深度。水一共有',`${SA}×${dA}＋${SB}×${dB} ＝ ${a+b}（cm³）`),
+  R('2つの 底面積を 合わせると','两个底面积合起来是',`${SA}＋${SB} ＝ ${s}（cm²）`),
+  R('同じに なったときの 深さは','一样深时的深度是',`${a+b}÷${s} ＝ ${D}（cm）`),
+  R('A の 深さは それだけ へった','A 的深度减少了',`${dA}−${D} ＝ ${dA-D}（cm）`),
+  R('へった 分の 水が、B へ うつした 水。底面積×へった 深さ','减少的水就是倒给 B 的水，底面积×减少的深度',`${SA}×${dA-D} ＝ ${m}（cm³）`),
+  R('1000cm³ で 1L','1000cm³ 是 1L',`${m}cm³ ＝ <b>${v}</b>L`),
+  C('B の ふえた 分も 同じ 量かな？','B 增加的也是一样的量吗？',`${SB}×${D-dB} ＝ ${m}`)],
+ hint:H2('まず、同じに なったときの 深さを 出そう。水 ぜんぶの 量÷底面積の 合計だよ。','先求一样深时的深度：水的总量÷底面积的总和。','A の 深さが 何 cm へったかを 見れば、うつした 水の 量が わかるよ。さいごに L に なおそう。','看 A 的深度减少了几 cm，就知道倒了多少水。最后换成 L。')}});
+def('m22','かたむけた 水そう','倾斜的水槽',[[20,15,16,8],[25,12,14,6],[30,10,18,8],[24,20,15,5],[18,10,20,10]],([a,b,p,q])=>{const m=(p+q)/2,A=(p+q)*a/2,w=A*b,v=+fx(w/1000);return{
+ q:U(`直方体の 水そうを、図のように かたむけました（図は 正面から 見た ところ。おく行きは ${b}cm）。水面は 左の 辺の ${p}cm、右の 辺の ${q}cm の ところに あります。水は 何 L 入っていますか。`,`把长方体水槽像图那样倾斜（图是从正面看的样子，前后宽 ${b}cm）。水面在左边 ${p}cm、右边 ${q}cm 的地方。里面有多少 L 水？`),fig:FIG3.tilt({a,p,q}),unit:'L',ans:v,
+ wf:W(v,[[w,'それは cm³ の 数。L に なおそう。','那是 cm³ 的数，换成 L。'],[+fx(w/500),'台形の 面積は さいごに ÷2 だよ。','梯形的面积最后要 ÷2。'],[+fx(a*p*b/1000),'右がわは 浅く なっているよ。水の 形は 長方形では なくて 台形。','右边比较浅。水的形状不是长方形，是梯形。'],[+fx(a*q*b/1000),'左がわは もっと 深いよ。水の 形は 台形。','左边更深。水的形状是梯形。'],[+fx(w/100),'÷100 すると dL に なるよ。','÷100 得到的是 dL。'],[+fx(A/1000),`おく行き ${b}cm も かけよう。`,`还要乘前后宽 ${b}cm。`]]),
+ sol:[R(`正面から 見ると、水の 形は 台形。上底と 下底が 水の ついた ${p}cm と ${q}cm、高さが 底の ${a}cm`,`从正面看，水的形状是梯形。两条底是 ${p}cm 和 ${q}cm，高是水槽底边 ${a}cm`,`(${p}＋${q})×${a}÷2 ＝ ${A}（cm²）`),
+  R('この 台形が おく行きの 分だけ つづいている。体積は 台形の 面積×おく行き','这个梯形沿前后方向延伸。体积是 梯形面积×前后宽',`${A}×${b} ＝ ${w}（cm³）`),
+  R('1000cm³ で 1L','1000cm³ 是 1L',`${w}cm³ ＝ <b>${v}</b>L`),
+  C(`まっすぐに もどすと、深さは ${p}cm と ${q}cm の まん中の ${m}cm。それで 計算しても 同じかな？`,`放平以后，深度是 ${p}cm 和 ${q}cm 的正中间 ${m}cm。这样算也一样吗？`,`${b}×${a}×${m} ＝ ${w}`)],
+ hint:H2('図の 青い ところは どんな 形かな？ 平行な 2つの 辺を さがそう。','图里蓝色部分是什么形状？找一找平行的两条边。','台形の 面積 ＝ (上底＋下底)×高さ÷2。それに おく行きを かけると 体積だよ。','梯形面积 ＝ (上底＋下底)×高÷2。再乘前后宽就是体积。')}},'m');
+/* ---------- 23 ---------- */
+const lim=(m)=>+fx(m/1000);
+def('k23a','2つの じゃ口と グラフ','两个水龙头和图像',[[30,20,6,12,10,32],[25,20,5,10,9,30],[40,25,8,12,12,30],[20,15,4,12,10,45],[30,15,5,20,11,56]],([a,b,t1,d1,T,d2])=>{const s=a*b,k=T-t1,e=d2-d1,wA=s*d1,rA=wA/t1,wB=s*e,rB=wB/k,m=rB-rA,v=lim(m);return{
+ q:U(`底面が たて ${b}cm、よこ ${a}cm の 長方形の、空の 水そうに 水を 入れます。はじめの ${t1}分は A の じゃ口だけ、そのあとは A と B の 両方を 使いました。グラフは 時間と 水の 深さの 関係です。B の じゃ口からは 1分間に 何 L 出ますか。`,`往底面宽 ${b}cm、长 ${a}cm 的长方形空水槽里放水。前 ${t1} 分钟只开 A 水龙头，之后 A 和 B 一起开。图像表示时间和水深的关系。B 水龙头每分钟出多少 L 水？`),
+ fig:FIG2.graph({pts:[[0,0],[t1,d1],[T,d2]],T:T*1.05,Z:d2*1.05,xs:[{v:t1,l:t1},{v:T,l:T}],ys:[{v:d1,l:d1},{v:d2,l:d2}],dots:[[t1,d1],[T,d2]]}),unit:'L',ans:v,
+ wf:W(v,[[m,'それは cm³ の 数。L に なおそう。','那是 cm³ 的数，换成 L。'],[lim(rB),`それは A と B を 合わせた 量。A の 分を ひこう。`,'那是 A 和 B 合起来的量，要减掉 A 的。'],[lim(rA),'それは A の じゃ口の 量だよ。','那是 A 水龙头的量。'],[+fx(s*d2/T/1000),'グラフは とちゅうで 折れているよ。前と あとに 分けて 考えよう。','图像中途折弯了，要分成前后两段想。'],[+fx((s*d2/k-rA)/1000),`あとの ${k}分で ふえた 深さは ${d2}cm では ないよ。`,`后面 ${k} 分钟增加的深度不是 ${d2}cm。`],[+fx((wB/T-rA)/1000),`両方 使ったのは ${T}分では ないよ。`,`两个一起开的时间不是 ${T} 分钟。`]]),
+ sol:[R(`はじめの ${t1}分は A だけ。深さは ${d1}cm ふえた。1分間の 量は`,`前 ${t1} 分钟只有 A，深度增加 ${d1}cm。每分钟的量是`,`${b}×${a}×${d1}÷${t1} ＝ ${rA}（cm³）`),
+  R('折れた あとは、時間と 深さを ひき算で 読もう','折弯以后，用减法读出时间和深度',J(`${T}−${t1} ＝ ${k}（分）、${d2}−${d1} ＝ ${e}（cm）`,`${T}−${t1} ＝ ${k}（分钟），${d2}−${d1} ＝ ${e}（cm）`)),
+  R('そこは A と B の 両方。1分間の 量は','这一段是 A 和 B 一起，每分钟的量是',`${b}×${a}×${e}÷${k} ＝ ${rB}（cm³）`),
+  R('両方の 量から A の 分を ひくと、B の 量','两个的量减去 A 的，就是 B 的量',`${rB}−${rA} ＝ ${m}（cm³）`),
+  R('1000cm³ で 1L','1000cm³ 是 1L',`${m}cm³ ＝ <b>${v}</b>L`),
+  C('A は はじめから おわりまで、B は あとの 分だけ。合わせると さいごの 水の 量かな？','A 从头开到尾，B 只开后面一段。加起来等于最后的水量吗？',j2(`${rA}×${T}＋${m}×${k} ＝ ${rA*T+m*k}`,`${b}×${a}×${d2} ＝ ${s*d2}`))],
+ hint:H2('グラフの 折れる 点で、じゃ口が 1つから 2つに なったよ。前と あとに 分けて、1分間の 量を 出そう。','图像折弯的地方，水龙头从 1 个变成 2 个。分成前后两段，各求每分钟的量。','あとの 部分の 量は A と B を 合わせた 量。そこから A の 分を ひこう。','后一段的量是 A 和 B 合起来的，从里面减掉 A 的。')}});
+def('k23b','入れる・止める・出す グラフ','放水、停、排水的图像',[[30,20,6,24,9,13],[25,20,10,30,14,20],[40,15,9,27,12,18],[20,15,8,32,11,16],[35,20,7,18,10,16]],([a,b,t1,d1,t2,T])=>{const s=a*b,w=s*d1,k=T-t2,ri=w/t1,ro=w/k,m=ro-ri,v=lim(m);return{
+ q:U(`底面が たて ${b}cm、よこ ${a}cm の 長方形の、空の 水そうに 水を 入れ、少しの間 止めてから、水を ぜんぶ 出しました。グラフは 時間と 水の 深さの 関係です。1分間に 出る 水は、1分間に 入れる 水より 何 L 多いですか。`,`往底面宽 ${b}cm、长 ${a}cm 的长方形空水槽里放水，停了一会儿，再把水全部排掉。图像表示时间和水深的关系。每分钟排出的水比每分钟放进的水多多少 L？`),
+ fig:FIG2.graph({pts:[[0,0],[t1,d1],[t2,d1],[T,0]],T:T*1.05,Z:d1*1.12,xs:[{v:t1,l:t1},{v:t2,l:t2},{v:T,l:T}],ys:[{v:d1,l:d1}],dots:[[t1,d1],[t2,d1]]}),unit:'L',ans:v,
+ wf:W(v,[[m,'それは cm³ の 数。L に なおそう。','那是 cm³ 的数，换成 L。'],[lim(ro),'それは 1分間に 出る 量。入れる 量との ちがいを 出そう。','那是每分钟排出的量，要求和放进的量的差。'],[lim(ri),'それは 1分間に 入れる 量だよ。','那是每分钟放进的量。'],[+fx((w/T-ri)/1000),`水を 出している 時間は ${T}分では ないよ。グラフの 下がって いる ところを 見よう。`,`排水的时间不是 ${T} 分钟，看图像下降的部分。`],[+fx((w/(T-t1)-ri)/1000),'平らな ところは、水を 止めている 時間。出している 時間に 入れないでね。','平的部分是停水的时间，不要算进排水时间。'],[+fx(m/100),'÷100 すると dL に なるよ。','÷100 得到的是 dL。']]),
+ sol:[R('いちばん 深い ときの 水の 量は たて×よこ×深さ','最深的时候水量是 宽×长×深',`${b}×${a}×${d1} ＝ ${w}（cm³）`),
+  R(`水を 入れたのは ${t1}分。1分間に 入れる 量は`,`放水用了 ${t1} 分钟，每分钟放进`,`${w}÷${t1} ＝ ${ri}（cm³）`),
+  R('グラフが 下がるのは 水を 出している とき。かかった 時間は','图像下降的时候在排水，用的时间是',J(`${T}−${t2} ＝ ${k}（分）`,`${T}−${t2} ＝ ${k}（分钟）`)),
+  R('1分間に 出る 量は','每分钟排出',`${w}÷${k} ＝ ${ro}（cm³）`),
+  R('ちがいを 出して、L に なおそう','求出差，再换成 L',J(`${ro}−${ri} ＝ ${m}（cm³）、${m}cm³ ＝ <b>${v}</b>L`,`${ro}−${ri} ＝ ${m}（cm³），${m}cm³ ＝ <b>${v}</b>L`)),
+  C(`入れた 量と 出した 量は 同じかな？`,'放进的量和排出的量一样吗？',j2(`${ri}×${t1} ＝ ${w}`,`${ro}×${k} ＝ ${w}`))],
+ hint:H2('グラフが 上がる・平ら・下がる ところで、それぞれ 水は どうなっているかな？','图像上升、平、下降的时候，水各是什么情况？','「入れる 時間」と「出す 時間」を グラフから 読んで、それぞれ 1分間の 量を 出そう。','从图像读出「放水时间」和「排水时间」，各求每分钟的量。')}});
+def('m23','深さが 追いつく とき','深度追上的时候',[[18,3,24,4,20],[20,6,29,4,14],[20,4,26,2,8],[12,3,18,2,10],[15,4,19,3,12]],([s,ta,da,tb,db])=>{const ra=+fx((da-s)/ta),rb=+fx(db/tb),df=+fx(rb-ra),v=+fx(s/df),T=Math.max(ta,tb)*1.12,za=x=>s+ra*x;return{
+ q:U(`同じ 形の 水そう A と B に、同時に 水を 入れはじめました。A には はじめから 水が 入っていて、B は 空です。グラフは 時間と 水の 深さの 関係です。A と B の 深さが 同じに なるのは、入れはじめてから 何分後ですか。`,`往两个一样的水槽 A 和 B 里同时开始放水。A 里一开始就有水，B 是空的。图像表示时间和水深的关系。从开始放水算起，几分钟后 A 和 B 的深度一样？`),
+ fig:FIG3.graph2({A:[[0,s],[T/1.05,za(T/1.05)]],B:[[0,0],[T/1.05,rb*T/1.05]],T,Z:Math.max(za(T),rb*T)*1.0,xs:[ta,tb],ys:[s,da,db],dots:[[ta,da],[tb,db]]}),unit:U('分後','分钟后'),ans:v,
+ wf:W(v,[[+fx(s/rb),'その 間に A の 水も ふえているよ。','这段时间里 A 的水也在增加。'],[+fx(s/(rb+ra)),'どちらも ふえるから、ちぢまる 差は 速さの「差」で 考えよう。','两边都在增加，差的缩小要用每分钟增加量的「差」。'],[+fx(za(v)),'それは そのときの 深さ（cm）。きかれているのは 時間だよ。','那是那时的深度（cm），问的是时间。'],[+fx(s/(rb-da/ta)),`A は はじめから ${s}cm 入っていたよ。ふえたのは 何 cm？`,`A 一开始就有 ${s}cm，增加了多少 cm？`],[df,'それは 1分間に ちぢまる 差（cm）だよ。','那是每分钟缩小的差（cm）。']]),
+ sol:[R(`A は ${ta}分で ${s}cm から ${da}cm に ふえた。1分間に ふえる 深さは`,`A 在 ${ta} 分钟里从 ${s}cm 增加到 ${da}cm。每分钟增加`,`(${da}−${s})÷${ta} ＝ ${ra}（cm）`),
+  R(`B は 空から ${tb}分で ${db}cm。1分間に ふえる 深さは`,`B 从空的开始，${tb} 分钟到 ${db}cm。每分钟增加`,`${db}÷${tb} ＝ ${rb}（cm）`),
+  R(`はじめの 差は A の ${s}cm。B の 方が 速く ふえるので、差は 1分間に`,`一开始相差 A 的 ${s}cm。B 增加得更快，所以每分钟差缩小`,`${rb}−${ra} ＝ ${df}（cm）`),
+  R(`${s}cm の 差が 0 に なるまでの 時間は`,`${s}cm 的差变成 0 需要的时间是`,J(`${s}÷${df} ＝ <b>${v}</b>（分後）`,`${s}÷${df} ＝ <b>${v}</b>（分钟后）`)),
+  C('その 時間の 深さは、A と B で 同じかな？','那时 A 和 B 的深度一样吗？',j2(`A：${s}＋${ra}×${v} ＝ ${fx(za(v))}`,`B：${rb}×${v} ＝ ${fx(rb*v)}`))],
+ hint:H2('グラフの 点を 読んで、A と B が 1分間に 何 cm ずつ ふえるかを 出そう。','读图像上的点，求 A 和 B 每分钟各增加多少 cm。','はじめの 差が、1分ごとに 少しずつ ちぢまるよ。追いかける 問題と 同じ 考え方。','一开始的差每分钟缩小一点。和追及问题是一样的想法。')}},'m');
+/* ---------- 24 ---------- */
+def('k24a','だんの 上の 深さ','台阶以上的深度',[[0,11],[1,9],[2,10],[5,8],[6,8],[3,9]],([i,x])=>{const o=st24(T24[i]),k=x-o.t1,w=o.r*k,s=o.w2*o.D,e=+fx(w/s),v=+fx(o.h1+e);return{
+ q:q24(o,`入れはじめてから ${x}分後の 水の 深さは 何 cm ですか。`,`从开始放水算起，${x} 分钟后水深多少 cm？`),fig:fg24(o,'a'),unit:'cm',ans:v,
+ wf:W(v,[[e,'それは だんから 上の 分。下の だんの 高さも たそう。','那是台阶以上的部分，还要加下层的高。'],[+fx(o.h1/o.t1*x),'とちゅうから 底面が 広く なるので、ふえ方が かわるよ。','中途底面变宽，增加的速度会变。'],[+fx(o.h1+o.r*x/s),`上の だんに 入った 時間は ${x}分では ないよ。`,`往上层放水的时间不是 ${x} 分钟。`],[+fx(o.h1+w/(o.w1*o.D)),'上の だんは 幅が 広いよ。','上层更宽。'],[+fx(o.r*x/s),'下の だんと 上の だんに 分けて 考えよう。','要分成下层和上层来想。']]),
+ sol:[...low24(o),R(`そこまで ${o.t1}分だから、1分間に 入る 水の 量は`,`到那里用了 ${o.t1} 分钟，所以每分钟倒进`,`${o.A}÷${o.t1} ＝ ${o.r}（cm³）`),
+  R('折れてから あとの 時間は','折弯以后的时间是',J(`${x}−${o.t1} ＝ ${k}（分）`,`${x}−${o.t1} ＝ ${k}（分钟）`)),
+  R('その 間に 入った 水は','这段时间倒进的水是',`${o.r}×${k} ＝ ${w}（cm³）`),
+  R('上の だんの 底面積（幅×おく行き）で わると、ふえた 深さ','除以上层的底面积（宽×前后），就是增加的深度',`${w}÷(${o.w2}×${o.D}) ＝ ${e}（cm）`),
+  R('下の だんの 高さに たそう','加上下层的高',`${o.h1}＋${e} ＝ <b>${v}</b>（cm）`),
+  C(`${x}分で 入った 水 ぜんぶと、水そうの 中の 水は 同じ 量かな？`,`${x} 分钟倒进的水，和水槽里的水一样多吗？`,j2(`${o.r}×${x} ＝ ${o.r*x}`,`${o.A}＋${s}×${e} ＝ ${o.r*x}`))],
+ hint:H2('グラフの 折れる 点までに 何分 かかったかな？ そこからは、広い 上の だんに 水が たまるよ。','到图像折弯点用了几分钟？之后水就在更宽的上层里积。','「1分間の 量×折れてからの 時間」が 上の だんに 入った 水。それを 上の だんの 底面積で わろう。','「每分钟的量×折弯后的时间」是上层里的水，再除以上层的底面积。')}});
+def('k24b','だんの 上：何分後？','台阶以上：几分钟后？',[[0,20],[3,20],[4,20],[2,17],[5,15],[1,22]],([i,z])=>{const o=st24(T24[i]),k=z-o.h1,w=o.w2*o.D*k,t2=+fx(w/o.r),v=o.t1+t2;return{
+ q:q24(o,`水の 深さが ${z}cm に なるのは、入れはじめてから 何分後ですか。`,`从开始放水算起，几分钟后水深是 ${z}cm？`),fig:fg24(o,'a'),unit:U('分後','分钟后'),ans:v,
+ wf:W(v,[[t2,`それは 折れてから あとの 時間。はじめの ${o.t1}分も たそう。`,`那是折弯以后的时间，还要加上开头的 ${o.t1} 分钟。`],[+fx(z*o.t1/o.h1),'とちゅうから 底面が 広く なるので、ふえ方が かわるよ。','中途底面变宽，增加的速度会变。'],[+fx(o.t1+o.w2*o.D*z/o.r),`上の だんに たまる 深さは ${z}cm では ないよ。`,`上层积的深度不是 ${z}cm。`],[+fx(o.t1+o.w1*o.D*k/o.r),'上の だんは 幅が 広いよ。','上层更宽。']]),
+ sol:[...low24(o),R(`そこまで ${o.t1}分だから、1分間に 入る 水の 量は`,`到那里用了 ${o.t1} 分钟，所以每分钟倒进`,`${o.A}÷${o.t1} ＝ ${o.r}（cm³）`),
+  R('だんより 上に たまる 深さは','台阶以上积的深度是',`${z}−${o.h1} ＝ ${k}（cm）`),
+  R('その 分の 水は、上の だんの 幅×おく行き×深さ','这部分水是 上层的宽×前后×深度',`${o.w2}×${o.D}×${k} ＝ ${w}（cm³）`),
+  R('1分間の 量で わると、かかる 時間','除以每分钟的量，就是需要的时间',J(`${w}÷${o.r} ＝ ${t2}（分）`,`${w}÷${o.r} ＝ ${t2}（分钟）`)),
+  R('下の だんの 時間に たそう','加上下层用的时间',J(`${o.t1}＋${t2} ＝ <b>${v}</b>（分後）`,`${o.t1}＋${t2} ＝ <b>${v}</b>（分钟后）`)),
+  C('その 時間に 入った 水 ぜんぶと、水そうの 中の 水は 同じ 量かな？','那段时间倒进的水，和水槽里的水一样多吗？',j2(`${o.r}×${v} ＝ ${o.r*v}`,`${o.A}＋${w} ＝ ${o.A+w}`))],
+ hint:H2('深さを「下の だん」と「だんより 上」に 分けて 考えよう。下の だんの 時間は グラフから 読めるよ。','把深度分成「下层」和「台阶以上」。下层用的时间能从图像读出来。','だんより 上に たまる 水の 体積を 出して、1分間の 量で わろう。','求出台阶以上的水的体积，再除以每分钟的量。')}});
+def('m24','しきりの ある 水そう','有隔板的水槽',[[20,30,15,10,16,750],[15,25,20,12,18,600],[10,30,25,12,20,1000],[18,24,20,15,20,900],[25,15,16,12,18,960]],([wA,wB,D,p,h,r])=>{const vA=wA*D*p,t1=vA/r,vB=wB*D*p,tb=vB/r,v=t1+tb,T=(wA+wB)*D*h/r;return{
+ q:U(`図のように、高さ ${p}cm の しきりで A と B に 分けた 水そう（おく行き ${D}cm）が あります。A の がわに 1分間に 同じ量ずつ 水を 入れます。グラフは、時間と A の 部分の 水の 深さの 関係です。グラフの ア に あてはまる 数は？ しきりの あつさは 考えません。`,`如图，水槽（前后宽 ${D}cm）被一块高 ${p}cm 的隔板分成 A 和 B。每分钟往 A 一侧倒进同样多的水。图像表示时间和 A 部分水深的关系。图像里的 ア 是多少？隔板的厚度不计。`),
+ fig:`<div class="fgs">${FIG3.wall({wA,wB,p,h})}${FIG2.graph({pts:[[0,0],[t1,p],[v,p],[T,h]],T:T*1.05,Z:h*1.05,xs:[{v:t1,l:t1},{v,l:'ア'}],ys:[{v:p,l:p},{v:h,l:h}],dots:[[t1,p],[v,p]]})}</div>`,unit:U('（分）','（分钟）'),ans:v,
+ wf:W(v,[[tb,`それは B に たまる 時間。A の ${t1}分も たそう。`,`那是 B 积水的时间，还要加上 A 的 ${t1} 分钟。`],[+fx(T),'それは 水そう ぜんぶが いっぱいに なる 時間だよ。','那是整个水槽装满的时间。'],[t1*2,'B の 幅は A と ちがうから、時間も ちがうよ。','B 的宽度和 A 不同，时间也不同。'],[+fx(t1+wB*D*h/r),`B に たまるのは しきりの 高さ ${p}cm まで。`,`B 只积到隔板的高 ${p}cm。`]]),
+ sol:[R('はじめは A だけに 水が たまる。しきりの 高さまでの 体積は','一开始水只积在 A。到隔板高度的体积是',`${wA}×${D}×${p} ＝ ${vA}（cm³）`),
+  R(`グラフを 読むと、そこまで ${t1}分。1分間に 入る 量は`,`从图上看，到那里用了 ${t1} 分钟。每分钟倒进`,`${vA}÷${t1} ＝ ${r}（cm³）`),
+  R('グラフが 平らな 間は、水が しきりを こえて B に たまっている。B の しきりまでの 体積は','图像平的时候，水越过隔板积到 B。B 到隔板高度的体积是',`${wB}×${D}×${p} ＝ ${vB}（cm³）`),
+  R('B が しきりの 高さに なるまでの 時間は','B 积到隔板高度的时间是',J(`${vB}÷${r} ＝ ${tb}（分）`,`${vB}÷${r} ＝ ${tb}（分钟）`)),
+  R('ア は、A の 時間と B の 時間を たした ところ','ア 是 A 的时间加上 B 的时间',`${t1}＋${tb} ＝ <b>${v}</b>`),
+  C('A と B を まとめて、しきりの 高さまで 入れる 時間を 計算しても 同じかな？','把 A 和 B 合起来，算积到隔板高度的时间，也一样吗？',`${wA+wB}×${D}×${p}÷${r} ＝ ${v}`)],
+ hint:H2('A の 深さが しばらく かわらない ところが あるね。その 間、水は どこに たまっているかな？','A 的深度有一段时间不变。那段时间水积到哪里去了？','まず A だけの ところから 1分間の 量を 出そう。つぎに B の、しきりまでの 体積を 考えよう。','先用只有 A 的那一段求每分钟的量，再想 B 到隔板高度的体积。')}},'m');
+
+/* ---------- 3日目 31 ---------- */
+def('x31a','つくえと いす','桌子和椅子',[[8],[12],[15],[20],[10]],([n])=>{const v=6+4*(n-1);return{
+ q:U(`図のように、つくえを よこに つなげて、まわりに いすを ならべます。つくえを ${n}台 つなげると、いすは 何きゃく ならべられますか。`,`像图那样把桌子横着接起来，周围摆椅子。接 ${n} 张桌子能摆多少把椅子？`),fig:FIG3.desks(),unit:U('きゃく','把'),ans:v,
+ wf:W(v,[[6*n,'つなげた ところには いすを おけないよ。表に して ふえ方を 見よう。','接起来的地方放不了椅子。列成表看看怎么增加。'],[6+4*n,`1台目の 6きゃくに、4きゃくを たす 回数は 何回？ 2台目から 数えよう。`,'在第 1 张的 6 把上加几次 4 把？从第 2 张开始数。'],[4*n,'両はしの いすを わすれていないかな？','是不是忘了两头的椅子？'],[4*(n-1),'1台目の つくえの 分を たそう。','要加上第 1 张桌子的。']]),
+ sol:[R('まず 1台、2台、3台の ときを 図で 数えて、ふえ方を 見つけよう','先在图上数 1 张、2 张、3 张的情况，找出怎么增加',J('6きゃく → 10きゃく → 14きゃく','6把 → 10把 → 14把')),
+  R('つくえが 1台 ふえると、いすは 4きゃくずつ ふえている','每多 1 张桌子，椅子多 4 把','10−6 ＝ 4'),
+  R(`4きゃく ふえるのは 2台目から ${n}台目まで`,`从第 2 张到第 ${n} 张，每张加 4 把`,J(`${n}−1 ＝ ${n-1}（回）`,`${n}−1 ＝ ${n-1}（次）`)),
+  R('1台目の 6きゃくに、4きゃくを その 回数だけ たそう','在第 1 张的 6 把上，加这么多次 4 把',J(`6＋4×${n-1} ＝ <b>${v}</b>（きゃく）`,`6＋4×${n-1} ＝ <b>${v}</b>（把）`)),
+  C(`べつの 見方。上と 下に 2きゃくずつで つくえ 1台に 4きゃく、それに 両はしの 2きゃく。同じかな？`,'换个看法：每张桌子上下各 2 把，共 4 把，再加两头 2 把。一样吗？',`4×${n}＋2 ＝ ${v}`)],
+ hint:H2('つくえが 1台、2台、3台の ときの いすの 数を、表に 書いてみよう。','把 1 张、2 张、3 张桌子时的椅子数写成表。','1台 ふえるごとに 何きゃくずつ ふえるかな？ 1台目には まだ たしていないことに 注意。','每多一张增加几把？注意第 1 张还没有加。')}});
+def('x31b','ご石の 正三角形','棋子正三角形',[[9],[12],[16],[21],[14]],([n])=>{const v=3*(n-1);return{
+ q:U(`ご石を ならべて、図のような 中が 空いた 正三角形を 作ります。1辺に ${n}こ ならべるとき、ご石は ぜんぶで 何こ いりますか。`,`用围棋子摆成图中那样中间空的正三角形。每边摆 ${n} 个时，一共需要多少个棋子？`),fig:FIG3.tris([2,3,4]),unit:KO,ans:v,
+ wf:W(v,[[3*n,'かどの 3こを 2回 数えているよ。','角上的 3 个数了两遍。'],[3*n-6,'かどの ご石を ひきすぎだよ。','角上的棋子减多了。'],[4*(n-1),'正方形では なく 正三角形。辺は いくつ？','不是正方形，是正三角形。有几条边？'],[n*(n+1)/2,'中は 空いているよ。まわりだけ 数えよう。','中间是空的，只数外圈。']]),
+ sol:[R('辺は 3つ。でも かどの ご石は、2つの 辺で いっしょに 使っている','有 3 条边，不过角上的棋子由两条边共用',J('かどは 3こ','角有 3 个')),
+  R('1つの 辺を「かどを 1つだけ 入れた グループ」に すると、1グループの 数は','把每条边看成「只含一个角的一组」，一组的个数是',J(`${n}−1 ＝ ${n-1}（こ）`,`${n}−1 ＝ ${n-1}（个）`)),
+  R('同じ グループが 3つ できる','这样的组有 3 个',J(`${n-1}×3 ＝ <b>${v}</b>（こ）`,`${n-1}×3 ＝ <b>${v}</b>（个）`)),
+  C('3辺 ぜんぶ たしてから、2回 数えた かどを ひいても 同じかな？','三条边全加起来，再减去重复数的角，也一样吗？',`${n}×3−3 ＝ ${v}`)],
+ hint:H2('図の 1辺が 3この 三角形を 数えてみよう。3×3 より 少ないのは なぜ？','数一数图中每边 3 个的三角形。为什么比 3×3 少？','かどの ご石は 2つの 辺が いっしょに 使っているよ。1回だけ 数えよう。','角上的棋子由两条边共用，只能数一次。')}});
+def('k31c','ご石の 数から 1辺の 数','由棋子总数求每边个数',[[44],[60],[72],[36],[96]],([m])=>{const g=m/4,v=g+1;return{
+ q:U(`ご石を ${m}こ ぜんぶ 使って、図のような 中が 空いた 正方形を 作ります。1辺に ならぶ ご石は 何こですか。`,`把 ${m} 个棋子全部用上，摆成图中那样中间空的正方形。每边有多少个棋子？`),fig:FIG2.stones([2,3,4]),unit:KO,ans:v,
+ wf:W(v,[[g,'それは かどを 1つだけ 入れた グループの 数。1辺には かどが 2つ あるよ。','那是只含一个角的一组的个数。一条边上有两个角。'],[g+2,'1こ 多いよ。小さい 正方形で たしかめよう。','多了 1 个，用小正方形检查一下。'],[g-1,'さいごは ひくのでは なく たすよ。','最后不是减，是加。'],[+fx((m+4)/8),'辺は 4つだよ。','边有 4 条。']]),
+ sol:[R('かどを 1つずつ 入れた 同じ グループが、4つ できるように 分けよう','把棋子分成 4 组，每组只含一个角',J(`${m}÷4 ＝ ${g}（こ）`,`${m}÷4 ＝ ${g}（个）`)),
+  R('1辺には、グループの ご石に もう 1つの かどが ついている','一条边上，除了这一组，还有另一个角的 1 个',J(`${g}＋1 ＝ <b>${v}</b>（こ）`,`${g}＋1 ＝ <b>${v}</b>（个）`)),
+  C(`1辺が この数の とき、ぜんぶの 数は ${m}こに なるかな？`,`每边是这个数时，总数是 ${m} 个吗？`,`(${v}−1)×4 ＝ ${m}`)],
+ hint:H2('1辺の 数から ぜんぶの 数を 出す ときは、(1辺−1)×4 だったね。','由每边个数求总数时，是 (每边−1)×4。','こんどは ぎゃく。4で わってから、かどの ことを 考えよう。','这次反过来。先除以 4，再想想角上的棋子。')}});
+def('k31d','かいだんの まわりの 長さ','楼梯图形的周长',[[6,2],[9,1],[10,3],[8,2],[12,3]],([n,s])=>{const v=4*n*s;return{
+ q:U(`1辺 ${s}cm の 正方形を、図のように かいだんの 形に ならべます。${n}だんの 図形の まわりの 長さは 何 cm ですか。`,`把边长 ${s}cm 的正方形像图那样摆成楼梯。${n} 层的图形，周长是多少 cm？`),fig:FIG3.stair(s),unit:'cm',ans:v,
+ wf:W(v,[[4*n,`それは 正方形の 辺の 数。1辺は ${s}cm だよ。`,`那是正方形边的条数，每条边是 ${s}cm。`],[4*s*n*(n+1)/2,'くっついた ところは まわりでは ないよ。','贴在一起的地方不算周长。'],[4*s*(n+1),'1だん 多いよ。','多算了一层。'],[4*s*(n-1),'1だん 少ないよ。','少算了一层。'],[n*(n+1)/2*s*s,'それは 面積だよ。','那是面积。'],[2*n*s,'まわりを 1周 しよう。左と 下だけでは ないよ。','要绕一整圈，不只是两边。']]),
+ sol:[R('まず 1だん、2だん、3だんの まわりの 長さを 出して、ふえ方を 見よう','先求 1 层、2 层、3 层的周长，看看怎么增加',`${4*s}cm → ${8*s}cm → ${12*s}cm`),
+  R('1だん ふえると、いつも 正方形の 4辺分ずつ ふえている','每多一层，就增加正方形 4 条边的长度',`${s}×4 ＝ ${4*s}（cm）`),
+  R(`1だん目も ${4*s}cm だから、${n}だんなら その ${n}こ分`,`第 1 层也是 ${4*s}cm，所以 ${n} 层就是 ${n} 份`,`${4*s}×${n} ＝ <b>${v}</b>（cm）`),
+  C(`ぎざぎざの 辺を 外へ ずらすと、1辺 ${n*s}cm の 正方形の まわりと 同じ。合うかな？`,`把锯齿状的边往外推，就和边长 ${n*s}cm 的正方形的周长一样。对得上吗？`,`${n*s}×4 ＝ ${v}`)],
+ hint:H2('1だん、2だん、3だんの まわりの 長さを 数えて、表に してみよう。','数一数 1 层、2 层、3 层的周长，写成表。','かいだんの ぎざぎざを、上と よこへ ずらすと 大きい 正方形に なるよ。','把楼梯的锯齿往上和往旁边推，就变成一个大正方形。')}});
+/* ---------- 32 ---------- */
+const seqD=(a,d)=>[0,1,2,3].map(i=>a-d*i).join('、')+'、…';
+def('x32a','へっていく 数の列','越来越小的数列',[[100,4,12],[90,3,20],[150,7,15],[80,2,25],[120,6,14]],([a,d,n])=>{const v=a-d*(n-1);return{
+ q:U(`${seqD(a,d)} と 同じ数ずつ へる 数の列が あります。${n}番目の 数は いくつですか。`,`${seqD(a,d)} 这列数每次减少同样的数。第 ${n} 个数是多少？`),ans:v,
+ wf:W(v,[[a-d*n,'1回 多く へらしているよ。1番目は まだ へっていないね。','多减了一次。第 1 个还没有减。'],[a+d*(n-1),'この 列は へっていくよ。','这列数是越来越小的。'],[d*(n-1),'それは へった 分。はじめの 数から ひこう。','那是减少的部分，要从第一个数里减。'],[a-d*(n-2),'へる 回数が 1回 少ないよ。','少减了一次。']]),
+ sol:[R('となりどうしを くらべて、いくつずつ へるか 見よう','比较相邻的数，看每次减多少',`${a}−${a-d} ＝ ${d}`),
+  R(`1番目は まだ へっていない。${n}番目までに へる 回数は`,`第 1 个还没减。到第 ${n} 个减的次数是`,J(`${n}−1 ＝ ${n-1}（回）`,`${n}−1 ＝ ${n-1}（次）`)),
+  R('その 回数分、ぜんぶで へる 数は','这么多次一共减少',`${d}×${n-1} ＝ ${d*(n-1)}`),
+  R('はじめの 数から ひこう','从第一个数里减掉',`${a}−${d*(n-1)} ＝ <b>${v}</b>`),
+  C('ぎゃくに ふやしていくと、はじめの 数に もどるかな？','反过来往上加，能回到第一个数吗？',`${v}＋${d}×${n-1} ＝ ${a}`)],
+ hint:H2('いくつずつ へっているかな？ 1番目は まだ へっていないよ。','每次减多少？第 1 个还没有减。','ふえる 列と 考え方は 同じ。「はじめの 数 − へる数×回数」。','和增加的数列一样想：「第一个数 − 每次减的数×次数」。')}});
+def('x32b','□を使った 式','用 □ 的式子',[[5,3],[9,4],[7,6],[12,5],[11,8]],([a,d])=>{const v=a-d;return{
+ q:U(`${seq(a,d)} と 同じ数ずつ ふえる 数の列が あります。□番目の 数を 式で 表すと、${d}×□＋ア に なります。ア に あてはまる 数は？`,`${seq(a,d)} 这列数每次增加同样的数。第 □ 个数可以写成 ${d}×□＋ア。ア 是多少？`),pre:'ア ＝',ans:v,
+ wf:W(v,[[a,`□ に 1 を 入れてみて。${d}×1＋${a} は ${a} に なるかな？`,`把 1 填进 □ 试试。${d}×1＋${a} 等于 ${a} 吗？`],[d,'それは 1回に ふえる 数だよ。','那是每次增加的数。'],[a+d,`□ に 1 を 入れて たしかめよう。1番目は ${a} だよ。`,`把 1 填进 □ 检查。第 1 个是 ${a}。`]]),
+ sol:[R(`${d}ずつ ふえるから、${d}の だんの 九九と くらべてみよう`,`每次增加 ${d}，和 ${d} 的乘法口诀比一比`,J(`${d}×1 ＝ ${d}、${d}×2 ＝ ${2*d}、${d}×3 ＝ ${3*d}`,`${d}×1 ＝ ${d}，${d}×2 ＝ ${2*d}，${d}×3 ＝ ${3*d}`)),
+  R(`1番目の 数は ${a}。九九の 数より いくつ 大きいかな？`,`第 1 个数是 ${a}，比口诀的数大多少？`,`${a}−${d} ＝ ${v}`),
+  R('どの 番でも 同じだけ 大きい。だから □番目の 数は','每一个都大同样多，所以第 □ 个数是',J(`${d}×□＋<b>${v}</b>`,`${d}×□＋<b>${v}</b>`)),
+  C(`□ に 3 を 入れると、3番目の ${a+2*d} に なるかな？`,`□ 填 3，等于第 3 个数 ${a+2*d} 吗？`,`${d}×3＋${v} ＝ ${a+2*d}`)],
+ hint:H2(`□ に 1 を 入れたら、1番目の ${a} に ならないと いけないね。`,`把 1 填进 □，应该等于第 1 个数 ${a}。`,`${d}×1 は いくつ？ ${a} に するには、あと いくつ たせば いい？`,`${d}×1 是多少？要变成 ${a}，还要加多少？`)}});
+def('k32c','こ数を 出してから 和','先求个数再求和',[[5,3,50],[4,4,60],[3,5,48],[7,2,45],[2,6,68]],([a,d,z])=>{const k=(z-a)/d,n=k+1,v=(a+z)*n/2;return{
+ q:U(`${a}＋${a+d}＋${a+2*d}＋…＋${z} を 計算しなさい。数は ${d}ずつ ふえています。`,`计算 ${a}＋${a+d}＋${a+2*d}＋…＋${z}。每次增加 ${d}。`),ans:v,
+ wf:W(v,[[(a+z)*k/2,`数の こ数は ${k}こでは ないよ。1番目の 分も 数えよう。`,`数的个数不是 ${k} 个，第 1 个也要数。`],[(a+z)*n,'さいごに ÷2 を しよう。長方形は かいだん 2つ分だよ。','最后要 ÷2。长方形是两个楼梯。'],[n,'それは 数の こ数だよ。','那是数的个数。'],[(a+z)*z/2,`数の こ数は ${z}こでは ないよ。`,`数的个数不是 ${z} 个。`]]),
+ sol:[R(`まず、ぜんぶで 何この 数を たすのか 出そう。${a} から ${z} まで いくつ ふえた？`,`先求一共加几个数。从 ${a} 到 ${z} 增加了多少？`,`${z}−${a} ＝ ${z-a}`),
+  R(`${d}ずつ ふえるから、ふえた 回数は`,`每次增加 ${d}，增加的次数是`,J(`${z-a}÷${d} ＝ ${k}（回）`,`${z-a}÷${d} ＝ ${k}（次）`)),
+  R('1番目の 数の 分を たすと、数の こ数','加上第 1 个数，就是数的个数',J(`${k}＋1 ＝ ${n}（こ）`,`${k}＋1 ＝ ${n}（个）`)),
+  R('和は (はじめ＋おわり)×こ数÷2','和是 (第一个＋最后一个)×个数÷2',`(${a}＋${z})×${n}÷2 ＝ <b>${v}</b>`),
+  C(`おわりの 数は、本当に ${n}番目かな？`,`最后的数真的是第 ${n} 个吗？`,`${a}＋${d}×${k} ＝ ${z}`)],
+ hint:H2(`和を 出すには、数の こ数が いるね。${z} は 何番目の 数かな？`,`求和需要知道有几个数。${z} 是第几个数？`,'こ数が わかったら、(はじめ＋おわり)×こ数÷2。','知道个数以后，用 (第一个＋最后一个)×个数÷2。')}});
+def('k32d','はじめて こえるのは？','第一次超过是第几个？',[[5,4,100],[3,7,100],[10,9,200],[6,5,90],[4,6,120]],([a,d,M])=>{const x=M-a,q=Math.floor(x/d),r=x%d,n=q+2,la=a+d*q,nx=a+d*(q+1);return{
+ q:U(`${seq(a,d)} と 同じ数ずつ ふえる 数の列が あります。はじめて ${M} より 大きく なるのは 何番目の 数ですか。`,`${seq(a,d)} 这列数每次增加同样的数。第一次大于 ${M} 的是第几个数？`),unit:U('番目',''),ans:n,
+ wf:W(n,[[q,'1番目の 分と、こえる 分を 考えたかな？','考虑第 1 个和超过的那一个了吗？'],[q+1,`その 番目の 数は ${la}。まだ ${M} を こえていないよ。`,`那个数是 ${la}，还没有超过 ${M}。`],[q+3,'1つ 前の 数も もう こえているよ。','前一个数已经超过了。'],[nx,'それは その 数。きかれているのは「何番目」だよ。','那是那个数本身，问的是「第几个」。']]),
+ sol:[R(`${a} から ${M} まで、あと いくつ ふえれば いい？`,`从 ${a} 到 ${M} 还要增加多少？`,`${M}−${a} ＝ ${x}`),
+  R(`${d}ずつ ふえるから、何回 ふえると とどくかな？`,`每次增加 ${d}，要增加几次才到？`,J(`${x}÷${d} ＝ ${q} あまり ${r}`,`${x}÷${d} ＝ ${q} 余 ${r}`)),
+  R(`${q}回では まだ たりない。もう 1回 ふえると こえる`,`${q} 次还不够，再增加 1 次就超过`,J(`${q}＋1 ＝ ${q+1}（回）`,`${q}＋1 ＝ ${q+1}（次）`)),
+  R('1番目の 分を たして「何番目」','加上第 1 个，就是「第几个」',J(`${q+1}＋1 ＝ <b>${n}</b>（番目）`,`${q+1}＋1 ＝ <b>${n}</b>（第几个）`)),
+  C(`1つ 前は ${M} 以下、この 番目で はじめて こえるかな？`,`前一个不超过 ${M}，这一个才第一次超过吗？`,j2(`${a}＋${d}×${q} ＝ ${la}`,`${a}＋${d}×${q+1} ＝ ${nx}`))],
+ hint:H2(`${M} に なるまで、${d} を 何回 たせるかを わり算で 考えよう。`,`用除法想想，到 ${M} 为止能加几次 ${d}。`,'わりきれない ときは、もう 1回 ふやすと こえるよ。さいごに 1番目の 分も 数えよう。','除不尽时，再加一次就超过。最后别忘了第 1 个。')}});
+/* ---------- 33 ---------- */
+def('x33a','記号は 何こ？','有几个记号？',[['●○○▲●','●',32],['●●○','●',50],['○▲●○','○',39],['▲○○●○▲','○',44],['●▲▲○▲','▲',48]],([ps,sy,n])=>{const p=[...ps],k=p.length,q=Math.floor(n/k),r=n%k,c=p.filter(x=>x==sy).length,rest=p.slice(0,r),e=rest.filter(x=>x==sy).length,v=c*q+e;return{
+ q:U(`図のように、記号が きまりよく ならんでいます。はじめから ${n}番目までに、${sy} は 何こ ありますか。`,`像图那样，记号按规律排列。从头到第 ${n} 个，${sy} 有多少个？`),fig:FIG3.marks(p,Math.min(18,k*3)),unit:KO,ans:v,
+ wf:W(v,[[c*q,'あまりの 分にも あるか、見てみよう。','看看余下的部分里有没有。'],[c*(q+1),'さいごの グループは とちゅうで おわるよ。','最后一组中途就结束了。'],[c*q+r,`あまりの ${r}こが、ぜんぶ ${sy} とは かぎらないよ。`,`余下的 ${r} 个不一定都是 ${sy}。`],[q,'それは グループの 数だよ。','那是组数。']]),
+ sol:[R('まず くり返しの 1グループを 見つけよう','先找出循环的一组',J(`${p.join(' ')} の ${k}こ`,`${p.join(' ')}，共 ${k} 个`)),
+  R(`1グループの 中の ${sy} を 数えよう`,`数一组里的 ${sy}`,J(`${c}こ`,`${c} 个`)),
+  R(`${n}こを ${k}こずつの グループに 分けると`,`把 ${n} 个每 ${k} 个分一组`,amari(n,k)),
+  R(`${q}グループ分の ${sy} は`,`${q} 组里的 ${sy} 有`,`${c}×${q} ＝ ${c*q}`),
+  R(`あまりは、グループの はじめから ${r}こ。${rest.join(' ')} の 中の ${sy} は ${e}こ。たそう`,`余下的是一组开头的 ${r} 个：${rest.join(' ')}，其中 ${sy} 有 ${e} 个。加起来`,`${c*q}＋${e} ＝ <b>${v}</b>`),
+  C(`グループと あまりで、ちょうど ${n}こに なるかな？`,`各组加上余下的，正好 ${n} 个吗？`,`${k}×${q}＋${r} ＝ ${n}`)],
+ hint:H2('同じ ならびが くり返される ところに 線を 引いて、グループに 分けよう。','在同样的排列重复的地方画线，分成组。',`1グループに ${sy} が いくつ あるかな？ あまった 記号は、グループの はじめから じっさいに 書いて 数えよう。`,`一组里有几个 ${sy}？余下的记号，从一组的开头写出来数。`)}});
+def('x33d','自分で わって くり返しを 見つける','自己除，找出循环',[[5,11,'45',30],[8,11,'72',25],[4,27,'148',32],[10,27,'370',40],[7,27,'259',33]],([p,q,dg,n])=>{const a=dg.split('').map(Number),k=a.length,r=n%k,g=Math.floor(n/k),v=r?a[r-1]:a[k-1];return{
+ q:U(`${p}÷${q} を 計算して 小数で 表すと、小数第${n}位の 数字は いくつですか。`,`把 ${p}÷${q} 算成小数，小数第 ${n} 位的数字是多少？`),ans:v,
+ wf:cycW(a,n),
+ sol:[R('まず 筆算で わり進めて、同じ 数字の ならびが 出てくるまで つづけよう','先列竖式一直除下去，直到同样的数字排列出现',`${p}÷${q} ＝ 0.${dg}${dg}…`),
+  R('くり返しの 1グループは','循环的一组是',J(`${a.join('、')} の ${k}こ`,`${a.join('、')}，共 ${k} 个`)),
+  R(`${n}この 数字を ${k}こずつに 分けると`,`把 ${n} 个数字每 ${k} 个一组`,amari(n,k)),
+  R(r?`${g}グループ おわって、つぎの グループの ${r}番目の 数字`:'わりきれたから、グループの さいごの 数字',r?`${g} 组结束后，是下一组的第 ${r} 个数字`:'正好分完，所以是一组的最后一个数字',J(`答えは <b>${v}</b>`,`答案是 <b>${v}</b>`)),
+  C('グループと あまりで、ちょうど その 位に なるかな？','组数和余数合起来，正好是那一位吗？',`${k}×${g}＋${r} ＝ ${n}`)],
+ hint:H2('わり算の とちゅうの「あまり」が 前と 同じに なったら、そこから 数字が くり返されるよ。','除的过程中，余数和前面一样时，数字就从那里开始循环。','くり返しの こ数で 位の 数を わって、あまりを 見よう。わりきれたら さいごの 数字。','用循环的个数去除位数，看余数。整除就是最后一个数字。')}});
+def('k33b','和から 何番目までか','由和求到第几个',[[[2,5,1,3],62],[[4,1,6,2,3],107],[[3,1,2,5,4,6],90],[[1,3,5,2],70],[[7,2,9],151]],([a,s])=>{const k=a.length,g=a.reduce((x,y)=>x+y,0),q=Math.floor(s/g),r=s-g*q;let m=0,e=0;while(e<r)e+=a[m++];const v=k*q+m,rest=a.slice(0,m);return{
+ q:U(`${a.join('、')}、${a.join('、')}、${a.slice(0,2).join('、')}、… と、数字が きまりよく ならんでいます。はじめから 順に たしていくと、ちょうど ${s} に なるのは 何番目まで たした ときですか。`,`${a.join('、')}、${a.join('、')}、${a.slice(0,2).join('、')}……数字按规律排列。从头依次相加，正好等于 ${s} 时，加到了第几个？`),unit:U('番目',''),ans:v,
+ wf:W(v,[[k*q,`あまりの ${r} の 分も 数えよう。`,`余下的 ${r} 也要数进去。`],[q,'それは グループの 数だよ。','那是组数。'],[k*q+r,`あまりの ${r} は「こ数」では なくて「和」だよ。`,`余下的 ${r} 不是「个数」，是「和」。`],[k*(q+1),'さいごの グループは とちゅうまでだよ。','最后一组只到一半。'],[q+m,'グループの 数に、1グループの こ数を かけよう。','组数要乘一组的个数。']]),
+ sol:[R(`まず くり返しの 1グループ（${k}こ）の 和`,`先求循环一组（${k} 个）的和`,`${a.join('＋')} ＝ ${g}`),
+  R(`${s} の 中に、この 和が いくつ 入る？`,`${s} 里有几个这样的和？`,amari(s,g)),
+  R(`${q}グループの 数字の こ数は`,`${q} 组的数字个数是`,J(`${k}×${q} ＝ ${k*q}（こ）`,`${k}×${q} ＝ ${k*q}（个）`)),
+  R(`のこりの ${r} は、つぎの グループを はじめから たすと`,`余下的 ${r}，从下一组开头加起`,J(`${rest.join('＋')} ＝ ${r} で、${m}こ分`,`${rest.join('＋')} ＝ ${r}，用了 ${m} 个`)),
+  R('こ数を たすと「何番目まで」が わかる','个数加起来，就知道「加到第几个」',J(`${k*q}＋${m} ＝ <b>${v}</b>（番目）`,`${k*q}＋${m} ＝ <b>${v}</b>（第几个）`)),
+  C(`グループの 和と のこりを たすと ${s} に なるかな？`,`各组的和加上余下的，等于 ${s} 吗？`,`${g}×${q}＋${r} ＝ ${s}`)],
+ hint:H2('1グループの 和を 出して、ぜんぶの 和を それで わろう。','先求一组的和，用它去除总和。','あまりは「のこりの 和」。つぎの グループの はじめから 何こ たすと その 数に なるかな？','余数是「剩下的和」。从下一组开头加几个数能得到它？')}});
+def('k33d','かけつづけた 数の 一の位','连乘的个位数',[[3,22],[7,15],[2,33],[8,24],[7,29]],([b,n])=>{const a=[];let x=1;do{x=x*b%10;a.push(x)}while(x*b%10!=a[0]);const k=a.length,g=Math.floor(n/k),r=n%k,v=r?a[r-1]:a[k-1];return{
+ q:U(`${b} を ${n}こ かけあわせた 数（${b}×${b}×${b}×…×${b}）の 一の位の 数字は いくつですか。`,`把 ${n} 个 ${b} 乘在一起（${b}×${b}×${b}×…×${b}），个位数字是多少？`),ans:v,
+ wf:cycW(a,n),
+ sol:[R(`ぜんぶ 計算しなくて いい。一の位だけ 見て、つぎつぎに ${b} を かけよう`,`不用全算出来。只看个位，一次次乘 ${b}`,J(`一の位：${a.concat(a[0]).join(' → ')}`,`个位：${a.concat(a[0]).join(' → ')}`)),
+  R('はじめの 数字に もどった。くり返しの 1グループは','回到第一个数字了。循环的一组是',J(`${a.join('、')} の ${k}こ`,`${a.join('、')}，共 ${k} 个`)),
+  R(`${n}こを ${k}こずつに 分けると`,`把 ${n} 个每 ${k} 个一组`,amari(n,k)),
+  R(r?`つぎの グループの ${r}番目の 数字`:'わりきれたから、グループの さいごの 数字',r?`是下一组的第 ${r} 个数字`:'正好分完，所以是一组的最后一个数字',J(`答えは <b>${v}</b>`,`答案是 <b>${v}</b>`)),
+  C('グループと あまりで、かけた こ数に なるかな？','组数和余数合起来，等于乘的个数吗？',`${k}×${g}＋${r} ＝ ${n}`)],
+ hint:H2(`${b}、${b}×${b}、${b}×${b}×${b} … の 一の位だけを 順に 書いてみよう。`,`把 ${b}、${b}×${b}、${b}×${b}×${b}……的个位依次写出来。`,'一の位は、くり返しに なるよ。グループに 分けて、あまりを 見よう。','个位会循环。分成组，看余数。')}});
+
+/* ===== 計算ウォームアップ: 8 short items a day ===== */
+const cq=(e,ja,zh)=>U(`${e}${ja||' を 計算しなさい。'}`,`${zh?e:'计算 '+e}${zh||'。'}`);
+const wd=(id,ja,zh,vars,fn)=>def(id,ja,zh,vars,fn,'w');
+const near1=(v)=>[[+fx(v*10),'0 が 1つ 多いよ。位を たしかめよう。','多了一个 0，检查一下位数。'],[+fx(v/10),'0 が 1つ 少ないよ。位を たしかめよう。','少了一个 0，检查一下位数。']];
+/* 1日目 */
+wd('w1a','3分の1 を かける','乘三分之一',[[6,10],[9,7],[3,14],[12,4],[6,13]],([r,h])=>{const a=r*r*h,v=a/3;return{q:cq(`${r}×${r}×${h}×${th}`),ans:v,
+ wf:W(v,[[a,'3分の1 を かけ わすれているよ。','忘了乘三分之一。'],[r*h/3,`${r} は 2回 かけるよ。`,`${r} 要乘两次。`],[a/2,'÷2 では なく ÷3。','不是 ÷2，是 ÷3。'],...near1(v)]),
+ sol:[R(`3で わりきれる ${r} を 先に 3で わると、数が 小さくて ラク`,`先把能被 3 整除的 ${r} 除以 3，数小好算`,`${r}×${th} ＝ ${r/3}`),R('のこりを かけよう','再乘剩下的数',`${r/3}×${r}×${h} ＝ <b>${v}</b>`),C('3倍すると、分数を かける 前に もどるかな？','乘 3，能变回乘分数之前的数吗？',`${v}×3 ＝ ${a}`)],
+ hint:H2('3分の1 を かけるのは、3で わるのと 同じ。','乘三分之一就是除以 3。',`先に ${r} を 3で わっておくと、計算が ラクだよ。`,`先把 ${r} 除以 3，算起来更轻松。`)}});
+wd('w1b','×3.14 の 計算','×3.14 的计算',[[24],[36],[45],[18],[52]],([c])=>{const v=+fx(c*3.14);return{q:cq(`${c}×3.14`),ans:v,
+ wf:W(v,[[c*314,'小数点を わすれているよ。','忘了小数点。'],[+fx(c*31.4),'小数点の 場所が 1つ ずれているよ。','小数点错了一位。'],[c*3,'×0.14 の 分も たそう。','还要加上 ×0.14 的部分。'],[+fx(c*3.04),'0.14 は 0.1 と 0.04。','0.14 是 0.1 加 0.04。'],[+fx(c*3.1),'0.04 の 分も たそう。','还要加上 0.04 的部分。']],1),
+ sol:[R('3.14 を 3 と 0.14 に 分けよう。まず ×3','把 3.14 拆成 3 和 0.14。先 ×3',`${c}×3 ＝ ${c*3}`),R('つぎに ×0.14','再 ×0.14',`${c}×0.14 ＝ ${fx(c*.14)}`),R('2つを たそう','两个加起来',`${c*3}＋${fx(c*.14)} ＝ <b>${v}</b>`),C('だいたい 3倍より 少し 大きい 数に なっているかな？','是不是比 3 倍稍大一点？',J(`${c}×3 ＝ ${c*3} より 少し 大きい`,`比 ${c}×3 ＝ ${c*3} 稍大`))],
+ hint:H2('3.14 ＝ 3＋0.14。2回に 分けて かけよう。','3.14 ＝ 3＋0.14，分两次乘。','×0.14 は、×14 を してから 小数点を 2つ 左へ。','×0.14 就是 ×14 之后把小数点往左移两位。')}});
+wd('w1c','3.14 を まとめる たし算','把 3.14 合并的加法',[[12,8],[27,13],[34,16],[58,42],[19,11]],([a,b])=>{const s=a+b,v=+fx(s*3.14);return{q:cq(`${a}×3.14＋${b}×3.14`),ans:v,
+ wf:W(v,[[s,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx(a*3.14),`${b}×3.14 も たそう。`,`${b}×3.14 也要加。`],[+fx((a-b)*3.14),'たし算だよ。','是加法。'],[+fx(s*6.28),'3.14 は 1回だけ かけるよ。','3.14 只乘一次。'],...near1(v)]),
+ sol:[R(`3.14 が ${a}こと ${b}こ。合わせて 何こ？`,`${a} 个 3.14 加 ${b} 个 3.14，一共几个？`,`${a}＋${b} ＝ ${s}`),R('まとめて 1回だけ 3.14 を かけよう','合起来只乘一次 3.14',`${s}×3.14 ＝ <b>${v}</b>`),C('べつべつに 計算しても 同じかな？','分开算也一样吗？',`${fx(a*3.14)}＋${fx(b*3.14)} ＝ ${v}`)],
+ hint:H2(`${a}×3.14 は「3.14 が ${a}こ」と いう こと。`,`${a}×3.14 就是「${a} 个 3.14」。`,'先に こ数を たすと、かけ算が 1回で すむよ。','先把个数加起来，乘法只要做一次。')}});
+wd('w1d','3.14 を まとめる ひき算','把 3.14 合并的减法',[[64,14],[75,15],[52,22],[98,8],[47,7]],([a,b])=>{const s=a-b,v=+fx(s*3.14);return{q:cq(`${a}×3.14−${b}×3.14`),ans:v,
+ wf:W(v,[[s,'さいごに ×3.14 を しよう。','最后还要 ×3.14。'],[+fx((a+b)*3.14),'ひき算だよ。','是减法。'],[+fx(a*3.14-b),`ひくのは ${b} では なく「${b}×3.14」。`,`减的不是 ${b}，是「${b}×3.14」。`],...near1(v)]),
+ sol:[R(`3.14 が ${a}こから、${b}こ へる`,`${a} 个 3.14 减去 ${b} 个`,`${a}−${b} ＝ ${s}`),R('まとめて 1回だけ 3.14 を かけよう','合起来只乘一次 3.14',`${s}×3.14 ＝ <b>${v}</b>`),C('へらした 分を たすと、もとに もどるかな？','把减掉的加回去，能变回原来吗？',j2(`${v}＋${fx(b*3.14)} ＝ ${fx(a*3.14)}`,`${a}×3.14 ＝ ${fx(a*3.14)}`))],
+ hint:H2('3.14 が 何こ のこるかを 考えよう。','想想还剩几个 3.14。','先に こ数を ひくと、かけ算が 1回で すむよ。','先把个数相减，乘法只要做一次。')}});
+wd('w1e','360度の 何分の いくつ','360 度的几分之几',[[5,12],[4,9],[3,8],[7,10],[2,15]],([n,d])=>{const v=360*n/d;return{q:cq(`360×${F(n,d)}`),ans:v,
+ wf:W(v,[[360/d,`${n} も かけよう。`,`还要乘 ${n}。`],[360*n,`${d} で わろう。`,`还要除以 ${d}。`],[360-v,'それは のこりの 分だね。','那是剩下的部分。'],...near1(v)]),
+ sol:[R('先に 分母で わると、数が 小さくなる','先除以分母，数会变小',`360÷${d} ＝ ${360/d}`),R('分子を かけよう','再乘分子',`${360/d}×${n} ＝ <b>${v}</b>`),C('かける 順番を かえても 同じかな？','换个顺序算也一样吗？',`360×${n}÷${d} ＝ ${v}`)],
+ hint:H2('分数を かけるときは、分母で わって、分子を かけるよ。','乘分数就是除以分母，再乘分子。',`先に 360÷${d} を しよう。`,`先算 360÷${d}。`)}});
+wd('w1f','中心角の 約分','圆心角约分',[[150,5,12],[135,3,8],[144,2,5],[200,5,9],[108,3,10]],([a,n,d])=>{const g=a/n;return{q:U(`${F(a,360)} を 約分すると、${F(n,'□')} に なります。□ に あてはまる 数は？`,`把 ${F(a,360)} 约分，等于 ${F(n,'□')}。□ 是多少？`),pre:'□ ＝',ans:d,
+ wf:W(d,[[g,'それは 分母と 分子を わった 数だね。','那是分子分母同除的数。'],[360-a,'ひき算では なく、分母と 分子を 同じ 数で わるよ。','不是减法，分子分母要除以同一个数。'],[360/n,`分子を ${n} に する ために、いくつで わったかな？`,`为了把分子变成 ${n}，除以了几？`]]),
+ sol:[R(`分子の ${a} が ${n} に なった。いくつで わった？`,`分子从 ${a} 变成 ${n}，除以了几？`,`${a}÷${n} ＝ ${g}`),R('分母も 同じ 数で わろう','分母也除以同一个数',`360÷${g} ＝ <b>${d}</b>`),C('分母と 分子に 同じ 数を かけると、もとに もどるかな？','分子分母乘同一个数，能变回原来吗？',j2(`${n}×${g} ＝ ${a}`,`${d}×${g} ＝ 360`))],
+ hint:H2(`分子は ${a} から ${n} に なったね。いくつで わったのかな？`,`分子从 ${a} 变成了 ${n}，除以了几？`,'分母の 360 も 同じ 数で わろう。','分母 360 也要除以同一个数。')}});
+wd('w1g','約分して 面積','先约分再算面积',[[12,5],[15,4],[9,7],[18,5],[8,3]],([L,r])=>{const v=L*r;return{q:cq(`${L}×${L}×${F(r,L)}`),ans:v,
+ wf:W(v,[[L*L,`${F(r,L)} も かけよう。`,`还要乘 ${F(r,L)}。`],[L*L*r,`${L} で わろう。`,`还要除以 ${L}。`],[r,`${L} は 2つ あるよ。約分で 消えるのは 1つだけ。`,`有两个 ${L}，约掉的只有一个。`],...near1(v)]),
+ sol:[R(`かける ${L} と 分母の ${L} を 約分しよう`,`把乘的 ${L} 和分母 ${L} 约掉`,`${L}×${F(r,L)} ＝ ${r}`),R(`のこった ${L} に かけよう`,`再乘剩下的 ${L}`,`${L}×${r} ＝ <b>${v}</b>`),C('約分しないで 計算しても 同じかな？','不约分直接算也一样吗？',`${L*L}×${r}÷${L} ＝ ${v}`)],
+ hint:H2('かけ算を 始める 前に、約分できる ところを さがそう。','开始乘之前，先找能约分的地方。',`分母の ${L} と、かける ${L} の 1つが 消えるよ。`,`分母的 ${L} 和其中一个 ${L} 可以约掉。`)}});
+wd('w1h','大きい円 − 小さい円','大圆减小圆',[[7,3,4],[5,2,6],[6,4,5],[9,1,3],[8,5,2]],([a,b,h])=>{const A=a*a-b*b,v=A*h;return{q:cq(`${a}×${a}×${h}−${b}×${b}×${h}`),ans:v,
+ wf:W(v,[[A,`さいごに ×${h} を しよう。`,`最后还要 ×${h}。`],[(a-b)*(a-b)*h,`${a}×${a} と ${b}×${b} を べつべつに 出してから ひこう。`,`先分别算 ${a}×${a} 和 ${b}×${b}，再相减。`],[a*a*h,'うしろの 分を ひこう。','要减后面的部分。'],[a*a*h+b*b*h,'ひき算だよ。','是减法。']]),
+ sol:[R(`どちらにも ×${h} が ある。先に ひき算を しよう`,`两边都有 ×${h}，先做减法`,`${a}×${a}−${b}×${b} ＝ ${a*a}−${b*b} ＝ ${A}`),R(`さいごに 1回だけ ×${h}`,`最后只乘一次 ${h}`,`${A}×${h} ＝ <b>${v}</b>`),C('べつべつに 計算しても 同じかな？','分开算也一样吗？',`${a*a*h}−${b*b*h} ＝ ${v}`)],
+ hint:H2(`×${h} は どちらにも あるね。さいごに 1回だけで いいよ。`,`两边都有 ×${h}，最后乘一次就行。`,`${a}×${a} と ${b}×${b} の 差を 先に 出そう。`,`先算 ${a}×${a} 和 ${b}×${b} 的差。`)}});
+/* 2日目 */
+wd('w2a','単位を なおす','单位换算',[[.65,'L','mL'],[3.2,'dL','cm³'],[480,'mL','dL'],[2700,'cm³','L'],[.04,'L','cm³']],([x,a,b])=>{const m=+fx(x*ML[a]),v=+fx(m/ML[b]);return{q:U(`${x}${a} は 何 ${b} ですか。`,`${x}${a} 是多少 ${b}？`),unit:b,ans:v,
+ wf:W(v,near1(v)),
+ sol:[R('まず mL（cm³）に なおそう。1L は 1000、1dL は 100','先换成 mL（cm³）。1L 是 1000，1dL 是 100',`${x}${a} ＝ ${m}mL`),R(`${b} に しよう`,`再换成 ${b}`,`${m}mL ＝ <b>${v}</b>${b}`),C('1mL と 1cm³ は 同じ 量だったね','1mL 和 1cm³ 是一样的量',`1L ＝ 10dL ＝ 1000mL`)],
+ hint:H2('1L ＝ 1000mL、1dL ＝ 100mL、1mL ＝ 1cm³。','1L ＝ 1000mL，1dL ＝ 100mL，1mL ＝ 1cm³。','いちど mL に なおすと まちがえにくいよ。','先换成 mL 就不容易错。')}});
+wd('w2b','L と dL の ひき算','L 和 dL 的减法',[[1.2,3.5],[2,6.4],[.9,1.8],[1.5,7.5],[3,2.6]],([A,B])=>{const a=+fx(A*1000),b=+fx(B*100),v=a-b;return{q:U(`${A}L−${B}dL は 何 mL ですか。`,`${A}L−${B}dL 是多少 mL？`),unit:'mL',ans:v,
+ wf:W(v,[[+fx(a-B*1000),'dL を L と 同じように なおしていないかな？ 1dL は 100mL。','是不是把 dL 当成 L 了？1dL 是 100mL。'],[+fx(a-B*10),'1dL は 100mL だよ。','1dL 是 100mL。'],[a+b,'ひき算だよ。','是减法。'],...near1(v)]),
+ sol:[R('どちらも mL に そろえよう','都换成 mL',j2(`${A}L ＝ ${a}mL`,`${B}dL ＝ ${b}mL`)),R('そろったら ひき算','统一后相减',`${a}−${b} ＝ <b>${v}</b>（mL）`),C('ひいた 分を たすと、もとに もどるかな？','把减掉的加回去，能变回原来吗？',`${v}＋${b} ＝ ${a}`)],
+ hint:H2('単位が ちがうまま ひいては いけないよ。','单位不同不能直接减。','1L ＝ 1000mL、1dL ＝ 100mL。','1L ＝ 1000mL，1dL ＝ 100mL。')}});
+wd('w2c','分数に して 約分','写成分数再约分',[[4500,30,25],[5400,20,18],[3600,24,15],[6300,35,15],[4800,40,15]],([w,a,b])=>{const v=w/a/b;return{q:cq(`${w}÷(${a}×${b})`),ans:v,
+ wf:W(v,[[w/a,`${b} でも わろう。`,`还要除以 ${b}。`],[w/b,`${a} でも わろう。`,`还要除以 ${a}。`],[+fx(w/a*b),`${b} は かけるのでは なく わるよ。`,`${b} 不是乘，是除。`],...near1(v)]),
+ sol:[R('1つの 分数に しよう。わる 数は 分母','写成一个分数，除数放在分母',`${F(w,`${a}×${b}`)}`),R(`まず ${a} で 約分`,`先用 ${a} 约分`,`${w}÷${a} ＝ ${w/a}`),R(`つぎに ${b} で わろう`,`再除以 ${b}`,`${w/a}÷${b} ＝ <b>${v}</b>`),C('かけて もどるかな？','乘回去对得上吗？',`${a}×${b}×${v} ＝ ${w}`)],
+ hint:H2('底面積で わる 計算だよ。分数に すると 約分できる。','这是除以底面积的计算，写成分数就能约分。',`${a}×${b} を 先に 計算しなくても、1つずつ われば いいよ。`,`不用先算 ${a}×${b}，一个一个除就行。`)}});
+wd('w2d','のこりの 何分の いくつ','剩下的几分之几',[[1260,2,9],[1440,3,8],[750,2,5],[980,4,7],[1080,5,6]],([m,n,d])=>{const v=m*n/d;return{q:cq(`${m}×${F(n,d)}`),ans:v,
+ wf:W(v,[[m/d,`${n} も かけよう。`,`还要乘 ${n}。`],[m-v,'それは のこりの 分だね。','那是剩下的部分。'],[+fx(m*d/n),'分数が ぎゃくだよ。','分数弄反了。'],...near1(v)]),
+ sol:[R('先に 分母で わろう','先除以分母',`${m}÷${d} ＝ ${m/d}`),R('分子を かけよう','再乘分子',`${m/d}×${n} ＝ <b>${v}</b>`),C('かける 順番を かえても 同じかな？','换个顺序算也一样吗？',`${m}×${n}÷${d} ＝ ${v}`)],
+ hint:H2(`${d}つに 分けた うちの ${n}つ分だよ。`,`分成 ${d} 份，取其中 ${n} 份。`,`先に ${m}÷${d} を しよう。`,`先算 ${m}÷${d}。`)}});
+wd('w2e','3つの 数の かけ算','三个数相乘',[[25,16,15],[35,20,9],[15,18,20],[45,12,10],[25,24,8]],([a,b,c])=>{const v=a*b*c;return{q:cq(`${a}×${b}×${c}`),ans:v,
+ wf:W(v,[...near1(v),[a*b,`×${c} も しよう。`,`还要 ×${c}。`],[a*c,`×${b} も しよう。`,`还要 ×${b}。`]]),
+ sol:[R('かんたんに なる 組から かけよう','先乘好算的一对',`${a}×${b} ＝ ${a*b}`),R(`つぎに ×${c}`,`再 ×${c}`,`${a*b}×${c} ＝ <b>${v}</b>`),C('順番を かえても 同じかな？','换个顺序也一样吗？',`${a}×${c}×${b} ＝ ${v}`)],
+ hint:H2('たて×よこ×深さの 計算だね。かける 順番は かえて いいよ。','这是 宽×长×深 的计算，乘的顺序可以换。','0 の 数に 気をつけよう。','注意 0 的个数。')}});
+wd('w2f','わり算を 小数で','除到小数',[[15,6],[18,4],[14,8],[36,15],[27,12]],([a,b])=>{const v=+fx(a/b),g=gcd(a,b);return{q:U(`${a}÷${b} を 計算しなさい。答えは 小数で。`,`计算 ${a}÷${b}，答案用小数。`),ans:v,
+ wf:W(v,[[+fx(b/a),'わる 数と わられる 数が ぎゃくだよ。','除数和被除数弄反了。'],[Math.floor(a/b),'わりきれるまで つづけよう。','要一直除到除尽。'],...near1(v)]),
+ sol:[R('分数に して 約分すると、数が 小さくなる','写成分数约分，数会变小',`${F(a,b)}${g>1?` ＝ ${F(a/g,b/g)}`:''}`),R('小数に なるまで わろう','除到小数',`${a/g}÷${b/g} ＝ <b>${v}</b>`),C('かけて もどるかな？','乘回去对得上吗？',`${v}×${b} ＝ ${a}`)],
+ hint:H2(`「${b}分で ${a}cm ふえる なら 1分で 何 cm？」と 同じ 計算だよ。`,`和「${b} 分钟增加 ${a}cm，1 分钟多少 cm？」是一样的计算。`,'先に 約分してから わると かんたん。','先约分再除更简单。')}});
+wd('w2g','時間を 出す かけ算','求时间的乘法',[[40,6,15],[45,4,18],[48,5,16],[35,8,20],[36,5,12]],([D,t,d])=>{const v=D*t/d;return{q:cq(`${D}×${F(t,d)}`),ans:v,
+ wf:W(v,[[D/d,`${t} も かけよう。`,`还要乘 ${t}。`],[+fx(D*d/t),'分数が ぎゃくだよ。','分数弄反了。'],[D*t,`${d} で わろう。`,`还要除以 ${d}。`],...near1(v)]),
+ sol:[R('かけ算を 1つの 分数に まとめよう','写成一个分数',`${F(`${D}×${t}`,d)}`),R(`${D}×${t} を ${d} で わる`,`${D}×${t} 除以 ${d}`,`${D*t}÷${d} ＝ <b>${v}</b>`),C(`${d}に たいして ${t}。同じ 割合に なっているかな？`,`交叉相乘对得上吗？`,j2(`${v}×${d} ＝ ${v*d}`,`${D}×${t} ＝ ${D*t}`))],
+ hint:H2(`「${d}cm で ${t}分 なら、${D}cm で 何分？」と 同じ 計算だよ。`,`和「${d}cm 用 ${t} 分钟，${D}cm 用几分钟？」是一样的计算。`,'かける 前に 約分できるか 見よう。','乘之前先看看能不能约分。')}});
+wd('w2h','3つの 単位を そろえる','统一三种单位',[[8.5,640,.3],[4.2,350,.5],[6.7,580,.4],[9,75,.6],[3.8,900,.7]],([a,b,c])=>{const A=+fx(a*100),D=+fx(c*1000),v=A+b-D;return{q:U(`${a}dL＋${b}mL−${c}L は 何 mL ですか。`,`${a}dL＋${b}mL−${c}L 是多少 mL？`),unit:'mL',ans:v,
+ wf:W(v,[[+fx(A+b-c*100),`${c}L は ${D}mL だよ。`,`${c}L 是 ${D}mL。`],[A+b,`さいごの ${c}L も ひこう。`,`最后的 ${c}L 也要减。`],[+fx(a*1000+b-D),'1dL は 100mL だよ。','1dL 是 100mL。'],[A+b+D,`${c}L は ひくよ。`,`${c}L 是减。`],...near1(v)]),
+ sol:[R('ぜんぶ mL に そろえよう','都换成 mL',j2(`${a}dL ＝ ${A}mL`,`${c}L ＝ ${D}mL`)),R('左から 順に 計算','从左往右算',`${A}＋${b}−${D} ＝ <b>${v}</b>（mL）`),C('ひいた 分を たすと、はじめの 2つの 和に なるかな？','把减掉的加回去，等于前两个的和吗？',j2(`${v}＋${D} ＝ ${v+D}`,`${A}＋${b} ＝ ${A+b}`))],
+ hint:H2('計算する 前に、単位を ぜんぶ mL に そろえよう。','计算之前先把单位都换成 mL。','dL は 100倍、L は 1000倍すると mL に なるよ。','dL 乘 100、L 乘 1000 就是 mL。')}});
+/* 3日目 */
+wd('w3a','□番目の 計算','第 □ 个的计算',[[5,4,15],[3,7,12],[8,3,21],[6,5,18],[2,6,16]],([a,d,n])=>{const v=a+d*(n-1);return{q:cq(`${a}＋${d}×(${n}−1)`),ans:v,
+ wf:W(v,[[a+d*n,`(${n}−1) を 先に 計算しよう。`,`先算 (${n}−1)。`],[a+d*n-1,'（ ）の 中が 先だよ。','先算括号里的。'],[(a+d)*(n-1),'たし算より かけ算が 先だよ。','先乘后加。'],[d*(n-1),`はじめの ${a} も たそう。`,`开头的 ${a} 也要加。`]]),
+ sol:[R('（ ）の 中が 先','先算括号里的',`${n}−1 ＝ ${n-1}`),R('つぎに かけ算','再算乘法',`${d}×${n-1} ＝ ${d*(n-1)}`),R('さいごに たし算','最后加法',`${a}＋${d*(n-1)} ＝ <b>${v}</b>`),C('ひいて もどるかな？','减回去对得上吗？',`${v}−${d*(n-1)} ＝ ${a}`)],
+ hint:H2('計算の 順番は「（ ）→ かけ算 → たし算」。','计算顺序是「括号 → 乘法 → 加法」。',`まず ${n}−1 だよ。`,`先算 ${n}−1。`)}});
+wd('w3b','何番目の 計算','第几个的计算',[[3,4,83],[7,5,92],[5,3,71],[2,6,98],[10,8,130]],([a,d,m])=>{const k=(m-a)/d,v=k+1;return{q:cq(`(${m}−${a})÷${d}＋1`),ans:v,
+ wf:W(v,[[k,'さいごの ＋1 を わすれているよ。','忘了最后的 ＋1。'],[k-1,'さいごは ＋1 だよ。','最后是 ＋1。'],[+fx((m-a)/(d+1)),'わり算が 先、＋1 は あとだよ。','先除法，后 ＋1。']]),
+ sol:[R('（ ）の 中が 先','先算括号里的',`${m}−${a} ＝ ${m-a}`),R('つぎに わり算','再算除法',`${m-a}÷${d} ＝ ${k}`),R('さいごに 1 を たす','最后加 1',`${k}＋1 ＝ <b>${v}</b>`),C('ぎゃくに 計算して もどるかな？','倒着算能回去吗？',`${a}＋${d}×(${v}−1) ＝ ${m}`)],
+ hint:H2('計算の 順番は「（ ）→ わり算 → たし算」。','计算顺序是「括号 → 除法 → 加法」。',`まず ${m}−${a} だよ。`,`先算 ${m}−${a}。`)}});
+wd('w3c','和の 計算','求和的计算',[[3,33,16],[5,41,10],[2,58,20],[4,60,15],[7,45,20]],([a,z,n])=>{const s=a+z,v=s*n/2;return{q:cq(`(${a}＋${z})×${n}÷2`),ans:v,
+ wf:W(v,[[s*n,'さいごの ÷2 を わすれているよ。','忘了最后的 ÷2。'],[a+z*n/2,'（ ）の 中が 先だよ。','先算括号里的。'],...near1(v)]),
+ sol:[R('（ ）の 中が 先','先算括号里的',`${a}＋${z} ＝ ${s}`),n%2?R(`${s} を 先に 2で わると かんたん`,`先把 ${s} 除以 2 更简单`,`${s}÷2 ＝ ${s/2}`):R(`${n} を 先に 2で わると かんたん`,`先把 ${n} 除以 2 更简单`,`${n}÷2 ＝ ${n/2}`),R('のこりを かけよう','再乘剩下的数',n%2?`${s/2}×${n} ＝ <b>${v}</b>`:`${s}×${n/2} ＝ <b>${v}</b>`),C('順番どおりに 計算しても 同じかな？','按顺序算也一样吗？',`${s*n}÷2 ＝ ${v}`)],
+ hint:H2('（ ）の 中を 先に 計算しよう。','先算括号里的。','÷2 は、かける 前に すると 数が 小さくて ラクだよ。','在相乘之前先 ÷2，数小更轻松。')}});
+wd('w3d','あまりを 出す','求余数',[[50,6],[44,6],[100,7],[85,4],[73,5]],([n,k])=>{const q=Math.floor(n/k),r=n%k;return{q:U(`${n}÷${k} の あまりは いくつですか。`,`${n}÷${k} 的余数是多少？`),ans:r,
+ wf:W(r,[[q,'それは 商。あまりを 答えよう。','那是商，要答余数。'],[k-r,'それは「あと いくつ たりないか」だね。','那是「还差多少」。'],[r+k,'まだ わる 数より 大きいよ。もう 1回 ひけるね。','比除数还大，还能再减一次。']]),
+ sol:[R(`${k}の だんの 九九で、${n} に いちばん 近くて こえない 数は`,`${k} 的口诀里，不超过 ${n} 的最大的数是`,`${k}×${q} ＝ ${k*q}`),R('ひいた のこりが あまり','减掉以后剩下的就是余数',`${n}−${k*q} ＝ <b>${r}</b>`),C('たしかめの 式は わる数×商＋あまり','验算是 除数×商＋余数',`${k}×${q}＋${r} ＝ ${n}`)],
+ hint:H2(`${k}の だんの 九九を 思い出そう。`,`想想 ${k} 的乘法口诀。`,`あまりは かならず ${k} より 小さいよ。`,`余数一定比 ${k} 小。`)}});
+wd('w3e','グループの 和と のこり','组的和加剩下的',[[14,7,2,3],[16,5,4,1],[11,8,2,5],[21,4,3,1],[13,9,6,2]],([s,q,x,y])=>{const v=s*q+x+y;return{q:cq(`${s}×${q}＋${x}＋${y}`),ans:v,
+ wf:W(v,[[s*q,`のこりの ${x} と ${y} も たそう。`,`剩下的 ${x} 和 ${y} 也要加。`],[s*(q+x+y),'かけ算が 先だよ。','先算乘法。'],[s*q+x,`${y} も たそう。`,`${y} 也要加。`],[s*(q-1)+x+y,`${s}×${q} を もう一度 計算しよう。`,`再算一次 ${s}×${q}。`]]),
+ sol:[R('まず かけ算','先算乘法',`${s}×${q} ＝ ${s*q}`),R('のこりを たそう','再加剩下的',`${s*q}＋${x}＋${y} ＝ <b>${v}</b>`),C('のこりを 先に まとめても 同じかな？','先把剩下的合起来也一样吗？',`${s*q}＋${x+y} ＝ ${v}`)],
+ hint:H2('たし算より かけ算が 先だよ。','先乘后加。','かけ算の 答えを 書いてから、1つずつ たそう。','写下乘法的结果，再一个一个加。')}});
+wd('w3f','□ に 数を 入れる','把数代入 □',[[3,2,12],[4,3,25],[6,1,15],[5,4,16],[7,2,11]],([d,c,n])=>{const v=d*n+c;return{q:U(`${d}×□＋${c} の □ に ${n} を 入れると、いくつですか。`,`在 ${d}×□＋${c} 的 □ 里填 ${n}，等于多少？`),ans:v,
+ wf:W(v,[[d*n,`${c} も たそう。`,`${c} 也要加。`],[d*(n+c),'かけ算が 先だよ。','先算乘法。'],[d+n+c,`${d} と □ は かけ算だよ。`,`${d} 和 □ 是相乘。`],[+(`${d}${n}`)+c,`${d}×${n} は かけ算。数字を ならべるのでは ないよ。`,`${d}×${n} 是乘法，不是把数字排在一起。`]]),
+ sol:[R(`□ を ${n} に かえて 書こう`,`把 □ 换成 ${n}`,`${d}×${n}＋${c}`),R('かけ算が 先','先算乘法',`${d}×${n} ＝ ${d*n}`),R('たし算','再加',`${d*n}＋${c} ＝ <b>${v}</b>`),C('ひいて わると、もどるかな？','减了再除，能回去吗？',`(${v}−${c})÷${d} ＝ ${n}`)],
+ hint:H2(`□ の ところに ${n} を 書いて、ふつうの 計算に しよう。`,`把 ${n} 写进 □，变成普通计算。`,'かけ算を 先に しよう。','先算乘法。')}});
+wd('w3g','□ を もとめる','求 □',[[4,4,40],[3,5,46],[6,8,70],[5,3,62],[7,6,57]],([d,c,m])=>{const v=(m+c)/d;return{q:U(`${d}×□−${c} ＝ ${m} の とき、□ は いくつですか。`,`${d}×□−${c} ＝ ${m} 时，□ 是多少？`),pre:'□ ＝',ans:v,
+ wf:W(v,[[+fx((m-c)/d),`${c} を ひいた あとが ${m}。もどすには たすよ。`,`减掉 ${c} 之后是 ${m}，要变回去得加。`],[m+c,`${d} で わろう。`,`还要除以 ${d}。`],[+fx(m/d+c),`先に ${c} を もどしてから、${d} で わろう。`,`先把 ${c} 加回去，再除以 ${d}。`]]),
+ sol:[R(`${c} を ひいて ${m} に なった。ひく 前は`,`减掉 ${c} 等于 ${m}，减之前是`,`${m}＋${c} ＝ ${m+c}`),R(`それが ${d}×□。だから ${d} で わろう`,`这就是 ${d}×□，所以除以 ${d}`,`${m+c}÷${d} ＝ <b>${v}</b>`),C('□ に 入れて たしかめよう','代入 □ 检查',`${d}×${v}−${c} ＝ ${m}`)],
+ hint:H2('さいごに した 計算から、ぎゃくに もどそう。','从最后一步计算开始往回推。',`まず「−${c}」を もどすには、どうする？`,`要还原「−${c}」该怎么办？`)}});
+wd('w3h','1から 順に たす','从 1 依次加',[[9],[10],[14],[11],[13]],([n])=>{const v=n*(n+1)/2;return{q:cq(`1＋2＋3＋…＋${n}`),ans:v,
+ wf:W(v,[[2*v,'さいごに ÷2 を しよう。','最后要 ÷2。'],[v-n,`${n} も たそう。`,`${n} 也要加。`],[v+n+1,`${n} までで 止めよう。`,`加到 ${n} 为止。`],[n*n/2,`たすのは「1＋${n}」だよ。`,`要用「1＋${n}」。`]]),
+ sol:[R('はじめと おわりを 1組に すると','第一个和最后一个凑成一对',`1＋${n} ＝ ${n+1}`),R('(はじめ＋おわり)×こ数÷2','(第一个＋最后一个)×个数÷2',`${n+1}×${n}÷2 ＝ <b>${v}</b>`),C(`1つ 手前までの 和に ${n} を たしても 同じかな？`,`前一个的和再加 ${n}，也一样吗？`,`${v-n}＋${n} ＝ ${v}`)],
+ hint:H2('はじめと おわり、2番目と うしろから 2番目を 組に してみよう。','把第一个和最后一个、第二个和倒数第二个配成对。','(はじめ＋おわり)×こ数÷2。','(第一个＋最后一个)×个数÷2。')}});
+/* ===== who gets what ===== */
+const ADV={11:['k11a','k11b','k11c','m11'],12:['k12a','k12b','k12c','m12'],13:['k13a','k13b','k13c','k13d','m13'],
+ 21:['k21a','k21b'],22:['k22a','k22b','m22'],23:['k23a','k23b','m23'],24:['k24a','k24b','m24'],
+ 31:['x31a','x31b','k31c','k31d'],32:['x32a','x32b','k32c','k32d'],33:['x33a','x33d','k33b','k33d']};
+STS.forEach(s=>s.adv=ADV[s.id]);
+const WARM={1:'abcdefgh',2:'abcdefgh',3:'abcdefgh'};for(const d in WARM)WARM[d]=[...WARM[d]].map(c=>`w${d}${c}`);
+const MINIS={1:['q11a','k11a','q11d','q12d','k12a','k12c','q13b','k13c'],2:['q21b','k21b','k22a','q22d','q23d','k23a','k24b','q24c'],3:MINI};
+for(const d of[1,2])MINIS[d].forEach(id=>TY[id].hold=1);
+Object.assign(ROSTER,{
+ 'jan-11k':{ja:'トンガリゴーレム',zh:'尖尖石像',b:'block',c:'#4dabf7',g:'▲'},
+ 'jan-12k':{ja:'テンカイズオウル',zh:'展开图猫头鹰',b:'owl',c:'#9775fa',g:'扇'},
+ 'jan-13k':{ja:'クルクルジェリー',zh:'旋转水母',b:'jelly',c:'#fd7e14',g:'↻'},
+ 'jan-21k':{ja:'ムギチャブロブ',zh:'麦茶怪',b:'blob',c:'#c08457',g:'mL'},
+ 'jan-22k':{ja:'カタムキクラブ',zh:'倾斜蟹',b:'crab',c:'#15aabf',g:'∠'},
+ 'jan-23k':{ja:'ジャグチロボ',zh:'水龙头机器人',b:'robo',c:'#339af0',g:'滴'},
+ 'jan-24k':{ja:'シキリサーペント',zh:'隔板蛇',b:'serp',c:'#f06595',g:'｜'},
+ 'jan-31k':{ja:'ゴイシゴースト',zh:'棋子幽灵',b:'ghost',c:'#868e96',g:'●'},
+ 'jan-32k':{ja:'カズノレツバット',zh:'数列蝙蝠',b:'wing',c:'#40c057',g:'□'},
+ 'jan-33k':{ja:'クリカエシロボ',zh:'循环机器人',b:'robo',c:'#f59f00',g:'∞'},
+ 'jan-c1':{ja:'ケイサンスライム',zh:'计算史莱姆',b:'blob',c:'#ffd43b',g:'＋'}});
+
 /* ===== app: 3 days, explanation cards, checks, battles, boss, mini test ===== */
 (()=>{
 const SK='quest-jan-v1',HK='quest-hero-v1',SJ='jan';
-let S={m:'mix',seen:{},gate:{},rec:{},xd:{},wu:{},bs:{},mn:null,mh:[],un:0};
+let S={m:'mix',seen:{},gate:{},rec:{},xd:{},wu:{},bs:{},mn:null,mh:[],un:0,w8:{},br:{},q:{},mnd:{},mhd:{}};
 try{const x=JSON.parse(localStorage.getItem(SK)||'null');if(x)S=Object.assign(S,x)}catch(e){}
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 /* ---------- language ---------- */
@@ -1349,26 +1923,40 @@ let tt=0;function toast(s,big){const el=$('#toast');el.innerHTML=s;el.hidden=fal
 const mon=(id,sz,cls)=>GMON.svg(ROSTER[id],sz,cls);
 const monName=id=>L1(ROSTER[id].ja,ROSTER[id].zh);
 const ST=id=>STS.find(s=>s.id==id);
-const dayS=d=>STS.filter(s=>s.day==d),dayT=d=>dayS(d).flatMap(s=>s.prac);
+const dayS=d=>STS.filter(s=>s.day==d),dayT=d=>dayS(d).flatMap(s=>s.prac.concat(s.adv));
 const rec=id=>S.rec[id]||{};
 const setRec=(id,o)=>{S.rec[id]=Object.assign({},rec(id),o);save()};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const beh=()=>reduce?'auto':'smooth';
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const wrongT=ts=>ts.filter(t=>rec(t).tw).sort((a,b)=>rec(b).tw-rec(a).tw);
-const allT=()=>[1,2,3].flatMap(dayT);
+const allT=()=>[1,2,3].flatMap(d=>WARM[d].concat(dayT(d)));
 const nextV=t=>((rec(t).vc||0)+1)%nv(t);
 /* ---------- battle state of a station ---------- */
-function bst(s){const rs=s.prac.map(rec);let dealt=0,lost=0;
+const lsOf=(s,lv)=>lv?s.adv:s.prac;
+function bst(s,lv){const ls=lsOf(s,lv),rs=ls.map(rec);let dealt=0,lost=0;
  rs.forEach((r,i)=>{if(r.ok)dealt+=r.first?(i>0&&rs[i-1].ok&&rs[i-1].first?20:10):10;if(r.wrong)lost++});
- const done=rs.every(r=>r.ok),mx=15*rs.length,rvl=s.prac.filter((t,i)=>rs[i].wrong&&!rs[i].rvok);let combo=0;for(const r of rs){if(!r.ok)break;combo=r.first?combo+1:0}
+ const done=rs.every(r=>r.ok),mx=15*rs.length,rvl=ls.filter((t,i)=>rs[i].wrong&&!rs[i].rvok);let combo=0;for(const r of rs){if(!r.ok)break;combo=r.first?combo+1:0}
  return{rs,done,hp:done?0:Math.max(1,mx-dealt),max:mx,sh:Math.max(0,3-lost),cur:rs.findIndex(r=>!r.ok),rvl,combo,ok:rs.filter(r=>r.ok).length}}
-const stDone=s=>bst(s).done;
-const wuList=d=>d>1?wrongT(dayT(d-1)).slice(0,5):[];
-const wuNeed=d=>d>1&&!S.wu[d]&&wuList(d).length>0;
-function open(d,i){if(S.un)return true;if(wuNeed(d)&&!dayS(d).some(s=>S.seen[s.id]))return false;return i==0||stDone(dayS(d)[i-1])}
-const bossOpen=d=>S.un||dayS(d).every(stDone);
-const miniOpen=()=>S.un||!!S.bs[3];
+const stDone=s=>bst(s).done,advDone=s=>bst(s,1).done;
+const dayDone=d=>dayS(d).every(s=>stDone(s)&&advDone(s));
+const wuList=d=>d>1?wrongT(dayT(d-1)).slice(0,4):[];
+const wuNeed=d=>!S.w8[d]&&!dayS(d).some(s=>S.seen[s.id]);
+function open(d,i){if(S.un)return true;if(wuNeed(d))return false;return i==0||stDone(dayS(d)[i-1])}
+const MH=d=>d==3?S.mh:(S.mhd[d]=S.mhd[d]||[]);
+const mnG=d=>d==3?S.mn:S.mnd[d]||null,mnS=(d,v)=>{if(d==3)S.mn=v;else S.mnd[d]=v;save();return v};
+const miniOpen=d=>S.un||dayDone(d)||!!S.bs[d]||MH(d).length>0;
+const bossOpen=d=>S.un||!!S.bs[d]||MH(d).length>0;
+/* a day in order: warm-up, stations 1-2, break, the other stations, mini test, boss. min = rough minutes */
+const lvN=t=>({k:3,m:4,x:2})[t[0]=='x'?'x':LV[t]];
+const stMin=s=>[DAYS[s.day-1].pre?8:6,Math.round(s.prac.length*1.7),s.adv.reduce((a,t)=>a+lvN(t),0)];
+const r5=n=>Math.max(5,Math.round(n/5)*5);
+function plan(d){const ss=dayS(d),o=[{v:'w'+d,k:'w',min:10,done:!!S.w8[d],open:true}];
+ ss.forEach((s,i)=>{o.push({v:s.id,k:'s',s,i,min:r5(stMin(s).reduce((a,b)=>a+b)),done:stDone(s)&&advDone(s),open:open(d,i)});if(i==1)o.push({v:'k'+d,k:'k',min:10,done:!!S.br[d],open:open(d,1)&&stDone(ss[1])})});
+ o.push({v:'m'+d,k:'m',min:15,done:MH(d).length>0,open:miniOpen(d)},{v:'b'+d,k:'b',min:10,done:!!S.bs[d],open:bossOpen(d)});return o}
+/* where to go on: the first open step not finished, in the day he is in the middle of */
+function resume(){for(const d of[1,2,3]){const p=plan(d),st=p.some(x=>x.done)||dayS(d).some(s=>S.seen[s.id]),n=p.find(x=>!x.done&&x.open&&x.k!='k');if(st&&n)return{d,x:n}}
+ for(const d of[1,2,3])if(!plan(d).some(x=>x.done))return{d,x:plan(d)[0]};return null}
 
 /* ---------- header ---------- */
 const HOMEIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg>';
@@ -1390,29 +1978,44 @@ function dex(){const d=$('#gmdex');d.hidden=false;
 let view='menu',pl=null,Z=null,tick=0;
 function go(v){view=v;Z=null;if(pl){pl.stop();pl=null}clearInterval(tick);render();window.scrollTo(0,0)}
 function render(){if(pl){pl.stop();pl=null}clearInterval(tick);header();const a=$('#app');
- if(view=='menu')menu(a);else if(view=='rv')queue(a,rvCfg());else if(view=='mini')mini(a);else if(view[0]=='w')queue(a,wuCfg(+view[1]));else if(view[0]=='b')queue(a,bossCfg(+view[1]));else station(a,view)}
+ if(view=='menu')menu(a);else if(view=='rv')queue(a,rvCfg());else if(view[0]=='m')mini(a,+view[1]);else if(view[0]=='k')brk(a,+view[1]);else if(view[0]=='w')queue(a,wuCfg(+view[1]));else if(view[0]=='b')queue(a,bossCfg(+view[1]));else station(a,view)}
 const back=()=>`<nav class="pnav"><button class="sb" type="button" id="toMenu">← ${L1('もくじ','目录')}</button></nav>`;
 
+const mins=n=>`<i class="mi">${L1(`約${n}分`,`约 ${n} 分钟`)}</i>`;
+const stepName=x=>x.k=='w'?L1('計算ウォームアップ','计算热身'):x.k=='s'?`${x.i+1}　${L1(x.s.title.ja,x.s.title.zh)}`:x.k=='m'?L1('ミニテスト','小测'):x.k=='b'?L1('弱点BOSS','弱点BOSS'):L1('きゅうけい','休息');
 function menu(app){
- const wl=wrongT(allT());
- const day=D=>{const d=D.d,ss=dayS(d),bo=bossOpen(d),bd=S.bs[d];
-  const cards=ss.map((s,i)=>{const b=bst(s),o=open(d,i),ko=b.done;
-   return`<button class="pc${ko?' done':''}${o?'':' lk'}" type="button" ${o?'':'disabled'} data-v="${s.id}"><span class="pn">${i+1}</span><span class="pm">${mon(s.mon,58,o?'':'sil')}</span><b>${L1(s.title.ja,s.title.zh)}</b>
-   <span class="pst">${o?`<i class="${S.seen[s.id]?'y':''}">${L1('説明','讲解')} ${S.seen[s.id]?'✓':'・'}</i><i class="${S.gate[s.id]?'y':''}">${L1('確認','确认')} ${S.gate[s.id]?'✓':'・'}</i><i class="${ko?'y':''}">${L1('練習','练习')} ${b.ok}/${s.prac.length}</i>`:`<i>🔒 ${L1('前の ステージの あとで','先完成前面')}</i>`}</span></button>`}).join('');
-  let wu='';if(d>1){const l=wuList(d);wu=l.length?`<button class="wu${S.wu[d]?' done':''}" type="button" data-v="w${d}">${mon('jan-w',34)}<span><b>${L1('ウォームアップ','热身')}</b> ${L1(`${d-1}日目に まちがえた ${l.length}問`,`第 ${d-1} 天错的 ${l.length} 题`)}${S.wu[d]?' ✓':''}</span></button>`:`<p class="mut sm">${dayT(d-1).some(t=>rec(t).ok)?L1(`${d-1}日目の まちがいは ゼロ！ ✓`,`第 ${d-1} 天没有错题！✓`):L1(`ウォームアップ：${d-1}日目に まちがえた 問題が ここに 出るよ。`,`热身：第 ${d-1} 天的错题会出现在这里。`)}</p>`}
+ const wl=wrongT(allT()),rs=resume();
+ const day=D=>{const d=D.d,pn=plan(d),all=dayT(d),okn=all.filter(t=>rec(t).ok).length,tot=pn.reduce((a,x)=>a+x.min,0);
+  const card=x=>{const o=x.open;
+   if(x.k=='w'){const l=wuList(d);return`<button class="wu${x.done?' done':''}" type="button" data-v="${x.v}">${mon('jan-c1',36)}<span><b>${stepName(x)}</b> ${L1(`きょう 使う 計算 8問`,`今天要用的计算 8 题`)}${l.length?L1(`＋${d-1}日目の まちがい ${l.length}問`,`＋第 ${d-1} 天的错题 ${l.length} 题`):''}${x.done?' ✓':''}</span>${mins(x.min)}</button>`}
+   if(x.k=='k')return`<button class="wu br${x.done?' done':''}${o?'':' lk'}" type="button" ${o?'':'disabled'} data-v="${x.v}"><span class="bi">☕</span><span><b>${L1('きゅうけい','休息')}</b> ${L1('目と 体を 休めよう。とばしても いいよ','让眼睛和身体休息一下，也可以跳过')}${x.done?' ✓':''}</span>${mins(10)}</button>`;
+   if(x.k=='m'){const h=MH(d),n=MINIS[d].length;return`<button class="wu mt${x.done?' done':''}${o?'':' lk'}" type="button" ${o?'':'disabled'} data-v="${x.v}"><span class="bi">📝</span><span><b>${miniT(d)}</b> ${L1(`${n}問・ヒントなし`,`${n} 题，没有提示`)}${h.length?`<span class="scr">${h[h.length-1].ok}/${n}</span>`:''}${o?'':' 🔒'}</span>${mins(x.min)}</button>`}
+   if(x.k=='b')return`<button class="wu bo${x.done?' done':''}${o?'':' lk'}" type="button" ${o?'':'disabled'} data-v="${x.v}">${mon(D.boss,44,o?'':'sil')}<span><b>${L1('弱点BOSS','弱点BOSS')}</b> ${o?(x.done?L1('たおした ✓','已打倒 ✓'):L1('きょうの まちがいで さいごの たたかい','用今天的错题打最后一战')):L1('ミニテストの あとで 🔒','小测之后 🔒')}</span>${mins(x.min)}</button>`;
+   const s=x.s,b=bst(s),e=bst(s,1);
+   return`<button class="pc${x.done?' done':''}${o?'':' lk'}" type="button" ${o?'':'disabled'} data-v="${s.id}"><span class="pn">${x.i+1}</span><span class="pm">${mon(s.mon,54,o?'':'sil')}${mon(s.mon+'k',40,b.done?'':'sil')}</span><b>${L1(s.title.ja,s.title.zh)}</b>
+   <span class="pst">${o?`<i class="${S.gate[s.id]?'y':''}">${L1('説明','讲解')} ${S.gate[s.id]?'✓':'・'}</i><i class="${b.done?'y':''}">${L1('練習','练习')} ${b.ok}/${s.prac.length}</i><i class="${e.done?'y':''}">${L1('レベル2','等级2')} ${e.ok}/${s.adv.length}</i>`:`<i>🔒 ${L1('前の ステージの あとで','先完成前面')}</i>`}${mins(x.min)}</span></button>`};
+  let out='',grid='';pn.forEach(x=>{if(x.k=='s')grid+=card(x);else{if(grid){out+=`<div class="pgrid">${grid}</div>`;grid=''}out+=card(x)}});
   return`<section class="day d${d}"><h2><span class="dayn">${L1(D.ja,D.zh)}</span><span>${D.kai} ${L1(D.t.ja,D.t.zh)}</span></h2>
-  ${D.pre?`<p class="note">${X(J('まだ 習っていない 回の 予習だよ。ゆっくりで だいじょうぶ。','这一回课上还没学，是预习。慢慢来没关系。'))}</p>`:''}${wu}
-  <div class="pgrid">${cards}<button class="pc bs${bd?' done':''}${bo?'':' lk'}" type="button" ${bo?'':'disabled'} data-v="b${d}"><span class="pn">BOSS</span><span class="pm">${mon(D.boss,64,bo?'':'sil')}</span><b>${L1('弱点BOSS','弱点BOSS')}</b><span class="pst"><i class="${bd?'y':''}">${bo?(bd?L1('たおした ✓','已打倒 ✓'):L1('いどむ！','去挑战！')):'🔒 '+L1('ぜんぶ クリアで','全部通关后')}</i></span></button></div>
-  ${d==1?`<p class="mut sm"><a class="ln" href="t17.html">${L1('もっと 見たい人へ：ミニテストの アニメ（円すい・四角すい・回転体）','想多看一些：小测验的讲解动画（圆锥、四角锥、旋转体）')} ▶</a></p>`:''}
-  ${d==3?`<button class="big mini${miniOpen()?'':' lk'}" type="button" ${miniOpen()?'':'disabled'} data-v="mini">📝 ${L('ミニカリテ（第16〜18回 8問）','迷你カリテ（8 题）')}${S.mh.length?`<span class="scr">${S.mh[S.mh.length-1].ok}/8</span>`:''}${miniOpen()?'':' 🔒'}</button>`:''}</section>`};
- app.innerHTML=`<p class="lead">${X(J('説明を 見る → 確認問題 → 練習で モンスターと たたかう → さいごに 弱点BOSS！','看讲解 → 确认题 → 做练习打怪兽 → 最后挑战弱点BOSS！'))}</p>${DAYS.map(day).join('')}
- <div class="rvbox">${wl.length?`<button class="big b2" type="button" data-v="rv">${mon('jan-w',40)}${L('まちがえた問題 ぜんぶもう一度','错题全部再练')}（${wl.length}）</button><p class="mut">${X(J('数字が かわった 問題が 出るよ。','会出数字换过的题。'))}</p>`:`<p class="mut">${X(J('まちがえた問題は まだ ないよ。','还没有错题。'))}</p>`}</div>${logTable()}`;
+  <p class="dm">${L1(`ぜんぶで 約${tot>=110&&tot<=135?'2時間':tot+'分'}（きゅうけいも 入れて）。とちゅうで やめても、つづきから できるよ。`,`全部约 ${tot>=110&&tot<=135?'2 小时':tot+' 分钟'}（含休息）。中途停下，下次可以接着做。`)}<span class="pb"><i style="width:${okn/all.length*100}%"></i></span><b>${okn}/${all.length}${L1('問','题')}</b></p>
+  ${D.pre?`<p class="note">${X(J('まだ 習っていない 回の 予習だよ。ゆっくりで だいじょうぶ。','这一回课上还没学，是预习。慢慢来没关系。'))}</p>`:''}${out}
+  ${d==1?`<p class="mut sm"><a class="ln" href="t17.html">${L1('もっと 見たい人へ：ミニテストの アニメ（円すい・四角すい・回転体）','想多看一些：小测验的讲解动画（圆锥、四角锥、旋转体）')} ▶</a></p>`:''}</section>`};
+ app.innerHTML=`<p class="lead">${X(J('計算ウォームアップ → 説明・練習・レベル2 → きゅうけい → ミニテスト → さいごに 弱点BOSS！','计算热身 → 讲解、练习、等级2 → 休息 → 小测 → 最后弱点BOSS！'))}</p>${rs?`<button class="big rs" type="button" data-v="${rs.x.v}">${L1('ここから','从这里开始')} ▶ ${L1(DAYS[rs.d-1].ja,DAYS[rs.d-1].zh)}「${stepName(rs.x)}」</button>`:''}${DAYS.map(day).join('')}
+ <div class="rvbox">${wl.length?`<button class="big b2" type="button" data-v="rv">${mon('jan-w',40)}${L('まちがえた問題 ぜんぶもう一度','错题全部再练')}（${wl.length}）</button><p class="mut">${X(J('数字が かわった 問題が 出るよ。1回に 15問まで。','会出数字换过的题，一次最多 15 题。'))}</p>`:`<p class="mut">${X(J('まちがえた問題は まだ ないよ。','还没有错题。'))}</p>`}</div>${logTable()}`;
  app.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
- $('#unl').onchange=e=>{S.un=e.target.checked?1:0;save();const o=true;menu(app);const g=app.querySelector('details.log');if(g)g.open=o}}
-function logTable(){let rows='';STS.forEach(s=>s.prac.forEach((t,i)=>{const r=rec(t);
-  rows+=`<tr><td>${s.day}-${dayS(s.day).indexOf(s)+1}</td><td>${bx(L1(TY[t].name.ja,TY[t].name.zh))}</td><td>${r.ok?(r.first?'◎':'○'):'—'}</td><td>${r.tw||0}</td><td>${r.tw?(r.rc?`○ ${r.rc}`:'—'):''}</td></tr>`}));
- const mh=S.mh.length?`<p><b>${L1('ミニカリテ','迷你カリテ')}</b>：${S.mh.map((x,i)=>`${i+1}${L1('回目','次')} ${x.ok}/8（${Math.floor(x.sec/60)}${L1('分','分')}${x.sec%60}${L1('秒','秒')}）`).join('、')}</p>`:'';
- return`<details class="log"><summary>${L('きろく','记录')}</summary>${mh}<div class="scroll"><table><tr><th></th><th>${L1('問題','题目')}</th><th>${L1('結果','结果')}</th><th>${L1('まちがい','错误次数')}</th><th>${L1('やり直し 正解','重做答对')}</th></tr>${rows}</table></div><p class="mut">◎ ${L1('1回で正解','一次答对')}　○ ${L1('正解','答对')}</p>
+ $('#unl').onchange=e=>{S.un=e.target.checked?1:0;save();menu(app);const g=app.querySelector('details.log');if(g)g.open=true}}
+/* ---------- break: 10 minutes on the clock, can be skipped ---------- */
+const BR=600;
+function brk(app,d){const ss=dayS(d),nx=ss[2],on=S.br[d]>1;
+ app.innerHTML=`${back()}<section class="card brk"><div class="ql">${L1('きゅうけい','休息')}</div><p class="bk">☕</p><p class="score"><b id="bt">10:00</b></p><p id="bm">${X(J('ここまで よく がんばったね！ 10分 休もう。','到这里辛苦啦！休息 10 分钟吧。'))}</p>
+ <ul class="bl"><li>${X(J('水を 飲む','喝点水'))}</li><li>${X(J('まどの 外の、遠くを 見る','看看窗外远处'))}</li><li>${X(J('立って 体を のばす','站起来伸展一下'))}</li></ul>
+ <div class="row">${on?'':`<button class="big" type="button" id="bs">${L1('10分 休む','休息 10 分钟')}</button>`}<button class="${on?'big':'sb'}" type="button" id="bx">${on?L1('つぎの ステージへ','去下一关'):L1('とばして つぎへ','跳过，继续')} ▶</button></div></section>`;
+ $('#toMenu').onclick=()=>go('menu');$('#bx').onclick=()=>{if(!S.br[d])S.br[d]=1;save();go(nx.id)};
+ if($('#bs'))$('#bs').onclick=()=>{S.br[d]=Date.now();save();render()};
+ if(on){let rung=0;const show=()=>{const l=Math.max(0,BR-Math.floor((Date.now()-S.br[d])/1000)),e=$('#bt');if(!e)return;e.textContent=mm(l);if(!l){$('#bm').innerHTML=X(J('10分 たったよ。さあ、つづきを 始めよう！','10 分钟到了，继续吧！'));if(!rung){rung=1;beep('hit')}clearInterval(tick)}};tick=setInterval(show,1000);show()}}
+function logTable(){let rows='';const row=(c,t)=>{const r=rec(t);if(!r.ok&&!r.tw&&!r.rc)return;rows+=`<tr><td>${c}</td><td>${bx(L1(TY[t].name.ja,TY[t].name.zh))}</td><td>${r.ok?(r.first?'◎':'○'):r.rc?'○':'—'}</td><td>${r.tw||0}</td><td>${r.tw?(r.rc?`○ ${r.rc}`:'—'):''}</td></tr>`};
+ for(const d of[1,2,3]){WARM[d].forEach(t=>row(`${d}-${L1('計','算')}`,t));dayS(d).forEach((s,i)=>{s.prac.forEach(t=>row(`${d}-${i+1}`,t));s.adv.forEach(t=>row(`${d}-${i+1} L2`,t))})}
+ const mh=[1,2,3].map(d=>MH(d).length?`<p><b>${L1(DAYS[d-1].ja,DAYS[d-1].zh)} ${miniT(d)}</b>：${MH(d).map((x,i)=>`${i+1}${L1('回目','次')} ${x.ok}/8（${Math.floor(x.sec/60)}${L1('分','分')}${x.sec%60}${L1('秒','秒')}）`).join('、')}</p>`:'').join('');
+ return`<details class="log"><summary>${L('きろく','记录')}</summary>${mh}${rows?`<div class="scroll"><table><tr><th></th><th>${L1('問題','题目')}</th><th>${L1('結果','结果')}</th><th>${L1('まちがい','错误次数')}</th><th>${L1('やり直し 正解','重做答对')}</th></tr>${rows}</table></div><p class="mut">◎ ${L1('1回で正解','一次答对')}　○ ${L1('正解','答对')}</p>`:`<p class="mut">${L1('といた 問題が ここに 出るよ。','做过的题会出现在这里。')}</p>`}
  <label class="unl"><input type="checkbox" id="unl" ${S.un?'checked':''}> ${L('大人の方：順番のロックを外す','家长用：解除顺序锁')}</label></details>`}
 
 /* ---------- station page ---------- */
@@ -1424,12 +2027,12 @@ function station(app,id){const s=ST(id),ss=dayS(s.day),ix=ss.indexOf(s),D=DAYS[s
   <div class="pgrid2"><div class="cvw" id="cvw"><canvas id="cv"></canvas></div>
    <div class="side"><p class="cap" id="cap"></p><div class="eqs" id="eqs"></div><div class="key" id="key" hidden></div></div></div>
   <div class="ctl"><button type="button" class="sb" id="prev">◀ ${L1('もどる','上一步')}</button><span class="steps" id="stp"></span><button type="button" class="sb" id="again" aria-label="${L1('もう一度 見る','再看一次')}">↻</button><button type="button" class="big" id="next">${L1('つぎへ','下一步')} ▶</button></div></section>
- <section class="card" id="gate"></section><section class="card" id="bt"></section>`;
+ <section class="card" id="gate"></section><section class="card" id="bt"></section><section class="card lv2" id="bt2"></section>`;
  $('#toMenu').onclick=()=>go('menu');app.querySelectorAll('.pg .dot').forEach(b=>b.onclick=()=>go(b.dataset.p));
  pl=ENG.Player($('#cv'));
  $('#prev').onclick=()=>step(cur.k-1,1);$('#next').onclick=()=>{if(cur.k<s.steps.length-1)step(cur.k+1);else{fin(s);$('#gate').scrollIntoView({behavior:beh()})}};
  $('#again').onclick=()=>step(cur.k,0,1);
- step(0,0,0,1);gate(s);battle(s)}
+ step(0,0,0,1);gate(s);battle(s);battle(s,1)}
 function fin(s){if(!S.seen[s.id]){S.seen[s.id]=1;save();gain(20);toast('+20 EXP');gate(s)}}
 const prmOf=st=>Object.assign({},st.p,st.pl?(st.pl[lk()]||st.pl):{});
 function step(k,back,replay,first){const s=cur.s;if(k<0||k>=s.steps.length)return;cur.k=k;const st=s.steps[k];
@@ -1460,27 +2063,33 @@ const gmBox=(id,o)=>`<div class="gm${o.boss?' boss':''}${o.won?' won':''}" id="g
   <div class="gm-mid"><div class="gm-nm"><b>${monName(id)}</b>${o.tag?`<span class="gm-tag">${o.tag}</span>`:''}${o.cb?`<span class="gm-cb">${L1('連続','连对')} ${o.cb}</span>`:''}</div>
   <div class="gm-hp"><i style="width:${o.hp/o.mx*100}%"></i><span>${o.hp} / ${o.mx}</span></div><div class="gm-msg" id="gmsg">${o.msg}</div></div>
   ${o.sh==null?'':`<div class="gm-sh" aria-label="shield">${[0,1,2].map(k=>`<i class="${k<o.sh?'':'x'}">🛡</i>`).join('')}</div>`}</div><div id="qa"></div>`;
-function battle(s){const el=$('#bt');if(!el)return;
- const hd=`<div class="ql">${L1('練習バトル','练习对战')}</div>`;
- if(!S.gate[s.id]){el.innerHTML=`${hd}<p class="mut lock">🔒 ${X(J('確認問題に 正解すると たたかえるよ。','答对确认题就能开打。'))}</p>`;return}
- const b=bst(s),id=s.mon,nm=monName(id);
- if(b.done&&!b.rvl.length){const ss=dayS(s.day),nx=ss[ss.indexOf(s)+1];
-  el.innerHTML=hd+gmBox(id,{won:1,hp:0,mx:b.max,sh:b.sh,msg:L1(`${nm}を たおした！`,`打倒了${nm}！`)});
-  $('#qa').innerHTML=`<div class="won"><p>${X(J('この ステージは クリア！','这一关通关了！'))}</p><div class="row"><button class="big" type="button" id="nx">${nx?L1('つぎの ステージへ','去下一关'):L1('弱点BOSSへ','去弱点BOSS')} ▶</button><button class="sb" type="button" id="mn">${L1('もくじ','目录')}</button><button class="sb" type="button" id="again2">${L1('もう一度 たたかう','再打一次')}</button></div></div>`;
-  $('#nx').onclick=()=>go(nx?nx.id:'b'+s.day);$('#mn').onclick=()=>go('menu');
-  $('#again2').onclick=()=>{s.prac.forEach(t=>setRec(t,{ok:0,first:0,wrong:0,rvok:0,vn:nextV(t)}));battle(s)};return}
- const rv=b.done,t=rv?b.rvl[0]:s.prac[b.cur],i=s.prac.indexOf(t),nw=b.rs.filter(r=>r.wrong).length;
- el.innerHTML=hd+gmBox(id,{boss:rv,tag:rv?L1('リベンジ','复仇'):'',cb:rv?0:b.combo,hp:rv?b.rvl.length*15:b.hp,mx:rv?nw*15:b.max,sh:b.sh,
+/* what comes after a finished station */
+function after(s){const d=s.day,ss=dayS(d),i=ss.indexOf(s);if(i==1&&!S.br[d])return['k'+d,L1('きゅうけいへ','去休息')];
+ const n=ss[i+1]||ss.find(x=>!stDone(x)||!advDone(x));return n?[n.id,L1(`ステージ${ss.indexOf(n)+1}へ`,`去第 ${ss.indexOf(n)+1} 关`)]:['m'+d,L1('ミニテストへ','去小测')]}
+function battle(s,lv){const el=$(lv?'#bt2':'#bt');if(!el)return;const pre=DAYS[s.day-1].pre;
+ const hd=`<div class="ql">${lv?`${L1('レベル2','等级2')}<span class="lvt">${pre?L1('もっと 練習','多练一点'):L1('カリテ型・組分け型','カリテ型、組分け型')}</span>`:L1('練習バトル','练习对战')}</div>`;
+ if(lv&&(!stDone(s)||bst(s).rvl.length)){el.innerHTML=`${hd}<p class="mut lock">🔒 ${X(J('上の 練習バトルを クリアすると ひらくよ。','通关上面的练习对战就能解锁。'))}</p>`;return}
+ if(!lv&&!S.gate[s.id]&&!stDone(s)){el.innerHTML=`${hd}<p class="mut lock">🔒 ${X(J('確認問題に 正解すると たたかえるよ。','答对确认题就能开打。'))}</p>`;return}
+ const b=bst(s,lv),id=s.mon+(lv?'k':''),nm=monName(id),ls=lsOf(s,lv),qa=`<div id="${lv?'qa2':'qa'}"></div>`;
+ const box=o=>hd+gmBox(id,o).replace('<div id="qa"></div>',qa).replace('id="gm"',`id="${lv?'gmL':'gm'}"`);
+ if(b.done&&!b.rvl.length){const nx=lv||advDone(s)?after(s):null;
+  el.innerHTML=box({won:1,hp:0,mx:b.max,sh:b.sh,msg:L1(`${nm}を たおした！`,`打倒了${nm}！`)});
+  el.querySelector('#qa,#qa2').innerHTML=`<div class="won"><p>${lv?X(J('レベル2も クリア！ すごい！','等级2也通关了！真棒！')):X(J('練習は クリア！ つぎは レベル2だよ。','练习通关！接下来是等级2。'))}</p><div class="row">${nx?`<button class="big nx" type="button">${nx[1]} ▶</button>`:`<button class="big nx" type="button">${L1('レベル2に ちょうせん','挑战等级2')} ▼</button>`}<button class="sb mn" type="button">${L1('もくじ','目录')}</button><button class="sb ag" type="button">${L1('もう一度 たたかう','再打一次')}</button></div></div>`;
+  el.querySelector('.nx').onclick=()=>nx?go(nx[0]):$('#bt2').scrollIntoView({behavior:beh()});el.querySelector('.mn').onclick=()=>go('menu');
+  el.querySelector('.ag').onclick=()=>{ls.forEach(t=>setRec(t,{ok:0,first:0,wrong:0,rvok:0,vn:nextV(t)}));battle(s,lv);if(!lv)battle(s,1)};return}
+ const rv=b.done,t=rv?b.rvl[0]:ls[b.cur],i=ls.indexOf(t),nw=b.rs.filter(r=>r.wrong).length;
+ el.innerHTML=box({boss:rv||lv,tag:rv?L1('リベンジ','复仇'):lv?'Lv.2':'',cb:rv?0:b.combo,hp:rv?b.rvl.length*15:b.hp,mx:rv?nw*15:b.max,sh:b.sh,
   msg:rv?L1(`${nm}が ふっかつ！ まちがえた問題で リベンジだ`,`${nm}复活了！用错过的题来复仇`):L1(`${nm}が あらわれた！ 答えを 入れて こうげき！`,`${nm}出现了！输入答案发动攻击！`)});
- ask($('#qa'),{t,mode:rv?'r':'n',s,i,vi:rv?nextV(t):(rec(t).vn||0),n:rv?`${L1('のこり','剩')} ${b.rvl.length}`:`${i+1} / ${s.prac.length}`,next:()=>{battle(s);$('#bt').scrollIntoView({behavior:beh()})}})}
+ ask(el.querySelector('#qa,#qa2'),{t,mode:rv?'r':'n',s,lv,ls,mid:id,i,vi:rv?nextV(t):(rec(t).vn||0),n:rv?`${L1('のこり','剩')} ${b.rvl.length}`:`${i+1} / ${ls.length}`,next:()=>{battle(s,lv);if(!lv&&stDone(s))battle(s,1);el.scrollIntoView({behavior:beh()})}})}
 
 /* ---------- keypad ---------- */
 const padHTML=`<div class="pad">${['7','8','9','4','5','6','1','2','3','.','0','⌫'].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}</div>`;
 const keyIn=(s,k)=>k=='⌫'?s.slice(0,-1):k=='.'?(s.includes('.')?s:(s||'0')+'.'):s.length>=8?s:s=='0'?k:s+k;
-const qBody=(q,t,n)=>`<div class="ql2"><b>${bx(L1(TY[t].name.ja,TY[t].name.zh))}</b><span>${n||''}</span></div><div class="qwrap"><div class="qt">${Q(q.q)}</div>${q.fig?`<div class="qf${/fgs|two/.test(q.fig)?' wd':''}">${q.fig}</div>`:''}</div>
+const LVB={k:'カリテ型',m:'組分け型'};
+const qBody=(q,t,n)=>`<div class="ql2"><b>${bx(L1(TY[t].name.ja,TY[t].name.zh))}</b>${LVB[LV[t]]&&t[0]!='x'?`<i class="lb ${LV[t]}">${LVB[LV[t]]}</i>`:''}<span>${n||''}</span></div><div class="qwrap"><div class="qt">${Q(q.q)}</div>${q.fig?`<div class="qf${/fgs|two/.test(q.fig)?' wd':''}">${q.fig}</div>`:''}</div>
  <div class="ans">${q.pre?`<span class="pre">${bx(q.pre)}</span>`:''}<button type="button" class="fld wide on" id="fld" aria-label="${L1('答え','答案')}"></button>${q.unit?`<span class="un">${EQ(q.unit)}</span>`:''}</div>`;
 /* one question. o:{t,vi,mode:'n'|'r'|'g',next,n} */
-function ask(box,o){const q=gen[o.t](TY[o.t].vars[o.vi]);A={o,q,tries:0,hint:0,done:0,v:''};
+function ask(box,o){const q=gen[o.t](TY[o.t].vars[o.vi]);A={o,q,tries:0,hint:0,done:0,v:'',root:box.closest('.card')||document};
  box.innerHTML=`<div class="pq">${qBody(q,o.t,o.n)}${padHTML}
  <div class="row"><button type="button" class="big atk" id="atk">⚔ ${L1('こうげき','攻击')}</button><button type="button" class="sb" id="hnt">💡 ${L1('ヒント','提示')}</button><button type="button" class="sb" id="sol" hidden>📖 ${L1('とき方','解法')}</button></div>
  <div class="fb" id="fb" aria-live="polite"></div><div class="hints" id="hints"></div><div class="sol" id="solb" hidden></div></div>`;
@@ -1497,66 +2106,67 @@ function submit(box){if(A.done)return;const fb=$('#fb'),q=A.q,o=A.o,t=o.t;
  const x=+A.v;A.tries++;const first=A.tries==1;if(first)setRec(t,{vc:o.vi});
  if(Math.abs(x-q.ans)<1e-6){A.done=1;beep('hit');box.querySelector('#atk').disabled=true;$('#hnt').hidden=true;
   let dmg=10,xp=0,ko=0;
-  if(o.mode=='n'){const pv=o.i>0?rec(o.s.prac[o.i-1]):null;if(first&&pv&&pv.ok&&pv.first)dmg=20;
-   setRec(t,{ok:1,first:first?1:0});xp=dmg;if(bst(o.s).done){xp+=50;ko=1;dexAdd(o.s.mon)}}
+  if(o.mode=='n'){const pv=o.i>0?rec(o.ls[o.i-1]):null;if(first&&pv&&pv.ok&&pv.first)dmg=20;
+   setRec(t,{ok:1,first:first?1:0});xp=dmg;if(bst(o.s,o.lv).done){xp+=50;ko=1;dexAdd(o.mid)}}
   else{const r=rec(t);setRec(t,{rc:(r.rc||0)+1,rvok:o.mode=='r'?1:r.rvok});xp=first?10:5;if(o.mode=='r')dmg=15}
   fb.className='fb good';fb.innerHTML=`⭕ ${X(J('せいかい！','答对了！'))} <span class="gm-fb">⚔ ${dmg==20?L1('連続 ダメージ×2！','连对 伤害×2！'):dmg}</span>`;
   pop(dmg,ko);gain(xp);showSol(q);
   const nb=document.createElement('div');nb.className='row';nb.innerHTML=`<button type="button" class="big" id="nxq">${L1('つぎへ','继续')} ▶</button>`;box.querySelector('.pq').appendChild(nb);
   $('#nxq').onclick=o.next;
-  if(ko){const m=$('#gmon');if(m)m.classList.add('ko');beep('ko');toast(L1(`${monName(o.s.mon)}を たおした！ +${xp} EXP`,`打倒了${monName(o.s.mon)}！+${xp} EXP`),1)}
+  if(ko){const m=A.root.querySelector('#gmon');if(m)m.classList.add('ko');beep('ko');toast(L1(`${monName(o.mid)}を たおした！ +${xp} EXP`,`打倒了${monName(o.mid)}！+${xp} EXP`),1)}
   return}
  beep('miss');if(first){const r=rec(t);setRec(t,Object.assign({tw:(r.tw||0)+1},o.mode=='n'?{wrong:(r.wrong||0)+1}:{}))}
  const w=q.wf?q.wf(x):null;
  fb.className='fb bad';fb.innerHTML=`❌ ${w?X(w):X(J('ちがうよ。ヒントや とき方を 見て、もう一度！','不对哦。看看提示或解法，再来一次！'))}${o.mode=='n'&&first?`<br><small>${L1('はんげきされた！ シールド −1','被反击了！护盾 −1')}</small>`:''}`;
- const sh=document.querySelector('.gm-sh');if(sh&&first&&o.mode=='n'){const ic=[...sh.querySelectorAll('i:not(.x)')].pop();if(ic)ic.classList.add('x');sh.classList.add('brk');setTimeout(()=>sh.classList.remove('brk'),500)}
- const m=$('#gmon');if(m){m.classList.remove('atk');void m.offsetWidth;m.classList.add('atk')}
+ const sh=A.root.querySelector('.gm-sh');if(sh&&first&&o.mode=='n'){const ic=[...sh.querySelectorAll('i:not(.x)')].pop();if(ic)ic.classList.add('x');sh.classList.add('brk');setTimeout(()=>sh.classList.remove('brk'),500)}
+ const m=A.root.querySelector('#gmon');if(m){m.classList.remove('atk');void m.offsetWidth;m.classList.add('atk')}
  $('#sol').hidden=false}
-function pop(d,ko){const m=$('#gmon');if(!m)return;m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
+function pop(d,ko){const m=A.root.querySelector('#gmon');if(!m)return;m.classList.remove('hit');void m.offsetWidth;m.classList.add('hit');
  const s=document.createElement('span');s.className='gm-pop'+(d>=20?' cb':'');s.textContent=d>=20?`${d}!!`:String(d);m.appendChild(s);setTimeout(()=>s.remove(),1000);
- const hp=document.querySelector('.gm-hp i'),sp=document.querySelector('.gm-hp span');if(hp&&sp){const[a,b]=sp.textContent.split('/').map(x=>+x);const n=ko?0:Math.max(0,a-d);hp.style.width=n/b*100+'%';sp.textContent=`${n} / ${b}`}}
+ const hp=A.root.querySelector('.gm-hp i'),sp=A.root.querySelector('.gm-hp span');if(hp&&sp){const[a,b]=sp.textContent.split('/').map(x=>+x);const n=ko?0:Math.max(0,a-d);hp.style.width=n/b*100+'%';sp.textContent=`${n} / ${b}`}}
 
 /* ---------- finite queues: warm-up, day boss, all wrong ---------- */
-const wuCfg=d=>({id:'jan-w',xp:20,t:L1(`ウォームアップ（${d-1}日目の まちがい）`,`热身（第 ${d-1} 天的错题）`),list:()=>wuList(d),end:()=>{S.wu[d]=1;save()},nx:()=>{const s=dayS(d)[0];return[L1('きょうの ステージ1へ','去今天的第 1 关'),s.id]}});
-function bossCfg(d){return{id:DAYS[d-1].boss,xp:50,t:L1(`${DAYS[d-1].ja}の 弱点BOSS`,`${DAYS[d-1].zh}的弱点BOSS`),
+const wuCfg=d=>({v:'w'+d,id:'jan-c1',xp:20,t:L1('計算ウォームアップ','计算热身'),list:()=>WARM[d].concat(wuList(d)),end:()=>{S.w8[d]=1;save()},fin:L1('じゅんび OK！ この 計算を きょうの 問題で 使うよ。','准备好了！今天的题会用到这些计算。'),nx:()=>[L1('ステージ1へ','去第 1 关'),dayS(d)[0].id]});
+function bossCfg(d){return{v:'b'+d,id:DAYS[d-1].boss,xp:50,t:L1(`${DAYS[d-1].ja}の 弱点BOSS`,`${DAYS[d-1].zh}的弱点BOSS`),
  list:()=>{const ts=dayT(d),l=wrongT(ts).slice(0,6);const rest=shuffle(ts.filter(t=>!l.includes(t))).sort((a,b)=>(rec(a).rc||0)-(rec(b).rc||0));while(l.length<4&&rest.length)l.push(rest.shift());return shuffle(l)},
- end:()=>{S.bs[d]=1;save()},nx:()=>d==3?[L1('ミニカリテへ','去迷你カリテ'),'mini']:null,fin:L1(`${DAYS[d-1].ja} クリア！ よく がんばったね。`,`${DAYS[d-1].zh}通关！真努力。`)}}
-const rvCfg=()=>({id:'jan-w',xp:30,t:L1('まちがえた問題 ぜんぶもう一度','错题全部再练'),list:()=>shuffle(wrongT(allT())),end:()=>{},nx:()=>null});
-function queue(app,c){if(!Z){Z={l:c.list(),k:0,end:0}}const n=Z.l.length,nm=monName(c.id);
+ end:()=>{S.bs[d]=1;save()},nx:()=>null,fin:d==3?L1('3日間 ぜんぶ クリア！ 本番も この ちょうしで いこう。','三天全部通关！考试也保持这个状态。'):L1(`${DAYS[d-1].ja} クリア！ よく がんばったね。`,`${DAYS[d-1].zh}通关！真努力。`)}}
+const rvCfg=()=>({id:'jan-w',xp:30,t:L1('まちがえた問題 ぜんぶもう一度','错题全部再练'),list:()=>shuffle(wrongT(allT()).sort((a,b)=>(rec(a).rc||0)-(rec(b).rc||0)).slice(0,15)),end:()=>{},nx:()=>null});
+function queue(app,c){if(!Z){const o=c.v&&S.q[c.v];Z=o&&o.l.every(t=>TY[t])?{l:o.l,k:o.k,end:0}:{l:c.list(),k:0,end:0}}const n=Z.l.length,nm=monName(c.id);
  app.innerHTML=`${back()}<section class="card"><div class="ql">${c.t}</div>${gmBox(c.id,{boss:1,tag:L1('ボス','BOSS'),hp:(n-Z.k)*10,mx:Math.max(1,n)*10,won:Z.end||!n,msg:Z.end||!n?L1(`${nm}を たおした！`,`打倒了${nm}！`):L1(`${nm}が あらわれた！ ぜんぶで ${n}問`,`${nm}出现了！一共 ${n} 题`)})}</section>`;
  $('#toMenu').onclick=()=>go('menu');
- if(Z.k>=n){if(!Z.end){Z.end=1;c.end();if(n){dexAdd(c.id);gain(c.xp);beep('ko');toast(L1(`${nm}を たおした！ +${c.xp} EXP`,`打倒了${nm}！+${c.xp} EXP`),1)}}
+ if(Z.k>=n){if(!Z.end){Z.end=1;if(c.v)delete S.q[c.v];c.end();if(n){dexAdd(c.id);gain(c.xp);beep('ko');toast(L1(`${nm}を たおした！ +${c.xp} EXP`,`打倒了${nm}！+${c.xp} EXP`),1)}}
   const x=c.nx();$('#qa').innerHTML=`<div class="won"><p>${c.fin||L1('ぜんぶ おわったよ！','全部做完了！')}</p><div class="row">${x?`<button class="big" type="button" id="nx">${x[0]} ▶</button>`:''}<button class="${x?'sb':'big'}" type="button" id="mn">${L1('もくじへ','回目录')}</button></div></div>`;
   if(x)$('#nx').onclick=()=>go(x[1]);$('#mn').onclick=()=>go('menu');return}
  const t=Z.l[Z.k];
- ask($('#qa'),{t,mode:'g',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
+ ask($('#qa'),{t,mode:'g',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;if(c.v&&Z.k<n){S.q[c.v]={l:Z.l,k:Z.k};save()}queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
 
 /* ---------- mini test: one try, no hints, clock counts up ---------- */
 const mVar=(t,r)=>r==0?TY[t].vars.length-1:(r)%nv(t);
 const mm=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
-function mini(app){const mn=S.mn;
- if(!mn){app.innerHTML=`${back()}<section class="card"><div class="ql">${L1('ミニカリテ','迷你カリテ')}</div><p class="gq">${X(J('第16〜18回から 8問。ヒントは なし、本番の つもりで！ 目安は 15分。順番は 自由、とばして あとで もどっても いいよ。','从第16〜18回出 8 题。没有提示，当作正式考试！参考时间 15 分钟。顺序自由，可以先跳过再回来。'))}</p>
-  ${S.mh.length?`<p class="mut">${L1('前回','上次')}：${S.mh[S.mh.length-1].ok} / 8（${mm(S.mh[S.mh.length-1].sec)}）　${L1('こんどは 数字が かわるよ。','这次数字会换。')}</p>`:''}<div class="row"><button class="big" type="button" id="stt">${L1('はじめ！','开始！')}</button></div></section>`;
-  $('#toMenu').onclick=()=>go('menu');$('#stt').onclick=()=>{S.mn={r:S.mh.length,k:0,a:MINI.map(()=>''),sec:0,done:0};save();render();window.scrollTo(0,0)};return}
- if(mn.done)return miniEnd(app,mn);
- const t=MINI[mn.k],q=gen[t](TY[t].vars[mVar(t,mn.r)]);
- app.innerHTML=`${back()}<section class="card"><div class="mtop"><span class="ql">${L1('ミニカリテ','迷你カリテ')}</span><span class="clk" id="clk">⏱ ${mm(mn.sec)}<small> / ${L1('目安','参考')} 15:00</small></span></div>
- <div class="pg mdots">${MINI.map((_,i)=>`<button type="button" class="dot${i==mn.k?' on':mn.a[i]!==''?' fl':''}" data-i="${i}">${i+1}</button>`).join('')}</div>
- <div class="pq">${qBody(q,t,`${mn.k+1} / ${MINI.length}`)}${padHTML}</div>
- <div class="row"><button type="button" class="sb" id="mp" ${mn.k==0?'disabled':''}>◀ ${L1('前の 問題','上一题')}</button>${mn.k<MINI.length-1?`<button type="button" class="big" id="mx">${L1('つぎの 問題','下一题')} ▶</button>`:''}<button type="button" class="${mn.k<MINI.length-1?'sb':'big'}" id="mz">${L1('答え合わせ','交卷对答案')}</button></div><div class="fb" id="mfb"></div></section>`;
+const miniT=d=>d==3?L1('ミニカリテ（第16〜18回）','迷你カリテ（第16〜18回）'):L1(`ミニテスト（${DAYS[d-1].kai}）`,`小测（${DAYS[d-1].kai}）`);
+function mini(app,d){const mn=mnG(d),MI=MINIS[d],hs=MH(d);
+ if(!mn){app.innerHTML=`${back()}<section class="card"><div class="ql">${miniT(d)}</div><p class="gq">${X(J(`${d==3?'第16〜18回':DAYS[d-1].kai}から 8問。ヒントは なし、本番の つもりで！ 目安は 15分。順番は 自由、とばして あとで もどっても いいよ。`,`从${d==3?'第16〜18回':DAYS[d-1].kai}出 8 题。没有提示，当作正式考试！参考时间 15 分钟。顺序自由，可以先跳过再回来。`))}</p>
+  ${hs.length?`<p class="mut">${L1('前回','上次')}：${hs[hs.length-1].ok} / 8（${mm(hs[hs.length-1].sec)}）　${L1('こんどは 数字が かわるよ。','这次数字会换。')}</p>`:''}<div class="row"><button class="big" type="button" id="stt">${L1('はじめ！','开始！')}</button></div></section>`;
+  $('#toMenu').onclick=()=>go('menu');$('#stt').onclick=()=>{mnS(d,{r:hs.length,k:0,a:MI.map(()=>''),sec:0,done:0});render();window.scrollTo(0,0)};return}
+ if(mn.done)return miniEnd(app,mn,d);
+ const t=MI[mn.k],q=gen[t](TY[t].vars[mVar(t,mn.r)]);
+ app.innerHTML=`${back()}<section class="card"><div class="mtop"><span class="ql">${miniT(d)}</span><span class="clk" id="clk">⏱ ${mm(mn.sec)}<small> / ${L1('目安','参考')} 15:00</small></span></div>
+ <div class="pg mdots">${MI.map((_,i)=>`<button type="button" class="dot${i==mn.k?' on':mn.a[i]!==''?' fl':''}" data-i="${i}">${i+1}</button>`).join('')}</div>
+ <div class="pq">${qBody(q,t,`${mn.k+1} / ${MI.length}`)}${padHTML}</div>
+ <div class="row"><button type="button" class="sb" id="mp" ${mn.k==0?'disabled':''}>◀ ${L1('前の 問題','上一题')}</button>${mn.k<MI.length-1?`<button type="button" class="big" id="mx">${L1('つぎの 問題','下一题')} ▶</button>`:''}<button type="button" class="${mn.k<MI.length-1?'sb':'big'}" id="mz">${L1('答え合わせ','交卷对答案')}</button></div><div class="fb" id="mfb"></div></section>`;
  $('#fld').textContent=mn.a[mn.k];$('#toMenu').onclick=()=>go('menu');
  const mv=i=>{mn.k=i;save();render()};
  app.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{mn.a[mn.k]=keyIn(mn.a[mn.k],b.dataset.k);$('#fld').textContent=mn.a[mn.k];save()});
  app.querySelectorAll('.mdots .dot').forEach(b=>b.onclick=()=>mv(+b.dataset.i));$('#mp').onclick=()=>mv(mn.k-1);if($('#mx'))$('#mx').onclick=()=>mv(mn.k+1);
  let sure=0;$('#mz').onclick=()=>{const e=mn.a.filter(x=>x==='').length;if(!sure){sure=1;$('#mfb').className='fb bad';$('#mfb').innerHTML=(e?L1(`まだ ${e}問 空いているよ。`,`还有 ${e} 题没填。`):L1('ぜんぶ 入れたね。','都填好了。'))+' '+L1('もう一度 おすと 答え合わせを するよ。','再按一次就对答案。');return}
-  let ok=0;mn.res=MINI.map((t,i)=>{const g=gen[t](TY[t].vars[mVar(t,mn.r)]),y=mn.a[i]!==''&&Math.abs(+mn.a[i]-g.ans)<1e-6;if(y)ok++;else setRec(t,{tw:(rec(t).tw||0)+1});return y?1:0});
-  mn.done=1;mn.ok=ok;S.mh.push({ok,sec:mn.sec});save();gain(20+ok*10);render();window.scrollTo(0,0)};
+  let ok=0;mn.res=MI.map((t,i)=>{const g=gen[t](TY[t].vars[mVar(t,mn.r)]),y=mn.a[i]!==''&&Math.abs(+mn.a[i]-g.ans)<1e-6;if(y)ok++;else setRec(t,{tw:(rec(t).tw||0)+1});return y?1:0});
+  mn.done=1;mn.ok=ok;hs.push({ok,sec:mn.sec});save();gain(20+ok*10);render();window.scrollTo(0,0)};
  tick=setInterval(()=>{if(document.hidden)return;mn.sec++;if(mn.sec%5==0)save();const c=$('#clk');if(c)c.firstChild.textContent=`⏱ ${mm(mn.sec)}`},1000)}
-function miniEnd(app,mn){
- app.innerHTML=`${back()}<section class="card"><div class="ql">${L1('ミニカリテ 結果','迷你カリテ 结果')}</div><p class="score"><b>${mn.ok}</b> / 8<small>⏱ ${mm(mn.sec)}</small></p><p>${mn.ok==8?X(J('全問正解！ すごい！','全部答对！太厉害了！')):X(J('まちがえた 問題は「まちがえた問題 ぜんぶもう一度」に 入ったよ。とき方を 見て、もう一度 やってみよう。','做错的题已经放进「错题全部再练」。看看解法，再试一次。'))}</p>
- ${MINI.map((t,i)=>{const q=gen[t](TY[t].vars[mVar(t,mn.r)]);return`<details class="mr ${mn.res[i]?'y':'n'}"><summary><span class="mk">${mn.res[i]?'⭕':'❌'}</span><b>${i+1}</b> ${bx(L1(TY[t].name.ja,TY[t].name.zh))}<span class="ma">${L1('答え','答案')} ${q.ans}${mn.res[i]?'':`（${mn.a[i]===''?L1('空らん','没填'):L1('きみの答え ','你填 ')+mn.a[i]}）`}</span></summary><div class="qwrap"><div class="qt">${Q(q.q)}</div>${q.fig?`<div class="qf${/fgs|two/.test(q.fig)?' wd':''}">${q.fig}</div>`:''}</div>${mn.res[i]||mn.a[i]===''||!q.wf(+mn.a[i])?'':`<p class="fb bad">${X(q.wf(+mn.a[i]))}</p>`}<div class="sol">${solHTML(q)}</div></details>`}).join('')}
- <div class="row">${mn.ok<8?`<button class="big b2" type="button" id="mrv">${L1('まちがえた問題を もう一度','再练错题')} ▶</button>`:''}<button class="sb" type="button" id="mag">${L1('もう一度 ミニカリテ（数字が かわる）','再考一次（换数字）')}</button><button class="sb" type="button" id="mn">${L1('もくじ','目录')}</button></div></section>`;
- $('#toMenu').onclick=$('#mn').onclick=()=>go('menu');if($('#mrv'))$('#mrv').onclick=()=>go('rv');$('#mag').onclick=()=>{S.mn=null;save();go('mini')}}
+function miniEnd(app,mn,d){const MI=MINIS[d];
+ app.innerHTML=`${back()}<section class="card"><div class="ql">${miniT(d)} ${L1('結果','结果')}</div><p class="score"><b>${mn.ok}</b> / 8<small>⏱ ${mm(mn.sec)}</small></p><p>${mn.ok==8?X(J('全問正解！ すごい！','全部答对！太厉害了！')):X(J('まちがえた 問題は「まちがえた問題 ぜんぶもう一度」に 入ったよ。とき方を 見て、もう一度 やってみよう。','做错的题已经放进「错题全部再练」。看看解法，再试一次。'))}</p>
+ ${MI.map((t,i)=>{const q=gen[t](TY[t].vars[mVar(t,mn.r)]);return`<details class="mr ${mn.res[i]?'y':'n'}"><summary><span class="mk">${mn.res[i]?'⭕':'❌'}</span><b>${i+1}</b> ${bx(L1(TY[t].name.ja,TY[t].name.zh))}<span class="ma">${L1('答え','答案')} ${q.ans}${mn.res[i]?'':`（${mn.a[i]===''?L1('空らん','没填'):L1('きみの答え ','你填 ')+mn.a[i]}）`}</span></summary><div class="qwrap"><div class="qt">${Q(q.q)}</div>${q.fig?`<div class="qf${/fgs|two/.test(q.fig)?' wd':''}">${q.fig}</div>`:''}</div>${mn.res[i]||mn.a[i]===''||!q.wf(+mn.a[i])?'':`<p class="fb bad">${X(q.wf(+mn.a[i]))}</p>`}<div class="sol">${solHTML(q)}</div></details>`}).join('')}
+ <div class="row">${S.bs[d]?'':`<button class="big" type="button" id="mbs">${L1('さいごは 弱点BOSS！','最后去打弱点BOSS！')} ▶</button>`}${mn.ok<8?`<button class="${S.bs[d]?'big b2':'sb'}" type="button" id="mrv">${L1('まちがえた問題を もう一度','再练错题')} ▶</button>`:''}<button class="sb" type="button" id="mag">${L1('もう一度 テスト（数字が かわる）','再考一次（换数字）')}</button><button class="sb" type="button" id="mn">${L1('もくじ','目录')}</button></div></section>`;
+ $('#toMenu').onclick=$('#mn').onclick=()=>go('menu');if($('#mrv'))$('#mrv').onclick=()=>go('rv');$('#mag').onclick=()=>{mnS(d,null);go('m'+d)};if($('#mbs'))$('#mbs').onclick=()=>go('b'+d)}
 
 /* ---------- init ---------- */
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.m=b.dataset.m;save();const k=cur.k,y=scrollY;render();if(ST(view)&&k)step(k,1);window.scrollTo(0,y)});

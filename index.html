@@ -152,7 +152,18 @@ RS.jan={
  'jan-32':{ja:'カイダンキューブ',zh:'楼梯方块',b:'cube',c:'#51cf66',g:'□'},
  'jan-33':{ja:'グルグルゴースト',zh:'转圈幽灵',b:'ghost',c:'#ff922b',g:'∞'},
  'jan-b3':{ja:'キマリオウ',zh:'规律大王',b:'owl',c:'#2b8a3e',g:'王',boss:1},
- 'jan-w':{ja:'ニガテシャドウ',zh:'弱点暗影',b:'cube',c:'#495057',g:'？',boss:1}}
+ 'jan-w':{ja:'ニガテシャドウ',zh:'弱点暗影',b:'cube',c:'#495057',g:'？',boss:1},
+ 'jan-11k':{ja:'トンガリゴーレム',zh:'尖尖石像',b:'block',c:'#4dabf7',g:'▲'},
+ 'jan-12k':{ja:'テンカイズオウル',zh:'展开图猫头鹰',b:'owl',c:'#9775fa',g:'扇'},
+ 'jan-13k':{ja:'クルクルジェリー',zh:'旋转水母',b:'jelly',c:'#fd7e14',g:'↻'},
+ 'jan-21k':{ja:'ムギチャブロブ',zh:'麦茶怪',b:'blob',c:'#c08457',g:'mL'},
+ 'jan-22k':{ja:'カタムキクラブ',zh:'倾斜蟹',b:'crab',c:'#15aabf',g:'∠'},
+ 'jan-23k':{ja:'ジャグチロボ',zh:'水龙头机器人',b:'robo',c:'#339af0',g:'滴'},
+ 'jan-24k':{ja:'シキリサーペント',zh:'隔板蛇',b:'serp',c:'#f06595',g:'｜'},
+ 'jan-31k':{ja:'ゴイシゴースト',zh:'棋子幽灵',b:'ghost',c:'#868e96',g:'●'},
+ 'jan-32k':{ja:'カズノレツバット',zh:'数列蝙蝠',b:'wing',c:'#40c057',g:'□'},
+ 'jan-33k':{ja:'クリカエシロボ',zh:'循环机器人',b:'robo',c:'#f59f00',g:'∞'},
+ 'jan-c1':{ja:'ケイサンスライム',zh:'计算史莱姆',b:'blob',c:'#ffd43b',g:'＋'}}
 const NM={sansu:'算数',kokugo:'国語',rika:'理科',shakai:'社会',t17:'第17回 アニメ',jan:'1月テスト対策'};
 let H={s:{}};try{const x=JSON.parse(localStorage.getItem('quest-hero-v1')||'null');if(x&&x.s)H=x}catch(e){}
 const need=L=>80+40*L;let x=0,L=1;for(const k in H.s)x+=H.s[k].exp||0;while(x>=need(L)){x-=need(L);L++}
