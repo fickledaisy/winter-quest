@@ -197,11 +197,4 @@ document.querySelector('#dex summary').textContent=`モンスター図鑑・怪�
 document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
 }
 </script>
-<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=8;</script><!--/pwa--><!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
-addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
-if(!document.querySelector('meta[name=quest-home]'))return;
-var d=document.createElement('div');d.id='pwa-st';d.style.cssText='text-align:center;font-size:12px;color:#8a94a6;margin:18px 0 26px';document.body.appendChild(d);
-function chk(n){if(!window.caches){return}caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf('wq-')===0}).sort().pop();if(!k)return null;return caches.open(k).then(function(c){return c.keys()})}).then(function(r){
-var t=r?r.filter(function(q){return /\.html$/.test(q.url)}).length:0,T=window.__PWA_N||0;
-if(T&&t>=T){d.textContent='✈️ オフラインでも使えます（'+t+'/'+T+'）';}else{d.textContent='⏳ オフラインの準備中…（'+t+'/'+T+'）';if(n<30)setTimeout(function(){chk(n+1)},2000)}})}
-chk(0)})})();</script><!--/pwa--></body></html>
+<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=8;</script><script>window.__WQ_H="e862f5abaec8103e";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>

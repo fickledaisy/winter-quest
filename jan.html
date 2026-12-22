@@ -2220,12 +2220,5 @@ render();
 })();
 
 </script>
-<!--pwa--><script>(function(){if(!('serviceWorker'in navigator)||location.protocol==='file:')return;
-addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});
-if(!document.querySelector('meta[name=quest-home]'))return;
-var d=document.createElement('div');d.id='pwa-st';d.style.cssText='text-align:center;font-size:12px;color:#8a94a6;margin:18px 0 26px';document.body.appendChild(d);
-function chk(n){if(!window.caches){return}caches.keys().then(function(ks){var k=ks.filter(function(x){return x.indexOf('wq-')===0}).sort().pop();if(!k)return null;return caches.open(k).then(function(c){return c.keys()})}).then(function(r){
-var t=r?r.filter(function(q){return /\.html$/.test(q.url)}).length:0,T=window.__PWA_N||0;
-if(T&&t>=T){d.textContent='✈️ オフラインでも使えます（'+t+'/'+T+'）';}else{d.textContent='⏳ オフラインの準備中…（'+t+'/'+T+'）';if(n<30)setTimeout(function(){chk(n+1)},2000)}})}
-chk(0)})})();</script><!--/pwa--></body>
+<!--pwa--><script>window.__WQ_H="23d672e17bd42ee2";</script><script src="pwa.js" defer></script><!--/pwa--></body>
 </html>
