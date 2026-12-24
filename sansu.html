@@ -114,7 +114,7 @@ h3{font-size:24px;margin:30px 0 12px;font-weight:800}
 .pb.ok{border-color:var(--sky)}
 .ph{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
 .no{background:var(--ink);color:var(--bg);border-radius:12px;min-width:38px;height:38px;display:grid;place-items:center;font-weight:800;padding:0 8px}
-.tag{background:var(--ac);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.tag{background:#e6eefb;color:#2f4b7c;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
 .q{font-size:19px;line-height:1.7}
 .fig{display:block;width:100%;max-width:360px;height:auto;margin:10px auto}
 .fig.w{max-width:520px}
@@ -1030,14 +1030,14 @@ const FXs=t=>t.replace(/(\d+)\s?(?:と|又)\s?(\d+)\/(\d+)(?![\d\/])|(^|[^\d.,:\
 const FX=h=>{h=String(h??'');if(!/\d\/\d|□/.test(h))return h;return h.split(/(<svg[\s\S]*?<\/svg>|<span class="mx"[\s\S]*?<\/span><\/span><\/span>|<[^>]+>)/).map((x,i)=>i%2?x:FXs(x).replace(/□/g,B)).join('')};
 const tr=x=>FX(x==null?'':typeof x=='string'?x:(x[el()]??x.ja));
 const tq=x=>FX(x==null?'':typeof x=='string'?x:(x[ql()]??x.ja));
-const UI={zh:{sub:'12/21（一）到 12/25（五）。上午清掉考试里的小尾巴，下午把四年级学过的单元全部过一遍。点地图上的一站开始。',learn:'今天要记住的',ex:'例题',ps:'练习',show:'看解法',hide:'收起',ck:'检查',hint:'提示',exp:'讲解',hintT:'提示',expT:'讲解',ok:'对了！',no:'还不对，再看看。',no2:'还不对。先看看提示吧。',form:'数值对了！最后一步：约分，或者化成带分数。',formI:'数值对了！最后一步：化成整数。',empty:'先把空格填上。',back:'地图',next:'去下一天',home:'回地图',tag:'再战题',clear:D=>`第 ${D.n} 天${D.pm?'下午':'上午'}通关！`,clr2:(a)=>`${a} 道题全部做对`,all:'十关全部通关！',done:'通关',whole:'整数',num:'分子',den:'分母',day:D=>`第 ${D.n} 天 ${D.date}（${'一二三四五'[D.n-1]}）${D.pm?'下午':'上午'}`,pm:'下午',lock:n=>`先把第 ${n} 题做对，这题才会打开`,lockD:D=>`要先做完「${UI.zh.day(D)}」哦`,nextLock:'这一关全部做对，才能去下一关',step:(k,n)=>`讲解（第 ${k} 步，共 ${n} 步）`,tip:'看完这一步，试着自己往下算。',now:'现在做到这里',
+const UI={zh:{sub:'12/21（一）到 12/25（五）。上午清掉考试里的小尾巴，下午把四年级学过的单元全部过一遍。点地图上的一站开始。',learn:'今天要记住的',ex:'例题',ps:'练习',show:'看解法',hide:'收起',ck:'检查',hint:'提示',exp:'讲解',hintT:'提示',expT:'讲解',ok:'对了！',no:'还不对，再看看。',no2:'还不对。先看看提示吧。',form:'数值对了！最后一步：约分，或者化成带分数。',formI:'数值对了！最后一步：化成整数。',empty:'先把空格填上。',back:'地图',next:'去下一天',home:'回地图',tag:'以前考试里的题',clear:D=>`第 ${D.n} 天${D.pm?'下午':'上午'}通关！`,clr2:(a)=>`${a} 道题全部做对`,all:'十关全部通关！',done:'通关',whole:'整数',num:'分子',den:'分母',day:D=>`第 ${D.n} 天 ${D.date}（${'一二三四五'[D.n-1]}）${D.pm?'下午':'上午'}`,pm:'下午',lock:n=>`先把第 ${n} 题做对，这题才会打开`,lockD:D=>`要先做完「${UI.zh.day(D)}」哦`,nextLock:'这一关全部做对，才能去下一关',step:(k,n)=>`讲解（第 ${k} 步，共 ${n} 步）`,tip:'看完这一步，试着自己往下算。',now:'现在做到这里',
  calc:'计算热身',calcS:b=>b?`5 道计算，看谁快。最快 ${b}`:'5 道计算，看谁快。组分考第一大题就是计算。',rv:'错题再练',rvS:n=>n?`${n} 道以前没一次做对的题，再做一遍`:'现在没有要再练的题',rvAll:m=>`错过的 ${m} 道题都重练过了，可以全部再练一遍`,wu:b=>`先做 5 道计算热身${b?`（最快 ${b}）`:''}`,
  again:'再来一组',calcT:'计算热身（5 题）',rvT:'错题再练',calcDone:(a,t)=>`5 题全部做对，用时 ${t}`,calcFirst:a=>`一次就对 ${a} / 5 题`,rvDone:'错题全部重新做对了！',rvLeft:n=>`这次一次做对 ${n} 题，没一次做对的下次还会出现`,
  first:(a,b)=>`一次就做对 ${a} / ${b} 题`,took:m=>`用了大约 ${m} 分钟`,from:(D,k)=>`第 ${D.n} 天${D.pm?'下午':'上午'} 第 ${k} 题`,
  paper:'准备好草稿纸和铅笔，算式写在纸上再填答案。',
  rd:'我看完了，做确认题',rdW:n=>`先认真看讲解（${n}）`,ckNo:'不对哦。再仔细看一遍上面的讲解，然后再答。',ckOk:'答对了！下一个知识点打开了。',ckAll:'讲解全部过关！例题和练习打开了。',lcLock:'先答对上一个知识点的确认题',passed:'✓ 确认题答对了',gate:'先看完上面的讲解，答对每个知识点的确认题，这里才会打开。',ckT:'确认题',
  dg:{x2:'想一想：是不是有一步该 ÷2，却没有除？',h2:'想一想：是不是不该 ÷2 的地方除了 2，或者少算了一部分？',p10:'数一数小数点的位置，再看看单位换算对不对。',u60:'检查单位：1 小时 = 60 分，1 分 = 60 秒。',u36:'时速和秒速：时速 ÷ 3.6 = 秒速，秒速 × 3.6 = 时速。',o1:'只差 1！两头算不算？要的是"间隔"还是"个数"？'}},
- ja:{sub:'12/21（月）〜12/25（金）。午前はテストの苦手を片づけ、午後は4年生で習った単元をぜんぶ復習。地図の駅をタップしてスタート。',learn:'きょうのポイント',ex:'例題',ps:'練習',show:'とき方を見る',hide:'とじる',ck:'答え合わせ',hint:'ヒント',exp:'解説',hintT:'ヒント',expT:'解説',ok:'正解！',no:'ちがうみたい。もう一度。',no2:'ちがうみたい。ヒントを見てみよう。',form:'大きさは合ってる！ 約分するか、帯分数になおそう。',formI:'大きさは合ってる！ 整数になおそう。',empty:'空らんをうめよう。',back:'地図',next:'次の日へ',home:'地図にもどる',tag:'リベンジ',clear:D=>`${D.n}日目の${D.pm?'午後':'午前'}クリア！`,clr2:(a)=>`${a}問ぜんぶ正解`,all:'10ステージぜんぶクリア！',done:'クリア',whole:'整数',num:'分子',den:'分母',day:D=>`${D.n}日目 ${D.date}（${D.d}）${D.pm?'午後':'午前'}`,pm:'午後',lock:n=>`${n}問目が正解したら ひらくよ`,lockD:D=>`先に「${UI.ja.day(D)}」をクリアしよう`,nextLock:'ぜんぶ正解したら次へ進めるよ',step:(k,n)=>`解説（${k} / ${n}）`,tip:'ここまで見たら、続きは自分でやってみよう。',now:'いまここ',
+ ja:{sub:'12/21（月）〜12/25（金）。午前はテストの苦手を片づけ、午後は4年生で習った単元をぜんぶ復習。地図の駅をタップしてスタート。',learn:'きょうのポイント',ex:'例題',ps:'練習',show:'とき方を見る',hide:'とじる',ck:'答え合わせ',hint:'ヒント',exp:'解説',hintT:'ヒント',expT:'解説',ok:'正解！',no:'ちがうみたい。もう一度。',no2:'ちがうみたい。ヒントを見てみよう。',form:'大きさは合ってる！ 約分するか、帯分数になおそう。',formI:'大きさは合ってる！ 整数になおそう。',empty:'空らんをうめよう。',back:'地図',next:'次の日へ',home:'地図にもどる',tag:'前のテストから',clear:D=>`${D.n}日目の${D.pm?'午後':'午前'}クリア！`,clr2:(a)=>`${a}問ぜんぶ正解`,all:'10ステージぜんぶクリア！',done:'クリア',whole:'整数',num:'分子',den:'分母',day:D=>`${D.n}日目 ${D.date}（${D.d}）${D.pm?'午後':'午前'}`,pm:'午後',lock:n=>`${n}問目が正解したら ひらくよ`,lockD:D=>`先に「${UI.ja.day(D)}」をクリアしよう`,nextLock:'ぜんぶ正解したら次へ進めるよ',step:(k,n)=>`解説（${k} / ${n}）`,tip:'ここまで見たら、続きは自分でやってみよう。',now:'いまここ',
  calc:'計算ウォーミングアップ',calcS:b=>b?`5問の計算でタイムをきそおう。ベスト ${b}`:'5問の計算でタイムをきそおう。組分けテストの大問1は計算！',rv:'まちがい直し',rvAll:m=>`まちがえた ${m} 問はぜんぶ直したよ。もう一度ぜんぶやってみる？`,rvS:n=>n?`1回で正解できなかった ${n} 問をもう一度`:'いまは直す問題はないよ',wu:b=>`まず計算ウォーミングアップ 5問${b?`（ベスト ${b}）`:''}`,
  again:'もう1セット',calcT:'計算ウォーミングアップ（5問）',rvT:'まちがい直し',calcDone:(a,t)=>`5問ぜんぶ正解、タイム ${t}`,calcFirst:a=>`1回で正解 ${a} / 5問`,rvDone:'まちがい直し、ぜんぶ正解！',rvLeft:n=>`今回1回で正解 ${n} 問。まだの問題は次も出るよ`,
  first:(a,b)=>`1回で正解 ${a} / ${b} 問`,took:m=>`かかった時間 約 ${m} 分`,from:(D,k)=>`${D.n}日目${D.pm?'午後':'午前'} ${k}問目`,
@@ -2628,5 +2628,5 @@ return{hit,miss,mount,party,home,deco,reset,state,lv,total,rev,revHit,revMiss,bo
 render();
 }
 </script>
-<!--pwa--><script>window.__WQ_H="5b46caa48c1ad186";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+<!--pwa--><script>window.__WQ_H="10dec13d8ce9af1c";</script><script src="pwa.js" defer></script><!--/pwa--></body>
 </html>
