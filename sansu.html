@@ -134,7 +134,7 @@ h3{font-size:24px;margin:30px 0 12px;font-weight:800}
 .fr2 i{display:block;width:60px;height:3px;background:var(--ink);border-radius:2px}
 input.a{width:110px;height:54px;font:800 22px var(--ff);text-align:center;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);caret-color:var(--ac)}
 input.a.w{width:62px}
-input.a:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
+input.a:focus,input.a.cur{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 35%,transparent)}
 input.a.good{border-color:var(--sky);background:color-mix(in srgb,var(--sky) 12%,var(--bg))}
 input.a.bad{border-color:var(--ac)}
 .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
@@ -2385,17 +2385,19 @@ const pad=document.getElementById('pad');
 function buildPad(){const u=U();pad.innerHTML=['7','8','9','⌫','←','→','4','5','6','.','1','2','3','0'].map(k=>`<button data-k="${k}" ${k=='⌫'||k=='←'||k=='→'?'class="k2"':''} aria-label="${k}">${k}</button>`).join('')+`<button class="go" data-k="go">${u.ck}</button>`}
 let cur=null;
 function showPad(){pad.hidden=false;document.body.classList.add('padon')}
-function hidePad(){pad.hidden=true;document.body.classList.remove('padon')}
+function hidePad(){pad.hidden=true;document.body.classList.remove('padon');markCur(null)}
+function markCur(x){document.querySelectorAll('input.a.cur').forEach(e=>e.classList.remove('cur'));cur=x||null;if(cur)cur.classList.add('cur')}
 function setVal(inp,val){inp.value=val;const{p,i,k}=inp.dataset;S.v[p]=S.v[p]||[];S.v[p][i]=S.v[p][i]||[];S.v[p][i][k]=val;save();inp.classList.remove('good','bad')}
-pad.addEventListener('pointerdown',e=>e.preventDefault());
-pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const k=b.dataset.k;
+pad.addEventListener('pointerdown',e=>e.preventDefault());pad.addEventListener('mousedown',e=>e.preventDefault());
+pad.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(!cur||!cur.isConnected){hidePad();return}const k=b.dataset.k;
  if(k=='go'){check(cur.dataset.p);return}
  const all=[...document.querySelectorAll(`input[data-p="${cur.dataset.p}"]`)],ix=all.indexOf(cur);
- if(k=='←'){if(ix>0)all[ix-1].focus();return}if(k=='→'){if(ix<all.length-1)all[ix+1].focus();else check(cur.dataset.p);return}
+ if(k=='←'){if(ix>0){markCur(all[ix-1]);all[ix-1].focus({preventScroll:true})}return}if(k=='→'){if(ix<all.length-1){markCur(all[ix+1]);all[ix+1].focus({preventScroll:true})}else check(cur.dataset.p);return}
  if(k=='⌫'){setVal(cur,cur.value.slice(0,-1));return}
  if(k=='.'&&cur.value.includes('.'))return;if(cur.value.length>=8)return;setVal(cur,cur.value+k)});
-document.addEventListener('focusin',e=>{if(e.target.matches('input.a')){cur=e.target;{const r=S.p[cur.dataset.p]=S.p[cur.dataset.p]||{};if(!r.t0){r.t0=Date.now();save()}}showPad();setTimeout(()=>{const r=cur.getBoundingClientRect();if(r.bottom>innerHeight-pad.offsetHeight-10)cur.scrollIntoView({block:'center',behavior:'smooth'})},60)}});
-document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElement?.matches?.('input.a'))hidePad()},120));
+document.addEventListener('focusin',e=>{if(e.target.matches('input.a')){markCur(e.target);{const r=S.p[cur.dataset.p]=S.p[cur.dataset.p]||{};if(!r.t0){r.t0=Date.now();save()}}showPad();setTimeout(()=>{const r=cur.getBoundingClientRect();if(r.bottom>innerHeight-pad.offsetHeight-10)cur.scrollIntoView({block:'center',behavior:'smooth'})},60)}});
+/* pad stays open while he types (iPad Safari can take focus away on each pad tap); it closes on a tap outside the pad and the answer boxes, on a right answer, or when the screen changes */
+document.addEventListener('pointerdown',e=>{if(pad.hidden)return;if(e.target.closest?.('#pad,input.a'))return;hidePad()},true);
 document.addEventListener('input',e=>{if(e.target.matches('input.a')){const c=e.target.value.replace(/[^0-9.]/g,'');setVal(e.target,c)}});
 document.addEventListener('keydown',e=>{if(e.target.matches?.('input.a')&&e.key=='Enter'){e.preventDefault();check(e.target.dataset.p)}
  if(e.key=='Escape'&&!document.getElementById('party').hidden)go('');
@@ -2628,5 +2630,5 @@ return{hit,miss,mount,party,home,deco,reset,state,lv,total,rev,revHit,revMiss,bo
 render();
 }
 </script>
-<!--pwa--><script>window.__WQ_H="10dec13d8ce9af1c";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+<!--pwa--><script>window.__WQ_H="36ff3232bf7b5f98";</script><script src="pwa.js" defer></script><!--/pwa--></body>
 </html>
