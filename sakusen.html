@@ -118,7 +118,7 @@ textarea{width:100%;height:130px;margin-top:10px;font:13px/1.6 ui-monospace,mono
 @media(max-width:1100px){.play .eq{font-size:20px!important}}
 
 /* ポイント チェック */
-.one{max-width:760px;margin:0 auto;padding:20px}.five i.r{color:var(--red)}.nozh .one .zh{display:none}
+.play #toast{bottom:104px}#fb .cen .sub{margin:14px 8px 0}#fb .cen .main{margin:0 8px}.us{font-size:15px;margin-top:4px;color:var(--c)}.one{max-width:760px;margin:0 auto;padding:20px}.five i.r{color:var(--red)}.nozh .one .zh{display:none}
 .one .ops .ng,.two #po .ng{text-decoration:none}#fb .cen{margin-bottom:20px}
 </style>
 <!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
@@ -692,7 +692,7 @@ TOOL.push(
  j:'底面の半径3cm、高さ5cmの 円すいです。体積を 求める式は どれ？',o:[{j:'3×3×3.14×5×{f:1/3}',ok:1},{j:'3×3×3.14×5',f:'それだと 円柱。円すいは 先が とがっているよ。',z:'那是圆柱，圆锥是尖的，要小。'},{j:'3×3×3.14×5×{f:1/2}',f:'2つでは なくて、円すい何ばい分の水で 円柱が いっぱいに なるかな。',z:'不是一半。想想几杯圆锥的水能装满圆柱。'},{j:'3×2×3.14×5×{f:1/3}',f:'3×2×3.14は 円周。底面積は 半径×半径だよ。',z:'3×2×3.14是圆周，底面积是半径×半径。'}],
  y:'円すいは、同じ底面・同じ高さの 円柱の {f:1/3}。',yz:'圆锥是同底同高圆柱的三分之一。'},
 {id:'t35',m:11,fig:net([400,40],215,160,215*160/360,{})+line([400,40+215*13/9],[400+215*4/9,40+215*13/9],{s:BLU})+T([330,118],'9cm',{f:26})+T([448,340],'4cm',{f:26,c:BLU})+dot([400,40+215*13/9],5,BLU),
- j:'円すいの 展開図です。{母線|ぼせん}9cm、底面の半径4cm。側面の おうぎ形の面積は？',o:[{j:'9×4×3.14',ok:1},{j:'4×4×3.14',f:'それは 底面の円の 面積だよ。',z:'那是底面圆的面积。'},{j:'9×9×3.14',f:'それだと 半径9cmの 円ぜんぶ。おうぎ形は その一部だよ。',z:'那是半径9cm的整个圆，扇形只是一部分。'},{j:'9×4×3.14×{f:1/3}',f:'{f:1/3}を かけるのは 体積の ときだよ。',z:'乘三分之一是求体积的时候。'}],
+ j:'円すいの 展開図です。{母線|ぼせん}（とがった先から 底面の ふちまでの 長さ）は 9cm、底面の半径は 4cm。側面の おうぎ形の面積は？',o:[{j:'9×4×3.14',ok:1},{j:'4×4×3.14',f:'それは 底面の円の 面積だよ。',z:'那是底面圆的面积。'},{j:'9×9×3.14',f:'それだと 半径9cmの 円ぜんぶ。おうぎ形は その一部だよ。',z:'那是半径9cm的整个圆，扇形只是一部分。'},{j:'9×4×3.14×{f:1/3}',f:'{f:1/3}を かけるのは 体積の ときだよ。',z:'乘三分之一是求体积的时候。'}],
  y:'円すいの側面積 ＝ 母線×半径×3.14。',yz:'圆锥侧面积＝母线×半径×3.14。'},
 {id:'t36',m:12,fig:axis(330,50,450)+bx(330,130,130,240,PNK,{w:4})+arc([330,90],70,-60,240,{s:RED,w:4}),
  j:'長方形を、直線ℓを軸に 1回転させると、どんな立体に なる？',o:[{j:'円柱',ok:1},{j:'直方体',f:'ぐるっと まわすから、横の面は 曲がった面に なるよ。',z:'转一圈，侧面会变成曲面。'},{j:'円すい',f:'上の辺も 同じ長さで まわる。先は とがらないよ。',z:'上面那条边也同样长地转，不会变尖。'},{j:'球',f:'球に なるのは 半円を まわした とき。',z:'半圆转一圈才是球。'}],
@@ -1557,12 +1557,12 @@ L('t34','円すいは 円柱の {f:1/3}','圆锥是圆柱的三分之一',[
 ['底面も 高さも 同じ、円すいと 円柱の 入れ物。円すいで 水を 入れてみよう。','底面和高都一样的圆锥杯和圆柱杯。用圆锥杯往圆柱里倒水。'],
 ['1ぱい、2はい、3ばい…','一杯、两杯、三杯……','','','',5200],
 ['[[ちょうど 3ばい]]で いっぱい！ だから 円すいは 円柱の {f:1/3}。','正好3杯就满了！所以圆锥是圆柱的三分之一。'],
-['なぜ 3ばい？ 立方体を 1つの頂点から 切ると、[[同じ形の 四角すいが 3つ]]！ 1つは {f:1/3}だね。','为什么是3杯？把正方体从一个顶点切开，正好是3个一样的四棱锥！一个就是三分之一。','','','',5200],
+['なぜ 3ばい？ 立方体を 1つの頂点から 切ると、[[同じ形の 四角すい（底面が 四角の、とがった立体）が 3つ]]！ 1つは {f:1/3}だね。','为什么是3杯？把正方体从一个顶点切开，正好是3个一样的四棱锥！一个就是三分之一。','','','',5200],
 ['底面が 円でも、水の 実験どおり {f:1/3}。だから 体積 ＝ [[底面積×高さ×{f:1/3}]]。半径6cm、高さ5cmなら、','底面是圆也一样，像倒水那样是三分之一。所以体积＝底面积×高×三分之一。半径6cm、高5cm时：','6×6×3.14×5×{f:1/3}=188.4']],
 (k,N,ok,t=1)=>{if(k==3)return GRID+py(Math.max(0,(t-.1)/.9))+(t>=1?T([400,100],'同じ形が 3つ',{f:36,b:900,c:RED}):'');const u=k==0?0:k==1?t*3:3,i=Math.min(2,u|0),f=u-i,cl=k==1?(f<.35?1:Math.max(0,1-(f-.35)/.65)):k==0?1:0,lv=k==0?0:k==1&&u<3?(i+Math.max(0,(f-.35)/.65))*4/3:4;return GRID+co(210,Math.cbrt(cl))+cy(500,lv)+(k==1&&f>.35&&t<1?arrow([310,150],[395,150],{s:BLU,w:7}):'')+(k>=1?T([355,75],`${k==1&&t<1?i+1:3}ばい目`,{f:36,b:900,c:RED}):'')+(k>=2?N(2,T([675,260],'円柱の',{f:28})+T([675,305],'3分の1',{f:34,c:RED,b:900})):'')});}
 {const a=[190,60],R=190,deg=120,n=24,r=R*deg/360,hw=Math.PI*R*deg/360,x0=520,fan=u=>Array.from({length:n},(_,i)=>{const w=deg/n,a0=-150+(i+.5)*w,up=i%2,e=ease(Math.max(0,Math.min(1,u*2-i/n))),q=[x0+(i+.5)*hw/n,up?90:90+R],a1=up?-90:90;let d=a1-a0;if(d>180)d-=360;if(d<-180)d+=360;const b=a0+d*e;return sect([lerp(a[0],q[0],e),lerp(a[1],q[1],e)],R,b-w/2,b+w/2,FIL[i%2],{w:2})}).join('');
 L('t35','円すいの 側面積','圆锥的侧面积',[
-['側面を 広げると おうぎ形。半径は 母線。弧は、組み立てると 底面を 1周するから [[底面の円周と 同じ]]。','侧面展开是扇形，半径就是母线。弧折起来正好绕底面一圈，所以和底面圆周一样长。'],
+['側面を 広げると おうぎ形。半径は 母線（とがった先から 底面の ふちまでの 線）。弧は、組み立てると 底面を 1周するから [[底面の円周と 同じ]]。','侧面展开是扇形，半径就是母线（从尖顶到底面边上的线）。弧折起来正好绕底面一圈，所以和底面圆周一样长。'],
 ['円の面積と 同じように、細く 切って ならべると… また [[長方形]]！','像求圆面积那样切成细条排起来……又是长方形！','','','',4200],
 ['たては 母線。よこは [[弧の 半分]]。','竖边是母线，横边是弧的一半。'],
 ['弧は 底面の円周（直径×3.14）。その半分だから、よこは [[底面の半径×3.14]]。','弧＝底面圆周（直径×3.14），它的一半就是底面半径×3.14。'],
@@ -1833,7 +1833,7 @@ Q('クラスの平均と 男子の平均が 分かっています。女子の平
 ['男子の 平均を、女子の 人数で わった 数','平均を さらに わっても、意味の ない 数に なるね。','平均再去除，得到的数没有意义。'],
 ['クラスで いちばん 高い 点','いちばん 高い 点は、どこにも 書いていないよ。','最高分哪里都没写。']],
 '女子の 合計が 出れば、人数で わって 平均に できる。','求出女生合计，除以人数就是平均。')),
-P('k8b',[1,2],
+P('k8b',[0,4,'t25'],
 Q('男子10人の平均は 60点、女子20人の平均は 90点。れんさんは「全体は まん中の 75点」と 言いました。どう思う？','男生10人平均60分，女生20人平均90分。れん说“全体就是中间的75分”。你觉得呢？','まちがい。人数の 多いほうに 近くなるはず',[
 ['正しい。平均どうしの 平均を とれば いい','女子は 男子の 2倍 いるよ。同じ重さで まぜて いいかな。','女生是男生的2倍，能当成一样重来混吗？'],
 ['正しい。グループが 2つだから、2で わる','わるのは、グループの数？ それとも 人の数？','要除的是组数，还是人数？'],
@@ -1870,11 +1870,11 @@ Q('L字の面を「底面」に えらんだね。どうして その面なの�
 ['ぜんぶの 面を くらべた 時に、いちばん 広い 面だから','広さは くらべなかったよ。見つける前に、何と 何を 見くらべた？','没有比大小。找到之前，比较了什么和什么？'],
 ['長さの 数が いちばん たくさん 書いてある 面だから','書いてある 数の 多さは 関係ないよ。','和写了多少个数没关系。']],
 '同じ形が つづいていれば、立てると 柱に なる。その形が 底面。','同样的形状一直延续，立起来就是柱体，那个形状就是底面。'),
-Q('底面が 見つかると、でこぼこの 立体でも 体積が 出せるね。どうして？','找到底面以后，凹凸的立体也能算体积。为什么？','同じ形の うすい板を 重ねた ものだと 考えられるから',[
-['底面は、いつも 長方形に なるから','L字や 円が 底面の 時も あったよ。','底面也有L形、圆的时候。'],
-['底面の 面積が、そのまま 体積に なるから','面積だけだと、どこまで 高いのか 分からないね。','只有面积，不知道有多高。'],
-['でこぼこの所を、なかった ことに できるから','へこんだ所を うめると、体積が 変わってしまうよ。','把凹的地方填上，体积就变了。']],
-'板 1まいの 大きさ × 重ねた 高さ。だから 底面積×高さ。','一块板的大小×叠起来的高度，所以是底面积×高。')),
+Q('はじめて 見る 立体が、横に たおれています。底面は どうやって 見つける？','一个没见过的立体横着放。怎么找底面？','同じ形・同じ大きさで 向かい合う 2つの面を さがす',[
+['いちばん 下に ある、ゆかに ついた 面を えらぶ','たおれて いるなら、底面は 横を 向いているかも しれないよ。','横着放的话，底面可能朝着旁边。'],
+['ぜんぶの面の 中で、いちばん 広い 面を えらぶ','さっきの 立体には、L字の面より 広い 面が あったよ。','刚才的立体里，有比L形更大的面。'],
+['たてと よこが はっきり 分かる、長方形の 面を えらぶ','L字や 円の 底面も あるよ。形の 名前では 決まらないね。','底面也有L形、圆的。不是由形状的名字决定的。']],
+'向かい合う 2つの面が 同じ形で、間が ずっと 同じ形なら 柱。立てて 考えれば いい。','两个相对的面形状一样，中间也一直是这个形状，就是柱体，立起来想就行。')),
 P('k10b',[9,10],
 Q('円柱が 2つ 重なっています。上を 向いた面を ぜんぶ 合わせると、どれと 同じ広さ？','两个圆柱叠在一起。把朝上的面全合起来，和哪个一样大？','大きいほうの 円 1つ',[
 ['大きい円と 小さい円、合わせて 2つ','大きい円の 上には、かくれて 見えない所が あるよ。','大圆上面有一块被盖住了，看不到。'],
@@ -1934,7 +1934,7 @@ Q('軸から はなれた 長方形を 回したら、まん中に 穴が あい
 y:'軸との 間に すき間が ある。そこが 穴。',yz:'和轴之间有空隙，那里就是洞。'})];}
 /* ---------- 第4回 ---------- */
 CHK[13]=[P('k13a',[2,4],
-Q('兄が 先に 出たのに、「弟が 出る 時こく」で 止めて 考えたね。そこで 止めると、何が 分かるの？','哥哥先出门，却停在“弟弟出门的时刻”来想。停在那里能知道什么？','2人が 同時に 動き始める時の、間の 長さ',[
+Q('兄が 先に 出たのに、「弟が 出る 時こく」で 止めて 考えたね。そこで 止めると、何が 分かるの？','哥哥先出门，却停在“弟弟出门的时刻”来想。停在那里能知道什么？','その時、2人が どれだけ はなれているか',[
 ['弟が 兄に 追いついて、ならぶ 場所','その時、弟は まだ 家。兄は ずっと 先に いたよ。','那时弟弟还在家，哥哥已经在很前面了。'],
 ['先に 出た兄が、駅に 着く 時こく','兄は まだ とちゅうを 歩いているよ。','哥哥还在半路上走着。'],
 ['弟の 自転車が 1分間に 進む 長さ','速さは 問題に 書いてあったね。','速度题目里就写着。']],
@@ -1957,18 +1957,18 @@ Q('1本の線に、場所と 時こくを 書いています。休けいの 間�
 'だから 同じ場所に、「着いた 時こく」と「出た 時こく」の 2つを 書く。','所以同一个地点要写“到达”和“出发”两个时刻。'))];
 {const g=graph({x0:200,y0:410,w:400,h:300,X:12,Y:20}),L=[[0,0],[4,14],[8,14],[11,20]];
 CHK[14]=[P('k14a',[2,3],
-Q('水を 入れている とちゅうで、グラフが おれたね。その時、水そうの 中では 何が 起きていた？','倒水的途中，图像折了一下。那时水箱里发生了什么？','水面が 段の 上まで 来て、広い所へ 出た',[
+Q('さっきの 水そうは、水を 入れている とちゅうで グラフが おれたね。その時、中では 何が 起きていた？','刚才那个水箱，倒水的途中图像折了一下。那时里面发生了什么？','水面が 段の 上まで 来て、広い所へ 出た',[
 ['じゃ口を しめて、水を 入れるのを 止めた','止めたら、そのあと 深さは ふえないはずだよ。','停了的话，后面深度就不会再增加了。'],
 ['水そうが いちばん 上まで いっぱいに なった','おれたあとも、まだ 深くなっていたね。','折了以后，还在变深呢。'],
 ['じゃ口を もっと ひらいて、入れる 水を ふやした','入れる 水は、ずっと 毎分 同じ量だったよ。','倒进去的水一直是每分钟一样多。']],
 '広い所に 出ると、同じ量の 水でも 深さが ゆっくり ふえる。だから おれる。','到了宽的地方，同样多的水，深度增加得慢，所以图像会折。'),
-Q('おれ目の あと、線の かたむきが ゆるやかに なったのは なぜ？','折点之后，线变平缓了。为什么？','底面積が 広くなって、深さが ふえにくくなったから',[
+Q('さっきの グラフ。おれ目の あと、線の かたむきが ゆるやかに なったのは なぜ？','刚才的图像，折点之后线变平缓了。为什么？','底面積が 広くなって、深さが ふえにくくなったから',[
 ['水そうの 下から、水が 少しずつ もれていたから','もれている 話は なかったよ。水そうの 形を 思い出そう。','没有说漏水。想想水箱的形状。'],
 ['水が たまって 重くなり、ふえにくくなったから','重さで ふえ方は 変わらないよ。','重量不影响增加的快慢。'],
 ['とちゅうから、入れる 水を 少なくしたから','入れる 水は、毎分 同じ量だったね。','每分钟倒的水是一样多的。']],
 '同じ量の 水を、広い所に 広げると うすくなる。','同样多的水铺在宽的地方，就薄了。')),
 P('k14b',[10,11],
-Q('しきりの ある 水そうの、左の 深さの グラフです。赤い所の 間、入れた 水は どこへ 行っていた？','这是有隔板的水箱左边的深度图像。红色那段时间，倒进去的水去哪里了？','しきりの 向こうがわ',[
+Q('しきりの ある 水そうの 左がわに、毎分 同じ量の 水を 入れつづけました。左の 深さの グラフです。赤い所の 間、水は どこへ 行っていた？','往有隔板的水箱左边一直倒水，每分钟一样多。这是左边深度的图像。红色那段时间，水去哪里了？','しきりの 向こうがわ',[
 ['どこにも 行かない。水は 止まっていた','水は 毎分 同じ量、ずっと 入っていたよ。','水一直在每分钟一样多地倒进来。'],
 ['左がわに たまり つづけていた','左に たまるなら、左の 深さは ふえるはず。','要是留在左边，左边的深度应该增加。'],
 ['水そうの 外へ こぼれていた','そのあと、また 深くなり始めたね。こぼれていたら？','后来又开始变深了。要是洒出去了，会这样吗？']],
@@ -1979,6 +1979,99 @@ Q('平らな所が 終わって、左の 深さが また ふえ始めました�
 ['水は 1てきも 入っていない','平らだった 間、水は どこへ 行っていた？','平的那段时间，水去哪里了？']],
 '両方が しきりの 高さに そろうと、左右 いっしょに 深くなる。','两边都到隔板的高度以后，就一起变深。'))];}
 }
+
+/* checks after the short lessons of the 早見表 that the book needs most and that are easy to get wrong */
+const CHX={};
+{const Q=(j,z,ok,ng,y,yz)=>({j,z,o:[{j:ok,ok:1},...ng.map(([j,f,z])=>({j,f,z}))],y,yz}),P=(id,a,b,n,...v)=>CHX[id]={id:id+'c',n,s:[a,b,id],v};
+P('x12',1,2,'半圆等分是180°',
+Q('半円を 5等分した時、360°では なくて 180°を 分けたね。どうして？','把半圆5等分时，分的是180°而不是360°。为什么？','半円の 中心の まわりは、まっすぐで 180°だから',[
+['三角形の 3つの角の和が、いつも 180°だから','それも 180°だけれど、分けたのは 中心の まわりだったね。','那个也是180°，可是刚才分的是圆心周围。'],
+['5で ちょうど わり切れる 数に したかったから','360も 5で わり切れるよ。わけは 図の形に あるんだ。','360也能被5整除，原因在图的形状里。'],
+['図の 角アが、90°より 小さかったから','角アの 大きさは 関係ないよ。中心の まわりを 見よう。','和角ア的大小没关系，看看圆心周围。']],
+'半円の 直径は まっすぐ。だから 中心の まわりは 180°。','半圆的直径是一条直线，所以圆心周围是180°。'),
+Q('円の まわりを ぐるっと 1周 等分する時と、半円だけを 等分する時。中心で 分ける 角度は？','把整个圆等分，和只把半圆等分，在圆心处要分的角度各是多少？','1周なら 360°、半円なら 180°',[
+['1周でも 半円でも 360°','半円は、中心の まわりを どこまで 回る？','半圆绕圆心转到哪里为止？'],
+['1周でも 半円でも 180°','円を 1周すると、中心の まわりは 何度かな。','绕圆一圈，圆心周围是多少度？'],
+['1周なら 180°、半円なら 90°','まっすぐな 線の上の 角は、何度だった？','一条直线上的角是多少度？']],
+'半円は 円の 半分。中心の角も 半分に なる。','半圆是圆的一半，圆心角也是一半。'));
+P('x31',1,3,'为什么减720°',
+Q('三角形 5つの 角を ぜんぶ たしたあと、360°を 2回 ひいたね。どうして 2回？','把5个三角形的角加起来以后，减了2次360°。为什么是2次？','いらない角×が、まん中の形の まわりに 2周分 あるから',[
+['どの 三角形も、2回ずつ 数えてしまったから','三角形は 5つ。1つずつしか たしていないよ。','三角形是5个，每个只加了一次。'],
+['まん中の 形が、たまたま 五角形だったから','六角形でも 七角形でも、やり方は 同じだったよ。','六边形、七边形也是一样的做法。'],
+['ひくと、答えが ちょうど いい 数に なるから','数あわせでは ないよ。×は、まん中の形の 何の角だった？','不是凑数。×是中间那个形状的什么角？']],
+'三角形 1つに ×が 2つずつ。どれも まん中の形の 外側の角で、合わせて 2周分。','每个三角形有2个×，都是中间形状的外角，合起来是2圈。'),
+Q('まん中が 六角形で、まわりに 三角形が 6つ ある 図に なりました。ひく 角度は？','图变成中间是六边形，周围有6个三角形。要减的角度会怎样？','720°のまま 変わらない',[
+['三角形が ふえた分だけ、大きくなる','外側の角の 和は、何角形でも 何度だった？','外角的和，不管几边形都是多少度？'],
+['六角形の 内側の角の 和に なる','×は まん中の形の 内側？ それとも 外側？','×在中间形状的里面还是外面？'],
+['1周分の 360°だけに なる','×は、まん中の形の かど 1つに いくつ あった？','中间形状的每个角旁边有几个×？']],
+'外側の角の和は、何角形でも 360°。それが 2周分だから。','外角的和不管几边形都是360°，有2圈。'));
+P('y62',1,3,'消掉后把“一整块”用到别的句子',
+Q('ペンを 消すと「ノート1と けしゴム1で 240円」が のこったね。この 240円を どう 使った？','消掉笔以后，剩下“1本笔记本和1块橡皮共240日元”。这240日元怎么用的？','3つ目の文の 中に ある、同じ かたまりを ひいた',[
+['2で わって、ノートも けしゴムも 120円に した','ノートと けしゴムが 同じ ねだんとは かぎらないよ。','笔记本和橡皮不一定一样贵。'],
+['ペンの 入っている文に、もう一度 たした','せっかく 消した ペンが、また 出てきてしまうね。','好不容易消掉的笔又出来了。'],
+['使わないで、3つ目の文だけを 見て といた','3つ目の文にも、まだ 2しゅるい 入っているよ。','第三句里还有两种东西呢。']],
+'3つ目の文から かたまりを ひくと、ノートだけが のこる。','从第三句里减掉这一整块，就只剩笔记本了。'),
+Q('「りんご1個と なし1個で 300円」と 分かりました。1個ずつの ねだんは まだです。つぎに どうする？','知道了“1个苹果和1个梨共300日元”，但各自的价钱还不知道。接下来怎么办？','りんごと なしの 組が 入っている、ほかの文を さがす',[
+['300÷2で、どちらも 150円と 考える','りんごと なしが 同じ ねだんだと、どこかに 書いてある？','哪里写着苹果和梨一样贵吗？'],
+['ここで あきらめて、べつの 作戦に かえる','300円の かたまりの ままでも、まだ 使えるよ。','300日元这一整块还能用呢。'],
+['300円に なる ねだんを、1つずつ ためしていく','何通りも あって、どれが 本当か 分からないね。','有好多种可能，不知道哪个是真的。']],
+'1個ずつ 分からなくても、かたまりの まま ほかの文で 使える。','不知道单价也没关系，整块拿到别的句子里用。'));
+P('y82',1,4,'把差的部分从合计里去掉',
+Q('女子の「6点×10人分」を 合計から ひいたね。ひくと、どうなる？','从合计里减掉了女生的“6分×10人”。减掉以后会怎样？','30人 みんなが、男子の 平均点に そろう',[
+['女子の 点が、ぜんぶ 合計から なくなる','ひいたのは 1人 6点だけ。のこりの 点は？','每人只减了6分，剩下的分数呢？'],
+['男子と 女子の 人数が、同じ 数に なる','人数は 変わらないよ。変わったのは 点。','人数没变，变的是分数。'],
+['クラスで いちばん 低い 点が 分かる','ひとりひとりの 点は、出てこなかったね。','没有出现每个人的分数。']],
+'女子の 多い分を 取ると、みんな 男子と 同じ。だから 30人で わると 男子の 平均。','去掉女生多的部分，大家就和男生一样了，所以除以30就是男生的平均。'),
+Q('入館料は、大人が 子どもより 100円 高いです。みんな 子どもだと 考えると、代金の 合計は どうなる？','门票大人比小孩贵100日元。假设全都是小孩，总价会怎样？','大人の 人数 × 100円だけ へる',[
+['100円だけ へる','大人が 何人も いたら？','如果有好几个大人呢？'],
+['子どもの 人数 × 100円だけ へる','100円 高いのは どっちだった？','贵100日元的是哪一种？'],
+['大人の 人数 × 100円だけ ふえる','大人を 子どもに かえると、代金は 高くなる？ 安くなる？','把大人换成小孩，会变贵还是变便宜？']],
+'差の分を 人数分 動かすと、みんな 同じに そろう。','把差的部分按人数去掉，大家就一样了。'));
+P('z31',1,4,'转180°要加切面',
+Q('180°だけ 回した 立体の 表面積です。円柱の 表面積を 半分に しただけでは 足りません。足りないのは？','只转180°的立体的表面积。只把圆柱的表面积除以2还不够，少了什么？','まん中の 長方形の 面',[
+['上の 半円の 面','上の円の 半分は、もう 入っているよ。','上面那个圆的一半已经算进去了。'],
+['下の 半円の 面','下の円も、半分が ちゃんと 入っているね。','下面的圆也有一半算进去了。'],
+['曲がった 側面','側面も 半分 入っているよ。円柱には なかった 面は？','侧面也算了一半。圆柱原来没有的面是哪个？']],
+'切り口は、円柱の 時には 表面では なかった。だから 新しく たす。','切面在圆柱的时候不是表面，所以要另外加上。'),
+Q('丸い スイカを、まん中で 半分に 切りました。その 半分の 表面は？','把圆西瓜从中间切成两半。其中一半的表面是什么？','皮の 半分と、赤い 切り口',[
+['皮の 半分だけ','切った 所も さわれるよね。','切开的地方也摸得到。'],
+['切る前と 同じ、皮 ぜんぶ','反対がわの 皮は、もう 1つの ほうに あるよ。','另一边的皮在另一半上。'],
+['赤い 切り口だけ','外がわは、何で できている？','外面是什么？']],
+'切ると、切り口が 新しい 表面に なる。立体でも 同じ。','一切开，切面就成了新的表面，立体也一样。'));
+P('z32',2,5,'有洞时内侧也是表面',
+Q('まん中に 穴が あいた 立体の 表面積です。立っている かべの うち、どれを 入れる？','中间有洞的立体的表面积。竖着的壁要算哪些？','外側の かべと、穴の 中の かべ',[
+['外側の かべだけ','穴に 手を 入れると、何に さわる？','把手伸进洞里，会摸到什么？'],
+['穴の 中の かべだけ','外から さわれる 所も 表面だよ。','外面摸得到的地方也是表面。'],
+['外側の かべから、穴の 中の かべを ひいた分','ひき算を したのは、上と下の 平らな 面だったね。','做减法的是上下两个平的面。']],
+'さわれる 所は、ぜんぶ 表面。穴の 中も わすれない。','摸得到的地方都是表面，洞里面也别忘了。'),
+Q('紙の 筒を、えのぐの 水に まるごと しずめました。色が つくのは どこ？','把一个纸筒整个浸到颜料水里。哪些地方会染上颜色？','外側と 内側と、上下の ふち',[
+['外側と、上下の ふち','えのぐの 水は、どこまで 入ってくるかな。','颜料水会流到哪里？'],
+['外側だけ','上から 見える、輪の 形の 所は？','从上面看到的环形部分呢？'],
+['内側と、上下の ふち','外側も 水に ついているよ。','外面也泡在水里。']],
+'色が つく所が 表面。内側も 表面積に 入れる。','染上颜色的地方就是表面，里面也要算进表面积。'));
+P('w21',1,4,'追上时走的路一样长',
+Q('兄が 姉を 追いこした 所で 考えたね。家を 出てから そこまでで、2人が 同じなのは？','我们在哥哥超过姐姐的地方想。从出门到那里，两个人一样的是什么？','進んだ 道のり',[
+['かかった 時間','2人が 家を 出た 時こくは、同じだった？','两个人出门的时刻一样吗？'],
+['進む 速さ','速さが 同じだったら、追いつけるかな。','速度一样的话，追得上吗？'],
+['家を 出た 時こく','兄は、姉より あとに 出たね。','哥哥比姐姐晚出门。']],
+'同じ 家から 同じ 場所まで。だから 道のりは 同じで、時間と 速さが ちがう。','从同一个家到同一个地方，所以路程一样，时间和速度不同。'),
+Q('同じ 道のりを、兄は 姉の 半分の 時間で 進みました。兄の 速さは？','同样的路，哥哥只用了姐姐一半的时间。哥哥的速度是？','姉の 2倍',[
+['姉の 半分','早く 着くのは、速い人？ おそい人？','先到的是快的人还是慢的人？'],
+['姉と 同じ','同じ 速さなら、かかる 時間も 同じに なるよ。','速度一样，用的时间也会一样。'],
+['道のりが ないと 分からない','道のりは 2人とも 同じ。1kmだったら、と 考えてみよう。','两个人的路程一样，假设是1km想想看。']],
+'半分の 時間で すむのは、1分に 2倍 進むから。','只用一半时间，是因为每分钟走2倍远。'));
+P('w32',1,1,'图像折的两种原因',
+Q('段も しきりも ない、まっすぐな 水そうです。グラフが とちゅうで おれました。何が 変わった？','没有台阶也没有隔板的直水箱，图像中途折了。什么变了？','1分間に 入れる 水の 量',[
+['水そうの 底の 広さ','段が ないから、下から 上まで 同じ 広さだよ。','没有台阶，从下到上一样大。'],
+['水そうの 奥行き','まっすぐな 水そうだから、奥行きも ずっと 同じだね。','水箱是直的，深处的长度也一直一样。'],
+['時間の 進み方','時計は いつも 同じ 速さで 進むよ。','时钟总是走得一样快。']],
+'水そうの 形が 同じなら、理由は 入れる 水の ほう。','水箱形状没变，原因就在倒进去的水。'),
+Q('入れる 水は ずっと 毎分 同じ量なのに、グラフが おれました。何が 変わった？','倒的水一直每分钟一样多，图像却折了。什么变了？','水が 広がる 所の 広さ',[
+['じゃ口の 開き方','入れる 量は、ずっと 同じだったね。','倒的水量一直一样。'],
+['水 1Lの 重さ','水の 重さは、とちゅうで 変わらないよ。','水的重量中途不会变。'],
+['1分間の 長さ','時計は いつも 同じ 速さで 進むよ。','时钟总是走得一样快。']],
+'入れる 水が 同じなら、理由は 水そうの 形の ほう。','倒的水一样，原因就在水箱的形状。'));
+}
 </script>
 <script>
 {
@@ -1987,9 +2080,10 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,KEY='sakusen-v
 const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 /* ---------- record: this browser first, the page's own database when it is there; newest wins ---------- */
 const HUB=!!window.WQ; /* true in the copy on GitHub Pages: no database, link back to the quest home */
-const NEW=()=>({tool:{},tool0:{},les:{},card:{},cs:{},chk:{},four:0,fours:{},ex:{},cue:{},pick:{},runs:[],zh:0,free:0,at:0});
+const NEW=()=>({tool:{},tool0:{},les:{},card:{},cs:{},chk:{},pos:{},four:0,fours:{},ex:{},cue:{},pick:{},runs:[],zh:0,free:0,at:0});
 /* the four 回 of the notebook: moves, moves offered in the picker, cards, tools, questions. four (第1回) and fours{2,3,4} keep old records valid */
 const BOOK={1:{bm:13,min:12,t:'平面図形',z:'平面图形',m:[1,2,3,4,5]},2:{bm:7,min:10,t:'和と差の文章題',z:'和差应用题',m:[6,7,8,9]},3:{bm:9,min:10,t:'立体図形',z:'立体图形',m:[10,11,12]},4:{bm:9,min:9,t:'変化とグラフ',z:'速度和图像',m:[13,14],pm:[9,13,14]}};
+CARD.forEach(c=>c.pid='c'+c.m);for(const k in FOURS)FOURS[k].pid='F'+k;TOOL.forEach(t=>{if(LES[t.id])LES[t.id].steps.at(-1).u=t.m});
 const kaiOf=m=>+Object.keys(BOOK).find(k=>BOOK[k].m.includes(m));
 for(const k in BOOK){const b=BOOK[k];b.pm=b.pm||b.m;b.c=b.m.map(m=>CARD.find(c=>c.m==m));b.tl=BORD[k].map(id=>TOOL.find(t=>t.id==id));b.q=QZ.filter(q=>(q.k||kaiOf(q.m))==k);b.ex=EX[k]}
 let K=1;const B=()=>BOOK[K];
@@ -2029,9 +2123,9 @@ function kai(k){if(k)K=+k;top0('kai');const b=B(),o=openP(),n=b.q.length,row=(go
  <h2 class="ph">まず きほん${toolN()==b.tl.length?'<i>できた</i>':''}</h2>${Z('每个基础先答一题，再看动画讲为什么是这样。每回做一次就好，想不起来时随时能再看。不用赶时间，可以分几天看。')}
  ${row('base','きほん チェック',`${b.tl.length}問。答えたら、「なぜ そうなるか」の 動く せつめいを 見よう。いそがなくて いいよ`,b.tl.some(t=>S.tool[t.id]?.ok)?`${toolN()}/${b.tl.length}`:'はじめる')}
  <h2 class="ph">授業の前に 見る</h2>${Z('上课前看这三样。每招看完马上有两个小问题，确认真的看懂了，不用计算。')}
- <div class="row five"><strong><u>1</u>${b.m.length}つの作戦</strong><div>${b.c.map(c=>`<button data-go="card:${c.m}" class="${S.card[c.m]?'ok':''}">${icon(c.m)}<b>${MOVE[c.m].n.replace(' ','<br>')}</b>${Z(MOVE[c.m].zn)}<i${later(c.m)?' class="r"':''}>${S.card[c.m]?later(c.m)?'もう一度':todo(c.m).length?'見た':'できた':''}</i></button>`).join('')}</div></div>
+ <div class="row five"><strong><u>1</u>${b.m.length}つの作戦</strong><div>${b.c.map(c=>`<button data-go="card:${c.m}" class="${S.card[c.m]?'ok':''}">${icon(c.m)}<b>${MOVE[c.m].n.replace(' ','<br>')}</b>${Z(MOVE[c.m].zn)}<i${later(c.m)?' class="r"':''}>${S.pos?.[c.pid]?'つづき':S.card[c.m]?later(c.m)?'もう一度':todo(c.m).length?'見た':'できた':''}</i></button>`).join('')}</div></div>
  ${cardN()?row('chk','ポイント チェック',ptN()==ptAll()?'ぜんぶ 分かったね。もう一度 ためしても いいよ':'「なぜ」と「いつ使う」が 言えるかな。計算は なし。まだの ところだけ 出るよ',`${ptN()}/${ptAll()}`):''}
- ${row('four','<u>2</u>'+FQ,'どの問題でも 自分に きくこと',fourOk()?'見た':'')}
+ ${row('four','<u>2</u>'+FQ,'どの問題でも 自分に きくこと',S.pos?.['F'+K]?'つづき':fourOk()?'見た':'')}
  ${row('sum','<u>3</u>早見表','合図と はじめの一歩を 1まいに。問題を とく時も ひらいて いいよ',`${b.ex.length}つの 形つき`)}
  <h2 class="ph">時間が ある日に ためす</h2>${Z('有空的时候再练，不用都放在课前。')}
  ${row('cue','合図さがし','図だけを 見て、合図を すばやく 見つける',cueN()?`${cueN()}/${b.m.length}`:'はじめる')}
@@ -2073,39 +2167,39 @@ const crop=()=>$$('.he svg').forEach(v=>{const g=v.getBBox(),p=14;if(g.width)v.s
 
 /* ---------- step player: move cards and 4つの質問 ---------- */
 let G0=null,RAF=0;
-function play(o,end,label,to,sv){top0('play');G0=sv||{o,k:0,ok:{},end,label,to};app.innerHTML=head(o.t,'',to)+`<main class="two"><div class="fig" id="stage"></div><div class="txt"><div id="lines"></div></div></main><footer class="ft"><button class="sub" id="bk">もどる</button><button class="main" id="nx"></button></footer>`;$('#bk').onclick=()=>{if(G0.k){G0.k--;step(false)}};$('#nx').onclick=()=>{if(G0.k<o.steps.length-1){G0.k++;step(true)}else end()};step(!sv)}
+function play(o,end,label,to,sv){top0('play');const at=S.pos?.[o.pid];if(!sv&&at>0&&at<o.steps.length){sv={o,k:at,ok:Object.fromEntries(o.steps.slice(0,at).map((x,i)=>[i,1])),end,label,to};toast('さっきの つづきからだよ')}G0=sv||{o,k:0,ok:{},end,label,to};app.innerHTML=head(o.t,'',to)+`<main class="two"><div class="fig" id="stage"></div><div class="txt"><div id="lines"></div></div></main><footer class="ft"><button class="sub" id="bk">もどる</button><button class="main" id="nx"></button></footer>`;$('#bk').onclick=()=>{if(G0.k){G0.k--;step(false)}};$('#nx').onclick=()=>{if(G0.k<o.steps.length-1){G0.k++;step(true)}else{if(o.pid){S.pos={...S.pos,[o.pid]:0};save()}end()}};step(!sv)}
 const isOk=()=>!G0.o.steps[G0.k].ask||G0.ok[G0.k];
 function paint(fresh){cancelAnimationFrame(RAF);const o=G0.o,x=o.steps[G0.k],k=x.d??G0.k,al=PLAIN(x.j),N=(n,s,c='in')=>k<n?'':k==n&&fresh?G(c,s):s,put=(t,M)=>$('#stage').innerHTML=SVG(o.draw(k,M,!!G0.ok[G0.k],t),undefined,al);
  if(!x.ms||!fresh||calm){put(1,N);if(x.ms)replay();return}
  const N1=(n,s)=>k<n?'':s,g=G0;let t0=0;const f=now=>{if(G0!==g||G0.o.steps[G0.k]!=x||!$('#stage'))return;t0=t0||now;const t=Math.min(1,(now-t0)/x.ms);if(t<1){put(t,N1);RAF=requestAnimationFrame(f)}else{put(1,N);replay()}};put(0,N1);RAF=requestAnimationFrame(f)}
 /* a moving step can be watched again */
 const replay=()=>{if(calm)return;$('#stage').insertAdjacentHTML('beforeend','<button class="again" id="ag">もう一度 見る</button>');$('#ag').onclick=()=>paint(true)};
-const lineH=(x,now,n)=>`<div class="ln${now?' now':''}${x.p?' pt':''}${x.h?' hq':''}">${x.p?'<em>ポイント</em>':x.h?`<em>${x.h}つ目</em>`:''}<p>${RB(x.j)}</p>${Z(x.z)}${x.ask&&now&&!G0.ok[n]?'<div id="bx"></div>':''}${x.ask&&G0.ok[n]?`<div class="yes"><p>${RB(x.y)}</p>${Z(x.yz)}</div>`:''}${x.e?`<p class="eq">${EQ(x.e)}</p>`:''}${x.b&&now&&(!x.ask||G0.ok[n])?`<button class="wy" data-go="why:${x.b}">なぜ？ きほんを 見る</button>`:''}${x.c?`<div class="ck"><em>たしかめ</em><p>${RB(x.c)}</p>${Z(x.cz)}</div>`:''}${x.w?`<div class="ck wd"><em>なぜ？ ひとことで</em><p>${RB(x.w)}</p>${Z(x.wz)}</div>`:''}</div>`;
-function step(fresh){const o=G0.o,k=G0.k;paint(fresh);$('#lines').innerHTML=o.steps.slice(0,k+1).map((x,n)=>lineH(x,n==k,n)).join('');foot();
+const lineH=(x,now,n)=>`<div class="ln${now?' now':''}${x.p?' pt':''}${x.h?' hq':''}">${x.p?'<em>ポイント</em>':x.h?`<em>${x.h}つ目</em>`:''}<p>${RB(x.j)}</p>${Z(x.z)}${x.ask&&now&&!G0.ok[n]?'<div id="bx"></div>':''}${x.ask&&G0.ok[n]?`<div class="yes"><p>${RB(x.y)}</p>${Z(x.yz)}</div>`:''}${x.e?`<p class="eq">${EQ(x.e)}</p>`:''}${x.b&&now&&(!x.ask||G0.ok[n])?`<button class="wy" data-go="why:${x.b}">なぜ？ きほんを 見る</button>`:''}${x.c?`<div class="ck"><em>たしかめ</em><p>${RB(x.c)}</p>${Z(x.cz)}</div>`:''}${x.w?`<div class="ck wd"><em>なぜ？ ひとことで</em><p>${RB(x.w)}</p>${Z(x.wz)}${x.u?`<p class="us">作戦「${MOVE[x.u].n}」で 使うよ</p>`:''}</div>`:''}</div>`;
+function step(fresh){const o=G0.o,k=G0.k;if(o.pid&&(S.pos?.[o.pid]||0)!=k){S.pos={...S.pos,[o.pid]:k};save()}paint(fresh);$('#lines').innerHTML=o.steps.slice(0,k+1).map((x,n)=>lineH(x,n==k,n)).join('');foot();
  if($('#bx'))ask($('#bx'),o.steps[k].ask,()=>{G0.ok[k]=1;paint(true);$('#lines').lastElementChild.outerHTML=lineH(o.steps[k],true,k);foot();const x=$('.txt');x.scrollTo({top:x.scrollHeight,behavior:calm?'auto':'smooth'})});
  const x=$('.txt');x.scrollTo({top:x.scrollHeight,behavior:calm||!fresh?'auto':'smooth'})}
 function foot(){const n=$('#nx'),l=G0.k==G0.o.steps.length-1;n.disabled=!isOk();n.textContent=!isOk()?'えらんでみよう':l?G0.label:'つぎへ';$('#bk').disabled=!G0.k;$('.cnt').textContent=`${G0.k+1}/${G0.o.steps.length}`}
 let back='kai';const ret=()=>back=='sum'?['早見表へ',sum]:['この回の ページへ',()=>kai()];
 function card(m){K=kaiOf(m);back=view=='sum'?'sum':'kai';const c=CARD.find(c=>c.m==m),b=B(),nx=b.c.find(c=>c.m!=m&&!S.card[c.m]),fin=S.card[m]&&!nx,L=todo(m).map(p=>({m,p})),t0=Date.now();
  const lab=fin?ret()[0]:nx?`つぎの作戦「${MOVE[nx.m].n}」へ`:'4つのしつもんへ',next=()=>fin?ret()[1]():nx?card(nx.m):four();
- play(c,()=>{S.card[m]=1;if(!S.cs?.[m])S.cs={...S.cs,[m]:Math.round((Date.now()-t0)/1000)};save();L.length?chk(L,lab,next):next()},L.length?'ポイント チェックへ':lab,back)}
+ play(c,()=>{S.card[m]=1;if(!S.cs?.[m])S.cs={...S.cs,[m]:Math.round((Date.now()-t0)/1000)};save();L.length?chk(L,lab,next,!fin):next()},L.length?'ポイント チェックへ':lab,back)}
 /* ---------- ポイント チェック: right after a move, two points without calculation. A miss → that part of the explanation again → the same point asked another way; a second miss → the reason in plain words, go on, asked again later ---------- */
 const ptOk=p=>S.chk?.[p.id]?.ok>0,todo=m=>CHK[m].filter(p=>!ptOk(p)),later=m=>CHK[m].some(p=>S.chk?.[p.id]?.ok==-1),ptN=(b=B())=>b.m.flatMap(m=>CHK[m]).filter(ptOk).length,ptAll=(b=B())=>b.m.length*2;
 let CH=null;
-function chk(L,label,end){if(!L){const b=B(),A=b.m.filter(m=>S.card[m]).flatMap(m=>CHK[m].map(p=>({m,p}))),T=A.filter(x=>!ptOk(x.p));L=T.length?T:A;label='この回の ページへ';end=()=>kai()}CH={L,i:0,label,end};point(0)}
+function chk(L,label,end,stop,to='kai'){if(!L){const b=B(),A=b.m.filter(m=>S.card[m]).flatMap(m=>CHK[m].map(p=>({m,p}))),T=A.filter(x=>!ptOk(x.p));L=T.length?T:A;label='この回の ページへ';end=()=>kai()}CH={L,i:0,label,end,stop,to};point(0)}
 function point(v){top0('chk');const {m,p}=CH.L[CH.i],q=p.v[v],n=CH.L.length,O=mix(q.o),last=CH.i==n-1;
  const op=O.map((x,i)=>q.pic?`<button data-o="${i}" aria-label="${x.j}">${SVG(x.g,'0 0 200 200',x.j)}</button>`:`<button data-o="${i}">${RB(x.j)}</button>`).join('');
  const T=`<p class="lead">${v?'べつの 聞き方で、もう一度':`作戦「${MOVE[m].n}」`}</p><p class="qt">${RB(q.j)}</p>${Z(q.z)}<div class="${q.pic?'minis':'ops'}" id="po">${op}</div><div id="fb"></div>`;
- app.innerHTML=head('ポイント チェック',`${CH.i+1}/${n}`)+(q.fig?`<main class="two"><div class="fig">${SVG(GRID+q.fig,undefined,PLAIN(q.j))}</div><div class="txt">${T}</div></main>`:`<main class="${q.pic?'cues':'one'}">${T}</main>`);
- const bs=$$('#po button'),nx=(l,f)=>{$('#fb').insertAdjacentHTML('beforeend',`<p class="cen"><button class="main" id="nx">${l}</button></p>`);$('#nx').onclick=f;see($('#fb'))},go1=()=>last?CH.end():(CH.i++,point(0));
+ app.innerHTML=head('ポイント チェック',`${CH.i+1}/${n}`,CH.to)+(q.fig?`<main class="two"><div class="fig">${SVG(GRID+q.fig,undefined,PLAIN(q.j))}</div><div class="txt">${T}</div></main>`:`<main class="${q.pic?'cues':'one'}">${T}</main>`);
+ const bs=$$('#po button'),nx=(l,f)=>{$('#fb').insertAdjacentHTML('beforeend',`<p class="cen"><button class="main" id="nx">${l}</button></p>`);$('#nx').onclick=f;if(last&&CH.stop&&f==go1)$('#nx').insertAdjacentHTML('afterend',' <button class="sub" data-go="kai">きょうは ここまで</button>');see($('#fb'))},go1=()=>last?CH.end():(CH.i++,point(0));
  bs.forEach((b,i)=>b.onclick=()=>{const x=O[i],o=S.chk?.[p.id]||{a:[]};bs.forEach(y=>y.disabled=true);b.classList.add(x.ok?'okk':'ng');
   S.chk={...S.chk,[p.id]:{a:[...o.a,(x.ok?'○ ':'× ')+PLAIN(x.j)].slice(0,30),ok:x.ok?v+1:v?-1:0,at:Date.now()}};save();
   const no=x.ok?'':`<div class="no"><p>${RB(x.f)}</p>${Z(x.z)}</div>`,y=t=>`<div class="why"><b>${t}</b><p>${RB(q.y)}</p>${Z(q.yz)}</div>`;
   if(x.ok){$('#fb').innerHTML=y(v?'分かったね！':'そのとおり！');return nx(last?CH.label:'つぎの チェックへ',go1)}
   if(!v){$('#fb').innerHTML=no;return nx('せつめいを もう一度 見る',()=>part(m,p))}
-  bs[O.findIndex(x=>x.ok)].classList.add('okk');$('#fb').innerHTML=no+y('わけは こうだよ')+`<p class="note">だいじょうぶ、先へ 進もう。ここは、あとで「ポイント チェック」で もう一度 たしかめよう。</p>${Z('没关系，先往下看。以后点「ポイント チェック」再确认这一点。')}`;nx(last?CH.label:'つぎの チェックへ',go1)})}
+  bs[O.findIndex(x=>x.ok)].classList.add('okk');$('#fb').innerHTML=no+y('わけは こうだよ')+`<p class="note">だいじょうぶ、先へ 進もう。${CH.to=='sum'?'この形は、早見表で いつでも また 見られるよ。':'ここは、あとで「ポイント チェック」で もう一度 たしかめよう。'}</p>${Z(CH.to=='sum'?'没关系。这个形状随时可以在早見表里再看。':'没关系，先往下看。以后点「ポイント チェック」再确认这一点。')}`;nx(last?CH.label:'つぎの チェックへ',go1)})}
 /* only the steps of the card that explain this point */
-function part(m,p){const c=CARD.find(c=>c.m==m),[a,b]=p.s;play({t:c.t,draw:c.draw,steps:c.steps.slice(a,b+1).map((x,i)=>({...x,d:x.d??a+i}))},()=>point(1),'べつの 聞き方で もう一度','kai')}
+function part(m,p){const [a,b,id]=p.s,c=id?LES[id]||Object.values(EX).flat().find(e=>e.id==id):CARD.find(c=>c.m==m);play({t:c.t,draw:c.draw,steps:c.steps.slice(a,b+1).map((x,i)=>({...x,d:x.d??a+i}))},()=>point(1),'べつの 聞き方で もう一度',CH.to)}
 const four=()=>play(FOURS[K],()=>{setFour();save();sum()},'早見表へ');
 /* ---------- 早見表: every cue of this 回 and its first step on one screen; open it while solving ---------- */
 function sum(){const fr=view=='play'||view=='chk';top0('sum');const b=B(),x=SUM[K];
@@ -2114,7 +2208,7 @@ function sum(){const fr=view=='play'||view=='chk';top0('sum');const b=B(),x=SUM[
  <div class="h2"><section class="hw"><h2>まよったら</h2>${x.w.map(w=>`<p>${RB(w)}</p>`).join('')}${Z(x.wz)}</section><section class="hf"><h2>使う式</h2>${x.f.map((w,i)=>x.b[i]?`<button data-go="why:${x.b[i]}">${RB(w)}</button>`:`<p>${RB(w)}</p>`).join('')}</section></div>
  <p class="note">図や 式を さわると、短い せつめいが 見られるよ。問題を とく時も、ここを ひらいて 合図を さがそう。</p>${Z('点图或公式可以看简短讲解。做书上的题时也可以开着这一页找信号。')}</main>`;
  crop();if(fr)scrollTo(0,YS)}
-function ex(id){const k=Object.keys(EX).find(k=>EX[k].some(e=>e.id==id));K=+k;const e=EX[k].find(e=>e.id==id);play(e,()=>{S.ex={...S.ex,[id]:1};save();sum()},'早見表へ','sum')}
+function ex(id){const k=Object.keys(EX).find(k=>EX[k].some(e=>e.id==id));K=+k;const e=EX[k].find(e=>e.id==id),p=CHX[id],q=p&&!ptOk(p);play(e,()=>{S.ex={...S.ex,[id]:1};save();q?chk([{m:e.m,p}],'早見表へ',sum,0,'sum'):sum()},q?'1問 チェックへ':'早見表へ','sum')}
 /* 合図さがし: which figure carries this cue? one after another */
 const cueN=(b=B())=>b.m.filter(m=>S.cue?.[m]).length;
 function cue(m){const b=B();if(m==null)m=b.m.find(m=>!S.cue?.[m])??b.m[0];top0('q');const L=mix(CUE[m]),i=b.m.indexOf(m),nx=b.m[i+1];app.innerHTML=head('合図さがし',`${i+1}/${b.m.length}`)+`<main class="cues"><p class="qt">作戦「${MOVE[m].n}」が 使えそうなのは どれ？</p>${Z(`哪个图适合用「${MOVE[m].zn}」？`)}<div class="minis">${L.map((k,i)=>`<button data-i="${i}">${SVG(MINI[k].s,'0 0 200 200',MINI[k].j)}</button>`).join('')}</div><div id="fb"></div></main>`;
@@ -2148,20 +2242,22 @@ function res(){top0('res');const nq=B().q.length,L=B().q.map(one).filter(Boolean
  <details class="par" open><summary>给家长：卡在哪一步</summary><ul>${diag(L).map(x=>`<li>${x}</li>`).join('')}</ul><p>每招只有几道题，这里只能看个大概。${HUB?'记录只存在这台 iPad 上。点「复制记录」，粘贴到聊天里发给我，我就能看。':'做完在聊天里告诉我一声，我能读到这页存下的记录；万一读不到，把下面这段发给我。'}</p><textarea id="tx" readonly>${plain()}</textarea><button class="tg" id="cp">复制记录</button></details></main>`;
  $('#again')&&($('#again').onclick=()=>{const o={};B().q.forEach(q=>{if(S.pick[q.id]){o[q.id]=S.pick[q.id];delete S.pick[q.id]}});S.runs=[...S.runs,{at:Date.now(),k:K,pick:o}].slice(-12);save();pick()});
  $('#cp').onclick=()=>copy($('#tx').value,$('#tx'))}
-const copy=(v,e)=>{const no=()=>{e.hidden=false;e.value=v;e.select();toast('请长按下面的文字复制')};navigator.clipboard?.writeText?navigator.clipboard.writeText(v).then(()=>toast('コピーしたよ・已复制')).catch(no):no()};
+const copy=(v,e)=>{const no=()=>{e.hidden=false;e.value=v;e.focus();e.setSelectionRange(0,v.length);toast('请长按下面的文字复制')};navigator.clipboard?.writeText?navigator.clipboard.writeText(v).then(()=>toast('コピーしたよ・已复制')).catch(no):no()};
 function diag(L){const o=[];for(const m of B().pm){const y=L.filter(x=>x.q.m==m);if(!y.length)continue;const n=`「${MOVE[m].n}」（${MOVE[m].zn}）`,t=TOOL.filter(x=>x.m==m&&S.tool[x.id]?.a.length),tb=t.some(x=>S.tool[x.id].a.length>1),mb=y.filter(x=>!x.m).length,fb=y.filter(x=>x.m&&!x.f).length,sh=y.filter(x=>x.m&&x.r.s==2).length,ov=y.filter(x=>!x.m&&x.r.s==0).length;
  let s;if(mb)s=(tb?'基础题和选招都错过，先补基础知识。':t.length?'基础题一次答对，选招却错了：知识有，没看出入口。':'选招错过：没看出入口。')+(ov?'而且当时说“很确定”，要多练先指出信号再选。':'');else if(fb)s='招选对了，第一步走错过：方向对，动手还不稳。';else if(tb)s='招和第一步都对，但基础题错过一次，建议再看一眼那条「きほん」的讲解。';else if(sh)s='都对，但他说拿不准：会，缺的是信心。';else s='知识、入口、第一步都一次过。';const cb=CHK[m].filter(p=>S.chk?.[p.id]&&!ptOk(p));if(cb.length)s+=`讲解后的确认题还没懂：${cb.map(p=>p.n).join('、')}。`;o.push(n+'：'+s)}return o}
-const rec=k=>{const b=BOOK[k],L=b.q.map(one).filter(Boolean),t=b.tl.filter(t=>S.tool[t.id]?.a.length);if(!L.length&&!t.length&&!cardN(b))return[];const pt=b.m.flatMap(m=>CHK[m].filter(p=>S.chk?.[p.id]).map(p=>[m,p,S.chk[p.id]])),ph=b.m.flatMap(m=>CHK[m]).filter(p=>S.chk?.[p.id]&&!ptOk(p));return[`第${k}回 ${b.t} 作戦カード ${cardN(b)}/${b.m.length}・4つの質問 ${fourOk(k)?'見た':'まだ'}・早見表で 見た形 ${b.ex.filter(e=>S.ex?.[e.id]).map(e=>e.id).join(' ')||'−'}`,...t.map(t=>`きほん ${PLAIN(LES[t.id].n)}: ${S.tool[t.id].a.join(' > ')}${S.tool0?.[t.id]?`（上次: ${S.tool0[t.id].join(' > ')}）`:''}`),...(b.tl.some(t=>S.les?.[t.id])?['見た きほんの せつめい: '+b.tl.filter(t=>S.les?.[t.id]).map(t=>PLAIN(LES[t.id].n)).join('、')]:[]),...(b.m.some(m=>S.cs?.[m])?['第一次看讲解用了: '+b.m.filter(m=>S.cs?.[m]).map(m=>`${MOVE[m].n} ${S.cs[m]}秒`).join('、')]:[]),...(pt.length?[`ポイント チェック ${ptN(b)}/${ptAll(b)} | 还没懂: ${ph.map(p=>p.n).join('、')||'没有'}`]:[]),...pt.map(([m,p,r])=>`ポイント ${MOVE[m].n}・${p.n}: ${r.ok<1?'还没懂':r.a.length<2?'一次就懂':r.ok==2?'重看后懂了':'错过，后来懂了'} | ${r.a.join(' > ')}`),...L.map(x=>`${x.q.id} 正解=${MOVE[x.q.m].n} | 选=${x.r.m.map(m=>MOVE[m].n).join(' > ')} | 自信=${SURE[x.r.s]?.[0]||'−'} | 第一步=${x.r.f.join(' > ')} | ${x.r.t}秒${x.r.see?' | 看了答案':''}`)]};
+const rec=k=>{const b=BOOK[k],L=b.q.map(one).filter(Boolean),t=b.tl.filter(t=>S.tool[t.id]?.a.length);if(!L.length&&!t.length&&!cardN(b)&&!b.ex.some(e=>S.ex?.[e.id]))return[];const pt=b.m.flatMap(m=>CHK[m].filter(p=>S.chk?.[p.id]).map(p=>[m,p,S.chk[p.id]])).concat(b.ex.filter(e=>S.chk?.[CHX[e.id]?.id]).map(e=>[e.m,CHX[e.id],S.chk[CHX[e.id].id]])),ph=b.m.flatMap(m=>CHK[m]).concat(b.ex.map(e=>CHX[e.id]).filter(Boolean)).filter(p=>S.chk?.[p.id]&&!ptOk(p));return[`第${k}回 ${b.t} 作戦カード ${cardN(b)}/${b.m.length}・4つの質問 ${fourOk(k)?'見た':'まだ'}・早見表で 見た形 ${b.ex.filter(e=>S.ex?.[e.id]).map(e=>e.id).join(' ')||'−'}`,...t.map(t=>`きほん ${PLAIN(LES[t.id].n)}: ${S.tool[t.id].a.join(' > ')}${S.tool0?.[t.id]?`（上次: ${S.tool0[t.id].join(' > ')}）`:''}`),...(b.tl.some(t=>S.les?.[t.id])?['見た きほんの せつめい: '+b.tl.filter(t=>S.les?.[t.id]).map(t=>PLAIN(LES[t.id].n)).join('、')]:[]),...(b.m.some(m=>S.cs?.[m])?['第一次看讲解用了: '+b.m.filter(m=>S.cs?.[m]).map(m=>`${MOVE[m].n} ${S.cs[m]}秒`).join('、')]:[]),...(pt.length?[`ポイント チェック ${ptN(b)}/${ptAll(b)} | 还没懂: ${ph.map(p=>p.n).join('、')||'没有'}`]:[]),...pt.map(([m,p,r])=>`ポイント ${MOVE[m].n}・${p.n}: ${!r.ok?'答错后没做完':r.ok<0?'还没懂':r.a.length<2?'一次就懂':r.ok==2?'重看后懂了':'错过，后来懂了'} | ${r.a.join(' > ')}`),...L.map(x=>`${x.q.id} 正解=${MOVE[x.q.m].n} | 选=${x.r.m.map(m=>MOVE[m].n).join(' > ')} | 自信=${SURE[x.r.s]?.[0]||'−'} | 第一步=${x.r.f.join(' > ')} | ${x.r.t}秒${x.r.see?' | 看了答案':''}`)]};
 const plain=()=>['算数の作戦ノート 记录',...rec(K)].join('\n').replace(/</g,'&lt;'),plainAll=()=>['算数の作戦ノート 记录',...[1,2,3,4].flatMap(rec)].join('\n');
 
 let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
 function go(d){const[a,b]=d.split(':');({home,kai:()=>kai(b),tool:()=>tool(),base,why:()=>why(b),ret:()=>RET[1](),card:()=>card(+b),chk:()=>chk(),four,sum,ex:()=>ex(b),cue:()=>cue(b?+b:null),pick:()=>pick(),res})[a]()}
-let wp=0;
+let wp=0,LT=-1e4;
+/* a quick double tap on つぎへ would skip a step: one tap counts */
+document.addEventListener('click',e=>{if(!e.target.closest?.('button'))return;if(!window.ZKF&&e.timeStamp-LT<350){e.stopPropagation();e.preventDefault();return}LT=e.timeStamp},true);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const t=e.target.closest('[data-t]');if(t){S[t.dataset.t]=S[t.dataset.t]?0:1;save();if(t.dataset.t=='zh'){document.body.classList.toggle('nozh',!S.zh);$$('[data-t=zh]').forEach(x=>x.setAttribute('aria-pressed',!!S.zh))}else{const o=1;home();$('.par').open=true}return}
  if(e.target.id=='wipe'){if(!wp){wp=1;e.target.textContent='再点一次就清空';setTimeout(()=>{wp=0;if(document.contains(e.target))e.target.textContent='清空记录，重新开始'},4000)}else{wp=0;const z=S.zh;S=NEW();S.zh=z;save();home()}}});
 home();
 window.ZK={chk,point,ch:()=>CH,why,base,ex,sum,go,pick,tool,cue,res,BOOK,k:()=>K,plainAll,state:()=>S,set:x=>{S={...S,...x}}};
 }
 </script>
-<!--pwa--><script>window.__WQ_H="b71d304b58d1dd8d";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+<!--pwa--><script>window.__WQ_H="96b1ccdb3332cbec";</script><script src="pwa.js" defer></script><!--/pwa--></body>
 </html>
