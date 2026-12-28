@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>算数の作戦ノート</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a33);--ink:light-dark(#1d2440,#eef1fb);--sub:light-dark(#56607e,#aab4d4);--line:light-dark(#ccd5ea,#3a4675);--card:light-dark(#f1f4fc,#1e274b);--c:light-dark(#2f3a8f,#a9b7ff);--red:light-dark(#d2321f,#ff9383);--sun:#ffc83d;
+--f:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.7 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,figure{margin:0}[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+rt{font-size:.5em;font-weight:700;line-height:1}svg text{font-family:var(--f)}svg{display:block;width:100%}
+b.k{color:var(--red);font-weight:900}.nw{white-space:nowrap}
+.zh{display:block;font:500 15px/1.55 "PingFang SC","Noto Sans SC",sans-serif;color:var(--sub)}.nozh .zh{display:none}
+.main,.sub{min-height:56px;padding:8px 30px;border-radius:28px;font-weight:900;font-size:19px}
+.main{background:var(--sun);color:#1d2440;box-shadow:0 4px 0 #d99a00}.main:active{transform:translateY(3px);box-shadow:0 1px 0 #d99a00}
+.main:disabled{background:var(--card);color:var(--sub);box-shadow:none;cursor:default}
+.sub{background:var(--card);border:2px solid var(--line)}.sub:disabled{opacity:.35}
+.tg{min-height:44px;padding:4px 18px;border-radius:22px;border:2px solid currentColor;font-weight:700;font-size:15px;white-space:nowrap}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.12;font-size:.86em;margin:0 3px}.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:2px solid currentColor}
+em{font-style:normal}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:10px 40px;background:#2f3a8f;color:#fff;padding:26px max(5vw,20px) 22px}
+.cover h1{font-size:clamp(34px,5vw,52px);font-weight:900;line-height:1.15;margin-bottom:14px}.cover p{font-size:20px;font-weight:700}
+.cover b.k{color:#1d2440;background:var(--sun);border-radius:8px;padding:0 8px}.cover .zh{color:#d5dcff;margin-top:6px}.cv{margin-top:14px}.cover .tg[aria-pressed=true]{background:#fff;color:#2f3a8f;border-color:#fff}
+.cover figure svg{max-height:300px}
+.cvi{animation:cvi 7s ease-in-out infinite both}@keyframes cvi{0%,18%{opacity:0}34%,90%{opacity:1}100%{opacity:0}}
+.path{padding:8px max(5vw,20px) 24px;max-width:1240px;margin:0 auto}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:4px 20px;align-items:center;width:100%;min-height:76px;padding:12px 6px;text-align:left;border-bottom:3px solid var(--line)}
+.row>strong{font-size:23px;font-weight:900;line-height:1.4}.row>span{font-weight:700}.row>i{font-style:normal;font-weight:900;color:var(--red)}
+button.row:active{background:var(--card)}.row.lock>*{opacity:.5}.row.lock>i{color:var(--sub);opacity:1;font-size:15px}
+.five{grid-template-columns:200px minmax(0,1fr)}.five>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.five button{position:relative;padding:10px 4px 10px;border-radius:18px;background:var(--card);line-height:1.35;border:3px solid transparent}.five button.ok{border-color:var(--c)}
+.five b{display:block;font-size:16px;font-weight:900}.five .zh{font-size:13px}.five i{position:absolute;top:6px;right:10px;font-style:normal;font-weight:900;font-size:13px;color:var(--red)}
+.ic{width:62px;height:60px;margin:0 auto 4px;background:#fff;border-radius:12px;padding:4px}
+.par{margin:0 max(5vw,20px) 44px;padding:14px 20px;background:var(--card);border-radius:16px;font:500 15px/1.7 "PingFang SC","Noto Sans SC",sans-serif}
+.par summary{cursor:pointer;min-height:32px;font-weight:700}.par p,.par ul{margin-top:10px}.par h3{margin-top:14px;font-size:16px}.par ul{padding-left:20px}
+.par .tg{margin:4px 4px 0 0}
+
+/* shared header, two columns */
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:4px solid var(--c)}.bar h1{flex:1;font-size:21px;font-weight:900;line-height:1.45}.cnt{font-weight:900;color:var(--sub);white-space:nowrap}
+.x{flex:none;width:48px;height:48px;border-radius:24px;font-size:28px;line-height:1;background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(370px,1fr);gap:18px;padding:16px;max-width:1400px;margin:0 auto;align-items:start}
+.fig{position:sticky;top:10px}.fig svg{border-radius:18px;border:2px solid var(--line);background:#fff;max-height:calc(100dvh - 110px)}
+.qt{font-size:21px;font-weight:700;line-height:1.75}.lead{font-weight:900;margin:14px 0 8px;color:var(--c)}
+.ops{display:grid;gap:10px;margin:12px 0}.ops button{text-align:left;min-height:58px;padding:8px 20px;border-radius:18px;border:3px solid var(--line);font-weight:700;font-size:18px;line-height:1.55}
+.ng{opacity:.4}.ops .ng{text-decoration:line-through}.okk{border-color:#1f9a55!important;background:light-dark(#e0f5e6,#17402b)!important;opacity:1!important}button:disabled{cursor:default}
+.no,.why{padding:12px 18px;border-radius:16px;background:light-dark(#ffe9e5,#4a2420);margin:10px 0}.why{background:light-dark(#fff0c9,#4a3a12)}.no p,.why p{font-weight:700}.why>b{font-size:20px;font-weight:900}
+
+/* steps */
+.play{height:100dvh;overflow:hidden}.play #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.play .two{width:100%;height:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}.play .fig{position:static;display:flex;align-items:flex-start}.play .fig svg{max-height:100%}
+.play .txt{overflow-y:auto;height:100%}
+.ln{padding:10px 16px;border-radius:16px;margin-bottom:8px;opacity:.62}.ln.now{opacity:1;background:var(--card)}.ln p{font-weight:700}.ln.now>p{font-size:20px}
+.ln.pt{background:light-dark(#fff0c9,#4a3a12);opacity:1}.ln>em,.ck>em{display:inline-block;font-weight:900;font-size:14px;background:var(--sun);color:#1d2440;border-radius:12px;padding:1px 12px;margin-bottom:4px}.hq>em{background:var(--c);color:var(--bg)}
+.eq{font-size:23px!important;line-height:1.7;margin-top:2px}.ck{margin-top:8px;padding-top:8px;border-top:3px dotted var(--line)}.ck>em{background:none;border:2px solid currentColor;color:inherit}.yes{margin-top:8px;padding-top:8px;border-top:3px dotted var(--line)}
+.ft{display:flex;gap:12px;padding:8px 16px 14px}.ft .main{flex:1;max-width:520px;margin-left:auto}
+
+/* cue check, picker */
+.cues{max-width:900px;margin:0 auto;padding:20px}.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.minis button{border:3px solid var(--line);border-radius:20px;background:#fff;padding:14px}.minis svg{max-height:300px}
+.cen{text-align:center;margin-top:16px}
+.mv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.mv button{padding:8px 2px;border-radius:16px;border:3px solid var(--line);line-height:1.3}.mv b{font-size:14.5px;font-weight:900;display:block}.mv .ic{width:48px;height:46px}.mv .sel{border-color:var(--sun);background:light-dark(#fff0c9,#4a3a12)}
+.su{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.su button{min-height:60px;border-radius:16px;border:3px solid var(--line);font-weight:900;font-size:16px;line-height:1.4;padding:6px 4px}.su .zh{font-size:13px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.bt.cen{justify-content:center}.ansr{font-size:20px}.ansr b{font-size:26px;font-weight:900}
+
+.win{text-align:center;padding:12vh 20px}.win h2{font-size:30px;font-weight:900;line-height:1.4}.win p{font-weight:700;margin-top:10px}.win .main{margin-top:26px}
+.rs{max-width:1100px;margin:0 auto;padding:10px 20px 50px}.sum{display:flex;align-items:center;gap:26px;padding:10px 0 18px}.bigp{flex:none;min-width:max-content;font-weight:900;font-size:26px;white-space:nowrap;color:var(--red)}.bigp b{font-size:104px;line-height:1}.sum h2{font-size:25px;font-weight:900;line-height:1.4}.sum div p{font-weight:700;margin-top:6px}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{border:2px solid var(--line);padding:6px 10px;text-align:left}
+.tbl th{font-weight:900}.tbl td{text-align:center;font-weight:900;font-size:22px}.tbl td.g{color:light-dark(#157a42,#7fe0a6)}.tbl td.b{color:var(--red)}.tbl th button{display:flex;align-items:center;gap:12px;font-weight:900;text-align:left;width:100%;min-height:52px;padding:0}.tbl .ic{flex:none;width:46px;height:44px;margin:0}
+.note{color:var(--sub);font-weight:700;font-size:15px;margin-top:8px}.rs .par{margin:26px 0 0}
+textarea{width:100%;height:130px;margin-top:10px;font:13px/1.6 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:26px;font-weight:700;max-width:90vw;z-index:9;pointer-events:none}
+
+/* motion */
+.in{animation:in .55s both}.draw{stroke-dasharray:3000;animation:dr 1.6s ease-out both}.flip{animation:fl 1.3s ease-in-out both}
+.sweep{animation:in .9s both}
+@keyframes in{from{opacity:0}}@keyframes dr{from{stroke-dashoffset:3000}to{stroke-dashoffset:0}}@keyframes fl{0%{transform:scaleY(-1)}25%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(orientation:portrait),(max-width:900px){
+.two{grid-template-columns:minmax(0,1fr)}.fig{position:static}.fig svg{max-height:46dvh}
+.play .two{grid-template-rows:auto minmax(0,1fr)}
+.row{grid-template-columns:170px minmax(0,1fr) auto}.five{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}.cover{grid-template-columns:minmax(0,1fr)}.cover figure{order:-1}.cover figure svg{max-height:200px}
+.row{grid-template-columns:minmax(0,1fr) auto}.row>span{grid-row:2;grid-column:1/-1}.five{grid-template-columns:minmax(0,1fr)}.five>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{padding:10px 12px;gap:10px}.play .fig svg{max-height:36dvh}.bar h1{font-size:17px}.mv{grid-template-columns:repeat(3,minmax(0,1fr))}.minis{gap:8px}.minis button{padding:6px}.eq{font-size:20px!important}.nw{white-space:normal}.sum{gap:14px}.bigp b{font-size:70px}.tbl .ic{display:none}.tbl th{font-size:14px;padding:5px}.main,.sub{padding:8px 18px}.ln.now>p{font-size:17px}}
+
+.homeb{display:block;background:#1d2440;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:10px max(5vw,20px)}.homeb::before{content:'← '}
+</style>
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
+<body>
+<div id="app"><p style="padding:40vh 20px;text-align:center">算数の作戦ノートを ひらいています…</p></div>
+<div id="toast" role="status" hidden></div>
+<script>window.WQ=1</script>
+<script>
+/* Drawing and text helpers for 図形の作戦ノート.
+   Text: {漢字|かんじ} = furigana, {f:90/360} = vertical fraction, [[ことば]] = key word. */
+const RD=Object.fromEntries('質問:しつもん 円周率:えんしゅうりつ 弧:こ 頂点:ちょうてん 解:と 平均:へいきん 範囲:はんい 途中:とちゅう 逆:ぎゃく 条件:じょうけん'.split(' ').map(x=>x.split(':')));
+const RX=new RegExp(Object.keys(RD).join('|'),'g');
+const AUTO=s=>{const seen=new Set();s=String(s??'');for(const m of s.matchAll(/\{([^|{}]+)\|/g))seen.add(m[1]);return s.split(/(\{[^{}]+\})/).map((p,i)=>i%2?p:p.replace(RX,w=>{if(seen.has(w))return w;seen.add(w);return`{${w}|${RD[w]}}`})).join('')};
+const RB=s=>AUTO(s).replace(/\{f:([^\/{}]+)\/(\d+)\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>').replace(/\{([^|{}]+)\|([^|{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\[\[/g,'<b class="k">').replace(/\]\]/g,'</b>');
+const PLAIN=s=>String(s??'').replace(/\{f:([^\/{}]+)\/(\d+)\}/g,'$1/$2').replace(/\{([^|{}]+)\|([^|{}]+)\}/g,'$1').replace(/\[\[|\]\]/g,'').replace(/<[^>]+>/g,'');
+/* equations: full-width signs as in textbooks */
+const EQ=s=>`<span class="nw">${RB(String(s).replace(/ ?([=+×÷−]) ?/g,(m,c)=>' '+({'=':'＝','+':'＋'}[c]||c)+' ')).trim()}</span>`;
+
+const INK='#1d2440',RED='#d2321f',BLU='#2f3a8f',PALE='#cfd8f7',YEL='#ffe39a',GRY='#8a93ad',PNK='#ffd3cb';
+/* geometry in stage units; angles in degrees, counter-clockwise, y up */
+const pol=(c,r,d)=>[c[0]+r*Math.cos(d*Math.PI/180),c[1]-r*Math.sin(d*Math.PI/180)];
+const F=n=>+n.toFixed(1),P2=p=>F(p[0])+','+F(p[1]);
+const cut=(a,b,c,d)=>{const D=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]),p=a[0]*b[1]-a[1]*b[0],q=c[0]*d[1]-c[1]*d[0];return[(p*(c[0]-d[0])-(a[0]-b[0])*q)/D,(p*(c[1]-d[1])-(a[1]-b[1])*q)/D]};
+const st=(o,s,w)=>` stroke="${o.s||s||INK}" stroke-width="${o.w||w||4}" stroke-linecap="round" stroke-linejoin="round"${o.d?` stroke-dasharray="${o.d===1?'10 10':o.d}"`:''}${o.k?` class="${o.k}"`:''}`;
+const line=(a,b,o={})=>`<path d="M${P2(a)} L${P2(b)}" fill="none"${st(o)}/>`;
+const poly=(ps,fill,o={})=>`<path d="M${ps.map(P2).join(' L')}Z" fill="${fill||'none'}"${o.s===0?'':st(o)}${o.o?` opacity="${o.o}"`:''}/>`;
+const circ=(c,r,fill,o={})=>`<circle cx="${F(c[0])}" cy="${F(c[1])}" r="${r}" fill="${fill||'none'}"${o.s===0?'':st(o)}/>`;
+const arcD=(c,r,a,b)=>{const A=pol(c,r,a),B=pol(c,r,b);return`${P2(A)} A${r},${r} 0 ${Math.abs(b-a)>180?1:0} ${b>a?0:1} ${P2(B)}`};
+const arc=(c,r,a,b,o={})=>`<path d="M${arcD(c,r,a,b)}" fill="none"${st(o)}/>`;
+const sect=(c,r,a,b,fill,o={})=>`<path d="M${P2(c)} L${arcD(c,r,a,b)}Z" fill="${fill||'none'}"${o.s===0?'':st(o)}/>`;
+const seg=(c,r,a,b,fill,o={})=>`<path d="M${arcD(c,r,a,b)}Z" fill="${fill||'none'}"${o.s===0?'':st(o)}/>`;
+const dot=(p,r=7,c=INK)=>`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${r}" fill="${c}"/>`;
+const T=(p,s,o={})=>`<text x="${F(p[0])}" y="${F(p[1])}" font-size="${o.f||30}" text-anchor="${o.a||'middle'}" fill="${o.c||INK}" font-weight="${o.b||700}" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const dir=(v,a)=>Math.atan2(v[1]-a[1],a[0]-v[0])*180/Math.PI;
+/* angle at v between a and b, r = radius of the mark, s = label, q = distance of the label, sh = shift to the side */
+const angM=(v,a,b,r,s,o={})=>{let x=dir(v,a),y=dir(v,b),d=((y-x)%360+360)%360;if(d>180!=!!o.big){[x,y]=[y,x];d=360-d}y=x+d;const m=pol(v,o.q||r+26,x+d/2);return(o.fill?sect(v,r,x,y,o.fill,{s:0}):'')+arc(v,r,x,y,{s:o.c||INK,w:o.w||3})+(s?T([m[0]+(o.sh||0),m[1]+(o.f||28)*.36],s,{c:o.c,f:o.f||28,b:900}):'')};
+const inA=(v,a,b,q)=>{let x=dir(v,a),y=dir(v,b),d=((y-x)%360+360)%360;if(d>180){x=y;d=360-d}return pol(v,q,x+d/2)};
+const sq=(v,a,b,n=20,o={})=>{const u=k=>{const d=Math.hypot(k[0]-v[0],k[1]-v[1]);return[(k[0]-v[0])/d*n,(k[1]-v[1])/d*n]},A=u(a),B=u(b);return`<path d="M${P2([v[0]+A[0],v[1]+A[1]])} L${P2([v[0]+A[0]+B[0],v[1]+A[1]+B[1]])} L${P2([v[0]+B[0],v[1]+B[1]])}" fill="none"${st(o,INK,3)}/>`};
+/* length bracket along a-b, bulging to the left of the direction a→b by h */
+const len=(a,b,s,h=34,o={})=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/d,-(b[0]-a[0])/d],m=mid(a,b),q=[m[0]+n[0]*h*2,m[1]+n[1]*h*2],l=[m[0]+n[0]*h,m[1]+n[1]*h];return`<path d="M${P2(a)} Q${P2(q)} ${P2(b)}" fill="none" stroke="${o.c||GRY}" stroke-width="2.5"/>`+T([l[0],l[1]+10],s,{f:o.f||28,c:o.c})};
+const tick=(a,b,o={})=>{const m=mid(a,b),d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/d*11,-(b[0]-a[0])/d*11];return line([m[0]-n[0],m[1]-n[1]],[m[0]+n[0],m[1]+n[1]],{s:o.s||RED,w:4})};
+const G=(k,s)=>`<g class="${k}">${s}</g>`;
+const SVG=(s,vb='0 0 800 500',al='')=>`<svg viewBox="${vb}" role="img" aria-label="${al}">${s}</svg>`;
+const GRID='<defs><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dfe7f5" stroke-width="2"/></pattern></defs><rect width="800" height="500" fill="#fff"/><rect width="800" height="500" fill="url(#gr)"/>';
+
+/* the five moves */
+const O1=[50,52],ICON={
+1:circ(O1,38,'#fff',{w:5})+[210,330,90].map(d=>line(O1,pol(O1,38,d),{s:RED,w:5})).join('')+dot(O1,6,RED),
+2:poly([[10,78],[90,78],[50,9]],'#fff',{w:5})+poly([[50,9],[50,78],[90,78]],'#ffd3cb',{s:0})+line([50,9],[50,78],{s:RED,w:5}),
+3:poly([[10,20],[52,50],[14,76]],'#fff',{w:5})+poly([[90,20],[52,50],[86,80]],'#ffd3cb',{w:5,s:RED}),
+4:'<rect x="10" y="14" width="80" height="72" fill="#ffd3cb"/>'+poly([[10,86],[90,86],[90,40]],'#fff',{s:0})+'<rect x="10" y="14" width="80" height="72" fill="none" stroke="#1d2440" stroke-width="5"/>'+line([10,86],[90,40],{s:RED,w:5}),
+5:sect([22,80],62,0,90,'#fff',{w:5})+arc([22,80],62,0,90,{s:RED,w:7})+dot([22,80],7,INK)};
+const icon=n=>`<svg class="ic" viewBox="0 0 100 96" aria-hidden="true">${ICON[n]}</svg>`;
+const MOVE={
+1:{n:'中心と むすぶ',q:'円の まわりの点',f:'中心から その点へ 半径を ひく',zn:'连圆心',zq:'圆周上有点',zf:'从圆心向那些点画半径'},
+2:{n:'30°を さがす',q:'30°・150°・15°・75°',f:'となりに 高さを ひく',zn:'找30°',zq:'出现30°、150°、15°、75°',zf:'在30°旁边画高'},
+3:{n:'多角形を さがす',q:'角の和・交わった線・へこんだ形',f:'三角形と四角形を なぞる。なければ 線をのばす',zn:'找多边形',zq:'求角的和、线交叉、图形凹进去',zf:'描出三角形和四边形，没有就延长一条线'},
+4:{n:'たして ひく',q:'ぬった形に 名前が ない',f:'名前のある形だけで 式を 立てる',zn:'加一加减一减',zq:'涂色的形状叫不出名字',zf:'只用叫得出名字的形状列式'},
+5:{n:'なぞって 切る',q:'まわりの長さ・ひも・動けるはんい',f:'指で なぞって、曲がり方が 変わる所で 切る',zn:'描一圈再切开',zq:'周长、绳子、能走到的范围',zf:'用手指描，弯法变了就切一刀'}};
+</script>
+<script>
+/* 道具チェック: seven facts the moves rest on. m = the move that needs the fact. Option f / z = own line for that wrong choice. */
+const TOOL=[
+{id:'t1',m:1,fig:(()=>{const o=[400,255],A=pol(o,200,210),B=pol(o,200,310);return circ(o,200)+line(A,B)+line(o,A)+line(o,B)+dot(o)+T([o[0],o[1]-18],'O')+angM(o,A,B,38,'100°',{f:26})+angM(A,o,B,56,'ア',{c:RED,fill:PNK})+dot(A)+dot(B)})(),
+ j:'点Oは 円の中心です。角アは 何度？',o:[{j:'40°',ok:1},{j:'80°',f:'残りの80°は、2つの角を 合わせた大きさだよ。',z:'剩下的80°是两个角加起来的大小。'},{j:'50°',f:'100°の半分では ないよ。三角形の角の和は 180°。',z:'不是100°的一半，三角形三个角的和是180°。'},{j:'100°',f:'100°は 中心の角。同じ大きさなのは、半径の 反対がわの はしの角だよ。',z:'100°是圆心那个角。一样大的是两条半径另一头的那两个角。'}],
+ y:'OAとOBは どちらも半径。だから 二等辺三角形で、(180−100)÷2＝40。',yz:'两条边都是半径，所以是等腰三角形。'},
+{id:'t2',m:2,fig:(()=>{const B=[190,390],A=pol(B,440,30),H=[A[0],390];return poly([B,A,H],'#fff')+sq(H,A,B,26)+angM(B,A,H,80,'30°')+angM(A,B,H,60,'60°',{f:26})+len(B,A,'10cm',34)+T([H[0]+50,(A[1]+390)/2+10],'ア',{c:RED,b:900,f:34})})(),
+ j:'アの長さは 何cm？',o:[{j:'5cm',ok:1},{j:'3cm',f:'30°の「3」は 長さとは 関係ないよ。同じ三角形を もう1まい くっつけてみよう。',z:'30°的“3”和长度没关系。再拼一个一样的三角形看看。'},{j:'10cm',f:'10cmは いちばん長い辺だよ。アは もっと短いね。',z:'10cm是最长的那条边，ア比它短。'},{j:'分からない',f:'だいじょうぶ、ここで おぼえよう。同じ三角形を 下にくっつけると、何という三角形に なる？',z:'没关系，在这里学会就好。下面再拼一个一样的，会变成什么三角形？'}],
+ y:'2まい くっつけると 正三角形。アは 1辺10cmの半分で 5cm。',yz:'拼两个就是等边三角形，ア是边长的一半。'},
+{id:'t3',m:3,fig:poly([[400,60],[600,190],[540,420],[270,430],[200,200]],'#fff')+[[400,60],[600,190],[540,420],[270,430],[200,200]].map((v,i,a)=>{const p=inA(v,a[(i+4)%5],a[(i+1)%5],34);return dot(p,10,RED)}).join(''),
+ j:'五角形の 5つの角の和は 何度？',o:[{j:'540°',ok:1},{j:'360°',f:'360°は 四角形。五角形は 三角形がもう1つ 多いよ。',z:'360°是四边形，五边形还要多一个三角形。'},{j:'720°',f:'1つの頂点から 対角線を引いて、三角形の数を かぞえよう。4つより 少ないよ。',z:'从一个顶点画对角线，数数有几个三角形，不到4个。'},{j:'900°',f:'180×5だと、真ん中の 1まわり分を ひくのを わすれているよ。',z:'180×5的话，忘了减去中间那一圈。'}],
+ y:'三角形3つに 分かれるから、180×3＝540。',yz:'能分成3个三角形。'},
+{id:'t4',m:3,fig:(()=>{const A=[330,90],B=[170,400],C=[480,400],D=[690,400];return line(B,D)+line(A,B)+line(A,C)+angM(A,B,C,52,'50°',{f:26,q:88})+angM(B,A,C,56,'60°')+angM(C,A,D,50,'ア',{c:RED,fill:PNK})})(),
+ j:'角アは 何度？',o:[{j:'110°',ok:1},{j:'70°',f:'70°は 三角形の 内側の角。アは その となりだよ。',z:'70°是三角形里面那个角，ア在它旁边。'},{j:'120°',f:'60°だけ見て 180−60に していない？50°も 使うよ。',z:'是不是只看60°，算成180−60了？50°也要用。'},{j:'130°',f:'50°だけ見て 180−50に していない？60°も 使うよ。',z:'是不是只看50°，算成180−50了？60°也要用。'}],
+ y:'外側の角は、はなれた2つの角の和。50＋60＝110。',yz:'外角等于不相邻的两个内角之和。'},
+{id:'t5',m:5,fig:(()=>{const c=[290,400];return sect(c,330,0,60,'#fff')+arc(c,330,0,60,{s:RED,w:9})+angM(c,pol(c,100,0),pol(c,100,60),64,'60°')+len([620,400],c,'6cm',26)+T([640,230],'ア',{c:RED,b:900,f:34})})(),
+ j:'アの{弧|こ}の長さを 求める式は どれ？ {円周率|えんしゅうりつ}は 3.14。',o:[{j:'6×2×3.14×{f:60/360}',ok:1},{j:'6×6×3.14×{f:60/360}',f:'それは 面積の式。半径×半径は 面積のときだよ。',z:'那是面积的式子，半径×半径是求面积。'},{j:'6×3.14×{f:60/360}',f:'円周は 直径×3.14。6cmは 半径だよ。',z:'圆周是直径×3.14，6cm是半径。'},{j:'6×2×3.14',f:'それは 円を1まわりした長さ。60°分だけに しよう。',z:'那是整个圆一圈的长度，只要60°那一份。'}],
+ y:'円周（直径×3.14）の {f:60/360}。',yz:'整个圆周的360分之60。'},
+{id:'t6',m:2,fig:(()=>{const B=[330,390],C=[620,390],A=[150,120];return poly([A,B,C],'#fff')+line(B,[110,390],{d:1,s:GRY,w:3})+line(A,[150,390],{s:BLU,w:5})+sq([150,390],A,B,22,{s:BLU})+T([118,270],'ア',{c:BLU,b:900,f:34})+line(A,mid(B,C),{s:'#1f7a4d',w:5})+T([330,205],'イ',{c:'#1f7a4d',b:900,f:34})+T([205,325],'ウ',{c:RED,b:900,f:34})+line(A,B,{s:RED,w:5})+T([475,430],'底辺',{f:28})})(),
+ j:'この三角形の 高さは どれ？',o:[{j:'ア',ok:1},{j:'イ',f:'イは ななめ。高さは 底辺と 直角に 交わる線だよ。',z:'イ是斜的，高要和底边垂直。'},{j:'ウ',f:'ウは 三角形の辺。底辺と 直角に なっていないね。',z:'ウ是三角形的一条边，和底边不垂直。'},{j:'高さは ない',f:'三角形には かならず 高さがある。外側に 出ることも あるよ。',z:'三角形一定有高，有时会跑到外面。'}],
+ y:'底辺を のばした線と 直角なのは ア。高さは 外側に 出てもいい。',yz:'和底边的延长线垂直的是ア，高可以在外面。'},
+{id:'t7',m:4,fig:(()=>{const c=[250,440];return sect(c,370,0,90,PNK)+sq(c,pol(c,9,0),pol(c,9,90),24)+len(pol(c,370,0),c,'10cm',22)})(),
+ j:'四分円の 面積を 求める式は どれ？',o:[{j:'10×10×3.14×{f:90/360}',ok:1},{j:'10×2×3.14×{f:90/360}',f:'それは 曲線の長さの式。面積は 半径×半径だよ。',z:'那是弧长的式子，面积是半径×半径。'},{j:'5×5×3.14×{f:90/360}',f:'10cmは もう 半径だよ。半分に しなくていい。',z:'10cm已经是半径了，不用再除以2。'},{j:'10×10×3.14',f:'それだと 円ぜんぶ。4つに 分けた1つ分だよ。',z:'那是整个圆，只要四分之一。'}],
+ y:'円の面積（半径×半径×3.14）の {f:90/360}。',yz:'整个圆面积的360分之90。'}];
+</script>
+<script>
+/* Five move cards and the worked example 4つの質問.
+   Step: j text, z Chinese, e equation, c check line, p point box, ask options. draw(k,N): N(n,svg) shows svg from step n on, animated when it first appears. */
+const CARD=[];
+/* 1 ---------------------------------------------------------------- */
+{const o=[320,255],r=195,B=pol(o,r,90),A=pol(o,r,198),C=pol(o,r,306);
+CARD.push({m:1,t:'{円周|えんしゅう}の上の点を見たら、中心と むすぶ',steps:[
+{j:'円のまわりを 10等分した点を、3つ むすびました。角アは 何度？',z:'把圆周10等分，连了其中3个点。角ア是多少度？'},
+{j:'点は みんな 円のまわりに ある。これが [[合図]]。中心Oを かこう。',z:'点都在圆周上，这就是信号。先画出圆心O。'},
+{j:'Oと A、B、C を むすぶ。3本とも 半径だから、同じ長さ。',z:'把O和A、B、C连起来。三条都是半径，一样长。'},
+{j:'二等辺三角形が 出てきた！ 角アは、角イと 角ウに 分かれるね。',z:'等腰三角形出来了！角ア分成了角イ和角ウ。'},
+{j:'まず、1つ分の 中心の角。',z:'先求圆心处一份的角。',e:'360÷10=36'},
+{j:'OAとOBの間は 3つ分。',z:'OA和OB之间有3份。',e:'36×3=108'},
+{j:'角イは、180°から ひいて 半分。',z:'角イ：180°减去它，再除以2。',e:'(180−108)÷2=36'},
+{j:'OBとOCの間は 4つ分。',z:'OB和OC之间有4份。',e:'36×4=144'},
+{j:'角ウも 同じように。',z:'角ウ用同样的方法。',e:'(180−144)÷2=18'},
+{j:'角アは、イと ウを たして 54°。',z:'角ア＝角イ＋角ウ。',e:'36+18=54',c:'図の角アは 直角より ずっと 小さい。54°で 合いそう。',cz:'图上的角ア比直角小得多，54°说得通。'},
+{p:1,j:'{円周|えんしゅう}の上の点 → [[中心と むすぶ]]。二等辺三角形が 出てきて、角度が 分かる。',z:'看到圆周上的点，先连圆心，等腰三角形就出来了，角度就能求。'}],
+draw:(k,N)=>GRID+(k>=3?poly([o,A,B],'#e3e9fb',{s:0})+poly([o,B,C],'#ffe9e4',{s:0}):'')+circ(o,r)+[0,1,2,3,4,5,6,7,8,9].map(i=>dot(pol(o,r,90+36*i),6,GRY)).join('')+line(A,B)+line(B,C)+line(A,C)+(k<3?angM(B,A,C,54,'ア',{c:RED,q:84,sh:k==2?-16:0}):'')
+ +N(2,[A,B,C].map(p=>line(o,p,{s:RED,w:5})+tick(o,p)).join(''))+N(1,dot(o,9,RED)+T([o[0]+26,o[1]+(k>=2?40:12)],'O',{c:RED}))
+ +N(3,angM(B,A,o,58,'イ',{c:BLU,q:92})+angM(B,o,C,74,'ウ',{c:RED,q:146,f:26,sh:4}))
+ +(k>=5?N(5,angM(o,A,B,34,'108°',{f:24,q:66,c:BLU})):'')+(k>=7?N(7,angM(o,B,C,42,'144°',{f:24,q:78,c:RED})):'')
+ +dot(A)+dot(B)+dot(C)+T([A[0]-24,A[1]+8],'A')+T([B[0],B[1]-16],'B')+T([C[0]+20,C[1]+30],'C')
+ +(k>=4?N(4,T([660,120],'1つ分 36°',{f:28})):'')+(k>=6?N(6,T([660,180],'イ 36°',{f:32,c:BLU})):'')+(k>=8?N(8,T([660,235],'ウ 18°',{f:32,c:RED})):'')+(k>=9?N(9,T([660,300],'ア 54°',{f:40,b:900})):'')});}
+/* 2 ---------------------------------------------------------------- */
+{const B=[90,270],A=pol(B,280,30),H=[A[0],270],C=[90+336,270],M=[A[0],270+(270-A[1])];
+const b2=[420,350],c2=[728,350],a2=pol(b2,352,150),h2=[a2[0],350];
+CARD.push({m:2,t:'30°を見たら、となりに 高さを ひく',steps:[
+{j:'この三角形の 面積は 何cm²？ 高さが 書いて いないよ。',z:'这个三角形面积是多少？题里没给高。'},
+{j:'角Bの 30°が [[合図]]。となりに 高さAHを ひこう。',z:'角B的30°就是信号。在旁边画出高AH。'},
+{j:'左の三角形を、下へ パタンと おり返すと… 正三角形！',z:'把左边的三角形往下一翻，就成了等边三角形！'},
+{j:'高さAHは、1辺10cmの ちょうど半分。',z:'高AH正好是边长10cm的一半。',e:'10÷2=5'},
+{j:'底辺12cm、高さ5cmの 三角形だね。',z:'底12cm、高5cm。',e:'12×5÷2=30',c:'角Bが 直角なら 12×10÷2＝60。ねているから 60より 小さい。30で 合いそう。',cz:'如果角B是直角，面积是60。现在三角形是斜的，应该比60小，30说得通。'},
+{j:'30°は かくれている ことも ある。150°なら、外側に 30°が いるよ。',z:'30°有时藏起来：看到150°，外侧就有30°。',e:'180−150=30'},
+{j:'高さは 三角形の 外側に 出る。長さ 8cmの半分で 4cm。',z:'高跑到三角形外面，是8cm的一半，4cm。',e:'8÷2=4'},
+{j:'底辺7cm、高さ4cm。',z:'底7cm，高4cm。',e:'7×4÷2=14'},
+{p:1,j:'30° → [[高さは 長い辺の半分]]。150°は 外側に、15°は 2つで、75°が2つなら のこりの角が 30°。',z:'有30°，高就是长边的一半。150°看外侧，15°看两个合起来，两个75°看剩下的角。'}],
+draw:(k,N)=>k<5?GRID+(k>=2?N(2,`<g class="${k==2?'flip':''}" style="transform-origin:0px 270px">${poly([B,M,H],PNK,{s:RED,d:1})}</g>`):'')+poly([A,B,C],k>=4?'#e3e9fb':'#fff')+(k>=2?poly([A,B,H],PNK,{s:0})+line(A,B)+line(B,H):'')+N(1,line(A,H,{s:RED,w:5})+sq(H,A,C,20,{s:RED})+T([H[0]+24,H[1]-(k>=3?70:60)],k>=3?'5cm':'',{c:RED,a:'start',f:32,b:900}))
+ +angM(B,A,C,66,'30°',{f:26,q:104})+len(B,A,'10cm',34)+(k<1||k>=4?len(C,B,'12cm',34):'')+T([B[0]-26,B[1]+10],'B')+T([A[0],A[1]-18],'A')+T([C[0]+26,C[1]+10],'C')+(k>=1&&k<4?T([H[0]+(k>=2?26:0),H[1]+34],'H',{c:RED}):'')+(k==2||k==3?N(2,angM(B,M,H,66,'30°',{f:26,q:104})):'')
+ +(k==2||k==3?N(2,T([600,150],'3つの角が 60°',{f:28})+T([600,195],'だから 正三角形',{f:28})):'')+(k==4?N(4,T([620,200],'30cm²',{f:46,b:900})):'')
+ :GRID+poly([a2,b2,c2],k>=7?'#e3e9fb':'#fff')+N(5,line(b2,[h2[0]-20,350],{d:1,s:RED,w:3})+angM(b2,a2,h2,70,'30°',{c:RED,f:28,q:112}))+angM(b2,a2,c2,34,'150°',{f:26,q:64})+(k>=6?N(6,line(a2,h2,{s:RED,w:5})+sq(h2,a2,b2,20,{s:RED})+T([h2[0]-14,275],'4cm',{c:RED,a:'end',f:30,b:900})):'')+T([294,258],'8cm',{f:25})+len(c2,b2,'7cm',34)+(k>=7?N(7,T([610,150],'14cm²',{f:46,b:900})):'')});}
+/* 3 ---------------------------------------------------------------- */
+{const a=[290,185],b=[470,165],c=[500,335],d=[300,325],ex=(p,q,t)=>{const L=Math.hypot(q[0]-p[0],q[1]-p[1]);return[q[0]+(q[0]-p[0])/L*t,q[1]+(q[1]-p[1])/L*t]};
+const V=[a,b,c,d],tri=V.map((v,i)=>{const p=V[(i+3)%4],n=V[(i+1)%4];return[v,ex(p,v,[125,150,120,140][i]),ex(n,v,[130,135,140,120][i])]});
+CARD.push({m:3,tri,V,t:'「角の和」を見たら、多角形を さがす',steps:[
+{j:'●を つけた 8つの角を ぜんぶ たすと 何度？',z:'标●的8个角加起来是多少度？'},
+{j:'1つずつは 分からない。でも「角の和」が [[合図]]。知っている形を さがして なぞろう。',z:'单个角不知道。但“角的和”就是信号，去找认识的形状描出来。'},
+{j:'三角形が 4つ 見つかった。',z:'找到4个三角形。',e:'180×4=720'},
+{j:'でも、●が ついていない角が 4つ まざっているよ（×）。',z:'但里面混进了4个没标●的角（×）。'},
+{j:'×の角は、真ん中の四角形の角と 向かい合っているから 等しい。4つ合わせて 360°。',z:'×角和中间四边形的角是对顶角，相等，4个合起来是360°。'},
+{j:'×の分を ひこう。',z:'把×的部分减掉。',e:'720−360=360',c:'●は 8つ。360÷8＝45。図の●も 1つ 45°くらいに 見えるね。',cz:'一共8个●，平均每个45°，和图上看起来差不多。'},
+{p:1,j:'角の和 → [[三角形と四角形を なぞる]]。いらない角は あとで ひく。',z:'看到角的和，先描三角形和四边形，不要的角最后减掉。'}],
+draw:(k,N)=>GRID+(k>=4?N(4,poly(V,YEL,{s:0})):'')+(k>=2?tri.map((t,i)=>N(2,poly(t,['#e3e9fb','#ffe9e4','#e4f4ea','#fdf0cf'][i],{s:0}))).join(''):'')+(k==1?tri.map(t=>poly(t,'none',{s:RED,w:8,k:'draw'})).join(''):'')
+ +V.map((v,i)=>line(tri[i][1],tri[(i+3)%4][2])).join('')+tri.map(t=>line(t[1],t[2])).join('')
+ +tri.map(t=>[1,2].map(i=>dot(inA(t[i],t[0],t[3-i],32),9)).join('')).join('')
+ +(k>=3?tri.map(t=>N(3,T((p=>[p[0],p[1]+10])(inA(t[0],t[1],t[2],30)),'×',{c:RED,f:32,b:900}))).join(''):'')
+ +(k>=4?V.map((v,i)=>N(4,T((p=>[p[0],p[1]+10])(inA(v,V[(i+3)%4],V[(i+1)%4],30)),'×',{c:RED,f:32,b:900}))).join(''):'')
+ +(k==2?N(2,T([690,250],'180°×4',{f:32,b:900})):'')+(k>=5?N(5,T([690,250],'360°',{f:46,b:900})):'')});}
+/* 4 ---------------------------------------------------------------- */
+{const x=110,y=430,s=40,q=[[x,y-8*s],[x+8*s,y-8*s],[x+8*s,y-6*s],[x+14*s,y-6*s],[x+14*s,y]],w=[[x,y-8*s],[x,y],[x+14*s,y]];
+CARD.push({m:4,t:'ぬった形に 名前がなければ、たして ひく',steps:[
+{j:'大きい正方形と 小さい正方形を ならべました。ぬった部分の 面積は？',z:'大小两个正方形并排放。涂色部分的面积是多少？'},
+{j:'この形、名前は？ 三角形でも 四角形でも ない。名前が ないのが [[合図]]。',z:'这个形状叫什么？不是三角形，也不是四边形。叫不出名字就是信号。'},
+{j:'名前のある形だけで 言ってみよう。「正方形 と 正方形 を たして、三角形 を ひく」。',z:'只用有名字的形状说一遍：两个正方形加起来，减去三角形。'},
+{j:'大きい正方形。',z:'大正方形。',e:'8×8=64'},
+{j:'小さい正方形。',z:'小正方形。',e:'6×6=36'},
+{j:'白い三角形の 底辺は、2つ合わせた 長さ。',z:'白色三角形的底是两条边合起来。',e:'8+6=14'},
+{j:'白い三角形の 面積。',z:'白色三角形的面积。',e:'14×8÷2=56'},
+{j:'言ったとおりに たして、ひく。',z:'照刚才说的，加起来再减。',e:'64+36−56=44',c:'ぜんぶで 100。白が 56だから、ぬった所は 半分より 少し小さい。図も そう見えるね。',cz:'一共100，白的占56，涂色的比一半小一点，和图一致。'},
+{p:1,j:'名前のない形 → [[名前のある形で「たす・ひく」の文を 作る]]。計算は そのあと。',z:'叫不出名字的形状，先用有名字的形状说出“加、减”那句话，再计算。'}],
+draw:(k,N)=>GRID+(k==3?`<rect x="${x}" y="${y-8*s}" width="${8*s}" height="${8*s}" fill="${YEL}"/>`:'')+(k==4?`<rect x="${x+8*s}" y="${y-6*s}" width="${6*s}" height="${6*s}" fill="${YEL}"/>`:'')+(k!=3&&k!=4?poly(q,PNK,{s:0}):'')+(k==5||k==6?poly(w,YEL,{s:0}):'')
+ +`<path d="M${x},${y-8*s}h${8*s}v${8*s}h${-8*s}Z M${x+8*s},${y-6*s}h${6*s}v${6*s}h${-6*s}Z" fill="none"${st({})}/>`+line(q[0],q[4])
+ +len([x,y],[x,y-8*s],'8cm',30)+len([x+14*s,y-6*s],[x+14*s,y].map(v=>v),'6cm',34)
+ +(k>=2?N(2,T([560,70],'正方形 ＋ 正方形 − 三角形',{f:28,c:RED,b:900})):'')+(k>=3?N(3,T([x+230,y-245],'64',{f:34,b:900})):'')+(k>=4?N(4,T([x+500,y-195],'36',{f:34,b:900})):'')+(k==5?N(5,len([x+14*s,y],[x,y],'14cm',26,{c:RED})):'')+(k>=6?N(6,T([x+150,y-60],'56',{f:34,b:900})):'')+(k>=7?N(7,T([660,130],'44cm²',{f:44,b:900})):'')});}
+/* 5 ---------------------------------------------------------------- */
+{const s=36,A=[430,235],B=[430-4*s,235],C=[430,235+3*s],D=[B[0],C[1]];
+const c5=[250,400],r5=300;
+CARD.push({m:5,t:'まわり・ひもは、なぞって 切る',steps:[
+{j:'長方形の小屋の かどAに、長さ5mの ひもで アヒルが つながれています。動けるはんいの 面積は？ {円周率|えんしゅうりつ}は 3.14。',z:'鸭子用5m的绳子拴在小屋的角A上。它能活动的范围有多大？'},
+{j:'「ひもで 動ける」が [[合図]]。ひもを ぴんと はって、ぐるっと なぞろう。半径5mの 大きい おうぎ形。',z:'“绳子能到的地方”就是信号。把绳子拉直转一圈，是半径5m的大扇形。'},
+{j:'小屋の かどBで ひもが ひっかかる。中心が 変わったから、ここで [[切る]]。',z:'绳子在角B被挂住，圆心变了，从这里切开。',e:'5−4=1'},
+{j:'かどCでも ひっかかる。',z:'在角C也会被挂住。',e:'5−3=2'},
+{j:'大きい おうぎ形は 270°。3.14は 最後に まとめて かけるよ。',z:'大扇形270°。3.14留到最后一起乘。',e:'5×5×{f:270/360}=18.75'},
+{j:'Bを 中心にした、半径1mの 90°。',z:'以B为圆心，半径1m，90°。',e:'1×1×{f:90/360}=0.25'},
+{j:'Cを 中心にした、半径2mの 90°。',z:'以C为圆心，半径2m，90°。',e:'2×2×{f:90/360}=1'},
+{j:'3つを たす。',z:'三块加起来。',e:'18.75+0.25+1=20'},
+{j:'最後に 3.14を 1回だけ。',z:'最后只乘一次3.14。',e:'20×3.14=62.8',c:'小屋が なければ、半径5mの円 ぜんぶで 78.5。それより 小さい 62.8で 合いそう。',cz:'没有小屋的话是整个圆78.5，比它小的62.8说得通。'},
+{j:'「まわりの長さ」も 同じ。指で なぞると、曲線が 1本と、直線が 2本。',z:'求周长也一样。用手指描一圈，有1条弧，还有2条直线。'},
+{p:1,j:'まわり・ひも → [[指で なぞって、曲がり方が 変わる所で 切る]]。直線の部分も わすれない。',z:'周长、绳子，用手指描，弯法变了就切开，直线部分也别漏。'}],
+draw:(k,N)=>k<9?GRID+(k>=1?N(1,sect(A,5*s,-90,180,k==4?YEL:PNK,{s:RED,w:4}),k==1?'sweep':'in'):'')+(k>=2?N(2,sect(B,s,180,270,k==5?YEL:'#cfe0ff',{s:BLU,w:4})):'')+(k>=3?N(3,sect(C,2*s,180,270,k==6?YEL:'#d8efdf',{s:'#1f7a4d',w:4})):'')
+ +`<rect x="${B[0]}" y="${A[1]}" width="${4*s}" height="${3*s}" fill="#8a93ad" stroke="${INK}" stroke-width="4"/>`+T([B[0]+2*s,A[1]+62],'小屋',{f:26})+T([B[0]+2*s,A[1]-12],k<1||k>1?'4m':'4m',{f:26})+T([A[0]+34,A[1]+64],'3m',{f:26})
+ +dot(A,9,RED)+T([A[0]-6,A[1]-14],'A',{c:RED,a:k<1?'end':'start'})+(k>=2?N(2,dot(B,8,BLU)+T([B[0]-8,B[1]-14],'B',{c:BLU,a:'end'})+T([B[0]-44,B[1]+36],'1m',{c:BLU,f:24,a:'end'})):'')+(k>=3?N(3,dot(C,8,'#1f7a4d')+T([C[0]+14,C[1]+34],'C',{c:'#1f7a4d',a:'start'})+T([C[0]-36,C[1]+100],'2m',{c:'#1f7a4d',f:24})):'')
+ +(k<1?line(A,pol(A,5*s,35),{s:RED,w:4})+T([505,150],'5m',{c:RED,f:28})+at5(pol(A,5*s,35)):k==1?T(pol(A,110,60),'5m',{c:RED}):'')+(k>=7?N(7,T([700,90],'20',{f:40,b:900})):'')+(k>=8?N(8,T([700,150],'62.8m²',{f:36,b:900})):'')
+ :GRID+sect(c5,r5,0,60,'#fff')+N(9,arc(c5,r5,0,60,{s:RED,w:10,k:k==9?'draw':''})+line(c5,pol(c5,r5,0),{s:BLU,w:10})+line(c5,pol(c5,r5,60),{s:BLU,w:10}))+T([610,220],'曲線 1本',{c:RED,b:900})+T([400,450],'直線',{c:BLU,b:900})+T([270,230],'直線',{c:BLU,b:900})});}
+function at5(p){return `<g transform="translate(${F(p[0])} ${F(p[1])})"><ellipse cx="0" cy="8" rx="24" ry="15" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="16" cy="-12" r="11" fill="#fff" stroke="${INK}" stroke-width="3"/><path d="M26-14l13 4-13 4Z" fill="#ffb02e" stroke="${INK}" stroke-width="2.5"/><circle cx="19" cy="-15" r="2.2" fill="${INK}"/></g>`}
+
+/* which figure shows the cue? one check per card; figures come from MINI */
+const MINI=(()=>{const o=[100,100],P=(...d)=>d.map(x=>pol(o,78,x));const f={};
+const [a,b,c]=P(100,220,340);f.cir={m:1,s:circ(o,78)+poly([a,b,c])+[a,b,c].map(p=>dot(p,8)).join(''),j:'円のまわりに 点がある',z:'圆周上有点'};
+const [d,e]=P(20,150);f.chord={m:1,s:circ(o,78)+line(d,e)+line(e,pol(o,78,270))+line(d,pol(o,78,270))+Array.from({length:8},(_,i)=>dot(pol(o,78,i*45),0)).join('')+[20,150,270].map(x=>dot(pol(o,78,x),8)).join(''),j:'円のまわりに 点がある',z:'圆周上有点'};
+f.t30={m:2,s:poly([[15,150],[190,150],[125,86]])+angM([15,150],[125,86],[190,150],44,'30°',{f:26,q:78}),j:'30°がある',z:'有30°'};
+f.t150={m:2,s:poly([[9,85],[95,135],[190,135]])+angM([95,135],[9,85],[190,135],20)+T([98,172],'150°',{f:28}),j:'150°は 外側に 30°がある',z:'150°的外侧有30°'};
+f.ang={m:3,s:line([25,30],[150,175])+line([150,175],[185,95])+line([185,95],[20,110])+line([20,110],[25,30])+[[37,62],[36,96],[148,150],[166,108]].map(p=>dot(p,7,RED)).join(''),j:'角の和を きいている',z:'问角的和'};
+f.moon={m:4,s:'<rect x="25" y="25" width="150" height="150" fill="#ffd3cb"/>'+sect([25,175],150,0,90,'#fff',{s:0})+arc([25,175],150,0,90)+'<rect x="25" y="25" width="150" height="150" fill="none" stroke="#1d2440" stroke-width="4"/>',j:'ぬった形に 名前がない',z:'涂色的形状没有名字'};
+f.rope={m:5,s:'<rect x="30" y="100" width="70" height="60" fill="#8a93ad" stroke="#1d2440" stroke-width="4"/>'+`<path d="M100,100 C120,50 140,130 165,60" fill="none" stroke="${RED}" stroke-width="5"/>`+dot([100,100],7,RED),j:'ひもで 動ける はんい',z:'绳子能到的范围'};
+f.per={m:5,s:sect([30,160],140,0,70,'#fff',{s:RED,w:8}),j:'まわりの長さ',z:'周长'};
+f.sq={m:0,s:'<rect x="35" y="45" width="130" height="110" fill="#ffd3cb" stroke="#1d2440" stroke-width="4"/>',j:'長方形は 公式で すぐ 求められる',z:'长方形直接用公式'};return f})();
+const CUE={1:['cir','t30','rope'],2:['t150','per','chord'],3:['ang','moon','t30'],4:['moon','sq','ang'],5:['rope','cir','t150']};
+
+/* ---------------- 4つの質問: one problem from start to finish ---------------- */
+const FOUR=(()=>{const o=[250,255],r=200,A=pol(o,r,195),B=pol(o,r,345),H=null;const ext=pol(o,r*Math.cos(Math.PI/6),195-180),h=[o[0]+(ext[0]-o[0]),ext[1]];
+return{t:'毎回 自分に きく 4つの{質問|しつもん}',steps:[
+{j:'半径6cmの円のまわりを 12等分しました。ぬった部分の面積は 何cm²ですか。{円周率|えんしゅうりつ}は 3.14とします。',z:'半径6cm的圆，圆周12等分。求涂色部分的面积。'},
+{h:1,j:'[[何を 求める？]]',z:'问什么？',ask:[{j:'ぬった部分の 面積',ok:1},{j:'ぬった部分の まわりの長さ',f:'文の最後を もう一度 読もう。「面積は 何cm²」だよ。',z:'再读一遍最后一句，问的是面积，单位是cm²。'},{j:'円ぜんぶの 面積',f:'円ぜんぶでは なくて、色のついた所だけ だよ。',z:'不是整个圆，只要涂色的部分。'}],y:'そう。図の ぬった所を 指で さしておこう。答えは これだけ。',yz:'对。先用手指着涂色的地方，答案就是它。'},
+{h:2,j:'[[合図は？]] 図の中に、どの作戦の 合図が ある？',z:'信号是什么？',ask:[{j:'円のまわりの点 → 中心と むすぶ',ok:1},{j:'角の和 → 多角形を さがす',f:'きかれているのは 面積。角の和では ないね。',z:'问的是面积，不是角的和。'},{j:'ひもで 動ける → なぞって 切る',f:'ひもも、まわりの長さも 出てこないよ。',z:'题里没有绳子，也没问周长。'}],y:'円のまわりに 点がある。',yz:'圆周上有点。'},
+{h:3,j:'[[はじめの 一歩は？]]',z:'第一步做什么？',ask:[{j:'中心Oと、線の はしの2つの点を むすぶ',ok:1},{j:'円の面積を 計算する',f:'計算は まだ。先に 線をひくと、使う形が 見えてくるよ。',z:'先别算。先画线，要用的形状才看得出来。'},{j:'線の長さを ものさしで はかる',f:'図の長さは 本物と ちがうことも あるよ。線をひいて 考えよう。',z:'图上的长度不一定准，还是画线来想。'}],y:'半径を2本 ひいた。おうぎ形と 三角形が 見えたね！',yz:'画出两条半径，扇形和三角形就看出来了。'},
+{j:'ぬった形には 名前がない。だから「おうぎ形 − 三角形」。作戦は つなげて 使えるよ。',z:'涂色的形状没有名字，所以“扇形−三角形”。几招可以连着用。'},
+{j:'中心の角。12等分の 5つ分。',z:'圆心角，12等分中的5份。',e:'360÷12×5=150'},
+{j:'おうぎ形の面積。',z:'扇形面积。',e:'6×6×3.14×{f:150/360}=47.1'},
+{j:'三角形は 150°。外側の 30°で、高さは 6cmの半分。',z:'三角形有150°，看外侧的30°，高是6cm的一半。',e:'6÷2=3'},
+{j:'三角形の面積。',z:'三角形面积。',e:'6×3÷2=9'},
+{j:'数が いくつも 出てきた。答えのらんに 書くのは どれ？',z:'出来好几个数，答案栏该写哪个？',ask:[{j:'47.1cm²',f:'47.1は おうぎ形。白い三角形が まだ 入っているよ。{途中|とちゅう}で 止まらないで。',z:'47.1是扇形，里面还有白色三角形。别停在半路。'},{j:'9cm²',f:'9は 白い三角形。求めるのは ぬった部分だったね。',z:'9是白色三角形，要求的是涂色部分。'},{j:'47.1−9 の答え',ok:1}],y:'1つ目の{質問|しつもん}に もどると、まよわない。',yz:'回到第一个问题，就不会弄错。'},
+{j:'おうぎ形から 三角形を ひく。',z:'扇形减三角形。',e:'47.1−9=38.1'},
+{h:4,j:'[[大きさは 合う？]] 半径6cmの 半円は 56.52cm²。ぬった部分は？',z:'大小合理吗？半径6cm的半圆是56.52。',ask:[{j:'半円より 小さいから、38.1で 合いそう',ok:1},{j:'半円より 大きいはずだから、おかしい',f:'図を見よう。ぬった部分は、円の半分より 小さいね。',z:'看图，涂色部分不到半个圆。'}],y:'合っていそうなら、自信を持って 書こう。もう 消さなくていい。',yz:'说得通，就放心写上，不用再划掉。'},
+{p:1,j:'[[何を求める？ → 合図は？ → はじめの一歩は？ → 大きさは合う？]] この4つを、どの問題でも 毎回。',z:'求什么→信号是什么→第一步→大小合理吗。每道题都问这四句。'}],
+draw:(k,N,ok)=>GRID+(k==6||k==4?sect(o,r,195,345,YEL,{s:0}):'')+seg(o,r,195,345,PNK,{s:0})+(k==8?poly([o,A,B],YEL,{s:0}):'')+circ(o,r)+line(A,B)+Array.from({length:12},(_,i)=>dot(pol(o,r,15+30*i),6,GRY)).join('')+dot(A)+dot(B)
+ +(k==1&&ok?seg(o,r,195,345,'none',{s:RED,w:8,k:'draw'}):'')+(k==2&&ok?[A,B].map(p=>circ(p,20,'none',{s:RED,w:5})).join(''):'')
+ +(k>3||k==3&&ok?G(k==3?'in':'',line(o,A,{s:RED,w:5})+line(o,B,{s:RED,w:5})+dot(o,9,RED)+T([o[0],o[1]-20],'O',{c:RED})):'')+(k>=5?N(5,angM(o,A,B,16,'150°',{f:22,q:34})):'')
+ +(k>=7&&k<9?N(7,line(o,h,{d:1,s:BLU,w:4})+line(B,h,{s:BLU,w:5})+sq(h,o,B,16,{s:BLU})+angM(o,B,h,80,'30°',{c:BLU,f:24,q:116})+T([h[0]+30,h[1]+62],'3cm',{c:BLU,a:'start'})):'')
+ +(k>3?T([mid(o,A)[0]-10,mid(o,A)[1]-14],'6cm',{f:26}):'')
+ +(k>=4?N(4,T([635,60],'おうぎ形 − 三角形',{f:28,c:RED,b:900})):'')+(k>=6?N(6,T([635,115],'おうぎ形 47.1',{f:28})):'')+(k>=8?N(8,T([635,160],'三角形 9',{f:28})):'')+(k>=10?N(10,T([635,235],'38.1cm²',{f:46,b:900})):'')
+ +(k==11?G('in',sect([635,440],110,0,180,'#e3e9fb')+T([635,415],'56.52',{f:30})+T([635,475],'半円',{f:26})):'')}})();
+</script>
+<script>
+/* 作戦えらび: ten figures. m = move, alt = other moves that also work (with a note), x = own line for each wrong move, cue(svg) = highlight,
+   st = first-step options, aid = the line drawn when the step is right, sol = steps to the answer. All figures and numbers are ours. */
+const QZ=[
+(()=>{const c=[270,430],r=360,d=80;return{id:'q1',m:5,
+ j:'半径9cm、中心角80°の おうぎ形です。まわりの長さは 何cmですか。',
+ fig:sect(c,r,0,d,'#fff')+angM(c,pol(c,9,0),pol(c,9,d),44,'80°')+len(pol(c,r,0),c,'9cm',26),
+ cue:'「まわりの長さ」',cz:'“周长”',
+ x:{1:['中心は もう 見えているね。きいているのは 長さだよ。','圆心已经有了，问的是长度。'],2:['80°からは 30°は 作れないよ。','80°凑不出30°。'],3:['おうぎ形は 多角形では ないよ。曲線が あるからね。','扇形有曲线，不是多边形。'],4:['ぬった部分の 面積では なくて、長さを きいているよ。','问的不是涂色面积，是长度。']},
+ st:[{j:'指で なぞって、曲線1本と 直線2本に 切る',ok:1},{j:'9×9×3.14 を 計算する',f:'それは 面積の式。cmと cm²を くらべてみよう。',z:'那是面积的式子，看看单位是cm还是cm²。'},{j:'曲線の長さだけ 求めれば 終わり',f:'指で ぐるっと 1周してみよう。直線の所も 通るよ。',z:'用手指描一圈，会经过直线的部分。'}],
+ aid:arc(c,r,0,d,{s:RED,w:10})+line(c,pol(c,r,0),{s:BLU,w:10})+line(c,pol(c,r,d),{s:BLU,w:10}),
+ sol:[['曲線。円周の {f:80/360}。','弧长','9×2×3.14×{f:80/360}=12.56'],['直線は 半径が 2本。','两条半径','9×2=18'],['ぜんぶ たす。','合起来','12.56+18=30.56']],ck:'直線だけで 18cm。それより 長い30.56で 合いそう。',ans:'30.56cm'}})(),
+(()=>{const o=[330,252],r=205,B=pol(o,r,90),A=pol(o,r,170),C=pol(o,r,330);return{id:'q2',m:1,
+ j:'円のまわりを 9等分した点を 3つ むすびました。角アは 何度ですか。',
+ fig:circ(o,r)+poly([A,B,C],'none')+[0,1,2,3,4,5,6,7,8].map(i=>dot(pol(o,r,90+40*i),7)).join('')+angM(B,A,C,44,'ア',{c:RED,fill:PNK,q:78,sh:-14}),
+ cue:'円のまわりの点',cz:'圆周上的点',
+ x:{2:['30°も 150°も 書いていないね。','图里没有30°，也没有150°。'],3:['三角形は 1つだけ。3つの角の和は 分かっても、角アだけは 出ないよ。','只有一个三角形，知道三个角的和也求不出单独的角ア。'],4:['面積では なくて、角度を きいているよ。','问的是角度，不是面积。'],5:['長さも ひもも 出てこないよ。','没有问长度，也没有绳子。']},
+ st:[{j:'中心をかいて、3つの点と むすぶ',ok:1},{j:'三角形を 正三角形だと 考えて 60°',f:'見た目で 決めないで。点の間の数は 2つ、3つ、4つで ちがうよ。',z:'不能凭样子定，三段之间的份数是2、3、4，不一样。'},{j:'180÷9 を 計算する',f:'9等分したのは 円の1まわり。360°のほうだよ。',z:'9等分的是整个圆，应该用360°。'}],
+ aid:[A,B,C].map(p=>line(o,p,{s:RED,w:5})+tick(o,p)).join('')+dot(o,9,RED)+T([o[0]+4,o[1]+38],'O',{c:RED}),
+ sol:[['1つ分の 中心の角。','圆心处一份的角','360÷9=40'],['左の三角形。中心の角は 2つ分。','左边三角形，圆心角2份','40×2=80'],['角アの 左がわ。','角ア的左半','(180−80)÷2=50'],['右の三角形。中心の角は 3つ分。','右边三角形，圆心角3份','40×3=120'],['角アの 右がわ。','角ア的右半','(180−120)÷2=30'],['合わせる。','合起来','50+30=80']],ck:'図の角アは 直角より 少し小さい。80°で 合いそう。',ans:'80°'}})(),
+(()=>{const a=[[150,120],[600,90],[430,455]],b=[[330,40],[640,330],[170,370]];return{id:'q3',m:3,
+ j:'図の ●を つけた 6つの角の和は 何度ですか。',
+ fig:poly(a,'none')+poly(b,'none')+[a,b].flatMap(t=>t.map((v,i)=>dot(inA(v,t[(i+1)%3],t[(i+2)%3],38),10))).join(''),
+ cue:'「角の和」',cz:'“角的和”',
+ x:{1:['円は どこにも ないよ。','图里没有圆。'],2:['30°などの 角度は 1つも 書いていないね。','图里一个度数都没写。'],4:['ぬった部分が ないよ。','没有涂色的部分。'],5:['長さでは なくて、角度だよ。','问的是角度，不是长度。']},
+ st:[{j:'大きい三角形が 2つ 重なっている、と見る',ok:1},{j:'角が6つだから、六角形の角の和 720°',f:'●は とがった先の角。六角形の 内側の角では ないよ。',z:'●是尖角，不是六边形里面的角。'},{j:'分度器で 1つずつ はかる',f:'テストの図は 正かくとは かぎらない。形を さがそう。',z:'考试的图不一定准，还是去找形状。'}],
+ aid:poly(a,'#d2321f22',{s:RED,w:7})+poly(b,'#2f3a8f22',{s:BLU,w:7}),
+ sol:[['三角形 2つ分。','两个三角形','180×2=360']],ck:'1つの角は 平均 360÷6＝60。図の●も それくらいに 見えるね。',ans:'360°'}})(),
+(()=>{const B=[130,440],C=[330,440],h=100/Math.tan(15*Math.PI/180),A=[230,440-h];return{id:'q4',m:2,
+ j:'ABと ACが どちらも 8cmの 二等辺三角形です。角Bは 75°。面積は 何cm²ですか。',
+ fig:poly([A,B,C],'#fff')+angM(B,A,C,40,'75°',{f:28,q:80})+T([A[0],A[1]-12],'A')+T([B[0]-24,B[1]+10],'B')+T([C[0]+24,C[1]+10],'C')+len(B,A,'8cm',30)+len(A,C,'8cm',30),
+ cue:'75°が 2つ',cz:'两个75°',
+ x:{1:['円は ないよ。','图里没有圆。'],3:['三角形は もう 見えている。知りたいのは 面積だね。','三角形已经看到了，要求的是面积。'],4:['三角形には 名前も 公式も ある。足りないのは 高さだよ。','三角形有名字也有公式，缺的是高。'],5:['まわりの長さでは なくて、面積だよ。','问的是面积，不是周长。']},
+ st:[{j:'のこりの角Aを 求める',ok:1},{j:'8×8÷2 を 計算する',f:'角Aが 直角なら それで いいけど、図の角Aは とても 細いよ。',z:'角A是直角才能这么算，图上的角A很窄。'},{j:'底辺BCを ものさしで はかる',f:'図の長さは あてに ならないよ。分かっている8cmを 底辺に してみよう。',z:'图上的长度靠不住，把已知的8cm当底边试试。'}],
+ aid:(()=>{const H=mid(A,C,Math.cos(Math.PI/6));return angM(A,B,C,120,'30°',{c:RED,f:28,q:168})+line(B,H,{s:RED,w:5})+sq(H,B,C,18,{s:RED})})(),
+ sol:[['のこりの角A。','剩下的角A','180−75×2=30'],['ACを 底辺に すると、高さは ABの半分。','以AC为底，高是AB的一半','8÷2=4'],['底辺8cm、高さ4cm。','底8cm，高4cm','8×4÷2=16']],ck:'角Aが 直角なら 32cm²。細い三角形だから 32より 小さい。16で 合いそう。',ans:'16cm²'}})(),
+(()=>{const a=[180,440],s=380,c=[a[0]+s,a[1]-s],lf=`<path d="M${P2([a[0],a[1]-s])} A${s},${s} 0 0 1 ${P2([a[0]+s,a[1]])} A${s},${s} 0 0 1 ${P2([a[0],a[1]-s])}Z" `;return{id:'q5',m:4,
+ j:'1辺10cmの正方形の中に、四分円を 2つ かきました。ぬった部分の面積は 何cm²ですか。',
+ fig:lf+`fill="${PNK}"/>`+`<rect x="${a[0]}" y="${a[1]-s}" width="${s}" height="${s}" fill="none" stroke="${INK}" stroke-width="4"/>`+arc(a,s,0,90)+arc(c,s,180,270)+len(a,[a[0],a[1]-s],'10cm',36),
+ cue:'葉っぱの形に 名前がない',cz:'叶子形状没有名字',
+ x:{1:['円のまわりに、とくべつな点は 打っていないね。中心も もう 正方形の かどに ある。','圆周上没有点，圆心就在正方形的角上。'],2:['30°は 出てこないよ。','没有出现30°。'],3:['角の和では なくて、面積だよ。','问的是面积，不是角的和。'],5:['まわりの長さなら それで 正かい。でも 今は 面積だよ。','如果问周长就对了，可现在问的是面积。']},
+ st:[{j:'四分円 と 四分円 を たして、正方形 を ひく',ok:1},{j:'葉っぱを 三角形2つと みて 計算する',f:'葉っぱの ふちは 曲線。三角形より ふくらんでいるよ。',z:'叶子边是弧线，比三角形要鼓。'},{j:'正方形から 四分円を 2つ ひく',f:'2つたすと 正方形より 大きくなって、ひけないよ。重なりは どこ？',z:'两个四分之一圆加起来比正方形还大，减不了。想想哪里重叠了。'}],
+ aid:sect(a,s,0,90,'#2f3a8f22',{s:BLU,w:7})+sect(c,s,180,270,'#d2321f22',{s:RED,w:7}),
+ sol:[['四分円が 2つ。','两个四分之一圆','10×10×3.14×{f:90/360}×2=157'],['正方形。','正方形','10×10=100'],['重なった分だけ 多い。','多出来的就是重叠部分','157−100=57']],ck:'正方形の 半分は 50。葉っぱは それより 少し 大きく見える。57で 合いそう。',ans:'57cm²'}})(),
+(()=>{const R=90,x=300,y=360,c=[[x,y],[x+2*R,y],[x+R,y-R*Math.sqrt(3)]];return{id:'q6',m:5,
+ j:'半径3cmの つつを 3本 ならべて、ひもで ぴったり 1まわり しばりました。ひもの長さは 何cmですか。むすび目は 考えません。',
+ fig:c.map(p=>circ(p,R-5,'#eef1fb')).join('')+`<path d="M${P2([x,y+R])} L${P2([x+2*R,y+R])} A${R},${R} 0 0 0 ${P2(pol(c[1],R,30))} L${P2(pol(c[2],R,30))} A${R},${R} 0 0 0 ${P2(pol(c[2],R,150))} L${P2(pol(c[0],R,150))} A${R},${R} 0 0 0 ${P2([x,y+R])}Z" fill="none" stroke="#a8641e" stroke-width="8"/>`+line(c[1],[c[1][0]-R+5,y],{w:3})+T([c[1][0]-42,y-10],'3cm',{f:24}),
+ cue:'「ひもの長さ」',cz:'“绳子的长度”',
+ x:{1:['中心を むすぶのは いい線。でも まず、ひもを なぞって 直線と 曲線に 切ろう。','连圆心也有用，但先描绳子，切成直线和弧线。'],2:['30°は まだ 出てこないよ。','现在还没出现30°。'],3:['角の和では なくて、長さだよ。','问的是长度，不是角的和。'],4:['面積では なくて、長さだよ。','问的是长度，不是面积。']},
+ st:[{j:'ひもを なぞって、直線と 曲線の つなぎ目で 切る',ok:1},{j:'円の まわりを 3つ分 たす',f:'ひもは つつの 内側を 通っていないよ。',z:'绳子没有从里面绕过去。'},{j:'直線3本の 長さだけ たす',f:'かどの所で ひもは 曲がっているよ。',z:'拐角处绳子是弯的。'}],
+ aid:c.map((p,i)=>{const a0=[150,270,30][i];return sect(p,R,a0,a0+120,'#d2321f22',{s:RED,w:3})+arc(p,R,a0,a0+120,{s:RED,w:9})}).join('')+[[270,1,0],[30,1,2],[150,0,2]].map(([d,i,k])=>line(pol(c[i],R,d),pol(c[k],R,d),{s:BLU,w:9})).join(''),
+ sol:[['直線は 3本。1本は 直径と 同じ 6cm。','3段直线，每段等于直径6cm','6×3=18'],['曲線は 120°が 3つ。合わせて ちょうど 円1つ分。','3段120°的弧，合起来正好一个圆','3×2×3.14=18.84'],['たす。','加起来','18+18.84=36.84']],ck:'つつ1本の まわりは 18.84cm。その2倍 くらいで 合いそう。',ans:'36.84cm'}})(),
+(()=>{const A=[330,50],B=pol(A,410,242),C=pol(A,420,302);
+ const ang=(a,b,c)=>{let d=Math.abs(dir(b,a)-dir(b,c));return d>180?360-d:d};
+ /* E is placed so that angle B=25 and angle C=35 */
+ const dA=ang(B,A,C),t1=dir(B,A)-25,t2=dir(C,A)+35,b2=pol(B,900,t1),c2=pol(C,900,t2),E=cut(B,b2,C,c2),F2=cut(B,b2,A,C);
+ return{id:'q7',m:3,chk:[dA,ang(B,E,C)],
+ j:'ブーメランの形です。角Aは 60°、角Bは 25°、角Cは 35°。角アは 何度ですか。',
+ fig:poly([A,B,E,C],'#fff')+angM(A,B,C,40,'60°',{f:26,q:74})+angM(B,A,E,70,'25°',{f:26,q:108})+angM(C,A,E,60,'35°',{f:26,q:98})+angM(E,B,C,36,'ア',{c:RED,fill:PNK,q:66})+T([A[0],A[1]-12],'A')+T([B[0]-24,B[1]+20],'B')+T([C[0]+24,C[1]+20],'C'),
+ cue:'へこんだ形',cz:'凹进去的形状',
+ x:{1:['円は ないよ。','图里没有圆。'],2:['60°は あるけれど、面積も 高さも きいていないね。','虽然有60°，但没问面积也没问高。'],4:['面積では なくて、角度だよ。','问的是角度，不是面积。'],5:['長さでは なくて、角度だよ。','问的是角度，不是长度。']},
+ st:[{j:'へこんだ所の線を のばして、三角形を 2つ 作る',ok:1},{j:'180−60 を 計算する',f:'三角形ABCなら のこりは 120°。でも 25°と 35°は 使わなくて いいのかな？',z:'那是三角形ABC剩下的部分，25°和35°不用了吗？'},{j:'360から 60、25、35を ひく',f:'それで 出るのは、へこんだ所の 内側の 大きい角。アは 反対がわだよ。',z:'那样得到的是凹处里面那个大角，ア在另一侧。'}],
+ aid:line(E,F2,{s:RED,w:5,d:1})+angM(F2,A,E,30,'イ',{c:BLU,f:28,q:56}),
+ sol:[['上の三角形で、角イの となりの角（外側）。','上面三角形的外角','60+25=85'],['小さい三角形で、また 外側の角。','小三角形再用一次外角','85+35=120']],ck:'アは 直角より 大きく見える。120°で 合いそう。',ans:'120°'}})(),
+(()=>{const o=[390,400],r=300,A=pol(o,r,180),B=pol(o,r,0),C=pol(o,r,30),H=[C[0],400];return{id:'q8',m:1,alt:{2:['15°の2倍で 30°。それでも 行けるよ！ 30°を 出すために、中心と むすぼう。','15°的两倍是30°，这样想也行。要得到30°，先连圆心。']},
+ j:'直径12cmの 半円の上に 点Cが あります。角Aは 15°。三角形ABCの面積は 何cm²ですか。',
+ fig:sect(o,r,0,180,'#fff')+poly([A,B,C],PNK)+angM(A,C,B,130,'15°',{f:24,q:172})+T([A[0]+8,A[1]+36],'A')+T([B[0]-4,B[1]+36],'B')+T([C[0]+22,C[1]-8],'C')+len(B,A,'12cm',22)+dot(C,8),
+ cue:'円のまわりの点C',cz:'圆周上的点C',
+ x:{3:['角の和は きいていないよ。','没有问角的和。'],4:['三角形には 公式が あるよ。足りないのは 高さ。','三角形有公式，缺的是高。'],5:['まわりの長さでは なくて、面積だよ。','问的是面积，不是周长。']},
+ st:[{j:'ABの真ん中に 中心Oをかいて、Cと むすぶ',ok:1},{j:'12×12÷2 を 計算する',f:'高さは 12cmも ないよ。半円の 高さでも 6cmだね。',z:'高没有12cm，半圆最高也才6cm。'},{j:'角Cを はかってから 考える',f:'はからなくても 大じょうぶ。同じ長さの線を 作ってみよう。',z:'不用量，先造出一样长的线。'}],
+ aid:line(o,C,{s:RED,w:5})+tick(o,C)+dot(o,9,RED)+T([o[0]-22,o[1]-14],'O',{c:RED})+angM(o,B,C,60,'30°',{c:RED,f:24,q:98})+line(C,H,{s:BLU,w:4,d:1})+sq(H,C,o,16,{s:BLU}),
+ sol:[['OAと OCは 半径。二等辺三角形だから、角Cも 15°。その外側の角。','OA和OC是半径，等腰三角形，用外角','15+15=30'],['半径は 直径の半分。','半径','12÷2=6'],['30°の となりの高さは、OCの半分。','30°旁边的高是OC的一半','6÷2=3'],['底辺12cm、高さ3cm。','底12cm，高3cm','12×3÷2=18']],ck:'高さは 半円の高さ6cmの 半分くらいに 見える。3cmで 合いそう。',ans:'18cm²'}})(),
+(()=>{const k=30,A=[190,400],B=[190+10*k,400],D=pol(A,10*k,30),C=[D[0]+10*k,D[1]],H=[D[0],400];return{id:'q9',m:2,
+ j:'1辺10cmの ひし形です。角アの大きさは 150°。面積は 何cm²ですか。',
+ fig:poly([A,B,C,D],'#fff')+angM(D,A,C,34,'150°',{f:26,q:62,sh:44})+len(B,A,'10cm',26)+T([D[0]-12,D[1]-20],'ア',{c:RED}),
+ cue:'150°',cz:'150°',
+ x:{1:['円は ないよ。','图里没有圆。'],3:['きいているのは 面積。角の和では ないね。','问的是面积，不是角的和。'],4:['ひし形には 名前が あるよ。足りないのは 高さ。','菱形有名字，缺的是高。'],5:['まわりの長さでは なくて、面積だよ。','问的是面积，不是周长。']},
+ st:[{j:'となりの角 30°を 出して、高さを ひく',ok:1},{j:'10×10 を 計算する',f:'それは 正方形の面積。ひし形は つぶれているから、もっと 小さいよ。',z:'那是正方形的面积，菱形被压扁了，要小一些。'},{j:'対角線を ものさしで はかる',f:'図の長さは あてに ならないよ。150°を 使おう。',z:'图上的长度靠不住，用150°来想。'}],
+ aid:line(D,H,{s:RED,w:5})+sq(H,D,A,20,{s:RED})+angM(A,D,B,60,'30°',{c:RED,f:28,q:104}),
+ sol:[['となりの角。','相邻的角','180−150=30'],['高さは 1辺の半分。','高是边长的一半','10÷2=5'],['底辺×高さ。','底×高','10×5=50']],ck:'正方形なら 100cm²。高さが 半分に つぶれて 50。合いそう。',ans:'50cm²'}})(),
+(()=>{const k=38,B=[215,420],/* right angle at A, AB=6? BC=10 on base */C=[215+10*k,420],A=(()=>{const x=6*6/10,y=6*8/10;return[215+x*k,420-y*k]})(),a=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])/2,d1=dir(mid(A,B),A),d2=dir(mid(A,C),C);const big=`M${P2(B)} A${5*k},${5*k} 0 0 1 ${P2(C)}`;
+ const moon=`<path d="M${P2(B)} A${F(3*k)},${F(3*k)} 0 0 1 ${P2(A)} A${5*k},${5*k} 0 0 0 ${P2(B)}Z M${P2(A)} A${F(4*k)},${F(4*k)} 0 0 1 ${P2(C)} A${5*k},${5*k} 0 0 0 ${P2(A)}Z" `;
+ return{id:'q10',m:4,
+ j:'直角三角形ABCの 3つの辺を 直径にして、半円を かきました。ABは 6cm、ACは 8cm、BCは 10cm。ぬった部分の面積の和は 何cm²ですか。',
+ fig:moon+`fill="${PNK}" ${st({})}/>`+poly([A,B,C],'none')+sq(A,B,C,18)+T([A[0],A[1]-14],'A')+T([B[0]-22,B[1]+18],'B')+T([C[0]+22,C[1]+18],'C')+T([B[0]+5*k,B[1]+42],'10cm',{f:26})+T([mid(A,B)[0]+44,mid(A,B)[1]+22],'6cm',{f:24})+T([mid(A,C)[0]-34,mid(A,C)[1]+34],'8cm',{f:24}),
+ cue:'月の形に 名前がない',cz:'月牙形没有名字',
+ x:{1:['点は あるけれど、きいているのは 面積の和。ぬった形を 見てみよう。','虽然圆周上有点，但问的是面积的和，看看涂色的形状。'],2:['30°は 出てこないよ。','没有出现30°。'],3:['角の和では なくて、面積の和だよ。','问的是面积的和，不是角的和。'],5:['まわりの長さでは なくて、面積だよ。','问的是面积，不是周长。']},
+ st:[{j:'小さい半円2つ と 三角形 を たして、大きい半円 を ひく',ok:1},{j:'月の形の はばを はかる',f:'月の形には 公式が ないよ。名前のある形で 言ってみよう。',z:'月牙形没有公式，用有名字的形状说说看。'},{j:'小さい半円2つから 三角形 を ひく',f:'月の内側の ふちは 大きい半円の 線だよ。',z:'月牙的内边是大半圆的弧，不是三角形的边。'}],
+ aid:`<path d="M${P2(B)} A${F(3*k)},${F(3*k)} 0 0 1 ${P2(A)}Z M${P2(A)} A${F(4*k)},${F(4*k)} 0 0 1 ${P2(C)}Z" fill="#2f3a8f1c" stroke="${BLU}" stroke-width="6"/>`+`<path d="${big}Z" fill="none" stroke="${RED}" stroke-width="6"/>`,
+ sol:[['直径6cmの半円。','直径6cm的半圆','3×3×3.14÷2=14.13'],['直径8cmの半円。','直径8cm的半圆','4×4×3.14÷2=25.12'],['直角三角形。','直角三角形','6×8÷2=24'],['大きい半円。','大半圆','5×5×3.14÷2=39.25'],['3つを たす。','前三个加起来','14.13+25.12+24=63.25'],['大きい半円を ひく。','减去大半圆','63.25−39.25=24']],ck:'三角形の面積と ちょうど 同じ 24。月2つと 三角形、図でも 同じくらいに 見えるね。',ans:'24cm²'}})()];
+
+/* the fourteen moves of the whole book, for the parent */
+const ALL14=[['第1回 平面図形（12道）',['圆周上有点 → 连圆心','30°、150°、15°、75° → 画高','角的和 → 找多边形','涂色形状没名字 → 加一加减一减','周长、绳子 → 描一圈再切开']],['第2回 和と差（12道）',['“A和B共多少钱”有好几句 → 凑成一种','每句里同样的东西都出现 → 全加起来','平均 → 先变回合计','两种混在一起 → 假设全是一种']],['第3回 立体図形（13道）',['柱体、有台阶的立体 → 先找底面','展开图 → 粘在一起的边一样长','绕直线转一圈 → 在对面画一个对称的']],['第4回 変化とグラフ（10道）',['速度、时刻 → 写在一条线上','水量图 → 在折点处切开']]];
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,KEY='sakusen-v1';
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- record: this browser first, the page's own database when it is there; newest wins ---------- */
+const HUB=!!window.WQ; /* true in the copy on GitHub Pages: no database, link back to the quest home */
+const NEW=()=>({tool:{},card:{},four:0,pick:{},runs:[],zh:0,free:0,at:0});
+let S=NEW();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+let db=null,tm,busy=0,dirty=0;
+const push=async()=>{if(!db)return;if(busy){dirty=1;return}busy=1;try{await db.doc('progress/zu1').set(JSON.parse(JSON.stringify(S)))}catch(e){}busy=0;if(dirty){dirty=0;push()}};
+const save=()=>{S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}clearTimeout(tm);tm=setTimeout(push,600)};
+window.claude?.use?.('db').then(async d=>{if(!d)return;const x=await d.doc('progress/zu1').get();const v=x.exists?JSON.parse(JSON.stringify(x.data())):null;db=d;if(v&&(v.at||0)>S.at){S={...NEW(),...v};if(view=='home')home()}else if(S.at)push()}).catch(()=>{});
+
+let view='home',Q=null;
+const Z=s=>s?`<span class="zh" lang="zh-CN">${s}</span>`:'';
+const toolN=()=>TOOL.filter(t=>S.tool[t.id]?.ok).length,cardN=()=>CARD.filter(c=>S.card[c.m]).length,pickN=()=>QZ.filter(q=>S.pick[q.id]?.end).length;
+const zhB=()=>`<button class="tg" data-t="zh" aria-pressed="${!!S.zh}">中文</button>`;
+const head=(t,n)=>`<header class="bar"><button class="x" data-go="home" aria-label="ノートの表紙へ もどる">×</button><h1>${RB(t)}</h1><span class="cnt">${n||''}</span>${zhB()}</header>`;
+const top0=v=>{$('#toast').hidden=true;view=v;document.body.className=(S.zh?'':'nozh ')+(v=='play'?'play':'');scrollTo(0,0)};
+
+/* ---------- cover ---------- */
+function home(){top0('home');const open=S.free||cardN()==5&&S.four;
+ const row=(go,h,p,st,lock)=>`<button class="row${lock?' lock':''}" data-go="${go}"><strong>${h}</strong><span>${p}</span><i>${st}</i></button>`;
+ app.innerHTML=`${HUB?'<a class="homeb" href="index.html">冬休みクエストの ホームへ</a>':''}<section class="cover"><div><h1>算数の作戦ノート</h1><p>むずかしい図形は、いきなり計算しない。<br>図の中の [合図] を見つけて、作戦を 1つ えらぶ。</p>${Z('难的图形题不要一上来就算。先在图里找信号，再选一招。')}<div class="cv">${zhB()}</div></div><figure>${SVG(cover(),'0 0 420 330','円のまわりの点を 中心とむすぶと、二等辺三角形が見える図')}</figure></section>
+ <main><div class="path">
+ ${row('tool','道具チェック','{f}'.replace('{f}','作戦に使う きほんを 7問で たしかめる'),toolN()?`${toolN()}/7`:'2分')}
+ <div class="row five"><strong>5つの作戦</strong><div>${CARD.map(c=>`<button data-go="card:${c.m}" class="${S.card[c.m]?'ok':''}">${icon(c.m)}<b>${MOVE[c.m].n.replace(' ','<br>')}</b>${Z(MOVE[c.m].zn)}<i>${S.card[c.m]?'見た':''}</i></button>`).join('')}</div></div>
+ ${row('four','4つの<ruby>質問<rt>しつもん</rt></ruby>','どの問題でも 自分に きくこと',S.four?'見た':'3分')}
+ ${row('pick','作戦えらび','計算は しなくていい。どの作戦かと、はじめの一歩だけ',open?(pickN()?`${pickN()}/10`:'10問'):'作戦と 4つの質問を 見てから'.replace('質問','しつもん'),!open)}
+ ${pickN()?row('res','けっか','見ぬけた合図と、自信の 当たり具合',''):''}
+ </div></main>
+ <details class="par"><summary>给家长：怎么用、记录什么、全书14招</summary>
+ <p>建议分两次用：第一次做「道具チェック」和「5つの作戦」，第二次做「4つの質問」和「作戦えらび」。整套估计15分钟左右，没有实际计时。</p>
+ <p>「道具チェック」查的是基础知识，「作戦えらび」查的是看不看得出从哪里下手。每题还会问他有多确定。做完以后，「けっか」最下面会用中文写出每一招卡在知识、入口，还是信心。</p>
+ <p>题目和数字都是我们自己出的，不是书上的原题。</p>
+ <h3>整本 47 道大题，归成 14 招</h3><table>${ALL14.map(([a,b])=>`<tr><th>${a}</th><td>${b.join('<br>')}</td></tr>`).join('')}</table>
+ <p><button class="tg" data-t="free" aria-pressed="${!!S.free}">不按顺序也能打开</button> <button class="tg" id="wipe">清空记录，重新开始</button></p></details>`.replace('[合図]','<b class="k">合図</b>')}
+const cover=()=>{const o=[205,170],r=138,A=pol(o,r,205),B=pol(o,r,100),C=pol(o,r,325);return circ(o,r,'#fff',{w:5})+Array.from({length:12},(_,i)=>dot(pol(o,r,25+i*30),4,GRY)).join('')+`<path d="M${P2(o)} L${P2(A)} L${P2(B)}Z" fill="#e3e9fb" class="cvi"/><path d="M${P2(o)} L${P2(C)} L${P2(B)}Z" fill="#ffd3cb" class="cvi"/>`+poly([A,B,C],'none',{w:5})+G('cvi',[A,B,C].map(p=>line(o,p,{s:RED,w:6})+tick(o,p)).join('')+dot(o,8,RED))+[A,B,C].map(p=>dot(p,8)).join('')};
+
+/* ---------- a question with choices: mix once, own line for every wrong choice ---------- */
+function ask(box,o,done,rec){const L=mix(o);box.innerHTML=`<div class="ops">${L.map((x,i)=>`<button data-o="${i}">${RB(x.j)}</button>`).join('')}</div><div class="fb"></div>`;
+ $$('.ops button',box).forEach((b,i)=>b.onclick=()=>{const x=L[i];if(rec)rec(PLAIN(x.j),!!x.ok);if(x.ok){b.classList.add('okk');$$('.ops button',box).forEach(q=>q.disabled=true);$('.fb',box).innerHTML='';done()}else{b.classList.add('ng');b.disabled=true;$('.fb',box).innerHTML=`<div class="no"><p>${RB(x.f)}</p>${Z(x.z)}</div>`;see($('.fb',box))}})}
+const see=e=>e?.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+
+/* ---------- 道具チェック ---------- */
+function tool(i){if(i==null){i=TOOL.findIndex(t=>!S.tool[t.id]?.ok);if(i<0){S.tool={};i=0}}top0('q');const q=TOOL[i],r=S.tool[q.id]={a:[],ok:0};
+ app.innerHTML=head('道具チェック',`${i+1}/7`)+`<main class="two"><div class="fig">${SVG(GRID+q.fig,undefined,PLAIN(q.j))}</div><div class="txt"><p class="qt">${RB(q.j)}</p><div id="bx"></div><div id="end"></div></div></main>`;
+ ask($('#bx'),q.o,()=>{r.ok=1;save();$('#end').innerHTML=`<div class="why"><b>${r.a.length>1?'せいかい！':'一発せいかい！'}</b><p>${RB(q.y)}</p>${Z(q.yz)}</div><button class="main" id="nx">${i<6?'つぎへ':'おわり'}</button>`;$('#nx').onclick=()=>i<6?tool(i+1):toolEnd();see($('#nx'))},(t)=>{r.a.push(t);save()})}
+function toolEnd(){top0('win');const bad=TOOL.filter(t=>S.tool[t.id].a.length>1),nx=CARD.find(c=>!S.card[c.m])||CARD[0];
+ app.innerHTML=head('道具チェック','')+`<main class="win"><h2>${!bad.length?'7問とも 一発せいかい！':bad.length<4?`7問中 ${7-bad.length}問が 一発せいかい`:'道具チェック、おわり！'}</h2><p>${bad.length?'まよった所は、つぎの作戦で もう一度 出てくるよ。':'道具は そろっている。あとは 使う所を 見つけるだけ。'}</p>${Z(bad.length?'没一次答对的地方，后面讲招数时还会出现。':'基础都有了，接下来学怎么看出该用哪个。')}<button class="main" data-go="card:${nx.m}">作戦「${MOVE[nx.m].n}」へ</button></main>`}
+
+/* ---------- step player: move cards and 4つの質問 ---------- */
+let G0=null;
+function play(o,end,label){top0('play');G0={o,k:0,ok:{},end};app.innerHTML=head(o.t,'')+`<main class="two"><div class="fig" id="stage"></div><div class="txt"><div id="lines"></div></div></main><footer class="ft"><button class="sub" id="bk">もどる</button><button class="main" id="nx"></button></footer>`;$('#bk').onclick=()=>{if(G0.k){G0.k--;step(false)}};$('#nx').onclick=()=>{if(G0.k<o.steps.length-1){G0.k++;step(true)}else end()};G0.label=label;step(true)}
+const isOk=()=>!G0.o.steps[G0.k].ask||G0.ok[G0.k];
+function paint(fresh){const k=G0.k,N=(n,s,c='in')=>k<n?'':k==n&&fresh?G(c,s):s;$('#stage').innerHTML=SVG(G0.o.draw(k,N,!!G0.ok[k]),undefined,PLAIN(G0.o.steps[k].j))}
+const lineH=(x,now,n)=>`<div class="ln${now?' now':''}${x.p?' pt':''}${x.h?' hq':''}">${x.p?'<em>ポイント</em>':x.h?`<em>${x.h}つ目</em>`:''}<p>${RB(x.j)}</p>${Z(x.z)}${x.ask&&now&&!G0.ok[n]?'<div id="bx"></div>':''}${x.ask&&G0.ok[n]?`<div class="yes"><p>${RB(x.y)}</p>${Z(x.yz)}</div>`:''}${x.e?`<p class="eq">${EQ(x.e)}</p>`:''}${x.c?`<div class="ck"><em>たしかめ</em><p>${RB(x.c)}</p>${Z(x.cz)}</div>`:''}</div>`;
+function step(fresh){const o=G0.o,k=G0.k;paint(fresh);$('#lines').innerHTML=o.steps.slice(0,k+1).map((x,n)=>lineH(x,n==k,n)).join('');foot();
+ if($('#bx'))ask($('#bx'),o.steps[k].ask,()=>{G0.ok[k]=1;paint(true);$('#lines').lastElementChild.outerHTML=lineH(o.steps[k],true,k);foot();const x=$('.txt');x.scrollTo({top:x.scrollHeight,behavior:calm?'auto':'smooth'})});
+ const x=$('.txt');x.scrollTo({top:x.scrollHeight,behavior:calm||!fresh?'auto':'smooth'})}
+function foot(){const n=$('#nx'),l=G0.k==G0.o.steps.length-1;n.disabled=!isOk();n.textContent=!isOk()?'えらんでみよう':l?G0.label:'つぎへ';$('#bk').disabled=!G0.k;$('.cnt').textContent=`${G0.k+1}/${G0.o.steps.length}`}
+function card(m){const c=CARD[m-1];play(c,()=>cue(m),'合図さがしへ')}
+/* after each card: which figure carries this cue? */
+function cue(m){top0('q');const L=mix(CUE[m]);app.innerHTML=head('合図さがし','')+`<main class="cues"><p class="qt">作戦「${MOVE[m].n}」が 使えそうなのは どれ？</p>${Z(`哪个图适合用「${MOVE[m].zn}」？`)}<div class="minis">${L.map((k,i)=>`<button data-i="${i}">${SVG(MINI[k].s,'0 0 200 200',MINI[k].j)}</button>`).join('')}</div><div id="fb"></div></main>`;
+ $$('.minis button').forEach((b,i)=>b.onclick=()=>{const f=MINI[L[i]];if(f.m==m){b.classList.add('okk');$$('.minis button').forEach(x=>x.disabled=true);S.card[m]=1;save();const nx=CARD.find(c=>!S.card[c.m]);
+  $('#fb').innerHTML=`<div class="why"><b>そのとおり！</b><p>合図は「${f.j}」。</p>${Z('信号是：'+f.z)}</div><p class="cen"><button class="main" data-go="${nx?'card:'+nx.m:'four'}">${nx?`つぎの作戦「${MOVE[nx.m].n}」`:RB('4つの質問へ')}</button> <button class="sub" data-go="home">表紙へ もどる</button></p>`;see($('#fb'))}
+  else{b.classList.add('ng');b.disabled=true;$('#fb').innerHTML=`<div class="no"><p>この図は「${f.j}」。「${MOVE[m].q}」を さがそう。</p>${Z(`这个图是：${f.z}。找找看：${MOVE[m].zq}。`)}</div>`;see($('#fb'))}})}
+const four=()=>play(FOUR,()=>{S.four=1;save();cardN()==5||S.free?go('pick'):home()},cardN()==5||S.free?'作戦えらびへ':'おわり');
+
+/* ---------- 作戦えらび: move → how sure → first step; the answer is optional ---------- */
+const SURE=[['ぜったい これ','很确定'],['たぶん これ','大概是'],['まよった','拿不准']];
+function pick(i){if(!(S.free||cardN()==5&&S.four)){toast('5つの作戦と 4つのしつもんを 先に 見よう');return}
+ if(i==null){i=QZ.findIndex(q=>!S.pick[q.id]?.end);if(i<0)return res()}
+ top0('q');const q=QZ[i],r=S.pick[q.id]={m:[],s:null,f:[],end:0,t:Date.now(),see:0};Q={q,i,r,sel:0};
+ app.innerHTML=head('作戦えらび',`${i+1}/10`)+`<main class="two"><div class="fig" id="stage">${SVG(GRID+q.fig,undefined,PLAIN(q.j))}</div><div class="txt"><p class="qt">${RB(q.j)}</p><p class="lead">どの作戦で いく？</p><div class="mv">${[1,2,3,4,5].map(m=>`<button data-m="${m}">${icon(m)}<b>${MOVE[m].n.replace(' ','<br>')}</b></button>`).join('')}</div><div id="sure"></div><div id="fb"></div><div id="s2"></div></div></main>`;
+ $$('.mv button').forEach(b=>b.onclick=()=>{$$('.mv button').forEach(x=>x.classList.toggle('sel',x==b));Q.sel=+b.dataset.m;$('#fb').innerHTML='';if(r.s==null){$('#sure').innerHTML=`<p class="lead">自信は どのくらい？</p><div class="su">${SURE.map(([a,z],n)=>`<button data-s="${n}">${a}${Z(z)}</button>`).join('')}</div>`;$$('.su button').forEach(x=>x.onclick=()=>{r.s=+x.dataset.s;$('#sure').innerHTML='';judge()});see($('#sure'))}else judge()})}
+function judge(){const {q,r,sel}=Q,al=q.alt?.[sel],ok=sel==q.m||al;r.m.push(sel);save();const b=$(`.mv [data-m="${sel}"]`);
+ if(!ok){b.classList.remove('sel');b.classList.add('ng');b.disabled=true;const x=q.x[sel];$('#fb').innerHTML=`<div class="no"><p>${RB(x[0])}</p>${Z(x[1])}</div>`;return see($('#fb'))}
+ b.classList.remove('sel');b.classList.add('okk');$$('.mv button').forEach(x=>x.disabled=true);
+ $('#fb').innerHTML=`<div class="why"><b>${r.m.length>1?'それで いこう！':'見ぬいた！'}</b><p>${al?RB(al[0]):`合図は「${q.cue.replace(/[「」]/g,'')}」。`}</p>${Z(al?al[1]:'信号是：'+q.cz.replace(/[“”]/g,''))}</div>`;
+ $('#s2').innerHTML='<p class="lead">はじめの一歩は？</p><div id="bx"></div><div id="end"></div>';
+ ask($('#bx'),q.st,()=>{r.end=1;r.t=Math.round((Date.now()-r.t)/1000);save();$('#stage').innerHTML=SVG(GRID+q.fig+G('in',q.aid),undefined,PLAIN(q.j));
+  $('#end').innerHTML=`<div class="bt"><button class="main" id="nx">${Q.i<9?'つぎの問題へ':'けっかを 見る'}</button><button class="sub" id="sl">答えまで 見る</button></div><div id="sol"></div>`;$('#nx').onclick=()=>pick();$('#sl').onclick=sol;see($('#end'))},t=>{r.f.push(t);save()});see($('#s2'))}
+function sol(){const {q,r}=Q;r.see=1;save();let k=0;const b=$('#sl');const add=()=>{const [j,z,e]=q.sol[k];$('#sol').insertAdjacentHTML('beforeend',`<div class="ln now"><p>${RB(j)}</p>${Z(z)}<p class="eq">${EQ(e)}</p></div>`);k++;if(k==q.sol.length){$('#sol').insertAdjacentHTML('beforeend',`<div class="ln pt"><p class="ansr">答え <b>${q.ans}</b></p><div class="ck"><em>たしかめ</em><p>${RB(q.ck)}</p></div></div>`);b.hidden=true}else b.textContent='つぎの行';see($('#sol').lastElementChild)};b.onclick=add;add()}
+
+/* ---------- result ---------- */
+const one=q=>{const r=S.pick[q.id];if(!r?.end)return null;const m0=r.m[0];return{q,r,m:m0==q.m||!!q.alt?.[m0],f:r.f.length==1}};
+function res(){top0('res');const L=QZ.map(one).filter(Boolean),mk=L.filter(x=>x.m).length,sure=L.filter(x=>x.r.s==0),sg=sure.filter(x=>x.m).length,shy=L.filter(x=>x.r.s==2&&x.m).length;
+ const conf=[];if(sure.length)conf.push([sg==sure.length?`「ぜったい これ」と言った ${sure.length}問は、ぜんぶ 当たり。その感じは 信じて だいじょうぶ。`:`「ぜったい これ」と言った ${sure.length}問のうち、当たりは ${sg}問。言う前に、図の合図を 指で さしてみよう。`,sg==sure.length?'说“很确定”的题全对，这种感觉可以相信。':'说“很确定”的题里有选错的，选之前先用手指出信号。']);if(shy)conf.push([`「まよった」のに 当たっていたのが ${shy}問。もう 見ぬけているよ。`,`有${shy}道说拿不准，其实选对了。`]);
+ app.innerHTML=head('けっか',`${L.length}/10`)+`<main class="rs"><section class="sum"><p class="bigp"><b>${mk}</b>問</p><div><h2>はじめの1回で 作戦を 見ぬいた</h2>${conf.map(c=>`<p>${c[0]}</p>${Z(c[1])}`).join('')}</div></section>
+ <section class="tbl"><table><thead><tr><th>作戦</th><th>道具</th><th>作戦を えらぶ</th><th>はじめの一歩</th></tr></thead>${[1,2,3,4,5].map(m=>{const t=TOOL.filter(x=>x.m==m&&S.tool[x.id]?.a.length),y=L.filter(x=>x.q.m==m),c=(a,b)=>b?`<td class="${a==b?'g':'b'}">${a}/${b}</td>`:'<td>−</td>';return`<tr><th><button data-go="card:${m}">${icon(m)}<span>${MOVE[m].n}</span></button></th>${c(t.filter(x=>S.tool[x.id].a.length==1).length,t.length)}${c(y.filter(x=>x.m).length,y.length)}${c(y.filter(x=>x.f).length,y.length)}</tr>`}).join('')}</table><p class="note">1回目で できた数。作戦の名前を さわると、もう一度 見られるよ。</p></section>
+ <div class="bt cen">${L.length<10?'<button class="main" data-go="pick">つづきを する</button>':'<button class="main" id="again">日を あけて もう一度</button>'}<button class="sub" data-go="home">表紙へ もどる</button></div>
+ <details class="par" open><summary>给家长：卡在哪一步</summary><ul>${diag(L).map(x=>`<li>${x}</li>`).join('')}</ul><p>每招只有两道题，这里只能看个大概。${HUB?'记录只存在这台 iPad 上。点「复制记录」，粘贴到聊天里发给我，我就能看。':'做完在聊天里告诉我一声，我能读到这页存下的记录；万一读不到，把下面这段发给我。'}</p><textarea id="tx" readonly>${plain(L)}</textarea><button class="tg" id="cp">复制记录</button></details></main>`;
+ $('#again')&&($('#again').onclick=()=>{S.runs=[...S.runs,{at:Date.now(),pick:S.pick}].slice(-5);S.pick={};save();pick()});
+ $('#cp').onclick=()=>navigator.clipboard.writeText($('#tx').value).then(()=>toast('已复制')).catch(()=>{$('#tx').select();toast('请长按上面的文字复制')})}
+function diag(L){const o=[];for(const m of[1,2,3,4,5]){const y=L.filter(x=>x.q.m==m);if(!y.length)continue;const n=`「${MOVE[m].n}」（${MOVE[m].zn}）`,t=TOOL.filter(x=>x.m==m&&S.tool[x.id]?.a.length),tb=t.some(x=>S.tool[x.id].a.length>1),mb=y.filter(x=>!x.m).length,fb=y.filter(x=>x.m&&!x.f).length,sh=y.filter(x=>x.m&&x.r.s==2).length,ov=y.filter(x=>!x.m&&x.r.s==0).length;
+ let s;if(mb)s=(tb?'基础题和选招都错过，先补基础知识。':t.length?'基础题一次答对，选招却错了：知识有，没看出入口。':'选招错过：没看出入口。')+(ov?'而且当时说“很确定”，要多练先指出信号再选。':'');else if(fb)s='招选对了，第一步走错过：方向对，动手还不稳。';else if(tb)s='招和第一步都对，但基础题错过一次，建议再看一眼这张作戦卡。';else if(sh)s='都对，但他说拿不准：会，缺的是信心。';else s='知识、入口、第一步都一次过。';o.push(n+'：'+s)}return o}
+const plain=L=>['算数の作戦ノート 记录',...TOOL.filter(t=>S.tool[t.id]?.a.length).map(t=>`道具 ${t.id}: ${S.tool[t.id].a.join(' > ')}`),...L.map(x=>`${x.q.id} 正解=${MOVE[x.q.m].n} | 选=${x.r.m.map(m=>MOVE[m].n).join(' > ')} | 自信=${SURE[x.r.s][0]} | 第一步=${x.r.f.join(' > ')} | ${x.r.t}秒`)].join('\n').replace(/</g,'&lt;');
+
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)}
+function go(d){const[a,b]=d.split(':');({home,tool:()=>tool(),card:()=>card(+b),four,pick:()=>pick(),res})[a]()}
+let wp=0;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const t=e.target.closest('[data-t]');if(t){S[t.dataset.t]=S[t.dataset.t]?0:1;save();if(t.dataset.t=='zh'){document.body.classList.toggle('nozh',!S.zh);$$('[data-t=zh]').forEach(x=>x.setAttribute('aria-pressed',!!S.zh))}else{const o=1;home();$('.par').open=true}return}
+ if(e.target.id=='wipe'){if(!wp){wp=1;e.target.textContent='再点一次就清空';setTimeout(()=>{wp=0;if(document.contains(e.target))e.target.textContent='清空记录，重新开始'},4000)}else{wp=0;const z=S.zh;S=NEW();S.zh=z;save();home()}}});
+home();
+window.ZK={go,pick,tool,cue,res,state:()=>S,set:x=>{S={...S,...x}}};
+}
+</script>
+<!--pwa--><script>window.__WQ_H="256f367be4e25162";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+</html>
