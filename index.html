@@ -193,9 +193,9 @@ const need=L=>80+40*L;let x=0,L=1;for(const k in H.s)x+=H.s[k].exp||0;while(x>=n
 const got=k=>Object.keys(RS[k]).filter(id=>H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);
 let G=0,N=0;for(const k in RS){const g=got(k).length,n=Object.keys(RS[k]).length;G+=g;N+=n;document.getElementById('n-'+k).textContent=`図鑑 ${g}/${n}`}
 document.getElementById('hero').innerHTML=`<div class="hero"><span class="lv">Lv.<b>${L}</b></span><div class="xw"><div class="xt">ゆうしゃ・勇者　EXP ${x} / ${need(L)}</div><div class="bar"><i style="width:${x/need(L)*100}%"></i></div></div></div>`;
-try{const z=JSON.parse(localStorage.getItem('sakusen-v1')||'{}');document.getElementById('n-sakusen').textContent=`作戦 ${Object.keys(z.card||{}).length}/5`}catch(e){}
+try{const z=JSON.parse(localStorage.getItem('sakusen-v1')||'{}');document.getElementById('n-sakusen').textContent=`作戦 ${Object.keys(z.card||{}).length}/14`}catch(e){}
 document.querySelector('#dex summary').textContent=`モンスター図鑑・怪物图鉴　${G} / ${N}`;
 document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
 }
 </script>
-<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=9;</script><script>window.__WQ_H="c7a279ec8c83bf60";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>
+<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=9;</script><script>window.__WQ_H="3f75a3fcf94f7179";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>
