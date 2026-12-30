@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4年生の しあげノート</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a33);--ink:light-dark(#1d2440,#eef1fb);--sub:light-dark(#56607e,#aab4d4);--line:light-dark(#ccd5ea,#3a4675);--card:light-dark(#f1f4fc,#1e274b);--c:light-dark(#2f3a8f,#a9b7ff);--red:light-dark(#d2321f,#ff9383);--sun:#ffc83d;
+--f:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.7 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p,ul,figure{margin:0}[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+rt{font-size:.5em;font-weight:700;line-height:1}svg text{font-family:var(--f)}svg{display:block;width:100%}
+b.k{color:var(--red);font-weight:900}.nw{white-space:nowrap}
+.zh{display:block;font:500 15px/1.55 "PingFang SC","Noto Sans SC",sans-serif;color:var(--sub)}.nozh .zh{display:none}
+.main,.sub{min-height:56px;padding:8px 30px;border-radius:28px;font-weight:900;font-size:19px}
+.main{background:var(--sun);color:#1d2440;box-shadow:0 4px 0 #d99a00}.main:active{transform:translateY(3px);box-shadow:0 1px 0 #d99a00}
+.main:disabled{background:var(--card);color:var(--sub);box-shadow:none;cursor:default}
+.sub{background:var(--card);border:2px solid var(--line)}.sub:disabled{opacity:.35}
+.tg{min-height:44px;padding:4px 18px;border-radius:22px;border:2px solid currentColor;font-weight:700;font-size:15px;white-space:nowrap}
+.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.12;font-size:.86em;margin:0 3px}.fr i{font-style:normal;padding:0 4px}.fr i+i{border-top:2px solid currentColor}
+em{font-style:normal}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 40px;background:#17604f;color:#fff;padding:26px max(5vw,20px) 24px}
+.cover h1{font-size:clamp(32px,4.8vw,50px);font-weight:900;line-height:1.15;margin-bottom:12px}.cover p{font-size:20px;font-weight:700}
+.cover b.k{color:#1d2440;background:var(--sun);border-radius:8px;padding:0 8px}.cover .zh{color:#c9ece0;margin-top:6px}.cv{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}.cover .tg[aria-pressed=true]{background:#fff;color:#17604f;border-color:#fff}
+.big{display:flex;align-items:flex-end;gap:6px;font-weight:900}.big b{font-size:112px;line-height:.9;color:var(--sun)}.big span{font-size:22px;line-height:1.35}
+/* table of contents */
+.toc{max-width:1240px;margin:0 auto;padding:6px max(4vw,16px) 24px}.toc h2{font-size:25px;font-weight:900;color:var(--c);margin:18px 0 8px;display:flex;align-items:baseline;gap:12px}
+.toc section>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;text-align:left;word-break:keep-all;border:3px solid var(--line);border-radius:18px;padding:8px 8px 10px;line-height:1.45}.tile>*{flex:none}.tile.ok{border-color:var(--c)}.tile:active{background:var(--card)}
+.tile svg{height:auto;border-radius:11px;background:#fff}.tile b{display:block;font-weight:900;font-size:17.5px;margin-top:6px;line-height:1.6}.tile b>i{font-style:normal;color:var(--c);margin-right:6px}.tile em{display:block;min-height:22px;font-weight:900;font-size:15px;color:light-dark(#157a42,#7fe0a6)}.tile em.r{color:var(--red)}.tile .zh{font-size:14px}
+.rec{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:22px 0 4px}
+.par{margin:0 max(4vw,16px) 44px;padding:14px 20px;background:var(--card);border-radius:16px;font:500 15px/1.75 "PingFang SC","Noto Sans SC",sans-serif}.par summary{cursor:pointer;min-height:32px;font-weight:700}.par p{margin-top:10px}
+
+/* shared header, two columns */
+.bar{display:flex;align-items:center;gap:12px;padding:8px 16px;border-bottom:4px solid var(--c)}.bar h1{flex:1;font-size:21px;font-weight:900;line-height:1.45}.cnt{font-weight:900;color:var(--sub);white-space:nowrap}
+.x{flex:none;width:48px;height:48px;border-radius:24px;font-size:28px;line-height:1;background:var(--card)}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(370px,1fr);gap:18px;padding:16px;max-width:1400px;margin:0 auto;align-items:start}
+.fig{position:sticky;top:10px}.fig svg{border-radius:18px;border:2px solid var(--line);background:#fff;max-height:calc(100dvh - 110px)}
+.qt{font-size:21px;font-weight:700;line-height:1.75}.lead{font-weight:900;margin:14px 0 8px;color:var(--c)}
+.ops{display:grid;gap:10px;margin:12px 0}.ops button{text-align:left;min-height:58px;padding:8px 20px;border-radius:18px;border:3px solid var(--line);font-weight:700;font-size:18px;line-height:1.55}
+.ng{opacity:.4}.ops .ng{text-decoration:line-through}.okk{border-color:#1f9a55!important;background:light-dark(#e0f5e6,#17402b)!important;opacity:1!important}button:disabled{cursor:default}
+.no,.why{padding:12px 18px;border-radius:16px;background:light-dark(#ffe9e5,#4a2420);margin:10px 0}.why{background:light-dark(#fff0c9,#4a3a12)}.no p,.why p{font-weight:700}.why>b{font-size:20px;font-weight:900}
+
+/* steps */
+.play{height:100dvh;overflow:hidden}.play #app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.play .two{width:100%;height:100%;grid-template-rows:minmax(0,1fr);align-items:stretch}.play .fig{position:static;display:flex;align-items:flex-start}.play .fig svg{max-height:100%}
+.play .fig{position:relative!important}.again{position:absolute;left:12px;bottom:12px;min-height:44px;padding:4px 18px;border-radius:22px;background:#1d2440;color:#fff;font-weight:700;font-size:15px}
+.play .txt{overflow-y:auto;height:100%}
+.ln{padding:10px 16px;border-radius:16px;margin-bottom:8px;opacity:.62}.ln.now{opacity:1;background:var(--card)}.ln p{font-weight:700}.ln.now>p{font-size:20px}
+.ln.pt{background:light-dark(#fff0c9,#4a3a12);opacity:1}.ln>em,.ck>em{display:inline-block;font-weight:900;font-size:14px;background:var(--sun);color:#1d2440;border-radius:12px;padding:1px 12px;margin-bottom:4px}.hq>em{background:var(--c);color:var(--bg)}
+.eq{font-size:23px!important;line-height:1.7;margin-top:2px}.ck{margin-top:8px;padding-top:8px;border-top:3px dotted var(--line)}.ck>em{background:none;border:2px solid currentColor;color:inherit}.yes{margin-top:8px;padding-top:8px;border-top:3px dotted var(--line)}
+.ft{display:flex;gap:12px;padding:8px 16px 14px}.ft .main{flex:1;max-width:520px;margin-left:auto}
+
+/* cue check, picker */
+.cues{max-width:900px;margin:0 auto;padding:20px}.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:16px 0}.minis button{border:3px solid var(--line);border-radius:20px;background:#fff;padding:14px}.minis svg{max-height:300px}
+.cen{text-align:center;margin-top:16px}
+.mv{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:8px}.mv button{padding:8px 2px;border-radius:16px;border:3px solid var(--line);line-height:1.3}.mv b{font-size:14.5px;font-weight:900;display:block}.mv .ic{width:48px;height:46px}.mv .sel{border-color:var(--sun);background:light-dark(#fff0c9,#4a3a12)}
+.su{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.su button{min-height:60px;border-radius:16px;border:3px solid var(--line);font-weight:900;font-size:16px;line-height:1.4;padding:6px 4px}.su .zh{font-size:13px}
+.bt{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}.bt.cen{justify-content:center}.ansr{font-size:20px}.ansr b{font-size:26px;font-weight:900}
+
+.win{text-align:center;padding:12vh 20px}.win h2{font-size:30px;font-weight:900;line-height:1.4}.win p{font-weight:700;margin-top:10px}.win .main{margin-top:26px}
+.rs{max-width:1100px;margin:0 auto;padding:10px 20px 50px}.sum{display:flex;align-items:center;gap:26px;padding:10px 0 18px}.bigp{flex:none;min-width:max-content;font-weight:900;font-size:26px;white-space:nowrap;color:var(--red)}.bigp b{font-size:104px;line-height:1}.sum h2{font-size:25px;font-weight:900;line-height:1.4}.sum div p{font-weight:700;margin-top:6px}
+table{border-collapse:collapse;width:100%;margin-top:8px}th,td{border:2px solid var(--line);padding:6px 10px;text-align:left}
+.tbl th{font-weight:900}.tbl td{text-align:center;font-weight:900;font-size:22px}.tbl td.g{color:light-dark(#157a42,#7fe0a6)}.tbl td.b{color:var(--red)}.tbl th button{display:flex;align-items:center;gap:12px;font-weight:900;text-align:left;width:100%;min-height:52px;padding:0}.tbl .ic{flex:none;width:46px;height:44px;margin:0}
+.note{color:var(--sub);font-weight:700;font-size:15px;margin-top:8px}.rs .par{margin:26px 0 0}
+textarea{width:100%;height:130px;margin-top:10px;font:13px/1.6 ui-monospace,monospace;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 24px;border-radius:26px;font-weight:700;max-width:90vw;z-index:9;pointer-events:none}
+
+/* motion */
+.in{animation:in .55s both}.draw{stroke-dasharray:3000;animation:dr 1.6s ease-out both}.flipx{animation:fx 1.2s ease-in-out both}.flip{animation:fl 1.3s ease-in-out both}
+.sweep{animation:in .9s both}
+@keyframes in{from{opacity:0}}@keyframes dr{from{stroke-dashoffset:3000}to{stroke-dashoffset:0}}@keyframes fx{0%,15%{transform:scaleX(-1);opacity:.2}100%{transform:none;opacity:1}}@keyframes fl{0%{transform:scaleY(-1)}25%{transform:scaleY(-1)}100%{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(orientation:portrait),(max-width:900px){
+.two{grid-template-columns:minmax(0,1fr)}.fig{position:static}.fig svg{max-height:46dvh}
+.play .two{grid-template-rows:auto minmax(0,1fr)}
+.row{grid-template-columns:170px minmax(0,1fr) auto}.five{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){body{font-size:16px}.cover{grid-template-columns:minmax(0,1fr)}.cover figure{order:-1}.cover figure svg{max-height:200px}
+.row{grid-template-columns:minmax(0,1fr) auto}.row>span{grid-row:2;grid-column:1/-1}.five{grid-template-columns:minmax(0,1fr)}.five>div{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.kai>.ics{grid-row:2;grid-column:1/-1}.ics>span{width:62px}.ics b{font-size:11px}
+.two{padding:10px 12px;gap:10px}.play .fig svg{max-height:36dvh}.bar h1{font-size:17px}.mv{grid-template-columns:repeat(3,minmax(0,1fr))}.minis{gap:8px}.minis button{padding:6px}.eq{font-size:20px!important}.nw{white-space:normal}.sum{gap:14px}.bigp b{font-size:70px}.tbl .ic{display:none}.tbl th{font-size:14px;padding:5px}.main,.sub{padding:8px 18px}.ln.now>p{font-size:17px}}
+
+.homeb{display:block;background:#1d2440;color:#fff;font-weight:700;font-size:16px;text-decoration:none;padding:10px max(5vw,20px)}.homeb::before{content:'← '}
+
+/* ポイント チェック */
+.play #toast{bottom:104px}#fb .cen .sub{margin:14px 8px 0}#fb .cen .main{margin:0 8px}.us{font-size:15px;margin-top:4px;color:var(--c)}.one{max-width:760px;margin:0 auto;padding:20px}.five i.r{color:var(--red)}.nozh .one .zh{display:none}
+.one .ops .ng,.two #po .ng{text-decoration:none}#fb .cen{margin-bottom:20px}
+
+.wd>em{background:var(--sun)!important;color:#1d2440!important;border-color:var(--sun)!important}
+@media(max-width:1100px){.play .eq{font-size:20px!important}}
+/* moving current, touchable figures */
+.fw{animation:fw var(--d) linear infinite}@keyframes fw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+.hit{cursor:pointer}.hit:focus{outline:none}.hit:focus-visible{stroke:#ffc83d;stroke-width:6}
+.fig .hit.okk{fill:#58c98a!important;stroke:#1f7a4d!important;stroke-width:5;fill-opacity:.8;opacity:1!important}.fig .hit.ng{fill:#ff7a66;stroke:#d2321f;stroke-width:5;fill-opacity:.75;opacity:1}
+.shut .hit{cursor:default}.no>b{font-size:17px}
+/* result list */
+.rl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}.rl button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;border:2px solid var(--line);border-radius:14px;padding:10px 16px;line-height:1.6}.rl i{font-style:normal;font-weight:900;font-size:24px;color:var(--c)}.rl b{font-weight:900;font-size:18px;display:block}.rl em{font-size:16px;font-weight:500}.rl u{text-decoration:none;font-weight:900;white-space:nowrap;color:var(--sub)}.rl .ok u{color:light-dark(#157a42,#7fe0a6)}.rl .r u{color:var(--red)}.rl .r button{border-color:var(--red)}
+@media(orientation:portrait),(max-width:900px){.toc section>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.big b{font-size:74px}.cover{gap:10px 16px}.tile b{font-size:15px}.rl button{gap:8px;padding:8px 10px}}
+</style>
+<!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
+<body>
+<div id="app"><p style="padding:40vh 20px;text-align:center">4年生の しあげノートを ひらいています…</p></div>
+<div id="toast" role="status" hidden></div>
+<script>
+/* Drawing and text helpers (from 算数の作戦ノート) for 4年生の しあげノート.
+   Text: {漢字|かんじ} = furigana, {f:90/360} = vertical fraction, [[ことば]] = key word. */
+const RD=Object.fromEntries('質問:しつもん 円周率:えんしゅうりつ 弧:こ 頂点:ちょうてん 解:と 平均:へいきん 範囲:はんい 途中:とちゅう 逆:ぎゃく 条件:じょうけん 個数:こすう 個:こ 階段:かいだん 段:だん 奥行き:おくゆき 穴:あな 片方:かたほう 軸:じく 展開図:てんかいず 母線:ぼせん 余分:よぶん 筒:つつ 述語:じゅつご 修飾語:しゅうしょくご 敬語:けいご 尊敬語:そんけいご 謙譲語:けんじょうご 訓読み:くんよみ 音読み:おんよみ 線分図:せんぶんず 約数:やくすう 倍数:ばいすう 公約数:こうやくすう 公倍数:こうばいすう 電流:でんりゅう 豆電球:まめでんきゅう 直列:ちょくれつ 畜産:ちくさん 果実:かじつ 割合:わりあい 産出額:さんしゅつがく 促成栽培:そくせいさいばい 抑制栽培:よくせいさいばい 有明海:ありあけかい 阿蘇山:あそさん 雲仙岳:うんぜんだけ 桜島:さくらじま 嬬恋村:つまごいむら 野辺山原:のべやまはら 宮崎平野:みやざきへいや 高知平野:こうちへいや 星座:せいざ 座:ざ 牛乳:ぎゅうにゅう 針:はり 棒:ぼう 促:そく 抑:よく 近郊:きんこう 大三角:だいさんかく 出荷:しゅっか 産地:さんち 鹿児島:かごしま 大分:おおいた 佐賀:さが'.split(' ').map(x=>x.split(':')));
+const RX=new RegExp(Object.keys(RD).sort((a,b)=>b.length-a.length).join('|'),'g');
+const AUTO=s=>{const seen=new Set();s=String(s??'');for(const m of s.matchAll(/\{([^|{}]+)\|/g))seen.add(m[1]);return s.split(/(\{[^{}]+\})/).map((p,i)=>i%2?p:p.replace(RX,w=>{if(seen.has(w))return w;seen.add(w);return`{${w}|${RD[w]}}`})).join('')};
+const RB=s=>AUTO(s).replace(/\{f:([^\/{}]+)\/([^\/{}]+)\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>').replace(/\{([^|{}]+)\|([^|{}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\[\[/g,'<b class="k">').replace(/\]\]/g,'</b>');
+const PLAIN=s=>String(s??'').replace(/\{f:([^\/{}]+)\/(\d+)\}/g,'$1/$2').replace(/\{([^|{}]+)\|([^|{}]+)\}/g,'$1').replace(/\[\[|\]\]/g,'').replace(/<[^>]+>/g,'');
+/* equations: full-width signs as in textbooks */
+const EQ=s=>`<span class="nw">${RB(String(s).replace(/ ?([=+×÷−]) ?/g,(m,c)=>' '+({'=':'＝','+':'＋'}[c]||c)+' ')).trim()}</span>`;
+
+const INK='#1d2440',RED='#d2321f',BLU='#2f3a8f',PALE='#cfd8f7',YEL='#ffe39a',GRY='#8a93ad',PNK='#ffd3cb';
+/* geometry in stage units; angles in degrees, counter-clockwise, y up */
+const pol=(c,r,d)=>[c[0]+r*Math.cos(d*Math.PI/180),c[1]-r*Math.sin(d*Math.PI/180)];
+const F=n=>+n.toFixed(1),P2=p=>F(p[0])+','+F(p[1]);
+const cut=(a,b,c,d)=>{const D=(a[0]-b[0])*(c[1]-d[1])-(a[1]-b[1])*(c[0]-d[0]),p=a[0]*b[1]-a[1]*b[0],q=c[0]*d[1]-c[1]*d[0];return[(p*(c[0]-d[0])-(a[0]-b[0])*q)/D,(p*(c[1]-d[1])-(a[1]-b[1])*q)/D]};
+const st=(o,s,w)=>` stroke="${o.s||s||INK}" stroke-width="${o.w||w||4}" stroke-linecap="round" stroke-linejoin="round"${o.d?` stroke-dasharray="${o.d===1?'10 10':o.d}"`:''}${o.k?` class="${o.k}"`:''}`;
+const line=(a,b,o={})=>`<path d="M${P2(a)} L${P2(b)}" fill="none"${st(o)}/>`;
+const poly=(ps,fill,o={})=>`<path d="M${ps.map(P2).join(' L')}Z" fill="${fill||'none'}"${o.s===0?'':st(o)}${o.o?` opacity="${o.o}"`:''}/>`;
+const circ=(c,r,fill,o={})=>`<circle cx="${F(c[0])}" cy="${F(c[1])}" r="${r}" fill="${fill||'none'}"${o.s===0?'':st(o)}/>`;
+const arcD=(c,r,a,b)=>{const A=pol(c,r,a),B=pol(c,r,b);return`${P2(A)} A${r},${r} 0 ${Math.abs(b-a)>180?1:0} ${b>a?0:1} ${P2(B)}`};
+const arc=(c,r,a,b,o={})=>`<path d="M${arcD(c,r,a,b)}" fill="none"${st(o)}/>`;
+const sect=(c,r,a,b,fill,o={})=>`<path d="M${P2(c)} L${arcD(c,r,a,b)}Z" fill="${fill||'none'}"${o.s===0?'':st(o)}/>`;
+const seg=(c,r,a,b,fill,o={})=>`<path d="M${arcD(c,r,a,b)}Z" fill="${fill||'none'}"${o.s===0?'':st(o)}/>`;
+const dot=(p,r=7,c=INK)=>`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${r}" fill="${c}"/>`;
+const T=(p,s,o={})=>`<text x="${F(p[0])}" y="${F(p[1])}" font-size="${o.f||30}" text-anchor="${o.a||'middle'}" fill="${o.c||INK}" font-weight="${o.b||700}" stroke="#fff" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+const mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const dir=(v,a)=>Math.atan2(v[1]-a[1],a[0]-v[0])*180/Math.PI;
+/* angle at v between a and b, r = radius of the mark, s = label, q = distance of the label, sh = shift to the side */
+const angM=(v,a,b,r,s,o={})=>{let x=dir(v,a),y=dir(v,b),d=((y-x)%360+360)%360;if(d>180!=!!o.big){[x,y]=[y,x];d=360-d}y=x+d;const m=pol(v,o.q||r+26,x+d/2);return(o.fill?sect(v,r,x,y,o.fill,{s:0}):'')+arc(v,r,x,y,{s:o.c||INK,w:o.w||3})+(s?T([m[0]+(o.sh||0),m[1]+(o.f||28)*.36],s,{c:o.c,f:o.f||28,b:900}):'')};
+const inA=(v,a,b,q)=>{let x=dir(v,a),y=dir(v,b),d=((y-x)%360+360)%360;if(d>180){x=y;d=360-d}return pol(v,q,x+d/2)};
+const sq=(v,a,b,n=20,o={})=>{const u=k=>{const d=Math.hypot(k[0]-v[0],k[1]-v[1]);return[(k[0]-v[0])/d*n,(k[1]-v[1])/d*n]},A=u(a),B=u(b);return`<path d="M${P2([v[0]+A[0],v[1]+A[1]])} L${P2([v[0]+A[0]+B[0],v[1]+A[1]+B[1]])} L${P2([v[0]+B[0],v[1]+B[1]])}" fill="none"${st(o,INK,3)}/>`};
+/* length bracket along a-b, bulging to the left of the direction a→b by h */
+const len=(a,b,s,h=34,o={})=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/d,-(b[0]-a[0])/d],m=mid(a,b),q=[m[0]+n[0]*h*2,m[1]+n[1]*h*2],l=[m[0]+n[0]*h,m[1]+n[1]*h];return`<path d="M${P2(a)} Q${P2(q)} ${P2(b)}" fill="none" stroke="${o.c||GRY}" stroke-width="2.5"/>`+T([l[0],l[1]+10],s,{f:o.f||28,c:o.c})};
+const tick=(a,b,o={})=>{const m=mid(a,b),d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=[(b[1]-a[1])/d*11,-(b[0]-a[0])/d*11];return line([m[0]-n[0],m[1]-n[1]],[m[0]+n[0],m[1]+n[1]],{s:o.s||RED,w:4})};
+const G=(k,s)=>`<g class="${k}">${s}</g>`;
+const SVG=(s,vb='0 0 800 500',al='')=>`<svg viewBox="${vb}" role="img" aria-label="${al}">${s}</svg>`;
+const GRID='<defs><pattern id="gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#dfe7f5" stroke-width="2"/></pattern></defs><rect width="800" height="500" fill="#fff"/><rect width="800" height="500" fill="url(#gr)"/>';
+
+/* tokens for word problems: tok = one thing with a letter; row = [[count,colour,letter],...] then the price */
+const COL={r:'#ffd3cb',b:'#cfe0ff',g:'#d8efdf',y:'#ffe39a',v:'#e6dbff',w:'#fff'};
+const tok=(p,c,s,o={})=>`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${o.r||24}" fill="${COL[c]||c}" stroke="${o.s||INK}" stroke-width="${o.w||3}"${o.o?` opacity="${o.o}"`:''}/>`+(s?`<text x="${F(p[0])}" y="${F(p[1]+(o.r||24)*.34)}" font-size="${(o.r||24)*(String(s).length>1?.68:.95)}" text-anchor="middle" fill="${INK}" font-weight="800"${o.o?` opacity="${o.o}"`:''}>${s}</text>`:'');
+const row=(x,y,it,pr,o={})=>{const g=o.g||54;let i=0,s='';it.forEach(([n,c,l,op],j)=>{for(let k=0;k<n;k++)s+=tok([x+(i++)*g,y],c,l,{r:o.r,o:op});if(j<it.length-1)i+=.35});return s+(pr?T([o.px||x+i*g+4,y+11],'＝ '+pr,{a:'start',f:o.f||32}):'')};
+const bx=(x,y,w,h,c,o={})=>`<rect x="${F(x)}" y="${F(y)}" width="${F(w)}" height="${F(h)}" rx="${o.r||0}" fill="${c}"${o.s===0?'':st(o)}/>`;
+const arrow=(a,b,o={})=>{const d=Math.atan2(b[1]-a[1],b[0]-a[0]),q=x=>[b[0]-16*Math.cos(d+x),b[1]-16*Math.sin(d+x)];return line(a,b,o)+line(q(.5),b,o)+line(q(-.5),b,o)};
+const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t<.5?2*t*t:1-2*(1-t)*(1-t);
+
+/* 3D: a view turns [x,y,z] (z up) into stage units; faces are drawn back to front */
+const view=(o={})=>{const y=(o.yaw??-32)*Math.PI/180,p=(o.pitch??24)*Math.PI/180,s=o.s||40,c=o.c||[400,260],m=o.o||[0,0,0];const f=v=>{const X=v[0]-m[0],Y=v[1]-m[1],Z=v[2]-m[2],a=X*Math.cos(y)-Y*Math.sin(y),b=X*Math.sin(y)+Y*Math.cos(y);return[c[0]+a*s,c[1]-(Z*Math.cos(p)+b*Math.sin(p))*s]};f.d=v=>{const X=v[0]-m[0],Y=v[1]-m[1],Z=v[2]-m[2],b=X*Math.sin(y)+Y*Math.cos(y);return b*Math.cos(p)-Z*Math.sin(p)};return f};
+/* face {p:[points], f fill, s stroke (0 none), cull:1 = skip when it faces away} */
+const mesh=(V,fs)=>fs.map(a=>{const q=a.p.map(V);let A=0;q.forEach((u,i)=>{const w=q[(i+1)%q.length];A+=u[0]*w[1]-w[0]*u[1]});return{a,q,A,d:a.p.reduce((t,v)=>t+V.d(v),0)/a.p.length+(a.z||0)}}).filter(x=>!(x.a.cull&&x.A>=0)).sort((x,y)=>y.d-x.d).map(x=>`<path d="M${x.q.map(P2).join(' L')}Z" fill="${x.a.f||'none'}" stroke="${x.a.s===0?(x.a.f||'none'):x.a.s||INK}" stroke-width="${x.a.s===0?1.2:x.a.w||3}" stroke-linejoin="round"${x.a.o?` opacity="${x.a.o}"`:''}/>`).join('');
+const N3=56,ring=(r,z,n=N3)=>Array.from({length:n},(_,i)=>[r*Math.cos(i*2*Math.PI/n),r*Math.sin(i*2*Math.PI/n),z]);
+</script>
+<script>
+/* outlines of the seven prefectures of Kyushu, from the public-domain Natural Earth data in the MIT package datamaps; geo script: ky.py */
+const KY={"佐賀": "M188,99 216,98 236,110 245,105 249,105 251,111 251,117 245,121 241,128 232,133 227,141 228,147 220,145 214,140 211,144 203,151 199,150 204,160 212,172 209,176 191,172 174,158 173,155 175,152 175,148 162,142 153,128 153,125 160,118 161,122 165,126 163,121 164,116 167,111 167,108 160,104 157,100 159,96 161,96 164,102 167,102 163,91 165,85 169,88 172,86 176,88 179,91 176,96 179,96 180,100 186,101 188,99Z", "福岡": "M335,76 332,80 333,87 329,94 307,94 302,96 294,107 289,116 290,124 288,133 292,146 289,156 276,148 270,147 264,152 255,154 248,161 247,168 238,171 237,155 231,152 230,147 228,147 227,141 232,133 241,128 245,121 251,117 251,111 249,105 245,105 236,110 216,98 188,99 190,94 205,88 205,86 200,87 195,82 197,79 203,77 204,74 208,73 210,68 213,70 213,75 215,77 218,76 217,80 220,82 223,78 233,77 235,70 234,67 228,72 221,68 221,65 223,67 227,69 232,67 243,57 243,51 240,48 245,40 248,41 253,36 263,36 270,28 272,27 288,27 287,30 293,29 297,35 301,33 304,27 311,23 312,25 309,33 310,37 308,37 309,39 305,46 308,47 311,46 311,56 320,73 335,76Z", "熊本": "M205,301 202,301 199,298 200,296 197,289 199,286 207,289 208,293 205,301ZM232,241 239,239 241,239 243,241 238,244 233,259 229,262 228,254 225,257 214,259 210,252 211,250 229,239 232,241ZM207,240 209,267 203,271 200,278 191,286 185,290 183,290 184,280 178,282 183,276 187,274 192,272 187,271 184,272 180,265 187,246 184,238 189,240 201,236 204,236 207,240ZM241,226 240,235 237,236 238,237 235,234 234,229 236,226 239,225 241,226ZM351,195 340,199 337,208 324,223 322,232 315,235 310,247 312,255 317,261 321,271 316,281 320,290 320,295 311,293 302,301 297,300 288,304 274,304 258,293 237,301 233,300 227,294 242,273 243,266 247,269 248,267 249,260 254,254 256,250 253,244 256,242 259,242 255,236 265,227 268,221 242,226 240,225 243,221 256,213 263,212 263,211 259,207 261,201 258,196 239,179 238,171 247,168 248,161 255,154 264,152 270,147 276,148 289,156 304,163 309,163 311,156 307,150 307,144 316,141 322,143 328,149 337,164 343,188 351,195Z", "宮崎": "M420,208 418,215 417,216 414,212 408,221 405,229 399,231 397,240 403,244 398,248 393,246 393,250 397,255 390,259 388,267 385,272 366,337 368,345 369,347 373,348 370,354 367,370 368,375 362,380 359,386 360,394 357,398 356,405 352,413 350,412 351,410 344,411 341,409 341,405 337,400 333,400 329,397 333,391 334,387 334,382 332,378 316,372 311,365 310,359 305,354 296,349 294,335 283,325 272,308 274,304 288,304 297,300 302,301 311,293 320,295 320,290 316,281 321,271 317,261 312,255 310,247 315,235 322,232 324,223 337,208 340,199 351,195 359,198 370,196 373,199 373,204 377,207 384,204 398,203 402,196 406,195 412,197 415,207 420,208Z", "大分": "M420,208 415,207 412,197 406,195 402,196 398,203 384,204 377,207 373,204 373,199 370,196 359,198 351,195 343,188 337,164 328,149 322,143 316,141 307,144 307,150 311,156 309,163 304,163 289,156 292,146 288,133 290,124 289,116 294,107 302,96 307,94 329,94 333,87 332,80 335,76 342,77 346,81 363,81 370,73 373,68 380,66 394,68 397,72 404,87 402,91 403,95 399,106 393,105 391,106 390,112 386,113 385,115 380,116 377,113 374,114 375,127 379,130 388,130 393,127 399,130 400,127 414,131 424,128 420,138 415,143 412,149 417,151 420,149 425,149 419,156 426,158 428,158 429,154 431,158 435,159 436,154 438,158 437,160 428,161 425,166 424,171 431,176 434,175 438,178 441,175 447,176 447,178 440,179 436,183 434,185 436,187 431,194 437,194 428,201 422,201 420,208Z", "長崎": "M37,204 38,207 37,212 44,222 34,223 34,221 29,221 28,223 31,226 31,230 28,232 23,227 14,228 13,229 7,226 9,219 10,218 11,223 13,218 12,204 14,201 16,201 19,206 33,198 33,203 37,204ZM45,198 42,203 40,203 36,200 36,193 40,195 41,198 40,192 45,198ZM51,189 50,197 47,195 45,192 42,190 43,187 48,191 48,188 50,188 50,186 51,189ZM61,184 60,191 58,188 53,187 53,183 56,184 55,179 60,181 61,184ZM134,158 137,159 136,162 126,168 125,167 129,166 128,164 131,164 134,158ZM69,163 69,170 71,171 78,167 80,170 79,173 72,178 69,182 69,190 65,189 65,195 63,195 63,182 61,178 54,176 54,174 60,171 62,173 64,171 62,168 63,162 65,161 65,165 67,164 68,156 71,153 69,149 71,143 72,144 71,150 73,152 69,163ZM76,128 73,131 66,129 67,128 73,123 76,128ZM160,118 153,125 153,128 162,142 175,148 175,152 173,155 174,158 191,172 209,176 207,181 197,187 203,192 208,191 214,187 222,187 227,190 231,201 231,207 228,212 229,215 227,218 217,221 213,226 205,229 205,225 200,222 200,215 203,215 208,211 210,208 210,205 207,204 208,201 206,199 195,199 182,206 180,206 178,203 178,206 170,219 163,222 162,226 156,232 153,231 151,233 150,231 155,228 160,219 161,216 159,216 158,214 161,212 162,214 166,209 161,210 155,196 152,195 150,197 145,192 142,182 138,179 137,171 140,167 139,163 143,154 148,156 150,161 152,159 153,161 150,165 151,169 154,165 158,166 161,171 160,180 159,181 157,176 159,185 157,187 164,192 169,187 182,192 184,191 175,179 177,166 168,159 161,162 161,159 158,156 153,159 150,153 152,153 151,151 153,147 149,150 148,144 147,144 146,151 143,151 141,153 141,149 144,147 140,143 140,140 139,138 137,139 133,137 128,136 127,134 128,127 132,125 129,120 130,112 132,111 135,114 139,114 142,108 142,114 146,115 151,113 159,116 160,118ZM127,106 128,113 124,119 125,121 122,123 119,131 113,138 104,143 100,141 101,136 106,141 108,140 108,138 105,136 105,134 107,132 109,133 108,127 112,124 113,116 120,114 121,111 123,113 125,111 123,107 127,106ZM157,103 153,104 150,107 148,106 151,102 152,97 157,103ZM153,45 154,48 158,50 155,52 158,53 158,55 156,57 150,57 148,63 142,59 143,57 140,57 139,52 144,54 141,50 140,48 140,46 143,46 142,43 144,37 154,41 153,45Z", "鹿児島": "M148,372 145,375 141,372 140,369 142,368 148,358 154,354 156,348 158,356 155,358 148,372ZM166,337 172,341 172,338 175,338 175,344 170,346 166,345 164,339 161,342 161,340 164,336 166,337ZM274,304 272,308 283,325 294,335 296,349 305,354 310,359 311,365 316,372 332,378 334,382 334,387 333,391 329,397 317,402 312,414 323,419 323,422 319,426 326,425 327,426 318,434 311,435 307,445 304,448 283,456 281,460 275,461 269,467 267,467 267,458 277,450 280,440 279,437 282,432 284,419 278,403 272,399 271,395 272,389 271,386 264,385 258,380 264,375 271,375 274,376 275,384 278,384 285,376 285,365 282,361 277,362 270,359 265,361 261,366 260,371 255,378 249,397 249,403 256,421 262,427 267,427 264,440 258,445 256,443 249,443 246,434 241,431 212,431 206,419 210,419 208,415 199,407 204,405 212,411 221,401 225,389 226,374 216,360 207,354 205,349 208,343 213,345 208,339 211,329 209,322 205,318 205,315 209,311 209,307 206,304 210,300 215,298 219,303 221,302 225,299 227,294 233,300 237,301 258,293 274,304Z"};
+</script>
+<script>
+/* 4年生の しあげノート: fourteen points. PT = [{id,s:subject,n,zn,t,th:step of the small picture,steps,draw,w,wz,ck:[{id,n:Chinese name for the record,s:[from,to] steps that explain it,v:[question, the same point asked another way]}]}]
+   step = [j, z, e equation, c check line, cz, ms]; p:1 = the point box. A question may have fig; tap:1 = the answer is touched on the figure (options carry k = data-k). */
+const PT=[];
+const SJ={k:['国語','语文'],m:['算数','数学'],r:['理科','科学'],y:['社会','社会']};
+const pt=(o)=>PT.push({...o,steps:o.steps.map(a=>Array.isArray(a)?{j:a[0],z:a[1],e:a[2]||undefined,c:a[3],cz:a[4],ms:a[5]}:a)});
+const Q=(j,z,ok,ng,y,yz,o={})=>({j,z,o:[Array.isArray(ok)?{j:ok[0],k:ok[1],ok:1}:{j:ok,ok:1},...ng.map(([j,f,z,k])=>({j,f,z,k}))],y,yz,...o});
+/* a sentence as a strip of words; box i has centre c[i] */
+const WS=(ws,y=260,o={})=>{const f=o.f||30,pad=o.pad||22,g=o.g||10,w=ws.map(s=>[...s].length*f+pad),L=w.reduce((a,b)=>a+b)+g*(ws.length-1),K=L>770?770/L:1;let x=400-L*K/2;const c=[],X=[],W=[];w.forEach(v=>{X.push(x);W.push(v*K);c.push(x+v*K/2);x+=(v+g)*K});
+ return{c,X,W,y,s:(col={},st2={})=>ws.map((s,i)=>bx(X[i],y,W[i],58,col[i]||'#fff',{r:12,s:st2[i]||INK,w:3})+`<text x="${F(c[i])}" y="${y+40}" font-size="${F(f*K)}" text-anchor="middle" fill="${INK}" font-weight="700">${s}</text>`).join('')}};
+/* a curved arrow above (or below) the strip from word a to word b */
+const AR=(w,a,b,h,s,o={})=>{const up=o.d?-1:1,y=o.d?w.y+62:w.y-4,A=[w.c[a]+(o.sa||0),y],B=[w.c[b]+(o.sb||0),y],m=[(A[0]+B[0])/2,y-up*h];return`<path d="M${P2(A)} C${F(A[0])},${F(y-up*h*1.3)} ${F(B[0])},${F(y-up*h*1.3)} ${P2(B)}" fill="none"${st({s:o.s||GRY,w:o.w||4,d:o.dash})}/>`+`<path d="M${F(B[0]-9)},${F(y-up*14)} L${P2(B)} L${F(B[0]+9)},${F(y-up*14)}" fill="none"${st({s:o.s||GRY,w:o.w||4})}/>`+(s?T([m[0]+(o.x||0),m[1]+(o.d?18:4)],s,{f:o.f||26,c:o.s||GRY,b:900}):'')};
+const LB=(w,i,s,c=INK,dy=92)=>T([w.c[i],w.y+dy],s,{f:24,c,b:900});
+
+/* ---------- 国語 1: 主語 ---------- */
+{const A=WS(['冬の','川には、','鳥の','すがたも','見えなかった。']),B=WS(['これは、','父が','かいた','絵です。']),C=WS(['毎朝、','六時に','犬と','散歩する。']),R='#d2321f';
+pt({id:'k1',s:'k',n:'主語の 見つけ方',zn:'怎么找主语',t:'主語は、述語に 聞いて さがす',th:4,steps:[
+['「冬の 川には、鳥の すがたも 見えなかった。」この文の 主語は どれだろう？','这句话的主语是哪个？'],
+['先に さがすのは、主語では なくて [[述語]]。文の 終わりに ある「どうする・どんなだ・何だ」の ことばだよ。','先找的不是主语，而是谓语：句子最后表示“做什么、怎么样、是什么”的词。'],
+['述語に「何が、見えなかった？」と 聞いてみよう。「川には」は「どこに」の 答え。主語では ないね。','问谓语：“什么看不见？”「川には」回答的是“在哪里”，不是主语。'],
+['「何が」の 答えは「すがたも」。これが 主語。','回答“什么”的是「すがたも」，它就是主语。'],
+['「は・が」が ついて いなくても 主語に なるよ。「すがた[[が]] 見えなかった」と 言いかえて 通じたら 合っている。','没有「は、が」也能当主语。换成「すがたが 見えなかった」说得通，就对了。'],
+['述語になりそうな ことばが 2つ ある時は、[[文の いちばん 終わり]]の 方に 聞く。「何が、絵です？」だから、主語は「これは」。「父が」は「かいた」の 方だけに つながる。','像谓语的词有两个时，去问句子最后的那个。“什么是画？”所以主语是「これは」。「父が」只管「かいた」。'],
+['では、「毎朝、六時に 犬と 散歩する。」は？ 「だれが、散歩する？」と 聞いてみよう。','那这句呢？问一问“谁散步？”'],
+['「毎朝」「六時に」は いつ、「犬と」は だれと。「だれが」の 答えは 書いて いない。そんな時は「[[主語は ない]]」が 答え。','「毎朝」「六時に」是什么时候，「犬と」是和谁。“谁”没有写出来，这时答案就是“没有主语”。'],
+{p:1,j:'述語を 見つける → 「だれが？ 何が？」と 聞く → 答えが 文の中に なければ「主語は ない」。',z:'先找谓语，再问“谁？什么？”，句子里没有答案就是“没有主语”。'}],
+draw:(k,N)=>GRID+(k<5?A.s({...(k>=1?{4:YEL}:{}),...(k>=3?{3:PNK}:{})},k>=3?{3:R}:{})+N(1,LB(A,4,'述語'))+N(2,AR(A,1,4,130,'どこに？',{x:-90}))+N(3,AR(A,3,4,58,'何が？',{s:R,sb:-20})+LB(A,3,'主語',R))+N(4,T([400,420],'すがたが 見えなかった ○',{f:32,c:R,b:900}))
+ :k==5?N(5,B.s({3:YEL,0:PNK},{0:R})+AR(B,0,3,120,'何が？',{s:R})+AR(B,1,2,46,'')+LB(B,3,'述語')+LB(B,0,'主語',R)+LB(B,1,'かいた人',GRY))
+ :C.s({3:YEL})+LB(C,3,'述語')+N(6,T([C.c[0]+60,165],'だれが？',{f:30,c:R,b:900})+AR({...C,c:[C.c[0]+60,0,0,C.c[3]]},0,3,70,'',{s:R,dash:1}))+(k>=7?N(7,LB(C,0,'いつ',GRY)+LB(C,1,'いつ',GRY)+LB(C,2,'だれと',GRY)+T([400,430],'「だれが」は 書いて いない → 主語は ない',{f:30,c:R,b:900})):'')),
+w:'主語は「述語を する人・もの」だから、述語に 聞けば 分かる。',wz:'主语就是“做谓语的人或东西”，所以问谓语就知道。',
+ck:[{id:'k1a',n:'主语要问谓语',s:[6,7],v:[
+Q('「夜、つめたい 牛乳を 飲む。」ゆうたさんは「主語は 『牛乳を』」と 答えました。でも まちがいです。どうして？','ゆうた说主语是「牛乳を」，其实不对，为什么？','「牛乳を」は「何を 飲む？」の 答えで、「だれが」の 答えでは ないから',[
+['「牛乳を」が、文の いちばん 前では なくて、とちゅうに あるから','主語は、文の どこに あっても いいんだよ。述語に 何と 聞けば よかったかな。','主语在句子哪里都可以。应该怎么问谓语？'],
+['「牛乳を」の となりに 述語が あるから','となりか どうかは 関係ないよ。「飲む」に 聞いてみよう。','和挨不挨着没关系。去问问「飲む」。'],
+['主語に なれるのは、人だけだから','「花が さく」の 主語は 花。人で なくても なれるよ。','「花が さく」的主语是花，不是人也可以。']],
+'「だれが 飲む？」の 答えは 書いて いない。だから、この文に 主語は ない。','“谁喝？”没有写出来，所以这句话没有主语。'),
+Q('「主語は ない」と 答えるのは、どの文？','哪一句应该回答“没有主语”？','きのう、図書館で 本を 二さつ かりた。',[
+['雨も 風も、夜には やんだ。','「何が、やんだ？」と 聞くと、答えが あるよ。','问“什么停了？”，句子里有答案。'],
+['妹だけ、まだ ねている。','「だれが、ねている？」と 聞くと、答えが あるよ。','问“谁在睡？”，句子里有答案。'],
+['空の 色まで、赤く なった。','「何が、赤く なった？」と 聞くと、答えが あるよ。','问“什么变红了？”，句子里有答案。']],
+'「だれが、かりた？」の 答えが 書いて いない。ほかの 3つは「雨も 風も」「妹だけ」「色まで」が 主語。','“谁借的？”没写。另外三句的主语是「雨も風も」「妹だけ」「色まで」。')]},
+{id:'k1b',n:'两个谓语时看句尾',s:[4,5],v:[
+Q('「あれは、兄が 去年 つくった 船です。」文全体の 主語は？','整个句子的主语是？','あれは',[
+['兄が','「兄が」は「つくった」に つながるよ。文の いちばん 終わりは 何だった？','「兄が」管的是「つくった」。句子最后是什么？'],
+['去年','「去年」は、いつ つくったか だね。','「去年」说的是什么时候做的。'],
+['船です','それは 述語。その述語に「何が？」と 聞いてみよう。','那是谓语，再去问它“什么？”']],
+'「何が、船です？」→「あれは」。「兄が 去年 つくった」は、船の せつめい。','“什么是船？”→「あれは」。「兄が去年つくった」是在说明船。'),
+Q('「早く 行きたいな、あの 広い 海へ。」この文の 主語は？','这句话的主语是？','主語は ない',[
+['海へ','ふつうの 順番に もどすと「あの 広い 海へ 早く 行きたいな」。「海へ」は どこへ？の 答えだね。','恢复成普通语序，「海へ」回答的是“去哪里”。'],
+['広い','「広い」は 海を くわしく している ことば。','「広い」是说明海的词。'],
+['早く','「早く」は「行きたい」を くわしく している ことば。','「早く」是说明「行きたい」的词。']],
+'述語は「行きたいな」。だれが 行きたいのかは、文の中に 書いて いない。','谓语是「行きたいな」。谁想去，句子里没有写。')]}]})}
+
+/* ---------- 国語 2: 修飾語 ---------- */
+{const A=WS(['やっと','白い','犬の','熱が','さがった。'],250,{f:34}),R='#d2321f',B='#2f3a8f';
+pt({id:'k2',s:'k',n:'かかる ことば',zn:'修饰哪个词',t:'どこに かかるかは、2つだけ つなげて 読む',th:3,steps:[
+['「やっと 白い 犬の 熱が さがった。」の「やっと」は、どの ことばに かかる？','「やっと」修饰哪个词？'],
+['近い ことばから、[[2つだけ]] つなげて 読んでみよう。「やっと 白い」「やっと 犬の」… へんだね。','从近的开始，只把两个词连起来读。「やっと白い」「やっと犬の」……很奇怪。'],
+['「やっと 熱が」… 熱が、どうしたの？ つづきが 聞きたくなる。ここで 終わっては いけない。','「やっと熱が」……热怎么了？话没说完，不能停在这里。'],
+['「やっと さがった」。これだけで 意味が 通じた！「やっと」は「さがった」に かかる。','「やっとさがった」，只有两个词就说得通！「やっと」修饰「さがった」。'],
+['「白い」は どうかな。「白い 犬の」で 通じるね。すぐ となりの ことも あるから、遠さでは 決めない。','「白い」呢？「白い犬の」说得通。也可能就在旁边，所以不能看远近决定。'],
+['セットで 使う ことばも ある。前の ことばを 見たら、後ろの 相手を さがそう。','还有成对使用的词。看到前面的，就去后面找它的搭档。'],
+{p:1,j:'2つだけ つなげて 読んで、[[それだけで 意味が 終わる]] ことばに かかる。「〜が」「〜を」で 止まったら、まだ 先。',z:'只连两个词读，话能说完的那个就是。停在「〜が」「〜を」上，就还要往后找。'}],
+draw:(k,N)=>GRID+(k==5?N(5,[['けっして','〜 ない'],['まるで','〜 ようだ'],['たぶん','〜 だろう'],['もし','〜 たら・〜 ても'],['どうやら','〜 らしい']].map(([a,b],i)=>{const y=60+i*82;return bx(120,y,210,58,YEL,{r:12,w:3})+T([225,y+40],a,{f:32})+arrow([345,y+30],[425,y+30],{s:R,w:5})+bx(440,y,250,58,PNK,{r:12,w:3})+T([565,y+40],b,{f:30})}).join(''))
+ :A.s({0:YEL,...(k==3||k==6?{4:PNK}:{}),...(k==4?{1:'#e3e9fb'}:{})},k==3||k==6?{4:R}:k==4?{1:B,2:B}:{})+(k==1?N(1,AR(A,0,1,44,'×',{f:40})+AR(A,0,2,130,'×',{sa:-10,f:40})):'')+(k==2?N(2,AR(A,0,3,130,'つづきは？')):'')+(k==3||k==6?N(3,AR(A,0,4,160,'○',{s:R,w:6,f:44})+(k==3?T([400,400],'やっと さがった。',{f:40,c:R,b:900}):'')):'')+(k==4?N(4,AR(A,1,2,60,'○',{s:B,w:6,f:40})+T([400,400],'白い 犬の',{f:40,c:B,b:900})):'')),
+w:'かかる 相手は、いちばん 近い ことばとは かぎらない。',wz:'被修饰的词不一定是最近的词。',
+ck:[{id:'k2a',n:'为什么不能停在「〜を」',s:[1,3],v:[
+Q('「さっそく 新しい くつを はいてみた。」で、「さっそく」は「くつを」に かからない。どうして？','「さっそく」为什么不是修饰「くつを」？','「さっそく くつを」だけでは、どうしたのか 分からないから',[
+['「くつを」は、「さっそく」の すぐ となりに ないから','となりか どうかでは 決めないよ。2つだけ つなげて 読んでみよう。','不看挨不挨着。只把两个词连起来读读看。'],
+['くつは 人では ないので、「さっそく」の 相手には なれないから','人か 物かは 関係ないよ。つなげて 読んで、話が 終わるかな。','和人还是东西没关系。连起来读，话说完了吗？'],
+['「新しい」の 方が、「くつを」より 近いから','「さっそく 新しい」と 読むと、どう？','读成「さっそく新しい」怎么样？']],
+'「さっそく はいてみた」なら、2つだけで 話が 終わる。だから「はいてみた」に かかる。','「さっそくはいてみた」两个词就说完了，所以修饰「はいてみた」。'),
+Q('かかる 相手が、すぐ となりに あるのは どれ？','哪一个修饰的就是紧挨着的词？','「[[赤い]] 花が 庭に さいた。」の「赤い」',[
+['「[[ついに]] 長い トンネルが 開通した。」の「ついに」','「ついに 長い」だけで 意味が 通じる？','只读「ついに長い」说得通吗？'],
+['「[[ゆっくり]] 大きな 船が 動きだした。」の「ゆっくり」','「ゆっくり 大きな」だけで 意味が 通じる？','只读「ゆっくり大きな」说得通吗？'],
+['「[[きのう]] 母の 友だちが 来た。」の「きのう」','「きのう 母の」だけで 意味が 通じる？','只读「きのう母の」说得通吗？']],
+'「赤い 花が」は つながる。ほかは「ついに→開通した」「ゆっくり→動きだした」「きのう→来た」。','「赤い花が」连得上。其他是「ついに→開通した」「ゆっくり→動きだした」「きのう→来た」。')]},
+{id:'k2b',n:'找出修饰的词',s:[2,5],v:[
+Q('「ぼくは [[けっして]] 友だちとの やくそくを わすれない。」の「けっして」は、どの ことばに かかる？','「けっして」修饰哪个词？','わすれない',[
+['やくそくを','「けっして やくそくを」… どうするの？ まだ つづきが あるよ。','「けっしてやくそくを」……怎么样？话还没说完。'],
+['友だちとの','「けっして 友だちとの」では 意味が 通じないね。','「けっして友だちとの」说不通。'],
+['ぼくは','かかる 相手は、いつも 後ろに あるよ。','被修饰的词总在后面。']],
+'「けっして 〜 ない」は セット。「けっして わすれない」で 話が 終わる。','「けっして～ない」是一对，「けっしてわすれない」话就说完了。'),
+Q('「[[とつぜん]] 黒い 雲が 空を おおった。」の「とつぜん」は、どの ことばに かかる？','「とつぜん」修饰哪个词？','おおった',[
+['雲が','「とつぜん 雲が」… 雲が どうしたの？ まだ 終わらないよ。','「とつぜん雲が」……云怎么了？还没说完。'],
+['黒い','「とつぜん 黒い」では へんだね。「黒い」は 雲の せつめい。','「とつぜん黒い」很奇怪，「黒い」是说明云的。'],
+['空を','「とつぜん 空を」… どうしたの？','「とつぜん空を」……怎么了？']],
+'「とつぜん おおった」。2つだけで 話が 終わる。','「とつぜんおおった」，两个词话就说完了。')]}]})}
+
+/* ---------- 国語 3: 敬語 ---------- */
+{const R='#d2321f',B='#2f3a8f';
+const man=(x,y,c,l,h=1)=>circ([x,y-96*h],26*h,'#fff',{w:4})+`<path d="M${x-34*h},${y} Q${x-34*h},${y-66*h} ${x},${y-66*h} Q${x+34*h},${y-66*h} ${x+34*h},${y}Z" fill="${c}"${st({w:4})}/>`+(l?T([x,y+36],l,{f:26}):'');
+const row=(y,a,b,c,f)=>bx(60,y,150,66,f||'#fff',{w:2,s:GRY})+bx(210,y,260,66,f||'#ffe9e4',{w:2,s:GRY})+bx(470,y,270,66,f||'#e3e9fb',{w:2,s:GRY})+T([135,y+43],a,{f:26})+T([340,y+43],b,{f:26})+T([605,y+43],c,{f:26});
+pt({id:'k3',s:'k',n:'敬語の えらび方',zn:'敬语怎么选',t:'敬語は、「だれが する？」で 決める',th:3,steps:[
+['「先生が 来る」「わたしが 行く」。ていねいに 言うと、それぞれ どう なるだろう？','“老师来”“我去”，用敬语分别怎么说？'],
+['まず「[[だれが する？]]」を 見る。左は 先生、右は わたし。','先看“谁做这个动作”。左边是老师，右边是我。'],
+['先生が する時は、先生を [[高く]] する。「いらっしゃる」。これが 尊敬語。','老师做的时候，把老师抬高，用「いらっしゃる」。这是尊敬语。'],
+['自分が する時は、自分を [[低く]] する。「うかがう」「まいる」。これが 謙譲語。','自己做的时候，把自己放低，用「うかがう」「まいる」。这是谦让语。'],
+['もし「わたしが いらっしゃいます」と 言うと… 自分を 高く してしまう。王様みたいだね。','要是说「わたしがいらっしゃいます」，就把自己抬高了，像国王一样。'],
+['よく 出る ことばは、左右を セットで おぼえよう。','常考的词，左右成对记。'],
+['ほかの ことばは 形で 分かる。「お持ちに [[なる]]」は 相手が する。「お持ち [[する]]」は 自分が する。','其他词看形式：「お持ちになる」是对方做，「お持ちする」是自己做。'],
+{p:1,j:'「だれが する？」→ 相手なら [[高く]]（いらっしゃる・お〜になる）、自分なら [[低く]]（うかがう・お〜する）。',z:'先问谁做。对方做就抬高对方，自己做就放低自己。'}],
+draw:(k,N)=>GRID+(k==5?N(5,row(40,'','先生が','わたしが',YEL)+row(118,'行く・来る','いらっしゃる','うかがう・まいる')+row(196,'言う','おっしゃる','申し上げる')+row(274,'食べる','めしあがる','いただく')+row(352,'見る','ごらんになる','はいけんする'))
+ :k==6?N(6,man(210,300,PNK,'先生')+man(590,300,'#cfe0ff','わたし')+T([210,120],'お持ちになる',{f:38,c:R,b:900})+T([590,120],'お持ちする',{f:38,c:B,b:900})+T([210,410],'相手が する',{f:30})+T([590,410],'自分が する',{f:30}))
+ :(()=>{const up=k>=2,dn=k>=3&&k!=4,wr=k==4;return line([400,40],[400,460],{s:GRY,w:2,d:1})+(up?N(2,bx(120,310,180,56,YEL,{w:4})):'')+man(210,up?310:366,PNK,up?'':'先生')+(up?N(2,T([210,348],'先生',{f:26})+arrow([330,350],[330,220],{s:R,w:7})):'')
+ +(wr?N(4,bx(500,310,180,56,YEL,{w:4})+man(590,310,'#cfe0ff','')+`<path d="M562,192 L566,164 L580,180 L590,158 L600,180 L614,164 L618,192Z" fill="#ffc83d"${st({w:3})}/>`+T([590,348],'わたし',{f:26})):dn?N(3,line([480,366],[720,366],{s:GRY,w:3,d:1})+man(590,420,'#cfe0ff','わたし')+arrow([700,250],[700,350],{s:B,w:7})):man(590,366,'#cfe0ff','わたし'))
+ +T([210,90],up?'いらっしゃる':'来る',{f:40,c:up?R:INK,b:900})+T([590,90],wr?'いらっしゃる ×':dn?'うかがう・まいる':'行く',{f:wr||dn?36:40,c:wr?GRY:dn?B:INK,b:900})+(k>=1&&k<2?N(1,T([210,150],'する人は 先生',{f:28,c:R})+T([590,150],'する人は わたし',{f:28,c:B})):'')+(k==7?T([210,440],'高く',{f:36,c:R,b:900}):'')})()),
+w:'敬語は 相手を 上に する ことば。だから、自分の 動作は 低く 言う。',wz:'敬语是把对方放在上面的说法，所以自己的动作要说低。',
+ck:[{id:'k3a',n:'为什么自己不能用尊敬语',s:[2,4],v:[
+Q('「わたしが、先生の 家へ いらっしゃいます。」この 言い方の、何が おかしい？','「わたしが、先生の家へいらっしゃいます」哪里不对？','自分の することなのに、自分を 高く 言っている',[
+['「行きます」より ていねいで ない','「いらっしゃる」は ていねいな ことばだよ。では、だれに 使う ことば？','「いらっしゃる」是敬语。那它该用在谁身上？'],
+['「いらっしゃる」に「行く」の 意味は ない','「行く・来る・いる」の 意味で 使えるよ。だれが するか を 見よう。','它有“去、来、在”的意思。看看是谁做的。'],
+['先生の 家へ 行く時は、敬語を 使わない','先生の 家へ 行くのだから、敬語を 使いたいね。','去老师家，正是要用敬语的时候。']],
+'行くのは「わたし」。自分は 低くして「うかがいます」と 言う。','去的人是我，要放低自己，说「うかがいます」。'),
+Q('「お客様が、わたしの 絵を はいけんしました。」が まちがいなのは、どうして？','「お客様が、わたしの絵をはいけんしました」为什么不对？','お客様の することを、低く 言っているから',[
+['お客様を 高く 言いすぎているから','「はいけんする」は、する人を 高く する？ 低く する？','「はいけんする」是把做的人抬高还是放低？'],
+['「はいけんする」は「食べる」の 敬語だから','「はいけんする」は「見る」の 仲間だよ。','「はいけんする」是「見る」那一组的。'],
+['絵は 物だから、敬語は いらないから','物では なくて、見る人が だれかを 考えよう。','不看东西，要想是谁在看。']],
+'見るのは お客様。だから 高くして「ごらんになりました」。','看的人是客人，要抬高，说「ごらんになりました」。')]},
+{id:'k3b',n:'选对敬语',s:[3,5],v:[
+Q('「わたしが、先生に 話を 聞きます。」敬語に すると？','变成敬语是？','わたしが、先生に 話を うかがいます。',[
+['わたしが、先生に 話を お聞きになります。','「お〜になる」は、だれが する時の 形だった？','「お～になる」是谁做的时候用的？'],
+['わたしが、先生に 話を おっしゃいます。','「おっしゃる」は「言う」の 敬語。しかも、相手が する時だよ。','「おっしゃる」是“说”的敬语，而且是对方做的时候。'],
+['わたしが、先生に 話を お聞きくださいます。','「〜くださる」は、相手が してくれる 時の 言い方だよ。','「～くださる」是对方为我做的时候用的。']],
+'聞くのは 自分。低くして「うかがう」。「うかがう」は「行く」にも「聞く」にも 使えるよ。','听的人是自己，放低用「うかがう」。它既能表示“去”，也能表示“听、问”。'),
+Q('「校長先生が、教室で 給食を 食べます。」敬語に すると？','变成敬语是？','校長先生が、教室で 給食を めしあがります。',[
+['校長先生が、教室で 給食を いただきます。','「いただく」は、だれが 食べる 時の ことば？','「いただく」是谁吃的时候用的？'],
+['校長先生が、教室で 給食を お食べします。','「お〜する」は、自分が する時の 形だよ。','「お～する」是自己做的时候用的。'],
+['校長先生が、教室で 給食を 食べて さしあげます。','「〜て さしあげる」は、相手の ために してあげる 時の ことばだよ。','「～てさしあげる」是为对方做的时候用的。']],
+'食べるのは 校長先生。高くして「めしあがる」。自分なら「いただく」。','吃的人是校长，抬高用「めしあがる」。自己吃就用「いただく」。')]}]})}
+
+/* ---------- 国語 4: 音読み・訓読み ---------- */
+{const R='#d2321f',B='#2f3a8f';const kd=(x,y,k,r,t,c,f,w=190)=>bx(x-w/2,y,w,130,f,{r:16,w:3})+T([x-w/2+56,y+88],k,{f:66})+T([x+w/2-52,y+62],r,{f:30,c,b:900})+T([x+w/2-52,y+104],t,{f:22,c});
+pt({id:'k4',s:'k',n:'音読みに 聞こえない 音読み',zn:'听着像训读的音读',t:'「え」も「にく」も、じつは 音読み',th:2,steps:[
+['「絵本（えほん）」の「え」は、音読み？ 訓読み？','「絵本」的「え」是音读还是训读？'],
+['訓読みは、もとから あった 日本の ことばで 読む 読み方。音読みは、昔の 中国の 発音から 来た 読み方。「やま」は 聞くと 分かるけれど、「サン」だけでは 分かりにくいね。','训读是用日本原来就有的词来读，音读来自古代中国的发音。「やま」一听就懂，只听「サン」就不太懂。'],
+['でも、例外が いるよ。昔の 中国の 発音が、そのまま [[ふだんの ことば]]に なった 字。聞いて 分かるのに 音読みなんだ。','不过有例外：古代中国的发音直接成了日常用语的字。听得懂，却是音读。'],
+['だから「え」は 音読み。「ほん」も 音読み。「絵本」は [[音＋音]]。','所以「え」是音读，「ほん」也是音读，「絵本」是音＋音。'],
+['ほかの ことばも、1字ずつ 分けて みよう。「合図」は あい（訓）＋ず（音）、「肉屋」は にく（音）＋や（訓）。','其他词也一个字一个字分开看：「合図」是训＋音，「肉屋」是音＋训。'],
+{p:1,j:'エ・ニク・エキ・チャ・ズ・ホンは [[音読み]]。「聞いて 分かるから 訓読み」と 決めない。',z:'絵、肉、駅、茶、図、本这些读音都是音读。不要因为听得懂就当成训读。'}],
+draw:(k,N)=>GRID+(k==1?N(1,T([110,170],'訓',{f:48,c:B,b:900})+T([110,350],'音',{f:48,c:R,b:900})+kd(300,90,'山','やま','訓読み',B,'#e3e9fb',240)+kd(580,90,'手','て','訓読み',B,'#e3e9fb',240)+kd(300,270,'山','サン','音読み',R,PNK,240)+kd(580,270,'手','シュ','音読み',R,PNK,240))
+ :k==2||k==5?N(2,[['絵','エ'],['肉','ニク'],['駅','エキ'],['茶','チャ'],['図','ズ'],['本','ホン']].map(([a,b],i)=>kd(160+(i%3)*240,80+(i/3|0)*180,a,b,'音読み',R,PNK,220)).join(''))
+ :k==4?N(4,[['合','あい','訓',0],['図','ず','音',1],['肉','にく','音',1],['屋','や','訓',0]].map(([a,b,c,o],i)=>kd([230,470,230,470][i],i<2?70:270,a,b,c+'読み',o?R:B,o?PNK:'#e3e9fb',220)).join('')+T([680,150],'訓＋音',{f:36,b:900})+T([680,350],'音＋訓',{f:36,b:900}))
+ :bx(180,120,200,200,k>=3?PNK:'#fff',{r:18})+bx(420,120,200,200,k>=3?PNK:'#fff',{r:18})+T([280,265],'絵',{f:130})+T([520,265],'本',{f:130})+T([280,375],'え',{f:44})+T([520,375],'ほん',{f:44})+(k>=3?N(3,T([280,440],'音読み',{f:36,c:R,b:900})+T([520,440],'音読み',{f:36,c:R,b:900})):'')),
+w:'中国の 発音が、日本で ふだんの ことばに なったから。',wz:'因为中国的发音在日本变成了日常用语。',
+ck:[{id:'k4a',n:'听得懂也可能是音读',s:[1,2],v:[
+Q('「肉（にく）」は 聞けば 意味が 分かるのに、音読みです。どうして？','「肉」一听就懂，却是音读，为什么？','昔の 中国の 発音が、ふだんの ことばに なったから',[
+['食べ物の 字は、どれも 音読みだから','「魚（さかな）」も「米（こめ）」も 訓読みだよ。','「魚」「米」都是训读。'],
+['聞いて 分かる 読み方は、どれも 音読みだから','「やま」や「て」は 聞いて 分かるけれど 訓読みだよ。','「やま」「て」听得懂，但是训读。'],
+['「にく」は 2文字で、短くて おぼえやすい 読み方だから','「やま」も 2文字。文字の 数では 決まらないよ。','「やま」也是两个假名，和字数无关。']],
+'「ニク」は、もとは 中国の 発音。よく 使うので、聞いて 分かるように なった。','「ニク」本来是中国的发音，用得多了，听了就懂。'),
+Q('この中で、音読みは どれ？','哪个是音读？','駅（えき）',[
+['町（まち）','「町」の 音読みは「チョウ」だよ（町長）。','「町」的音读是「チョウ」。'],
+['道（みち）','「道」の 音読みは「ドウ」だよ（道路）。','「道」的音读是「ドウ」。'],
+['海（うみ）','「海」の 音読みは「カイ」だよ（海水）。','「海」的音读是「カイ」。']],
+'「駅」は 聞いて 分かるけれど、「エキ」は 音読み。','「駅」听得懂，但「エキ」是音读。')]},
+{id:'k4b',n:'一个字一个字分开判断',s:[3,4],v:[
+Q('「絵本」と 同じ 組み合わせ（音＋音）は どれ？','哪个和「絵本」一样是音＋音？','図工（ずこう）',[
+['合図（あいず）','「ず」は 音読み。では「あい」は？','「ず」是音读，那「あい」呢？'],
+['茶色（ちゃいろ）','「ちゃ」は 音読み。では「いろ」は？','「ちゃ」是音读，那「いろ」呢？'],
+['町角（まちかど）','「まち」も「かど」も、日本の ことばだね。','「まち」「かど」都是日本原来的词。']],
+'「ズ」も「コウ」も 音読み。合図は 訓＋音、茶色は 音＋訓、町角は 訓＋訓。','「ズ」「コウ」都是音读。其他分别是训＋音、音＋训、训＋训。'),
+Q('「駅前（えきまえ）」の 読み方は？','「駅前」的读法是？','音＋訓',[
+['訓＋訓','「まえ」は 訓読み。「えき」は？ 例外の 仲間を 思い出そう。','「まえ」是训读。「えき」呢？想想那几个例外。'],
+['音＋音','「えき」は 音読み。「前」の 音読みは「ゼン」だよ。','「えき」是音读。「前」的音读是「ゼン」。'],
+['訓＋音','1字ずつ 分けて、もう一度 考えよう。','一个字一个字分开再想想。']],
+'「エキ」は 音読み、「まえ」は 訓読み。','「エキ」是音读，「まえ」是训读。')]}]})}
+</script>
+<script>
+/* ---------- 算数 1: 平均の てんびん ---------- */
+{const R='#d2321f',B='#2f3a8f';
+/* beam: value v sits at X(v); f = where it is held; a = tilt in degrees (minus = left side down) */
+const beam=(lo,hi,f,a,L,o={})=>{const X=v=>130+(v-lo)/(hi-lo)*540,Y=300,p=[X(f),Y],rot=q=>{const r=a*Math.PI/180,x=q[0]-p[0],y=q[1]-p[1];return[p[0]+x*Math.cos(r)-y*Math.sin(r),p[1]+x*Math.sin(r)+y*Math.cos(r)]};
+ const box=(v,n,c,h,l)=>{const x=X(v),w=96;return poly([rot([x-w/2,Y-6]),rot([x+w/2,Y-6]),rot([x+w/2,Y-6-h]),rot([x-w/2,Y-6-h])],c,{w:3})+T([rot([x,Y-h/2])[0],rot([x,Y-h/2])[1]+4],n,{f:28,b:900})+T([rot([x,Y-h-22])[0],rot([x,Y-h-22])[1]],l,{f:26})};
+ return poly([p,[p[0]-30,p[1]+54],[p[0]+30,p[1]+54]],YEL,{w:4})+(o.hide?'':T([p[0],p[1]+92],(o.fl||f+'点'),{f:32,c:R,b:900}))+line(rot([X(lo)-70,Y]),rot([X(hi)+70,Y]),{w:8})+box(L[0][0],L[0][1],'#cfe0ff',L[0][2],L[0][3])+box(L[1][0],L[1][1],PNK,L[1][2],L[1][3])};
+const gap=(x1,x2,y,s,c)=>line([x1,y],[x2,y],{s:c,w:4})+line([x1,y-9],[x1,y+9],{s:c,w:4})+line([x2,y-9],[x2,y+9],{s:c,w:4})+T([(x1+x2)/2,y+36],s,{f:28,c,b:900});
+const L1=[[70,'20人',110,'男子 70点'],[76,'10人',60,'女子 76点']],L2=[[80,'12人',90,'A組 80点'],[90,'?人',64,'B組 90点']],X1=v=>130+(v-70)/6*540,X2=v=>130+(v-80)/10*540;
+pt({id:'m1',s:'m',n:'平均の てんびん',zn:'平均数的天平法',t:'人数が ちがう 平均は、てんびんで 考える',th:2,steps:[
+['男子 20人の 平均は 70点、女子 10人の 平均は 76点。全体の 平均は、まん中の 73点かな？','男生20人平均70分，女生10人平均76分。全体平均是正中间的73分吗？'],
+['人数を 重さだと 思って、てんびんに のせてみよう。73点で ささえると… 人数の 多い 男子の 方へ かたむいた。','把人数当成重量放上天平，在73分支住……往人多的男生那边倒了。',,,,1600],
+['ささえる 所を、男子の 方へ 動かすと… 72点で つり合った。ここが 全体の 平均。人数の [[多い 方に 近い]] ね。','把支点往男生那边移……在72分平衡了，这就是全体平均。离人多的一边近。',,'合計で たしかめよう。70×20＋76×10＝2160、2160÷30＝72。','用总分验算：70×20＋76×10＝2160，2160÷30＝72。',1800],
+['どうして つり合うのかな。左の「人数 × 全体の 平均との 差」は、差が 72−70＝2 だから…','为什么会平衡？左边的“人数×和全体平均的差”，差是72−70＝2，所以……','20×2=40'],
+['右は、差が 76−72＝4 だから…','右边的差是76−72＝4，所以……','10×4=40'],
+['左と 右が 同じ 40！ 女子の 多い分 40点で、男子の 足りない分 40点を ちょうど うめている。だから つり合う。','两边都是40！女生多出的40分正好补上男生少的40分，所以平衡。'],
+['この きまりで、人数も 出せるよ。A組 12人の 平均は 80点、B組の 平均は 90点、全体は 84点。A組の 差は 84−80＝4 だから、左は…','用这个规律还能求人数。A班12人平均80，B班平均90，全体84。A班的差是84−80＝4，所以左边是……','12×4=48'],
+['B組の 差は 90−84＝6。右も 48に なるはず。だから、B組の 人数は…','B班的差是90−84＝6，右边也应该是48，所以B班的人数是……','48÷6=8','全体の 84点は、A組に 近い。だから A組の 方が 多いはず。12人と 8人で 合っている。','全体84分离A班近，A班人应该更多。12人和8人，对得上。'],
+{p:1,j:'全体の 平均は、人数の [[多い 方に 近い]]。「人数 × 差」は 左右で 同じ。',z:'全体平均离人多的一边近，两边的“人数×差”相等。'}],
+draw:(k,N,ok,t=1)=>GRID+(k<6||k==8?(()=>{const u=ease(t),f=k==1?73:k==2?73-u:k==0?73:72,a=k==1?-9*u:k==2?-9*(1-u):0;return beam(70,76,f,a,L1,{fl:k==0?'？':k==2&&t<1?' ':f+'点'})+(k>=3&&k<=5?N(3,gap(X1(70),X1(72),440,'差 2',B)):'')+(k>=4&&k<=5?N(4,gap(X1(72),X1(76),440,'差 4',R)):'')+(k==5?N(5,T([200,110],'20×2＝40',{f:34,c:B,b:900})+T([600,110],'10×4＝40',{f:34,c:R,b:900})+T([400,110],'＝',{f:40,b:900})):'')+(k==8?T([400,90],'多い方に 近い',{f:38,c:R,b:900}):'')})()
+ :beam(80,90,84,0,k>=7?[L2[0],[90,'8人',64,'B組 90点']]:L2)+gap(X2(80),X2(84),440,'差 4',B)+(k>=7?N(7,gap(X2(84),X2(90),440,'差 6',R)):'')+(k>=6?N(6,T([240,90],'12×4＝48',{f:34,c:B,b:900})):'')+(k>=7?N(7,T([560,90],'8×6＝48',{f:34,c:R,b:900})):'')),
+w:'多い分で 足りない分を うめると、みんな 同じに なるから。',wz:'用多出来的补上不够的，大家就一样了。',
+ck:[{id:'m1a',n:'平均离人多的一边近',s:[0,2],v:[
+Q('1組 30人の 平均は 60点、2組 10人の 平均は 80点。全体の 平均は どの あたり？（計算は しなくて いいよ）','1班30人平均60分，2班10人平均80分，全体平均大概在哪里？不用算。','60点に 近い 所',[
+['ちょうど 70点','70点で ささえると、てんびんは どちらへ かたむく？','在70分支住，天平会往哪边倒？'],
+['80点に 近い 所','人数が 多いのは どちらの 組？','哪个班人多？'],
+['人数は 関係ないから、決まらない','10人と 30人では、引っぱる 力が ちがうよ。','10人和30人，拉的力气不一样。']],
+'1組は 30人、2組は 10人。人数の 多い 1組に 近い。計算すると 65点。','1班人多，所以离60分近。算出来是65分。'),
+Q('男子の 平均は 50点、女子の 平均は 60点で、全体の 平均は 58点でした。人数が 多いのは？','男生平均50，女生平均60，全体平均58。哪边人多？','女子',[
+['男子','58点は、50点と 60点の どちらに 近い？','58离50近还是离60近？'],
+['同じ 人数','同じなら、全体の 平均は ちょうど まん中に なるよ。','一样多的话，全体平均就在正中间。'],
+['これだけでは 分からない','全体の 平均が どちらに 近いかで 分かるよ。','看全体平均离哪边近就知道。']],
+'全体の 平均は 人数の 多い 方に 近い。58点は 女子の 60点に 近い。','全体平均离人多的一边近，58离女生的60近。')]},
+{id:'m1b',n:'用“人数×差”求人数',s:[3,7],v:[
+Q('1組 14人の 平均は 65点、2組の 平均は 75点、全体の 平均は 68点。2組は 何人？','1班14人平均65，2班平均75，全体68，2班几人？','6人',[
+['14人','同じ 人数なら、全体の 平均は まん中の 70点に なるね。','人数一样的话，全体平均是正中间的70。'],
+['42人','42は 1組の「人数 × 差」。ここから 2組の 差で わろう。','42是1班的“人数×差”，还要除以2班的差。'],
+['7人','7は、2組と 全体の 平均の 差。人数では ないよ。','7是2班和全体平均的差，不是人数。']],
+'1組は 14×3＝42。2組の 差は 7だから、42÷7＝6（人）。','1班14×3＝42，2班的差是7，42÷7＝6。'),
+Q('男子 18人の 平均は 140cm、女子の 平均は 146cm、全体の 平均は 142cm。女子は 何人？','男生18人平均140cm，女生平均146cm，全体142cm，女生几人？','9人',[
+['18人','同じ 人数なら、全体の 平均は 143cmに なるね。','人数一样的话，全体平均是143cm。'],
+['36人','36は 男子の「人数 × 差」。女子の 差で わろう。','36是男生的“人数×差”，再除以女生的差。'],
+['6人','146−140 で わっていない？ 差は、全体の 平均との ちがいだよ。','是不是除以了146−140？差要和全体平均比。']],
+'男子は 18×2＝36。女子の 差は 146−142＝4だから、36÷4＝9（人）。','男生18×2＝36，女生的差是4，36÷4＝9。')]}]})}
+
+/* ---------- 算数 2: 分数と はした ---------- */
+{const R='#d2321f',B='#2f3a8f',x0=80,W=640,y=230,H=70,at=n=>x0+W*n/28;
+const br=(a,b,yy,s,c,up)=>{const d=up?-1:1;return`<path d="M${F(a+3)},${yy} v${12*d} H${F(b-3)} v${-12*d}" fill="none" stroke="${c}" stroke-width="4"/>`+T([(a+b)/2,yy+(up?-22:44)],s,{f:27,c,b:900})};
+pt({id:'m2',s:'m',n:'「〜より 3人 多い」の 分数',zn:'“比几分之几多3人”',t:'{f:3/7}より 2人 多い時は、線分図で そろえる',th:4,steps:[
+['クラスの 男子は、全体の {f:3/7}より 2人 多い。女子は 14人。クラスは 全部で 何人？','男生比全班的七分之三多2人，女生14人。全班几人？'],
+['全体を 1本の 線に して、7つに 分けよう。','把全班画成一条线，分成7份。'],
+['男子は 3つ分より 2人 多い。だから、3つ目の 線を 2人分 [[こえる]]。','男生比3份多2人，所以会超过第3条线2个人。'],
+['女子は のこり。4つ分から、2人 とられて いるね。だから 4つ分より 2人 [[少ない]]。','女生是剩下的，4份里被占去了2人，所以比4份少2人。'],
+['女子に 2人 たすと、ちょうど 4つ分に そろう。','给女生加上2人，正好凑成4份。','14+2=16'],
+['1つ分の 人数は…','1份的人数是……','16÷4=4'],
+['全体は 7つ分だから…','全班是7份，所以……','4×7=28','男子は 4×3＋2＝14、女子は 14。14＋14＝28 で ぴったり。','男生4×3＋2＝14，女生14，合起来28，正好。'],
+{p:1,j:'片方が「多い」なら、のこりは「[[少ない]]」。はした（2人）を なおして、ちょうど 何つ分かに してから わる。',z:'一边“多”，剩下的一边就“少”。先把零头补好，凑成整份再除。'}],
+draw:(k,N)=>GRID+(k==0?T([190,190],'男子は 全体の',{f:36})+T([345,172],'3',{f:34})+line([322,182],[368,182],{w:4})+T([345,216],'7',{f:34})+T([510,190],'より 2人 多い',{f:36})+T([400,260],'女子は 14人',{f:36})+T([400,350],'全体は ？人',{f:42,c:R,b:900})
+ :(k>=2?N(2,bx(x0,y,at(14)-x0,H,'#cfe0ff',{s:0})):'')+(k>=3?N(3,bx(at(14),y,x0+W-at(14),H,PNK,{s:0})):'')+(k==2||k==3?N(2,bx(at(12),y,at(14)-at(12),H,'#ffc83d',{s:0})):'')+(k>=4&&k<7?N(4,bx(at(12),y,at(14)-at(12),H,'#ffc83d',{s:0})):'')
+ +[1,2,3,4,5,6].map(i=>line([at(i*4),y],[at(i*4),y+H],{w:3,d:i==3?0:'7 7',s:i==3?R:GRY})).join('')+bx(x0,y,W,H,'none',{w:4})
+ +(k>=2?N(2,br(x0,at(14),y+H+14,'男子',B)+(k<4?T([at(13),y-14],'2人',{f:24,c:R,b:900})+(k==2?T([at(12)/2+40,y-14],'3つ分',{f:26}):''):'')):'')
+ +(k>=3?N(3,br(at(14),x0+W,y+H+14,'女子 14人',R)):'')+(k==3?N(3,br(at(12),x0+W,y-44,'4つ分',INK,1)):'')
+ +(k>=4?N(4,br(at(12),x0+W,y-14,'4つ分＝16人',INK,1)):'')+(k>=5?N(5,[0,1,2,3].map(i=>T([at(14+i*4),y+46],'4人',{f:26,b:900})).join('')):'')+(k==1?N(1,br(x0,x0+W,y+H+14,'全体',INK)):'')+(k>=6?N(6,[0,1,2].map(i=>T([at(2+i*4),y+46],'4人',{f:26,b:900})).join('')+T([400,440],'4×7＝28人',{f:42,c:R,b:900})):'')),
+w:'全体は 決まっているので、片方が ふえた分だけ のこりが へるから。',wz:'总数是固定的，一边多了，剩下的就少那么多。',
+ck:[{id:'m2a',n:'一边多，剩下的就少',s:[2,3],v:[
+Q('男子は、全体の {f:2/5}より 3人 [[多い]]。では 女子は？','男生比全体的五分之二多3人，那女生呢？','全体の {f:3/5}より 3人 少ない',[
+['全体の {f:3/5}より 3人 多い','男子も 女子も 多かったら、全体を こえてしまうよ。','男生女生都多的话，就超过全体了。'],
+['ちょうど 全体の {f:3/5}','男子が 3人 多い分は、どこから 来たのかな。','男生多的3人是从哪里来的？'],
+['全体の {f:2/5}より 3人 少ない','のこりは 5つ分の うちの 何つ分？','剩下的是5份里的几份？']],
+'男子が 3人分 こえているから、女子の 3つ分は 3人 少なくなる。','男生多占了3人，女生的3份就少3人。'),
+Q('赤い 玉は、全体の {f:1/4}より 5こ [[少ない]]。のこりは ぜんぶ 白い 玉。白い 玉は？','红球比全体的四分之一少5个，剩下都是白球。白球呢？','全体の {f:3/4}より 5こ 多い',[
+['全体の {f:3/4}より 5こ 少ない','赤が 少ないと、その分 白は どう なる？','红球少了，白球会怎样？'],
+['ちょうど 全体の {f:3/4}','赤の 足りない 5こは、だれの 分に なったかな。','红球少的5个归谁了？'],
+['全体の {f:1/4}より 5こ 多い','のこりは 4つ分の うちの 何つ分？','剩下的是4份里的几份？']],
+'赤が 5こ 少ない分だけ、白が 5こ 多くなる。','红球少5个，白球就多5个。')]},
+{id:'m2b',n:'先补零头再求整体',s:[3,6],v:[
+Q('本を、全体の {f:1/3}より 4ページ 多く 読んだら、のこりは 56ページ。この本は 全部で 何ページ？','读了全书的三分之一还多4页，剩56页，全书几页？','90ページ',[
+['84ページ','56÷2×3 に していない？ 4ページの はしたを 先に なおそう。','是不是直接56÷2×3？先把4页的零头处理好。'],
+['78ページ','4ページは たす？ ひく？ のこりは 2つ分より 少ない？ 多い？','4页要加还是减？剩下的比2份少还是多？'],
+['60ページ','60ページは 2つ分。全体は 何つ分？','60页是2份，全书是几份？']],
+'56＋4＝60が 2つ分。60÷2＝30、30×3＝90（ページ）。','56＋4＝60是2份，60÷2＝30，30×3＝90。'),
+Q('男子は 全体の {f:2/5}より 3人 [[少ない]]。女子は 27人。全体は 何人？','男生比全体的五分之二少3人，女生27人，全体几人？','40人',[
+['45人','27÷3×5 に していない？ 女子は 3つ分より 3人 多いよ。','是不是直接27÷3×5？女生比3份多3人。'],
+['50人','3人は たす？ ひく？ 男子が 少ない分、女子は どうなる？','3人要加还是减？男生少了，女生会怎样？'],
+['24人','24人は 3つ分。全体は 何つ分？','24人是3份，全体是几份？']],
+'女子は 3つ分より 3人 多い。27−3＝24、24÷3＝8、8×5＝40（人）。','女生比3份多3人，27−3＝24，24÷3＝8，8×5＝40。')]}]})}
+
+/* ---------- 算数 3: 公約数か 公倍数か ---------- */
+{const R='#d2321f',B='#2f3a8f',s=22,X=90,Y=110,pp=(f='#fff')=>bx(X,Y,18*s,12*s,f,{w:4});
+const cells=(c,n,m,f)=>Array.from({length:n*m},(_,i)=>bx(X+(i%m)*c*s,Y+(i/m|0)*c*s,c*s,c*s,f,{w:3,s:B})).join('');
+const lst=(y,l,a,on,c)=>T([530,y],l,{f:26,a:'start',c,b:900})+a.map((v,i)=>(on.includes(v)?circ([556+i*44,y+40],20,YEL,{w:2,s:R}):'')+T([556+i*44,y+50],v,{f:27,b:900})).join('');
+pt({id:'m3',s:'m',n:'公約数か 公倍数か',zn:'用公约数还是公倍数',t:'切り分けるなら 公約数、ならべて 作るなら 公倍数',th:5,steps:[
+['たて 12cm、横 18cmの 紙を、同じ 大きさの 正方形に、あまりなく 切り分けます。できるだけ 大きく すると、1辺は 何cm？','长18cm、宽12cm的纸，剪成同样大的正方形，不剩纸，尽量大。边长是几cm？'],
+['先に 大きさの 見当を つけよう。紙から 切り取るのだから、1辺は 12cmより [[大きく ならない]]。','先估计大小：是从纸上剪下来的，边长不会超过12cm。'],
+['5cmで 切ると… あまりが 出た。たても 横も、ちょうど わり切れる 長さが いいね。','剪5cm的……有剩余。长和宽都要能整除才行。'],
+['12を わり切れる 数（約数）は、1、2、3、4、6、12。','能整除12的数（约数）是1、2、3、4、6、12。'],
+['18を わり切れる 数（約数）は、1、2、3、6、9、18。両方に あるのは 1、2、3、6。これが 公約数。','能整除18的数是1、2、3、6、9、18。两边都有的1、2、3、6就是公约数。'],
+['その中で いちばん 大きい 6cmに しよう。ぴったり 切れた！','用其中最大的6cm，正好剪完！'],
+['では 反対に、たて 12cm、横 18cmの 紙を たくさん [[ならべて]]、大きい 正方形を 作る時は？ もとの 紙より 大きく なるね。','反过来，把很多张12cm×18cm的纸拼成大正方形呢？会比原来的纸大。'],
+['その時は 12の 倍数と 18の 倍数で 同じに なる 数。いちばん 小さいのは 36cm。これは 公倍数。','这时要找12的倍数和18的倍数里相同的数，最小是36cm，这是公倍数。'],
+{p:1,j:'できる 物が もとより [[小さい]] → 公約数。もとより [[大きい]] → 公倍数。先に 大きさを 思いうかべよう。',z:'做出来的东西比原来小，用公约数；比原来大，用公倍数。先想想大小。'}],
+draw:(k,N)=>GRID+(k<6?pp()+(k==2?N(2,cells(5,2,3,'#cfe0ff')+bx(X+15*s,Y,3*s,12*s,'#ffd3cb',{s:0})+bx(X,Y+10*s,18*s,2*s,'#ffd3cb',{s:0})+pp('none')+T([640,220],'5cm',{f:40,b:900})+T([640,280],'あまる',{f:36,c:R,b:900})):'')+(k==5?N(5,cells(6,2,3,'#e3e9fb')+pp('none')+T([X+3*s,Y+3*s+10],'6cm',{f:30,b:900})+T([640,220],'6cm',{f:46,c:R,b:900})+T([640,280],'ぴったり！',{f:34,c:R,b:900})):'')
+ +len([X,Y],[X+18*s,Y],'18cm',26)+len([X,Y+12*s],[X,Y],'12cm',36)+(k==1?N(1,line([X,Y+12*s+40],[X+12*s,Y+12*s+40],{s:R,w:5})+T([X+6*s,Y+12*s+80],'1辺は 12cmまで',{f:28,c:R,b:900})):'')+(k==3||k==4?N(3,lst(150,'12の 約数',[1,2,3,4,6,12],k==4?[1,2,3,6]:[],B)):'')+(k==4?N(4,lst(270,'18の 約数',[1,2,3,6,9,18],[1,2,3,6],B)):'')
+ :(()=>{const u=9,a=k==8?500:110,Yb=80;return N(6,Array.from({length:6},(_,i)=>bx(a+(i%2)*18*u*(k==8?.7:1),Yb+(i/2|0)*12*u*(k==8?.7:1),18*u*(k==8?.7:1),12*u*(k==8?.7:1),i%2^(i/2|0)%2?'#e3e9fb':PNK,{w:3})).join(''))+(k==8?bx(110,110,18*9,12*9,'#fff',{w:4})+Array.from({length:6},(_,i)=>bx(110+(i%3)*54,110+(i/3|0)*54,54,54,'#cfe0ff',{w:3})).join('')+T([190,290],'切り分ける',{f:30})+T([190,340],'公約数',{f:40,c:R,b:900})+T([626,360],'ならべる',{f:30})+T([626,410],'公倍数',{f:40,c:R,b:900}):(k>=7?N(7,T([620,150],'12の 倍数',{f:26,c:B,b:900})+T([620,195],'12、24、36',{f:32,b:900})+T([620,275],'18の 倍数',{f:26,c:B,b:900})+T([620,320],'18、36',{f:32,b:900})+T([620,400],'36cm',{f:44,c:R,b:900})):''))+(k<8?T([a+9*u,Yb-16],'18cm',{f:24})+T([a-12,Yb+6*u+8],'12cm',{f:24,a:'end'}):'')})()),
+w:'切ると 小さく なるから わる 数（約数）、ならべると 大きく なるから かけた 数（倍数）。',wz:'剪了会变小，所以找能整除的数（约数）；拼起来会变大，所以找乘出来的数（倍数）。',
+ck:[{id:'m3a',n:'先想大小再选约数或倍数',s:[1,1],v:[
+Q('たて 40cm、横 60cmの 紙を、同じ 正方形に 切り分けます。ゆうたさんの 答えは「1辺 120cm」。計算しなくても、まちがいだと 分かります。どうして？','宽40cm、长60cm的纸剪成同样的正方形，ゆうた答120cm。不用算就知道错了，为什么？','もとの 紙より 大きい 正方形は、切り取れないから',[
+['120は 40で わり切れないから','40×3＝120 だから、わり切れるよ。大きさを くらべてみよう。','40×3＝120，能整除。比一比大小。'],
+['120は 60の 倍数では ないから','60×2＝120。倍数だよ。では、何が おかしい？','60×2＝120，是倍数。那哪里奇怪？'],
+['正方形の 1辺は、100cmより 短いと 決まって いるから','そんな きまりは ないよ。もとの 紙と くらべよう。','没有这种规定。和原来的纸比一比。']],
+'120は 公倍数。切り分ける 問題は 公約数で、答えは 40より 大きく ならない。','120是公倍数。剪纸要用公约数，答案不会超过40。'),
+Q('公約数を 使うのは、どの 問題？','哪道题要用公约数？','24本の えんぴつと 36さつの ノートを、あまりなく、できるだけ 多くの 子に 同じ数ずつ 分ける',[
+['8分おきの 電車と 12分おきの バスが、次に 同時に 出る 時こくを 求める','時間は 8分より 長く なる？ 短く なる？','时间会比8分长还是短？'],
+['たて 8cm、横 12cmの タイルを すき間なく ならべて、いちばん 小さい 正方形を 作る','できる 正方形は、タイルより 大きいね。','拼出来的正方形比瓷砖大。'],
+['6でも 8でも わり切れる、いちばん 小さい 数を 求める','6でも 8でも わり切れる 数は、6や 8より 大きいね。','能被6和8整除的数，比6和8大。']],
+'分けると 小さく なる → 公約数（12人）。ほかは もとより 大きく なる → 公倍数。','分了会变小，用公约数（12人）。其他会变大，用公倍数。')]},
+{id:'m3b',n:'求最大的正方形',s:[2,5],v:[
+Q('たて 30cm、横 45cmの 紙を、あまりなく 同じ 正方形に 切り分けます。いちばん 大きい 正方形の 1辺は？','宽30cm、长45cm的纸剪成同样的正方形，不剩纸，最大的边长是？','15cm',[
+['90cm','90は 公倍数。紙より 大きいね。','90是公倍数，比纸还大。'],
+['5cm','ぴったり 切れるけれど、もっと 大きい 公約数が あるよ。','能剪完，但还有更大的公约数。'],
+['30cm','横の 45cmは、30で わり切れる？','长45cm能被30整除吗？']],
+'30の 約数にも 45の 約数にも ある 数で、いちばん 大きいのは 15。','30和45共有的约数里，最大的是15。'),
+Q('たて 24cm、横 36cmの 紙を、あまりなく、できるだけ 大きい 同じ 正方形に 切り分けます。正方形は 何まい できる？','宽24cm、长36cm的纸剪成尽量大的同样的正方形，能剪几张？','6まい',[
+['12まい','12は、正方形の 1辺の 長さだよ。たてと 横に 何まい ならぶ？','12是正方形的边长。竖着和横着各排几张？'],
+['72まい','72は 公倍数。まず 1辺の 長さを、公約数で 求めよう。','72是公倍数。先用公约数求边长。'],
+['5まい','2＋3 に していない？ たてに 2まい、横に 3まい ならぶよ。','是不是算了2＋3？竖着2张，横着3张。']],
+'1辺は 12cm。24÷12＝2、36÷12＝3、2×3＝6（まい）。','边长12cm，24÷12＝2，36÷12＝3，2×3＝6。')]}]})}
+</script>
+<script>
+/* ---------- 理科 1: 電池の 長もち ---------- */
+/* circuit drawn in a w×h frame at x,y. n = one battery one bulb, cs/cp = two batteries in series/parallel, bs/bp = two bulbs. o.i = current shown by the moving dots */
+const CK={};
+{const R='#d2321f',B='#2f3a8f';
+const cell=(x,y)=>`<path d="M${x},${y-16} V${y-8} M${x},${y+8} V${y+16}" stroke="${INK}" stroke-width="4"/><rect x="${x-14}" y="${y-15}" width="28" height="30" fill="#fff"/><path d="M${x-26},${y-7} H${x+26}" stroke="${INK}" stroke-width="4"/><path d="M${x-13},${y+8} H${x+13}" stroke="${INK}" stroke-width="9"/><text x="${x-34}" y="${y-12}" font-size="24" font-weight="900" fill="${R}" text-anchor="middle">＋</text>`;
+const bulb=(x,y,i)=>(i?`<circle cx="${x}" cy="${y}" r="${24+i*13}" fill="#ffd84d" opacity="${.18+i*.22}"/>`:'')+`<circle cx="${x}" cy="${y}" r="22" fill="${i?'#fff3b8':'#fff'}" stroke="${INK}" stroke-width="4"/><path d="M${x-15},${y-15} L${x+15},${y+15} M${x+15},${y-15} L${x-15},${y+15}" stroke="${INK}" stroke-width="4"/>`;
+const flow=(d,i)=>i?`<path d="${d}" fill="none" stroke="#ff8a00" stroke-width="11" stroke-linecap="round" stroke-dasharray="1 29" class="fw" style="--d:${F(1.1/i)}s"/>`:'';
+CK.cell=cell;CK.bulb=bulb;
+CK.d=(ty,x,y,w,h,on=0)=>{const X=x+w,Y=y+h,mx=x+w*.5,yc=y+h/2,ln=d=>`<path d="${d}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`,loop=(l,r)=>`M${l},${yc} V${y} H${r} V${Y} H${l} Z`;
+ const I={n:1,cs:2,cp:1,bs:.5,bp:1}[ty];let s=ln(loop(x,X));
+ if(ty=='cp')s+=ln(`M${mx},${y} V${Y}`);if(ty=='bp')s+=ln(`M${mx},${y} V${Y}`);
+ if(on)s+=ty=='cp'?flow(`M${x},${yc} V${y} H${X} V${Y} H${x} V${yc}`,.5)+flow(`M${mx},${yc} V${y} H${X} V${Y} H${mx} V${yc}`,.5):ty=='bp'?flow(`M${x},${yc} V${y} H${X} V${Y} H${x} V${yc}`,1)+flow(`M${x},${yc-14} V${y} H${mx} V${Y} H${x} V${yc}`,1):flow(`M${x},${yc} V${y} H${X} V${Y} H${x} V${yc}`,I);
+ s+=ty=='cs'?cell(x,yc-34)+cell(x,yc+34):cell(x,yc);if(ty=='cp')s+=cell(mx,yc);
+ s+=ty=='bs'?bulb(x+w*.38,y,on?.5:0)+bulb(x+w*.78,y,on?.5:0):bulb(X,yc,on?I:0);if(ty=='bp')s+=bulb(mx,yc,on?1:0);return s};
+const four=(L,on,lab)=>L.map(([n,ty],i)=>{const x=92+(i%2)*388,y=50+(i/2|0)*235;return CK.d(ty,x,y,160,130,on)+T([x-72,y+20],n,{f:34,b:900})+(lab?T([x+262,y+52],'1こから',{f:21})+T([x+262,y+96],lab[i],{f:38,c:lab[i]=='2'?R:B,b:900}):'')}).join('');
+const L=[['ア','bp'],['イ','cs'],['ウ','cp'],['エ','bs']];
+const big=(ty,a,b,c,col)=>CK.d(ty,110,110,300,240,1)+T([600,150],a,{f:28})+T([600,215],b,{f:34,b:900,c:col})+T([600,300],c,{f:30,c:col,b:900});
+pt({id:'r1',s:'r',n:'電池の 長もち',zn:'哪个电路电池耐用',t:'長もちは、電池 1こから 出る 電流で くらべる',th:6,steps:[
+['ア〜エの 中で、電池が 長もちするのは どれだろう？ 電池も 豆電球も 同じ 物だよ。','ア到エ里，哪个电池用得久？电池和灯泡都一样。'],
+['くらべる もとを 決めよう。電池 1こと 豆電球 1この 時の 電流を「1」と する。電池は、1こから [[たくさん 電流が 出るほど]]、早く なくなる。','先定个标准：1节电池1个灯泡的电流算“1”。1节电池流出的电流越多，用完得越快。'],
+['電池 2この 直列つなぎ。おす 力が 2つ分に なるので、電流は 2。どちらの 電池からも 2ずつ 出る。明るいけれど、早く なくなる。','2节电池串联：推力变2倍，电流是2，每节电池都流出2。亮，但很快用完。'],
+['電池 2この へい列つなぎ。豆電球の 明るさは 1この 時と 同じ。電流の 1を 2こで 分けるので、1こからは 半分の 0.5。長もちする！','2节电池并联：亮度和1节时一样，两节平分电流1，每节只流出0.5，用得久！'],
+['豆電球 2この 直列つなぎ。道が 1本で、通りにくい 所が 2つ ある。電流は 0.5に へる。暗いけれど、長もちする！','2个灯泡串联：只有一条路，有两处难通过，电流减到0.5。暗，但用得久！'],
+['豆電球 2この へい列つなぎ。道が 2本 あって、どちらにも 1ずつ 流れる。だから 電池からは 合わせて 2。早く なくなる。','2个灯泡并联：两条路各流1，电池一共流出2，很快用完。'],
+['電池 1こから 出る 電流を ならべると、ア2、イ2、ウ0.5、エ0.5。長もちするのは、[[ウと エ]]。','把每节电池流出的电流排一排：ア2、イ2、ウ0.5、エ0.5。耐用的是ウ和エ。'],
+{p:1,j:'明るさでは なくて、[[電池 1こから 出る 電流]]を くらべる。少ないほど 長もち。',z:'不看亮度，比每节电池流出的电流，越少越耐用。'}],
+draw:(k,N)=>GRID+(k==0?four(L,0):k==1?big('n','電池1こ・豆電球1こ','電流 1','これを もとに する',INK):k==2?big('cs','電池の 直列','1こから 2','早く なくなる',R):k==3?big('cp','電池の へい列','1こから 0.5','長もち',B):k==4?big('bs','豆電球の 直列','1こから 0.5','長もち',B):k==5?big('bp','豆電球の へい列','1こから 2','早く なくなる',R):four(L,1,['2','2','0.5','0.5'])),
+w:'電池は、電流を 出した 分だけ へって いくから。',wz:'因为电池流出多少电流，就消耗多少。',
+ck:[{id:'r1a',n:'为什么耐用（看每节电池流出的电流）',s:[2,5],v:[
+Q('電池 2この へい列つなぎは、電池 1この 時と 同じ 明るさなのに、長もちします。どうして？','2节电池并联，亮度和1节时一样，却更耐用，为什么？','豆電球へ 行く 電流を、2この 電池で 半分ずつ 出しているから',[
+['豆電球に 流れる 電流が、半分に なるから','半分に なったら、明るさは どう なるはず？','如果变成一半，亮度会怎样？'],
+['電池を 2こ 使えば、どんな つなぎ方でも 長もちするから','直列つなぎの 時は どうだった？','串联的时候怎么样？'],
+['2この 電池が、かわりばんこに 休むから','どちらの 電池も、ずっと 電流を 出しているよ。','两节电池一直都在流出电流。']],
+'豆電球には 1の 電流。それを 2こで 分けるから、1こからは 0.5。','灯泡里流的是1，两节电池分担，每节只出0.5。'),
+Q('電池 1こに 豆電球 2こを へい列に つなぐと、電池が 早く なくなります。どうして？','1节电池并联2个灯泡，电池很快用完，为什么？','道が 2本 できて、2本分の 電流が 1この 電池から 出るから',[
+['豆電球 1こ 1この 明るさが、2倍に なるから','へい列の 豆電球は、1この 時と 同じ 明るさだよ。','并联的灯泡和只有1个时一样亮。'],
+['電流が、2つの 豆電球に 半分ずつ 分かれて、弱く なってしまうから','へい列では、どちらの 道にも 1ずつ 流れるよ。','并联时两条路各流1。'],
+['どう線が 長く なるから','長さは 関係ないよ。電流の 通る 道は 何本？','和导线长度没关系。电流走几条路？']],
+'1＋1＝2。電池 1こから 2の 電流が 出る。','1＋1＝2，一节电池流出2。')]},
+{id:'r1b',n:'排出耐用顺序',s:[1,6],v:[
+Q('電池が 長もちする 順に ならべると？','按电池耐用的顺序排，是哪个？','ウ → ア → イ',[
+['イ → ア → ウ','イは いちばん 明るいけれど、電池 1こから 出る 電流は？','イ最亮，可是每节电池流出多少电流？'],
+['ウ → イ → ア','イは 電池が 2こでも、直列だよ。','イ虽然有2节电池，但是串联。'],
+['ア → ウ → イ','ウは 2この 電池で 電流を 分けているよ。','ウ是两节电池分担电流。']],
+'1こから 出る 電流は、ウ0.5、ア1、イ2。少ない 順に 長もちする。','每节流出：ウ0.5、ア1、イ2，越少越耐用。',{fig:CK.d('n',80,150,150,190)+CK.d('cs',330,150,150,190)+CK.d('cp',580,150,150,190)+T([155,430],'ア',{f:40,b:900})+T([405,430],'イ',{f:40,b:900})+T([655,430],'ウ',{f:40,b:900})}),
+Q('電池は どれも 1こです。電池が 長もちする 順に ならべると？','都是1节电池，按耐用的顺序排，是哪个？','イ → ア → ウ',[
+['ウ → ア → イ','ウは 道が 2本。電池から 出る 電流は 多い？ 少ない？','ウ有两条路，电池流出的电流多还是少？'],
+['ア → イ → ウ','イは 通りにくい 所が 2つ。電流は どう なる？','イ有两处难通过，电流会怎样？'],
+['イ → ウ → ア','ウの 2この 豆電球には、それぞれ 1ずつ 流れるよ。','ウ的两个灯泡各流1。']],
+'電池から 出る 電流は、イ0.5、ア1、ウ2。','电池流出的电流：イ0.5、ア1、ウ2。',{fig:CK.d('n',80,150,150,190)+CK.d('bs',330,150,150,190)+CK.d('bp',580,150,150,190)+T([155,430],'ア',{f:40,b:900})+T([405,430],'イ',{f:40,b:900})+T([655,430],'ウ',{f:40,b:900})})]}]})}
+
+/* ---------- 理科 2: オリオン座と 冬の大三角 (positions from the real sky: right ascension and declination) ---------- */
+{const ST={bet:[88.8,7.4,12,'#ff8a5c','ベテルギウス'],rig:[78.6,-8.2,13,'#a9ccff','リゲル'],bel:[81.3,6.3,8,'#dfe8ff'],sai:[86.9,-9.7,8,'#dfe8ff'],b1:[85.2,-1.9,8,'#dfe8ff'],b2:[84.1,-1.2,8,'#dfe8ff'],b3:[83,-.3,8,'#dfe8ff'],sir:[101.3,-16.7,16,'#ffffff','シリウス'],pro:[114.8,5.2,12,'#fff8dc','プロキオン']};
+const P=k=>[(120-ST[k][0])*16.5+36,(12-ST[k][1])*13.6+52],W=(p,s,o={})=>`<text x="${F(p[0])}" y="${F(p[1])}" font-size="${o.f||26}" text-anchor="${o.a||'middle'}" fill="${o.c||'#fff'}" font-weight="800">${s}</text>`;
+const sky=()=>`<rect width="800" height="500" fill="#101a3c"/><path d="M0 478 Q200 462 400 474 T800 468 V500 H0Z" fill="#05091c"/>`+[[40,60],[330,60],[250,190],[520,80],[720,150],[760,330],[330,420],[90,350],[450,440],[600,440],[180,90],[210,300],[430,60],[740,60]].map(p=>dot(p,2.2,'#8fa0d8')).join('')+W([400,496],'南',{f:22,c:'#aab4d4'})+W([24,496],'東',{f:22,c:'#aab4d4'})+W([776,496],'西',{f:22,c:'#aab4d4'});
+const star=(k,t)=>{const p=P(k),s=ST[k];return dot(p,s[2]*1.7,s[3]+'33')+dot(p,s[2],s[3])+(t?`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="38" fill="#fff" fill-opacity="0" data-k="${k}" class="hit"/>`:'')};
+const all=t=>['bel','sai','b1','b2','b3'].map(k=>star(k)).join('')+['bet','rig','sir','pro'].map(k=>star(k,t)).join('')+(t?`<circle cx="${F(P('b2')[0])}" cy="${F(P('b2')[1])}" r="30" fill="#fff" fill-opacity="0" data-k="b2" class="hit"/>`:'');
+const ln=(a,b,c='#8fa0d8',w=3,d)=>line(P(a),P(b),{s:c,w,d}),ori=()=>[['bet','bel'],['bet','b1'],['bel','b3'],['b1','sai'],['b3','rig'],['sai','rig'],['b1','b2'],['b2','b3']].map(q=>ln(...q)).join('');
+const nm=(k,dx,dy,a)=>W([P(k)[0]+dx,P(k)[1]+dy],ST[k][4],{a});
+const tapfig=()=>sky()+ori()+all(1);
+pt({id:'r2',s:'r',n:'オリオン座と 冬の大三角',zn:'猎户座和冬季大三角',t:'冬の星は、場所と 色を セットで おぼえる',th:4,steps:[
+['冬の 夜、南の 空を 見よう。まず さがすのは、まん中に 3つ ならんだ 星。','冬天夜里看南边天空，先找中间排成一排的3颗星。'],
+['3つの 星を、4つの 星が かこんでいる。これが [[オリオン座]]。','4颗星围着这3颗星，这就是猎户座。'],
+['左上は 赤い 星 [[ベテルギウス]]。右下は 青白い 星 [[リゲル]]。オリオン座の 1等星は、この 2つ。','左上是红色的ベテルギウス（参宿四），右下是青白色的リゲル（参宿七）。猎户座的1等星就这两颗。'],
+['3つの 星を 左下へ のばすと、いちばん 明るく かがやく [[シリウス]]（おおいぬ座）に ぶつかる。','把3颗星的连线向左下延长，就碰到最亮的シリウス（天狼星，大犬座）。'],
+['左の 方に [[プロキオン]]（こいぬ座）。ベテルギウス、シリウス、プロキオンを むすぶと [[冬の大三角]]。リゲルは 入らないよ！','左边是プロキオン（南河三，小犬座）。连接这三颗就是冬季大三角，リゲル不在里面！'],
+{p:1,j:'左上の 赤が ベテルギウス（[[べに色]]の「べ」）、右下の 青白が リゲル。大三角は 左がわの 3つで、リゲルは 入らない。',z:'左上红色是ベテルギウス（“べに色”＝红色的“べ”），右下青白色是リゲル。大三角是左边那3颗，不包括リゲル。'}],
+draw:(k,N)=>sky()+(k>=1?N(1,ori()):'')+(k>=4?N(4,ln('bet','sir','#ffc83d',5)+ln('sir','pro','#ffc83d',5)+ln('pro','bet','#ffc83d',5)):'')+(k==3?N(3,line(P('b3'),P('sir'),{s:'#ffc83d',w:4,d:1})):'')+all()+(k==0?N(0,`<ellipse cx="${F(P('b2')[0])}" cy="${F(P('b2')[1])}" rx="46" ry="30" fill="none" stroke="#ffc83d" stroke-width="4"/>`):'')+(k>=2?N(2,nm('bet',-6,-26)+(k<4?W([P('bet')[0]-26,P('bet')[1]+8],'赤',{a:'end',c:'#ff9d78'}):'')+nm('rig',10,48)+(k<4?W([P('rig')[0]+26,P('rig')[1]+8],'青白',{a:'start',c:'#a9ccff'}):'')):'')+(k>=3?N(3,nm('sir',-34,8,'end')):'')+(k>=4?N(4,nm('pro',10,-24)+W([F((P('bet')[0]+P('sir')[0]+P('pro')[0])/3),P('sir')[1]-140],'冬の大三角',{c:'#ffc83d'})):''),
+w:'色が ちがうのは、星の 表面の 温度が ちがうから。赤は 低く、青白は 高い。',wz:'颜色不同是因为星星表面温度不同：红色低，青白色高。',
+ck:[{id:'r2a',n:'在天空里找到星星',s:[1,2],v:[
+{...Q('リゲルは どれ？ 図の 星を タップしよう。','哪颗是リゲル？点图里的星星。',['リゲル','rig'],[
+['ベテルギウス','それは 赤い 星だね。リゲルは 何色だった？','那是红色的星。リゲルは什么颜色？','bet'],
+['シリウス','それは オリオン座の 外に ある 星だよ。','那颗在猎户座外面。','sir'],
+['プロキオン','それは オリオン座の 外に ある 星だよ。','那颗在猎户座外面。','pro'],
+['まん中の 3つの 星','3つの 星は、オリオン座を さがす 目じるし。そこから 右下を 見よう。','三颗星是找猎户座的标志，从那里往右下看。','b2']],
+'右下の 青白い 星が リゲル。','右下青白色的星就是リゲル。'),tap:1,fig:tapfig()},
+{...Q('ベテルギウスは どれ？ 図の 星を タップしよう。','哪颗是ベテルギウス？点图里的星星。',['ベテルギウス','bet'],[
+['リゲル','それは 青白い 星だね。「べに色」の「べ」を 思い出そう。','那是青白色的星。想想“べに色”的“べ”。','rig'],
+['シリウス','それは オリオン座の 外に ある 星だよ。','那颗在猎户座外面。','sir'],
+['プロキオン','それは オリオン座の 外に ある 星だよ。','那颗在猎户座外面。','pro'],
+['まん中の 3つの 星','3つの 星は 目じるし。そこから 左上を 見よう。','三颗星是标志，从那里往左上看。','b2']],
+'左上の 赤い 星が ベテルギウス。','左上红色的星就是ベテルギウス。'),tap:1,fig:tapfig()}]},
+{id:'r2b',n:'冬季大三角有哪些星',s:[3,4],v:[
+Q('冬の大三角に [[入らない]] 1等星は どれ？','哪颗1等星不在冬季大三角里？','リゲル',[
+['シリウス','3つの 星を 左下へ のばした 先に あったね。','就是3颗星向左下延长碰到的那颗。'],
+['プロキオン','「入らない」星を さがそう。プロキオンは 三角形の 左上に あるよ。','要找“不在里面”的。プロキオン在三角形左上。'],
+['ベテルギウス','オリオン座から 大三角に 入るのは、赤い 方だよ。','猎户座里进大三角的是红色那颗。']],
+'大三角は ベテルギウス・シリウス・プロキオン。リゲルは はなれた 右下に ある。','大三角是ベテルギウス、シリウス、プロキオン。リゲル在右下，离得远。'),
+Q('冬の大三角の 星と 星座の 組み合わせで、正しいのは？','冬季大三角的星和星座，哪组是对的？','プロキオン ― こいぬ座',[
+['シリウス ― オリオン座','シリウスは、オリオン座の 左下に ある 別の 星座の 星だよ。','シリウス属于猎户座左下方的另一个星座。'],
+['リゲル ― おおいぬ座','リゲルは オリオン座の 右下の 星。大三角の 星でも ないよ。','リゲル是猎户座右下的星，也不在大三角里。'],
+['ベテルギウス ― こいぬ座','ベテルギウスは、3つの 星の 左上に いたね。','ベテルギウス在三颗星的左上方。']],
+'プロキオンは こいぬ座、シリウスは おおいぬ座、ベテルギウスは オリオン座。','プロキオン是小犬座，シリウス是大犬座，ベテルギウス是猎户座。')]}]})}
+
+/* ---------- 理科 3: ピンホールカメラ ---------- */
+{const R='#d2321f',B='#2f3a8f',H=[380,275];
+const tree=(x,top,bot,o={})=>{const h=bot-top;return`<g${o.o?` opacity="${o.o}"`:''}><rect x="${F(x-Math.abs(h)*.05)}" y="${F(Math.min(top+h*.5,bot))}" width="${F(Math.abs(h)*.1)}" height="${F(Math.abs(h)*.5)}" fill="#a8703c"/><ellipse cx="${x}" cy="${F(top+h*.33)}" rx="${F(Math.abs(h)*(o.r||.24))}" ry="${F(Math.abs(h)*.33)}" fill="#7cc48a" stroke="${INK}" stroke-width="3"/></g>`};
+const to=(y,sx)=>H[1]+(H[1]-y)*(sx-H[0])/(H[0]-150);
+const box=(sx,fr=690)=>bx(H[0],110,fr-H[0]+20,330,'#eceff7',{w:4})+line([H[0],110],[H[0],H[1]-7],{w:9})+line([H[0],H[1]+7],[H[0],440],{w:9})+line([sx,118],[sx,432],{s:GRY,w:7});
+const ray=(y,sx,c,t)=>{const a=[150,y],b=[sx,to(y,sx)],q=[lerp(a[0],b[0],t),lerp(a[1],b[1],t)];return line(a,q,{s:c,w:5})+dot(a,9,c)+(t>=1?dot(b,9,c):dot(q,7,c))};
+pt({id:'r3',s:'r',n:'ピンホールカメラ',zn:'小孔相机',t:'さかさまに なるのは、光が まっすぐ 進むから',th:3,steps:[
+['箱に 小さな あなを あけると、中の スクリーンに 木が [[さかさま]]に うつる。どうして？','在箱子上开个小孔，里面的屏幕上会出现倒着的树。为什么？'],
+['木の [[上]]から 出た 光を 追いかけよう。光は まっすぐ 進むので、あなを 通ると… スクリーンの [[下]]に 当たる。','追着树顶发出的光看：光沿直线走，穿过小孔就照到屏幕下方。',,,,1600],
+['木の [[下]]から 出た 光は？ これも まっすぐ 進んで、スクリーンの [[上]]に 当たる。','树底发出的光也沿直线走，照到屏幕上方。',,,,1600],
+['あなの 所で、上と 下が 入れかわった。だから さかさま。右と 左も 同じように 入れかわるよ。','在小孔处上下交换了，所以倒过来。左右也一样会交换。'],
+['光は、あなで [[曲がっていない]]。まっすぐだからこそ、入れかわるんだ。スクリーンを 遠ざけると、光の 線は もっと 広がって、うつる 木は 大きく なる。','光在小孔处没有拐弯，正因为走直线才会交换。屏幕移远，光线散得更开，像就更大。',,,,1600],
+{p:1,j:'光は [[まっすぐ]] 進む → 小さな あなで 上下と 左右が 入れかわる → さかさまに うつる。',z:'光走直线，在小孔处上下左右交换，所以像是倒的。'}],
+draw:(k,N,ok,t=1)=>{const u=ease(t),sx=k==4?560+80*u:k>4?640:560;return GRID+tree(150,150,400)+box(sx)+(k==0||k>=3?tree(sx-1,to(150,sx),to(400,sx),{r:.13}):'')+(k>=1?ray(150,sx,R,k==1?u:1):'')+(k>=2?ray(400,sx,B,k==2?u:1):'')+T([H[0]-34,H[1]-24],'あな',{f:24})+T([sx,470],'スクリーン',{f:24})+(k==3?N(3,circ(H,30,'none',{s:'#ff8a00',w:6})+T([H[0],80],'ここで 入れかわる',{f:28,c:'#c75f00',b:900})):'')}, 
+w:'光が まっすぐ 進むと、小さな あなの 所で かならず 交わるから。',wz:'光走直线，就一定会在小孔处交叉。',
+ck:[{id:'r3a',n:'为什么会倒过来',s:[1,4],v:[
+Q('スクリーンに さかさまに うつるのは、どうして？','为什么屏幕上的像是倒的？','光が まっすぐ 進み、あなの 所で 上と 下が 入れかわるから',[
+['光が、あなの 所で 曲がるから','光の 線を もう一度 思い出そう。おれ曲がった 所は あった？','回想光的线，有拐弯的地方吗？'],
+['スクリーンが、鏡のように 光を はね返すから','スクリーンに 当たる 前に、もう 入れかわっているよ。','光照到屏幕之前就已经交换了。'],
+['箱の 中が 暗いから','暗いと 見やすく なるけれど、さかさまに なる わけでは ないよ。','暗只是看得清楚，不是倒过来的原因。']],
+'曲がらずに まっすぐ 進むから、上の 光は 下へ、下の 光は 上へ。','不拐弯直着走，所以上面的光到下面，下面的光到上面。'),
+Q('木の 下の 方から 出た 光は、スクリーンの どこに 当たる？','树下方发出的光照到屏幕哪里？','上の 方',[
+['下の 方','木の 下と あなを、まっすぐな 線で むすんで のばそう。','把树下方和小孔用直线连起来再延长。'],
+['まん中','まん中に 当たるのは、あなと 同じ 高さから 出た 光だよ。','照到中间的是和小孔一样高的地方发出的光。'],
+['スクリーンには 当たらない','あなを 通った 光は、スクリーンに とどくよ。','穿过小孔的光会到屏幕上。']],
+'下から 出た 光は、あなを 通って、まっすぐ 上の 方へ 進む。','从下面发出的光穿过小孔，一直往上走。',{fig:tree(150,150,400)+box(560)+T([H[0]-34,H[1]-24],'あな',{f:24})+T([560,470],'スクリーン',{f:24})})]},
+{id:'r3b',n:'用在新情况里',s:[1,3],v:[
+Q('木の [[下半分]]を、大きな 板で かくしました。スクリーンに うつった 木は どう なる？','用大板子挡住树的下半部分，屏幕上的树会怎样？','上の 方が うつらなく なる',[
+['下の 方が うつらなく なる','かくした 所から 出る 光は、スクリーンの どこへ 行くはずだった？','被挡住的地方发出的光，本来要到屏幕哪里？'],
+['ぜんぶ うつらなく なる','木の 上半分から 出た 光は、あなを 通れるよ。','树上半部分的光还能穿过小孔。'],
+['何も 変わらない','かくした 所の 光は、あなまで とどかないよ。','被挡住的地方的光到不了小孔。']],
+'木の 下から 出た 光は スクリーンの 上へ 行く。だから 上の 方が 消える。','树下面的光照到屏幕上方，所以上方消失。'),
+Q('たての 信号機は、上から 赤・黄・青。ピンホールカメラの スクリーンでは、上から どう うつる？','竖着的红绿灯从上往下是红黄蓝，在小孔相机屏幕上从上往下是？','青・黄・赤',[
+['赤・黄・青','上の 赤い 光は、あなを 通ると どちらへ 行く？','上面的红光穿过小孔往哪边去？'],
+['黄・赤・青','まん中の 光は、まん中の ままだよ。','中间的光还在中间。'],
+['赤・青・黄','上と 下が 入れかわると、どう なる？','上下交换会变成什么样？']],
+'上の 赤は 下へ、下の 青は 上へ。まん中の 黄は そのまま。','上面的红到下面，下面的蓝到上面，中间的黄不变。')]}]})}
+
+/* ---------- 理科 4: 棒じしゃくの 上の 方位じしん ---------- */
+{const R='#e0503c',B='#4a74d8';
+const mag=(cx,cy,w,h,a,o={})=>`<g transform="rotate(${a} ${cx} ${cy})">${bx(cx-w/2,cy-h/2,w/2,h,R,{w:4})}${bx(cx,cy-h/2,w/2,h,B,{w:4})}</g>`+['N','S'].map((s,i)=>{const d=a*Math.PI/180,r=(i?1:-1)*(w/2-34);return`<text x="${F(cx+r*Math.cos(d))}" y="${F(cy+r*Math.sin(d)+13)}" font-size="38" font-weight="900" fill="#fff" text-anchor="middle">${s}</text>`}).join('');
+const comp=(x,y,r,a,o={})=>circ([x,y],r,'#fff',{w:5})+(o.q?T([x,y+16],'？',{f:44,c:'#d2321f',b:900}):`<g transform="rotate(${F(a)} ${x} ${y})"><path d="M${x},${y-r+8} L${x+11},${y} H${x-11}Z" fill="${R}" stroke="${INK}" stroke-width="2"/><path d="M${x},${y+r-8} L${x+11},${y} H${x-11}Z" fill="#fff" stroke="${INK}" stroke-width="2"/></g>`+dot([x,y],5));
+const dirs=()=>T([400,40],'北',{f:30,b:900})+T([400,486],'南',{f:30,b:900})+T([770,262],'東',{f:30,b:900})+T([30,262],'西',{f:30,b:900});
+pt({id:'r4',s:'r',n:'じしゃくの 上の 方位じしん',zn:'磁铁上方的指南针',t:'じしゃくの 上では、針の N極は S極の 方を さす',th:4,steps:[
+['東の はしが N極、西の はしが S極に なるように、棒じしゃくを 置いた。まん中の 真上に 方位じしんを 置くと、針の 赤い 方（N極）は どこを さす？','把条形磁铁东端放N极、西端放S极。在正中间上方放指南针，红针（N极）指哪边？'],
+['いつもは 北を さすね。それは、地球が 大きな じしゃくで、[[北の 方に S極]]が あるから。','平时指北，因为地球是个大磁铁，北边是S极。'],
+['でも、すぐ 下に ある 棒じしゃくの 力は、地球の 力より ずっと [[強い]]。だから 今は、北の ことは わすれよう。','但下面的磁铁离得近，比地球的磁力强得多，所以先忘掉“指北”。'],
+['ちがう 極は 引き合い、同じ 極は しりぞけ合う。','不同的极互相吸引，相同的极互相排斥。'],
+['針の N極は、棒じしゃくの N極から おされ、S極に 引かれる。だから くるっと 回って… 西を さす！','针的N极被磁铁的N极推开，被S极吸引，所以一转……指向西！',,,,2000],
+{p:1,j:'棒じしゃくの まん中の 上では、針の N極は [[じしゃくの S極の 方]]を さす。「いつも 北」では ない。',z:'在条形磁铁中间上方，针的N极指向磁铁的S极那边，不是“总是指北”。'}],
+draw:(k,N,ok,t=1)=>GRID+(k==1?N(1,circ([400,250],170,'#cfe6f7',{w:5})+mag(400,250,240,60,-90)+T([400,60],'北',{f:32,b:900})+T([400,468],'南',{f:32,b:900})+comp(660,160,60,0)+T([660,260],'北を さす',{f:28})+T([200,140],'地球',{f:32}))
+ :k==3?N(3,mag(230,150,250,70,0)+mag(570,150,250,70,0)+arrow([362,90],[395,90],{w:6,s:'#1f7a4d'})+arrow([438,90],[405,90],{w:6,s:'#1f7a4d'})+T([400,240],'引き合う',{f:34,c:'#1f7a4d',b:900})+mag(230,350,250,70,180)+mag(570,350,250,70,0)+arrow([395,290],[355,290],{w:6,s:'#d2321f'})+arrow([405,290],[445,290],{w:6,s:'#d2321f'})+T([400,440],'しりぞけ合う',{f:34,c:'#d2321f',b:900}))
+ :dirs()+mag(400,250,520,90,180)+comp(400,250,78,k<4?0:k==4?(()=>{const u=t<1?1-Math.pow(1-t,2)*Math.cos(t*9):1;return -90*u})():-90,{q:k==0})+(k==2?N(2,T([400,150],'近くの じしゃくの 方が 強い',{f:32,c:'#d2321f',b:900})):'')+(k>=4?N(4,T([200,390],'S極が 引く',{f:28,c:B,b:900})+T([610,390],'N極が おす',{f:28,c:R,b:900})+arrow([260,340],[180,340],{w:6,s:B})+arrow([640,340],[560,340],{w:6,s:R})):'')),
+w:'方位じしんの 針も 小さな じしゃく。だから、近くに ある 強い じしゃくに したがう。',wz:'指南针的针也是小磁铁，所以听附近强磁铁的。',
+ck:[{id:'r4a',n:'为什么不指北',s:[1,2],v:[
+Q('棒じしゃくの すぐ 上では、方位じしんが 北を さしません。どうして？','在条形磁铁正上方，指南针不指北，为什么？','近くの 棒じしゃくの 力が、地球の じしゃくの 力より 強いから',[
+['棒じしゃくの 上では、じしゃくの 力が なくなるから','なくなるのでは なくて、強い 力が はたらいているよ。','不是没有了，而是有很强的力。'],
+['方位じしんの N極と S極が 入れかわったから','針の 極は そのまま。何に 引かれているのかな。','针的极没变。它被什么吸引？'],
+['まん中に 置くと、針が 動けなくなるから','針は ちゃんと 動くよ。どちらへ 回った？','针能动，往哪边转了？']],
+'針は、いちばん 強い 力を うける 方へ 向く。','针会转向受力最强的方向。'),
+Q('ふだん、方位じしんの N極が 北を さすのは、どうして？','平时指南针的N极指北，为什么？','地球の 北の 方に、S極が あるから',[
+['地球の 北の 方に、N極が あるから','N極と N極だったら、どう なる？','N极和N极会怎样？'],
+['北の 方が 寒いから','寒さは 関係ないよ。地球を 大きな じしゃくだと 考えよう。','和冷没关系。把地球想成一个大磁铁。'],
+['針の 赤い 方が 重いから','重さでは 決まらないよ。針は 小さな じしゃく。','和重量没关系，针是小磁铁。']],
+'ちがう 極は 引き合う。針の N極は 地球の S極に 引かれている。','异极相吸，针的N极被地球的S极吸引。')]},
+{id:'r4b',n:'判断指针方向',s:[2,4],v:[
+Q('西の はしが N極、東の はしが S極です。まん中の 真上の 方位じしんで、針の N極は どこを さす？','西端N极，东端S极，中间上方的指南针，针的N极指哪边？','東',[
+['西','西の はしは N極。N極どうしは どう なる？','西端是N极，N极和N极会怎样？'],
+['北','「いつも 北」では なかったね。近くに 強い じしゃくが あるよ。','不是“总是指北”，旁边有强磁铁。'],
+['南','じしゃくは 東と 西の 向きに 置いて あるよ。','磁铁是东西方向放的。']],
+'針の N極は S極に 引かれる。S極は 東の はし。','针的N极被S极吸引，S极在东端。',{fig:dirs()+mag(400,250,520,90,0)+comp(400,250,78,0,{q:1})}),
+Q('北の はしが N極、南の はしが S極です。まん中の 真上の 方位じしんで、針の N極は どこを さす？','北端N极，南端S极，中间上方的指南针，针的N极指哪边？','南',[
+['北','北の はしは N極。針の N極は おされるよ。','北端是N极，针的N极会被推开。'],
+['東','じしゃくは 北と 南の 向きに 置いて あるよ。','磁铁是南北方向放的。'],
+['西','じしゃくは 北と 南の 向きに 置いて あるよ。','磁铁是南北方向放的。']],
+'S極は 南の はし。いつもと 反対の 南を さす。','S极在南端，所以指南，和平时相反。',{fig:T([400,30],'北',{f:28,b:900})+T([400,495],'南',{f:28,b:900})+T([730,262],'東',{f:30,b:900})+T([70,262],'西',{f:30,b:900})+mag(400,250,420,84,90)+comp(400,250,72,0,{q:1})})]}]})}
+</script>
+<script>
+/* ---------- 社会 1: 九州の 県と 火山 ---------- */
+{const R='#d2321f',C={福岡:'#90be6d',佐賀:'#f9c74f',長崎:'#d9b3ff',熊本:'#ffb27a',大分:'#8ecae6',宮崎:'#ff9fb8',鹿児島:'#a9c6ff'},LP={福岡:[263,92],佐賀:[196,130],長崎:[158,196],熊本:[290,244],大分:[366,136],宮崎:[352,292],鹿児島:[236,346]},X0=150;
+const map=(col,nm=[],tap)=>`<rect width="800" height="500" fill="#e2f3fb"/><g transform="translate(${X0} 8)">`+Object.entries(KY).map(([n,d])=>`<path d="${d}" fill="${col===1?C[n]:col[n]||'#fff'}" stroke="${INK}" stroke-width="2" stroke-linejoin="round"${tap?` data-k="${n}" class="hit"`:''}/>`).join('')+nm.map(n=>T(LP[n],n,{f:n=='鹿児島'?20:22,b:900}).replace('<text','<text pointer-events="none"')).join('')+'</g>';
+const vol=(p,s,dx,dy,a='start')=>{const q=[p[0]+X0,p[1]+8];return`<path d="M${q[0]-16},${q[1]+12} L${q[0]},${q[1]-16} L${q[0]+16},${q[1]+12}Z" fill="${R}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>`+T([q[0]+dx,q[1]+dy],s,{f:26,c:R,b:900,a})};
+const bay=()=>T([X0+212,8+174],'有明海',{f:17,c:'#1c6fa3',b:900}),side=(y,s,o)=>T([700,y],s,{f:26,...o});
+const ring={福岡:1,佐賀:1,長崎:1,熊本:1},rc=n=>Object.fromEntries(['福岡','熊本','長崎','佐賀'].slice(0,n).map(x=>[x,C[x]])),rest={大分:C.大分,宮崎:C.宮崎,鹿児島:C.鹿児島},wr=(ok)=>({福岡:'福岡県は 九州の 北に あるよ。',佐賀:'佐賀県は、福岡県と 長崎県の 間に あるよ。',長崎:'長崎県は 西の はし。島が 多い 県だよ。',熊本:'熊本県は、九州の まん中の 西がわだよ。',大分:'大分県は 東がわ。有明海には 面していないよ。',宮崎:'宮崎県は 南東。太平洋に 面しているよ。',鹿児島:'鹿児島県は 南の はしだよ。'}),wz={福岡:'福冈县在九州北部。',佐賀:'佐贺县在福冈县和长崎县之间。',長崎:'长崎县在西端，岛很多。',熊本:'熊本县在九州中间偏西。',大分:'大分县在东边，不靠有明海。',宮崎:'宫崎县在东南，面向太平洋。',鹿児島:'鹿儿岛县在南端。'};
+const TQ=(j,z,ok,y,yz)=>({...Q(j,z,[ok+'県',ok],Object.keys(KY).filter(n=>n!=ok).map(n=>[n+'県',wr()[n],wz[n],n]),y,yz),tap:1,fig:map({},[],1)});
+pt({id:'y1',s:'y',n:'九州の 県と 火山',zn:'九州的县和火山',t:'九州の 県は、有明海の まわりから おぼえる',th:4,steps:[
+['阿蘇山は どの県？ と 聞かれて まよったら、先に 県の [[場所]]を かためよう。九州には、沖縄の ほかに 7つの 県が あるよ。','要是记不清阿苏山在哪个县，就先把县的位置记牢。除冲绳外，九州有7个县。'],
+['目じるしは、西がわに 深く 入りこんだ 海。これが [[有明海]]。','标志是西边深深凹进来的海，这就是有明海。'],
+['有明海を、上から ぐるっと 右回りに 見よう。福岡、熊本、長崎、佐賀。この [[4つ]]が 海を かこんでいる。','从上往右绕有明海一圈：福冈、熊本、长崎、佐贺，这4个县围着海。'],
+['のこりは 東から 南へ、大分、宮崎、鹿児島。この 3つは 有明海に [[面していない]]。','剩下的从东往南：大分、宫崎、鹿儿岛，这3个不靠有明海。'],
+['では 火山を のせよう。九州の [[まん中]]の 大きな 火山が 阿蘇山で、熊本県。有明海に つき出た 雲仙岳は 長崎県。南の 桜島は 鹿児島県。','现在放上火山。九州正中间的大火山是阿苏山，在熊本县。伸进有明海的云仙岳在长崎县。南边的樱岛在鹿儿岛县。'],
+{p:1,j:'まん中の [[熊本に 阿蘇山]]、西の 長崎に 雲仙岳、南の 鹿児島に 桜島。有明海を かこむのは 福岡・熊本・長崎・佐賀。',z:'中间的熊本是阿苏山，西边长崎是云仙岳，南边鹿儿岛是樱岛。围着有明海的是福冈、熊本、长崎、佐贺。'}],
+draw:(k,N)=>map(k==0?{}:k==1?{}:k==2?rc(4):1,k<2?[]:k==2?['福岡','熊本','長崎','佐賀']:k==3?Object.keys(KY):k>=4?['福岡','佐賀','長崎','大分','宮崎']:[])+(k>=1?N(1,(k<4?bay():'')+(k==1?circ([X0+222,180],52,'none',{s:'#1c6fa3',w:5}):'')):'')+(k==3?N(3,side(120,'東から 南へ')+side(165,'大分')+side(205,'宮崎')+side(245,'鹿児島')):'')+(k>=4?N(4,vol([318,196],'阿蘇山（熊本）',148,64)+line([X0+338,214],[X0+462,250],{s:R,w:2})+vol([222,206],'雲仙岳（長崎）',-205,86,'middle')+line([X0+206,222],[X0+60,268],{s:R,w:2})+vol([267,379],'桜島（鹿児島）',130,14)+line([X0+287,389],[X0+390,389],{s:R,w:2})):''),
+w:'熊本は 九州の まん中。だから、まん中の 大きな 火山は 熊本に ある。',wz:'熊本在九州中间，所以中间的大火山在熊本。',
+ck:[{id:'y1a',n:'在地图上点出火山所在的县',s:[2,4],v:[
+TQ('阿蘇山が ある 県を、地図で タップしよう。','点出有阿苏山的县。','熊本','九州の まん中、有明海の 東がわが 熊本県。阿蘇山は ここ。','九州中间、有明海东边是熊本县，阿苏山在这里。'),
+TQ('雲仙岳が ある 県を、地図で タップしよう。','点出有云仙岳的县。','長崎','九州の 西の はし、島の 多い 県が 長崎県。雲仙岳は、有明海に つき出た 半島に ある。','九州西端、岛很多的是长崎县，云仙岳在伸进有明海的半岛上。')]},
+{id:'y1b',n:'看清“不”字再选',s:[2,4],v:[
+Q('有明海に [[面していない]] 県は どれ？','哪个县不靠有明海？','宮崎県',[
+['熊本県','「面して [[いない]]」県を さがすよ。熊本県は 海の 東がわだね。','要找“不靠”的。熊本在海的东边，是靠着的。'],
+['佐賀県','佐賀県は 有明海の 北がわ。面しているよ。','佐贺县在有明海北边，是靠着的。'],
+['福岡県','福岡県は 南西の はしで 有明海に 面しているよ。','福冈县西南角靠有明海。']],
+'宮崎県は 東がわで、太平洋に 面している。','宫崎县在东边，面向太平洋。'),
+Q('九州の 火山と 県の 組み合わせで、[[正しくない]] ものは どれ？','火山和县的搭配，哪个不对？','桜島 ― 宮崎県',[
+['雲仙岳 ― 長崎県','「正しくない」ものを さがすよ。これは 正しい 組み合わせ。','要找“不对”的，这组是对的。'],
+['阿蘇山 ― 熊本県','「正しくない」ものを さがすよ。これは 正しい 組み合わせ。','要找“不对”的，这组是对的。']],
+'桜島は 鹿児島県。「正しくない」に しるしを つけてから えらぼう。','樱岛在鹿儿岛县。先把“不对”圈出来再选。')]}]})}
+
+/* ---------- 社会 2: 促成栽培と 抑制栽培 ---------- */
+{const R='#d2321f',B='#2f3a8f',x=m=>210+(m-1)*46;
+const bar=(y,l,ms,c,on=1)=>T([196,y+34],l,{f:23,a:'end'})+Array.from({length:12},(_,i)=>bx(x(i+1),y,46,48,on&&ms.includes(i+1)?c:'#fff',{w:2,s:GRY})).join('');
+const cal=y=>Array.from({length:12},(_,i)=>T([x(i+1)+23,y],i+1,{f:21})).join('')+T([x(13)+14,y],'月',{f:21,a:'start'});
+pt({id:'y2',s:'y',n:'促成栽培と 抑制栽培',zn:'促成栽培和抑制栽培',t:'野菜は、時期を ずらすと 高く 売れる',th:3,steps:[
+['ピーマンは、ふつうの 畑では 夏に とれる。でも、店には 冬も ならんでいるね。だれが 作っているのかな。','青椒在普通田里是夏天收。可店里冬天也有，是谁种的呢？'],
+['夏は どこでも とれるから、たくさん 出回って [[安く]] なる。冬は 作る 所が 少ないから、[[高く]] 売れる。','夏天到处都有，数量多就便宜。冬天种的地方少，就卖得贵。'],
+['冬でも あたたかい 宮崎平野や 高知平野では、ビニールハウスを 使って、ふつうより [[早く]] 作って 出荷する。これが 促成栽培。「促」は「いそがせる」という 意味。','冬天也暖和的宫崎平原、高知平原用塑料大棚，比平常提早种出来，叫促成栽培。“促”是催快的意思。'],
+['夏でも すずしい 高い 土地は どうかな。長野県の 野辺山原や 群馬県の 嬬恋村では、暑さに 弱い レタスや キャベツを、ほかの 産地より [[おそい]] 夏に 出荷する。これが 抑制栽培。「抑」は「おさえる」。','夏天也凉快的高地呢？长野的野边山原、群马的嬬恋村，把怕热的生菜、卷心菜放到比别处晚的夏天出货，叫抑制栽培。“抑”是压住、推迟。'],
+{p:1,j:'あたたかい 平野で [[早く]] → 促成栽培（宮崎・高知）。すずしい 高原で [[おそく]] → 抑制栽培（野辺山原・嬬恋村）。どちらも、[[ほかの 産地が 少ない 時期]]に 高く 売る。',z:'暖和的平原提早＝促成栽培（宫崎、高知）；凉爽的高原推迟＝抑制栽培（野边山原、嬬恋村）。两种都是在别处货少的时候卖个好价钱。'}],
+draw:(k,N)=>GRID+(k<=2?cal(60)+bar(80,'ふつうの 畑',[6,7,8,9,10],'#90be6d')+(k>=1?N(1,T([x(8)+23,170],'安い',{f:32,c:B,b:900})+(k==1?T([x(2)+23,170],'高い',{f:32,c:R,b:900}):'')):'')+(k>=2?N(2,bar(220,'宮崎・高知',[11,12,1,2,3,4,5],'#ff9f68')+T([x(2)+23,312],'高い',{f:32,c:R,b:900})+T([420,400],'あたたかい ＋ ビニールハウス',{f:32})+T([420,455],'早く 作る ＝ 促成栽培',{f:36,c:R,b:900})):'')
+ :k==3?N(3,cal(60)+bar(80,'ほかの 産地',[11,12,1,2,3,4,5,10],'#90be6d')+bar(220,'野辺山原など',[6,7,8,9],'#7fb2ff')+T([x(7)+46,312],'高い',{f:32,c:R,b:900})+T([420,400],'夏でも すずしい 高原（レタス）',{f:32})+T([420,455],'おそく 作る ＝ 抑制栽培',{f:36,c:B,b:900}))
+ :N(4,bx(50,70,330,360,'#ffe9e4',{r:20,w:4})+bx(420,70,330,360,'#e3e9fb',{r:20,w:4})+T([215,125],'促成栽培',{f:40,c:R,b:900})+T([585,125],'抑制栽培',{f:40,c:B,b:900})+[['あたたかい 平野','すずしい 高原'],['早く（冬〜春）','おそく（夏〜秋）'],['ピーマン・なす','レタス・キャベツ'],['宮崎・高知','野辺山原・嬬恋村']].map(([a,b],i)=>T([215,200+i*62],a,{f:29})+T([585,200+i*62],b,{f:29})).join(''))),
+w:'品物が 少ない 時は ねだんが 上がるから。',wz:'因为东西少的时候价格会上涨。',
+ck:[{id:'y2a',n:'为什么要错开时期',s:[1,3],v:[
+Q('宮崎平野の 農家が、わざわざ 冬に ピーマンを 出荷するのは どうして？','宫崎平原的农家为什么特意在冬天出货青椒？','ほかの 産地の ピーマンが 少なくて、高く 売れるから',[
+['冬は、作るのに お金が かからないから','ビニールハウスを あたためるので、お金は 多く かかるよ。','大棚要加温，花的钱更多。'],
+['冬の ピーマンは、夏の ピーマンより 大きく 育って、重いから','大きさでは なくて、店に 出回る 量を 考えよう。','不是大小，想想店里的数量。'],
+['夏の 宮崎では、野菜が 育たないから','夏でも 育つよ。でも、夏は どの産地からも 出回るね。','夏天也能种，但夏天各地都有货。']],
+'品物が 少ない 時期に 出すと、高く 売れる。','在货少的时候出货，能卖得贵。'),
+Q('抑制栽培の せつめいは どれ？','哪个是抑制栽培的说明？','すずしい 気候を いかして、ほかの 産地より おそい 時期に 出荷する',[
+['あたたかい 気候を いかして、ほかの 産地より 早い 時期に 出荷する','「抑」は「おさえる」。早く する？ おそく する？','“抑”是压住，是提早还是推迟？'],
+['同じ 畑で、作る 物を 毎年 かえていく','それは 輪作だよ。土の 力を 弱らせない くふうだね。','那是轮作，是不让土地变贫瘠的办法。'],
+['大きな 町の 近くで、新しい うちに とどける','それは 近郊農業だよ。時期では なくて 近さを いかしているね。','那是近郊农业，利用的是距离近。']],
+'「抑」＝ おさえて おそく する。すずしい 高原の くふう。','“抑”＝压住推迟，是凉爽高原的办法。')]},
+{id:'y2b',n:'把产地和栽培法对上',s:[2,3],v:[
+Q('抑制栽培が さかんな 所の 組み合わせは？','抑制栽培盛行的地方是哪组？','嬬恋村・野辺山原',[
+['嬬恋村・宮崎平野','片方だけ 合っているよ。宮崎平野は 冬でも あたたかいね。','只对了一个。宫崎平原冬天也暖和。'],
+['高知平野・宮崎平野','どちらも あたたかい 平野。早く する 方だね。','两个都是暖和的平原，是提早的那种。'],
+['高知平野・野辺山原','片方だけ 合っているよ。高知平野は なすで 有名な、あたたかい 平野。','只对了一个。高知平原很暖和，以茄子出名。']],
+'どちらも 夏でも すずしい 高い 土地。','两个都是夏天也凉快的高地。'),
+Q('夏に 野辺山原から 出荷する 野菜（A）と、冬に 宮崎平野から 出荷する 野菜（B）の 組み合わせは？','夏天从野边山原出货的（A）和冬天从宫崎平原出货的（B）分别是？','A レタス・B ピーマン',[
+['A ピーマン・B レタス','反対だよ。暑さに 弱いのは どちら？','反了。怕热的是哪个？'],
+['A レタス・B さつまいも','Aは 合っているよ。さつまいもは シラス台地（鹿児島県）が 有名。','A对了。红薯出名的是鹿儿岛的白沙台地。'],
+['A さつまいも・B ピーマン','Bは 合っているよ。高原で 作るのは、暑さに 弱い 野菜。','B对了。高原种的是怕热的蔬菜。']],
+'すずしい 高原で レタス、あたたかい 平野で ピーマン。','凉爽高原种生菜，暖和平原种青椒。')]}]})}
+
+/* ---------- 社会 3: 農業産出額 (2021: 畜産38.5 野菜24.3 米15.5 果実10.4 その他11.3, 農林水産省) ---------- */
+{const R='#d2321f',V=[['畜産',38.5,'#ff9f8a'],['野菜',24.3,'#90be6d'],['米',15.5,'#ffe08a'],['果実',10.4,'#d9b3ff'],['その他',11.3,'#dfe4ee']],o=[270,250],r=200;
+const pie=(t,lab)=>{let a=90,left=100*t,s=circ(o,r,'#f3f5fb',{w:3});V.forEach(([n,v,c],i)=>{const u=Math.min(v,Math.max(0,left));left-=v;if(u<=0)return;const b=a-u*3.6;s+=`<path d="M${P2(o)} L${P2(pol(o,r,a))} A${r},${r} 0 ${u>50?1:0} 1 ${P2(pol(o,r,b))}Z" fill="${c}"${st({w:3})}/>`;if(u==v&&lab)s+=T((p=>[p[0],p[1]+10])(pol(o,r*.64,(a+b)/2)),lab===1?n:lab[i],{f:lab===1?(n=='その他'?20:28):36,b:900});a=b});return s};
+const item=(px,py,s,c)=>bx(px,py,150,64,c,{r:14,w:3})+T([px+75,py+42],s,{f:28,b:900});
+pt({id:'y3',s:'y',n:'農業の 産出額',zn:'农业产值的比例',t:'日本の 農業で、いちばん 大きいのは 畜産',th:2,steps:[
+['日本の 農業で 作った 物を、[[金がく]]で くらべてみよう。米、野菜、果実、畜産。いちばん 大きいのは どれだと 思う？','把日本农业生产的东西按金额比一比：米、蔬菜、水果、畜产，哪个最大？'],
+['大きい 順に、畜産、野菜、米、果実。いちばんは 米では なくて、畜産！（2021年の 産出額）','从大到小：畜产、蔬菜、米、水果。第一不是米，是畜产！（2021年产值）',,,,2200],
+['どうして 畜産が 大きいのかな。牛肉、ぶた肉、とり肉だけでなく、[[牛乳も たまごも]] みんな 畜産に 入るからだよ。','为什么畜产这么大？不只牛肉、猪肉、鸡肉，牛奶和鸡蛋也都算畜产。'],
+['昔は、米が いちばんだった。パンや 肉を たくさん 食べるように なって、米を 食べる 量が へったんだ。','以前米是第一。后来大家多吃面包和肉，吃米就少了。'],
+{p:1,j:'大きい 順に [[畜産 → 野菜 → 米 → 果実]]。「日本＝米が 1位」と 思いこまない。',z:'从大到小：畜产、蔬菜、米、水果。不要以为日本就是米第一。'}],
+draw:(k,N,ok,t=1)=>GRID+(k==0?item(100,120,'米',V[2][2])+item(300,120,'野菜',V[1][2])+item(100,240,'果実',V[3][2])+item(300,240,'畜産',V[0][2])+T([620,240],'1位は？',{f:46,c:R,b:900}):k==3?N(3,T([400,80],'米が いちばん多かったのは、昔のこと',{f:32})+item(110,170,'米',V[2][2])+arrow([185,250],[185,380],{s:'#2f3a8f',w:7})+T([185,430],'食べる 量が へった',{f:28})+item(540,170,'肉・牛乳',V[0][2])+arrow([615,380],[615,250],{s:R,w:7})+T([615,430],'食べる 量が ふえた',{f:28}))
+ :pie(k==1?ease(t):1,1)+(k==1&&t>=1||k==4?N(1,V.slice(0,4).map(([n,v],i)=>T([530,130+i*70],(i+1)+'位',{f:28,a:'start'})+T([610,130+i*70],n,{f:34,a:'start',b:900,c:i?INK:R})).join('')):'')+(k==2?N(2,T([625,80],'畜産に 入る 物',{f:28,c:R,b:900})+['牛肉','ぶた肉','とり肉','牛乳','たまご'].map((s,i)=>item(550,104+i*74,s,V[0][2])).join('')):'')),
+w:'肉も 牛乳も たまごも、ぜんぶ 畜産に 入るから。',wz:'因为肉、牛奶、鸡蛋全都算畜产。',
+ck:[{id:'y3a',n:'为什么畜产最大',s:[2,3],v:[
+Q('畜産の 産出額が、米より 大きいのは どうして？','畜产产值为什么比米大？','肉だけでなく、牛乳や たまごも 畜産に 入るから',[
+['日本では、田より 牧場の 方が 広いから','広さでは ないよ。日本では 田の 方が 広いよ。','不是看面积，日本水田更大。'],
+['日本では、もう 米を ほとんど 作っていないから','米は 今も たくさん 作っているよ。1年に 約700万t。','现在也种很多米，一年约700万吨。'],
+['米は、農業に 入らないから','米づくりも りっぱな 農業だよ。','种米也是农业。']],
+'ふだん 食べている 物を 思いうかべよう。肉、牛乳、たまご。みんな 畜産。','想想平时吃的东西：肉、牛奶、鸡蛋，都是畜产。'),
+Q('この中で、畜産に [[入らない]] 物は どれ？','哪个不算畜产？','茶',[
+['たまご','にわとりを 育てて とる 物だね。「入らない」物を さがそう。','是养鸡得来的。要找“不算”的。'],
+['牛乳','牛を 育てて とる 物だね。「入らない」物を さがそう。','是养牛得来的。要找“不算”的。'],
+['ぶた肉','ぶたを 育てて とる 物だね。「入らない」物を さがそう。','是养猪得来的。要找“不算”的。']],
+'畜産は 動物を 育てる 農業。茶は 植物だね。','畜产是养动物的农业，茶是植物。')]},
+{id:'y3b',n:'记住大小顺序',s:[1,1],v:[
+Q('日本の 農業産出額（2021年）の グラフです。米は どれ？','这是日本农业产值（2021年）的图，米是哪个？','ウ',[
+['ア','いちばん 大きいのは、米では なかったね。','最大的不是米。'],
+['イ','2位は 畑で 作る 物だよ。','第二位是地里种的东西。'],
+['エ','エは 4つの 中で いちばん 小さい。木に なる 物だよ。','エ是4个里最小的，是树上结的。']],
+'ア 畜産、イ 野菜、ウ 米、エ 果実。米は 3位。','ア畜产、イ蔬菜、ウ米、エ水果，米是第3。',{fig:pie(1,['ア','イ','ウ','エ',''])+T([620,250],'灰色は その他',{f:24})}),
+Q('農業産出額（2021年）を、大きい 順に ならべると？','农业产值（2021年）从大到小是？','畜産 → 野菜 → 米 → 果実',[
+['米 → 野菜 → 畜産 → 果実','米が 1位だったのは 昔の ことだよ。','米第一是以前的事。'],
+['野菜 → 畜産 → 米 → 果実','肉、牛乳、たまごを 合わせると、野菜より 大きく なるよ。','肉、牛奶、鸡蛋加起来比蔬菜大。'],
+['畜産 → 米 → 野菜 → 果実','1位は 合っているよ。2位は、畑で 作る 物。','第一位对了，第二位是地里种的。']],
+'畜産、野菜、米、果実の 順。','顺序是畜产、蔬菜、米、水果。')]}]})}
+</script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],app=$('#app');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,KEY='shiage-v1',TITLE='4年生の しあげノート',NN='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭';
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* record in this browser only. card[id]=1 seen, cs[id]=seconds of the first look, chk[check id]={a:[answers],ok:1 at once, 2 after looking again, 0 left half-way, -1 not yet}, pos[id]=step */
+const NEW=()=>({card:{},cs:{},chk:{},pos:{},zh:0,at:0});
+let S=NEW();try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{S.at=Date.now();S.n=doneN();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const by=id=>PT.find(p=>p.id==id),no=p=>NN[PT.indexOf(p)],Z=s=>s?`<span class="zh" lang="zh-CN">${s}</span>`:'';
+const okC=c=>S.chk[c.id]?.ok>0,todo=p=>p.ck.filter(c=>!okC(c)),fin=p=>S.card[p.id]&&!todo(p).length,again=p=>p.ck.some(c=>S.chk[c.id]?.ok==-1);
+const next=p=>{const i=p?PT.indexOf(p):-1,o=[...PT.slice(i+1),...PT.slice(0,i+1)];return o.find(q=>!fin(q)&&!again(q)&&q!=p)};
+const doneN=()=>PT.filter(fin).length,left=()=>PT.flatMap(p=>p.ck.filter(c=>S.chk[c.id]?.ok==-1).map(c=>({p,c})));
+const see=e=>e?.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
+let view='home';
+const top0=v=>{$('#toast').hidden=true;view=v;document.body.className=(S.zh?'':'nozh ')+(v=='play'?'play':'');scrollTo(0,0)};
+const zhB=()=>`<button class="tg" data-t="zh" aria-pressed="${!!S.zh}">中文</button>`;
+const head=(t,n)=>`<header class="bar"><button class="x" data-go="home" aria-label="もくじへ もどる">×</button><h1>${RB(t)}</h1><span class="cnt">${n||''}</span>${zhB()}</header>`;
+const pic=p=>SVG(p.draw(p.th,(n,s)=>p.th<n?'':s,false,1),undefined,'').replace('role="img" aria-label=""','aria-hidden="true"');
+
+/* ---------- table of contents ---------- */
+function home(){top0('home');const n=doneN(),nx=next(),L=left(),any=Object.keys(S.card).length||Object.keys(S.pos).length||Object.keys(S.chk).length;
+ const cta=nx?`<button class="main" data-go="card:${nx.id}">${any?'つづきから':'はじめる'}：${no(nx)} ${PLAIN(nx.n)}</button>`:L.length?`<button class="main" data-go="left">もう一度の ところだけ（${L.length}つ）</button>`:`<button class="main" data-go="res">けっかを 見る</button>`;
+ app.innerHTML=`<a class="homeb" href="index.html">冬休みクエストの ホームへ</a><section class="cover sc"><div><h1>${TITLE}</h1><p>もう少しで 分かる 14の ポイント。<br>「<b class="k">なぜ？</b>」を 見て、すぐに たしかめよう。</p>${Z('四年级查漏补缺：14个知识点，先看讲解，马上确认真的懂了没有。')}<div class="cv">${cta} ${zhB()}</div></div><div class="big" aria-label="できた ポイント"><b>${n}</b><span>／${PT.length}<br>できた</span></div></section>
+ <main class="toc">${Object.entries(SJ).map(([k,[j,z]])=>`<section><h2>${j}${Z(z)}</h2><div>${PT.filter(p=>p.s==k).map(p=>`<button data-go="card:${p.id}" class="tile${fin(p)?' ok':''}">${pic(p)}<b><i>${no(p)}</i>${RB(p.n)}</b>${Z(p.zn)}<em class="${again(p)?'r':''}">${fin(p)?'できた':again(p)?'もう一度':S.pos[p.id]||S.card[p.id]?'つづき':''}</em></button>`).join('')}</div></section>`).join('')}
+ ${any?`<div class="rec"><button class="sub" data-go="res">けっか</button><button class="sub" id="cpa">きろくを コピー</button>${Z('复制记录，粘贴到聊天里发给我就行。里面没有名字。')}</div><textarea id="txa" readonly hidden></textarea>`:''}</main>
+ <details class="par"><summary>给家长：这一页怎么用</summary>
+ <p>这 14 个知识点来自 12 月 20 日到 25 日的四科学习记录，挑的是错得多、换一道相似题又错、或者看着提示才做出来的地方。</p>
+ <p>每个知识点先看一段讲解，讲清楚为什么，看完马上有两个问题：一个问刚才讲的道理，一个换个新例子用一用。答错了会回到讲那一点的几步，再换一个问法问一次。两次都错就直接讲清理由，先往下走，这一点记成「もう一度」，以后只再问这些。</p>
+ <p>按小4学生平均每分钟读约 280 字、加上点按和看图的时间估算，全部一次答对大约 30 分钟出头，答错了回看会再多一些。没有让孩子实际计时。可以分几次做，中途退出会从那一步接着看。</p>
+ <p>「きろくを コピー」里有每个知识点看了多久、哪个问题一次就懂、哪个还没懂、先选了什么。例子和数字都是新出的，不是以前做过的原题。</p>
+ <p><button class="tg" id="wipe">清空记录，重新开始</button></p></details>`;
+ const c=$('#cpa');if(c)c.onclick=()=>copy(plain(),$('#txa'));$('#wipe').onclick=e=>{if(e.target.dataset.s){const zh=S.zh;S=NEW();S.zh=zh;save();home()}else{e.target.dataset.s=1;e.target.textContent='再点一次就清空'}}}
+
+/* ---------- step player ---------- */
+let G0=null,RAF=0;
+function play(o,end,label){top0('play');const at=o.pid?S.pos[o.pid]:0;let k=0,ok={};if(at>0&&at<o.steps.length){k=at;toast('さっきの つづきからだよ')}G0={o,k,ok,end,label};
+ app.innerHTML=head(o.t,'')+`<main class="two"><div class="fig" id="stage"></div><div class="txt"><div id="lines"></div></div></main><footer class="ft"><button class="sub" id="bk">もどる</button><button class="main" id="nx"></button></footer>`;
+ $('#bk').onclick=()=>{if(G0.k){G0.k--;step(false)}};$('#nx').onclick=()=>{if(G0.k<o.steps.length-1){G0.k++;step(true)}else{if(o.pid){delete S.pos[o.pid];save()}end()}};step(!k)}
+function paint(fresh){cancelAnimationFrame(RAF);const o=G0.o,x=o.steps[G0.k],k=x.d??G0.k,al=PLAIN(x.j),N=(n,s,c='in')=>k<n?'':k==n&&fresh?G(c,s):s,put=(t,M)=>$('#stage').innerHTML=SVG(o.draw(k,M,false,t),undefined,al);
+ if(!x.ms||!fresh||calm){put(1,N);if(x.ms)replay();return}
+ const N1=(n,s)=>k<n?'':s,g=G0;let t0=0;const f=now=>{if(G0!==g||G0.o.steps[G0.k]!=x||!$('#stage'))return;t0=t0||now;const t=Math.min(1,(now-t0)/x.ms);if(t<1){put(t,N1);RAF=requestAnimationFrame(f)}else{put(1,N);replay()}};put(0,N1);RAF=requestAnimationFrame(f)}
+const replay=()=>{if(calm)return;$('#stage').insertAdjacentHTML('beforeend','<button class="again" id="ag">もう一度 見る</button>');$('#ag').onclick=()=>paint(true)};
+const lineH=(x,now)=>`<div class="ln${now?' now':''}${x.p?' pt':''}">${x.p?'<em>ポイント</em>':''}<p>${RB(x.j)}</p>${Z(x.z)}${x.e?`<p class="eq">${EQ(x.e)}</p>`:''}${x.c?`<div class="ck"><em>たしかめ</em><p>${RB(x.c)}</p>${Z(x.cz)}</div>`:''}${x.w?`<div class="ck wd"><em>なぜ？ ひとことで</em><p>${RB(x.w)}</p>${Z(x.wz)}</div>`:''}</div>`;
+function step(fresh){const o=G0.o,k=G0.k;if(o.pid&&(S.pos[o.pid]||0)!=k){if(k)S.pos[o.pid]=k;else delete S.pos[o.pid];save()}paint(fresh);$('#lines').innerHTML=o.steps.slice(0,k+1).map((x,n)=>lineH(x,n==k)).join('');
+ const l=k==o.steps.length-1;$('#nx').textContent=l?G0.label:'つぎへ';$('#bk').disabled=!k;$('.cnt').textContent=`${k+1}/${o.steps.length}`;
+ const x=$('.txt');x.scrollTo({top:x.scrollHeight,behavior:calm||!fresh?'auto':'smooth'})}
+const steps=p=>p.steps.map((x,i)=>i==p.steps.length-1?{...x,w:p.w,wz:p.wz}:x);
+function card(id){const p=by(id),t0=Date.now();play({t:`${no(p)} ${p.t}`,draw:p.draw,steps:steps(p),pid:p.id},()=>{S.card[id]=1;if(!S.cs[id])S.cs[id]=Math.round((Date.now()-t0)/1000);save();const T=todo(p);chk((T.length?T:p.ck).map(c=>({p,c})),()=>{const n=next(p);n?card(n.id):res()},()=>next(p))},'たしかめへ')}
+
+/* ---------- たしかめ: right after the explanation. A miss → the steps that explain it again → the same point asked another way; a second miss → the reason in plain words, go on, asked again later ---------- */
+let CH=null;
+function chk(L,end,nx,from){CH={L,i:0,end,nx};from?part(L[0]):point(0)}
+function point(v){top0('chk');const {p,c}=CH.L[CH.i],q=c.v[v],n=CH.L.length,O=mix(q.o),last=CH.i==n-1;
+ const T=`<p class="lead">${v?'べつの 聞き方で、もう一度':`${no(p)} ${PLAIN(p.n)}`}</p><p class="qt">${RB(q.j)}</p>${Z(q.z)}${q.tap?'':`<div class="ops" id="po">${O.map((x,i)=>`<button data-o="${i}">${RB(x.j)}</button>`).join('')}</div>`}<div id="fb"></div>`;
+ app.innerHTML=head('たしかめ',`${CH.i+1}/${n}`)+(q.fig?`<main class="two"><div class="fig${q.tap?' tap':''}">${SVG((q.tap?'':GRID)+q.fig,undefined,PLAIN(q.j))}</div><div class="txt">${T}</div></main>`:`<main class="one">${T}</main>`);
+ const hit=k=>$(`.fig [data-k="${k}"]`),els=q.tap?O.map(x=>hit(x.k)):$$('#po button');if(q.tap)els.forEach((e,i)=>{e.setAttribute('role','button');e.setAttribute('tabindex','0');e.setAttribute('aria-label',O[i].j);e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();e.onclick()}}});
+ let shut=0;const nx=(l,f,stop)=>{$('#fb').insertAdjacentHTML('beforeend',`<p class="cen"><button class="main" id="nx">${l}</button>${stop?' <button class="sub" data-go="home">きょうは ここまで</button>':''}</p>`);$('#nx').onclick=f;see($('#fb'))};
+ const go=()=>{if(!last){CH.i++;const g=S.chk[CH.L[CH.i].c.id]?.ok;return CH.again&&g==-1?part(CH.L[CH.i]):point(0)}CH.end()},goL=()=>{if(!last)return'つぎの たしかめへ';const q=CH.nx?.();return q?`つぎは ${no(q)} ${PLAIN(q.n)}`:'けっかへ'};
+ els.forEach((b,i)=>b.onclick=()=>{if(shut)return;shut=1;const x=O[i],o=S.chk[c.id]||{a:[]};if(!q.tap)els.forEach(y=>y.disabled=true);b.classList.add(x.ok?'okk':'ng');if(q.tap)$('.fig').classList.add('shut');
+  S.chk[c.id]={a:[...o.a,(x.ok?'○ ':'× ')+PLAIN(x.j)].slice(-12),ok:x.ok?(v||o.a.some(y=>y[0]=='×')?2:1):v?-1:0,at:Date.now()};save();
+  const no1=x.ok?'':`<div class="no">${q.tap?`<b>${RB(x.j)}を タップしたよ</b>`:''}<p>${RB(x.f)}</p>${Z(x.z)}</div>`,y=t=>`<div class="why"><b>${t}</b><p>${RB(q.y)}</p>${Z(q.yz)}</div>`;
+  if(x.ok){$('#fb').innerHTML=y(v?'分かったね！':'そのとおり！');return nx(goL(),go,last)}
+  if(!v){$('#fb').innerHTML=no1;return nx('せつめいを もう一度 見る',()=>part(CH.L[CH.i]))}
+  els[O.findIndex(x=>x.ok)].classList.add('okk');$('#fb').innerHTML=no1+y('わけは こうだよ')+`<p class="note">だいじょうぶ、先へ 進もう。ここは あとで もう一度 たしかめよう。</p>${Z('没关系，先往下走，这一点以后再确认一次。')}`;nx(goL(),go,last)})}
+/* only the steps that explain this point */
+function part({p,c}){const [a,b]=c.s;play({t:p.t,draw:p.draw,steps:p.steps.slice(a,b+1).map((x,i)=>({...x,d:a+i}))},()=>point(S.chk[c.id]?.ok==0?1:0),S.chk[c.id]?.ok==0?'べつの 聞き方で もう一度':'たしかめへ')}
+function redo(){const L=left();if(!L.length)return res();chk(L,res,null,1);CH.again=1}
+
+/* ---------- result and record ---------- */
+const stat=c=>{const o=S.chk[c.id];return!o?'－':o.ok==1?'○':o.ok==2?'○':'もう一度'};
+function res(){top0('res');const L=left(),n=doneN(),nx=next();
+ app.innerHTML=head('けっか',`${n}/${PT.length}`)+`<main class="rs"><div class="sum"><p class="bigp"><b>${n}</b>／${PT.length}</p><div><h2>${n==PT.length?'14の ポイント、ぜんぶ 分かったね！':L.length?'もう一度 見る ところが 分かったね。':'ここまで よく がんばったね。'}</h2><p>${n==PT.length?'4年生の しあげは ばっちり。':L.length?'下の「もう一度」の ところだけ、せつめいを 見なおそう。':'つづきは、いつでも できるよ。'}</p></div></div>
+ <div class="bt">${L.length?`<button class="main" data-go="left">もう一度の ところだけ（${L.length}つ）</button>`:nx?`<button class="main" data-go="card:${nx.id}">つづきから</button>`:'<button class="main" data-go="home">もくじへ</button>'}<button class="sub" id="cpa">きろくを コピー</button></div><textarea id="txa" readonly hidden></textarea>
+ <ol class="rl">${PT.map(p=>`<li class="${fin(p)?'ok':again(p)?'r':''}"><button data-go="card:${p.id}"><i>${no(p)}</i><span><b>${RB(p.n)}</b><em>${RB(p.steps.at(-1).j)}</em>${Z(p.steps.at(-1).z)}</span><u>${fin(p)?'できた':again(p)?'もう一度':S.card[p.id]?'つづき':'まだ'}</u></button></li>`).join('')}</ol></main>`;
+ $('#cpa').onclick=()=>copy(plain(),$('#txa'))}
+const plain=()=>[`${TITLE}（四年级查漏补缺）记录`,...PT.map(p=>`${no(p)} ${SJ[p.s][1]}・${p.zn}：${S.card[p.id]?`讲解看了 ${S.cs[p.id]??'?'} 秒`:S.pos[p.id]?`讲解看到第 ${S.pos[p.id]+1} 步`:'还没看'}`+p.ck.filter(c=>S.chk[c.id]).map(c=>{const o=S.chk[c.id];return`\n   ・${c.n}：${o.ok==1?'一次就懂':o.ok==2?'重看后懂了':o.ok==-1?'还没懂':'没答完'}${o.a.some(x=>x[0]=='×')?`（选过的错答案：${o.a.filter(x=>x[0]=='×').map(x=>x.slice(2)).join(' / ')}）`:''}`}).join(''))].join('\n');
+const toast=s=>{const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2400)};
+const copy=(v,e)=>{const f=()=>{e.hidden=false;e.value=v;e.focus();e.setSelectionRange(0,v.length);toast('请长按下面的文字复制')};navigator.clipboard?.writeText?navigator.clipboard.writeText(v).then(()=>toast('コピーしたよ・已复制')).catch(f):f()};
+const go=s=>{const [a,b]=s.split(':');({home,res,left:redo,card:()=>card(b)})[a](b)};
+/* a double tap counts once, so no step is skipped by accident */
+let lt=0;addEventListener('click',e=>{const b=e.target.closest('button,.hit');if(!b)return;if(!window.ZKF&&b.matches('#nx,[data-go]')){const n=Date.now();if(n-lt<350){e.stopPropagation();e.preventDefault();return}lt=n}},true);
+app.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-t]');if(!b)return;if(b.dataset.t){S.zh=S.zh?0:1;save();document.body.classList.toggle('nozh',!S.zh);$$('[data-t=zh]').forEach(x=>x.setAttribute('aria-pressed',!!S.zh));return}go(b.dataset.go)});
+window.ZK={go,point,part,ch:()=>CH,state:()=>S,set:x=>{S={...S,...x};save()},plain};
+home();
+}
+</script>
+<!--pwa--><script>window.__WQ_H="c4bc31764eed8b88";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+</html>

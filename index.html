@@ -16,7 +16,7 @@ h3{margin:18px 0 8px;font-size:16px}.dg{display:grid;grid-template-columns:repea
 </style><!--pwa--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="冬休みクエスト"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#1e4f9c"><!--/pwa--></head>
 <body><h1>冬休みクエスト</h1>
 <div id="hero"></div>
-<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a><a class="t" href="sakusen.html">算数の作戦ノート<small id="n-sakusen"></small></a><a class="t j" href="jan.html"><span><span class="w">1月テスト対策</span> <span class="w">算数</span></span><small id="n-jan"></small></a><a class="t j" href="jan-pm.html"><span><span class="w">1月テスト対策</span> <span class="w">理科・社会・国語</span></span><small id="n-janpm"></small></a>
+<a class="s" href="sansu.html">算数<small id="n-sansu"></small></a><a class="k" href="kokugo.html">国語<small id="n-kokugo"></small></a><a class="r" href="rika.html">理科<small id="n-rika"></small></a><a class="y" href="shakai.html">社会<small id="n-shakai"></small></a><a class="t" href="shiage.html">4年生の しあげノート<small id="n-shiage"></small></a><a class="t" href="t17.html">第17回 アニメ<small id="n-t17"></small></a><a class="t" href="sakusen.html">算数の作戦ノート<small id="n-sakusen"></small></a><a class="t j" href="jan.html"><span><span class="w">1月テスト対策</span> <span class="w">算数</span></span><small id="n-jan"></small></a><a class="t j" href="jan-pm.html"><span><span class="w">1月テスト対策</span> <span class="w">理科・社会・国語</span></span><small id="n-janpm"></small></a>
 <details id="dex"><summary></summary><div id="dg"></div></details>
 <script>
 {
@@ -195,8 +195,9 @@ const got=k=>Object.keys(RS[k]).filter(id=>H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);
 let G=0,N=0;for(const k in RS){const g=got(k).length,n=Object.keys(RS[k]).length;G+=g;N+=n;document.getElementById('n-'+k).textContent=`図鑑 ${g}/${n}`}
 document.getElementById('hero').innerHTML=`<div class="hero"><span class="lv">Lv.<b>${L}</b></span><div class="xw"><div class="xt">ゆうしゃ・勇者　EXP ${x} / ${need(L)}</div><div class="bar"><i style="width:${x/need(L)*100}%"></i></div></div></div>`;
 try{const z=JSON.parse(localStorage.getItem('sakusen-v1')||'{}');document.getElementById('n-sakusen').textContent=`作戦 ${Object.keys(z.card||{}).length}/14`}catch(e){}
+try{const z=JSON.parse(localStorage.getItem('shiage-v1')||'{}');document.getElementById('n-shiage').textContent=`できた ${z.n||0}/14`}catch(e){}
 document.querySelector('#dex summary').textContent=`モンスター図鑑・怪物图鉴　${G} / ${N}`;
 document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
 }
 </script>
-<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=9;</script><script>window.__WQ_H="ff1a3224cc804dc5";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>
+<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=10;</script><script>window.__WQ_H="3f94647c02ab9b28";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>
