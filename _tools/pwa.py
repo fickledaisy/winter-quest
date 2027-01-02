@@ -147,7 +147,7 @@ def main():
     open(os.path.join(root, 'pwa.js'), 'w', encoding='utf8').write(PWA_JS)
     pages = sorted(os.path.basename(p) for p in glob.glob(os.path.join(root, '*.html')))
     ids = {p: inject(os.path.join(root, p), len(pages)) for p in pages}
-    extra = ['pwa.js', 'manifest.webmanifest'] + sorted('icons/' + os.path.basename(p) for p in glob.glob(os.path.join(root, 'icons', '*.png')))
+    extra = ['pwa.js', 'jan-log.js', 'jan-q.js', 'manifest.webmanifest'] + sorted('icons/' + os.path.basename(p) for p in glob.glob(os.path.join(root, 'icons', '*.png')))
     m = {}
     for f in pages + extra:
         h = h16(open(os.path.join(root, f), 'rb').read())

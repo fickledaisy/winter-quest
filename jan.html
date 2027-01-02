@@ -2132,13 +2132,14 @@ const LVB={k:'カリテ型',m:'組分け型'};
 const qBody=(q,t,n)=>`<div class="ql2"><b>${nmT(TY[t].name)}</b>${LVB[LV[t]]&&t[0]!='x'?`<i class="lb ${LV[t]}">${LVB[LV[t]]}</i>`:''}<span>${n||''}</span></div><div class="qwrap"><div class="qt">${Q(q.q)}</div>${q.fig?`<div class="qf${/fgs|two/.test(q.fig)?' wd':''}">${q.fig}</div>`:''}</div>
  <div class="ans">${q.pre?`<span class="pre">${bx(q.pre)}</span>`:''}<button type="button" class="fld wide on" id="fld" aria-label="${L1('答え','答案')}"></button>${q.unit?`<span class="un">${EQ(q.unit)}</span>`:''}</div>`;
 /* one question. o:{t,vi,mode:'n'|'r'|'g',next,n} */
-function ask(box,o){const q=gen[o.t](TY[o.t].vars[o.vi]);A={o,q,tries:0,hint:0,done:0,v:'',root:box.closest('.card')||document};
+const LG=(t,i,c)=>{try{return window.JLOG?window.JLOG.q('j',t,i,c):null}catch(e){return null}},lg=(k,v)=>{try{A&&A.lg&&A.lg[k](v)}catch(e){}};
+function ask(box,o){const q=gen[o.t](TY[o.t].vars[o.vi]);A={o,q,tries:0,hint:0,done:0,v:'',root:box.closest('.card')||document,lg:LG(o.t,o.vi,o.c||o.mode)};
  box.innerHTML=`<div class="pq">${qBody(q,o.t,o.n)}${padHTML}
  <div class="row"><button type="button" class="big atk" id="atk">⚔ ${L1('こうげき','攻击')}</button><button type="button" class="sb" id="hnt">💡 ${L1('ヒント','提示')}</button><button type="button" class="sb" id="sol" hidden>📖 ${L1('とき方','解法')}</button></div>
  <div class="fb" id="fb" aria-live="polite"></div><div class="hints" id="hints"></div><div class="sol" id="solb" hidden></div></div>`;
  box.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{if(A.done)return;A.v=keyIn(A.v,b.dataset.k);$('#fld').textContent=A.v});
- $('#hnt').onclick=()=>{if(A.hint<q.hint.length){A.hint++;$('#hints').innerHTML=q.hint.slice(0,A.hint).map((h,k)=>`<p>💡 ${L1('ヒント','提示')}${k+1}：${X(h)}</p>`).join('')}if(A.hint>=q.hint.length)$('#hnt').disabled=true};
- $('#sol').onclick=()=>showSol(q);$('#atk').onclick=()=>submit(box)}
+ $('#hnt').onclick=()=>{if(A.hint<q.hint.length){A.hint++;lg('hint');$('#hints').innerHTML=q.hint.slice(0,A.hint).map((h,k)=>`<p>💡 ${L1('ヒント','提示')}${k+1}：${X(h)}</p>`).join('')}if(A.hint>=q.hint.length)$('#hnt').disabled=true};
+ $('#sol').onclick=()=>{lg('sol');showSol(q)};$('#atk').onclick=()=>submit(box)}
 const NO='①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
 /* one line = a short sentence (what and why) + the equation */
 const lineHTML=(l,cls,dl,no)=>`<div class="eq${l.say?' st':''}${l.ck?' ck':''}${cls}" style="animation-delay:${dl}s">${l.say?`<p class="say">${l.ck?`<i>${L1('たしかめ','验算')}</i>`:no?`<i class="no">${no}</i>`:''}${X(l.say)}</p><div class="qe">${EQ(l.eq)}</div>`:EQ(l)}</div>`;
@@ -2147,7 +2148,7 @@ function showSol(q){const s=$('#solb');if(!s.hidden)return;s.hidden=false;s.inne
 function submit(box){if(A.done)return;const fb=$('#fb'),q=A.q,o=A.o,t=o.t;
  if(A.v===''){fb.className='fb';fb.innerHTML=X(J('答えを 入れてね。','请先输入答案。'));return}
  const x=+A.v;A.tries++;const first=A.tries==1;if(first)setRec(t,{vc:o.vi});
- if(Math.abs(x-q.ans)<1e-6){A.done=1;beep('hit');box.querySelector('#atk').disabled=true;$('#hnt').hidden=true;
+ if(Math.abs(x-q.ans)<1e-6){A.done=1;lg('ok');beep('hit');box.querySelector('#atk').disabled=true;$('#hnt').hidden=true;
   let dmg=10,xp=0,ko=0;
   if(o.mode=='n'){const pv=o.i>0?rec(o.ls[o.i-1]):null;if(first&&pv&&pv.ok&&pv.first)dmg=20;
    setRec(t,{ok:1,first:first?1:0});xp=dmg;if(bst(o.s,o.lv).done){xp+=50;ko=1;dexAdd(o.mid)}}
@@ -2158,7 +2159,7 @@ function submit(box){if(A.done)return;const fb=$('#fb'),q=A.q,o=A.o,t=o.t;
   $('#nxq').onclick=o.next;
   if(ko){const m=A.root.querySelector('#gmon');if(m)m.classList.add('ko');beep('ko');toast(L1(`${monName(o.mid)}を たおした！ +${xp} EXP`,`打倒了${monName(o.mid)}！+${xp} EXP`),1)}
   return}
- beep('miss');if(first){const r=rec(t);setRec(t,Object.assign({tw:(r.tw||0)+1},o.mode=='n'?{wrong:(r.wrong||0)+1}:{}))}
+ lg('bad',A.v);beep('miss');if(first){const r=rec(t);setRec(t,Object.assign({tw:(r.tw||0)+1},o.mode=='n'?{wrong:(r.wrong||0)+1}:{}))}
  const w=q.wf?q.wf(x):null;
  fb.className='fb bad';fb.innerHTML=`❌ ${X(w||SLIP(q,x,A.tries))}${o.mode=='n'&&first?`<br><small>${L1('はんげきされた！ シールド −1','被反击了！护盾 −1')}</small>`:''}`;
  const sh=A.root.querySelector('.gm-sh');if(sh&&first&&o.mode=='n'){const ic=[...sh.querySelectorAll('i:not(.x)')].pop();if(ic)ic.classList.add('x');sh.classList.add('brk');setTimeout(()=>sh.classList.remove('brk'),500)}
@@ -2181,7 +2182,7 @@ function queue(app,c){if(!Z){const o=c.v&&S.q[c.v];Z=o&&o.l.every(t=>TY[t])?{l:o
   const x=c.nx();$('#qa').innerHTML=`<div class="won"><p>${c.fin||L1('ぜんぶ おわったよ！','全部做完了！')}</p><div class="row">${x?`<button class="big" type="button" id="nx">${x[0]} ▶</button>`:''}<button class="${x?'sb':'big'}" type="button" id="mn">${L1('もくじへ','回目录')}</button></div></div>`;
   if(x)$('#nx').onclick=()=>go(x[1]);$('#mn').onclick=()=>go('menu');return}
  const t=Z.l[Z.k];
- ask($('#qa'),{t,mode:'g',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;if(c.v&&Z.k<n){S.q[c.v]={l:Z.l,k:Z.k};save()}queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
+ ask($('#qa'),{t,mode:'g',c:c.v||'rv',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;if(c.v&&Z.k<n){S.q[c.v]={l:Z.l,k:Z.k};save()}queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
 
 /* ---------- mini test: one try, no hints, clock counts up ---------- */
 const mVar=(t,r)=>r==0?TY[t].vars.length-1:(r)%nv(t);
@@ -2203,7 +2204,7 @@ function mini(app,d){const mn=mnG(d),MI=MINIS[d],hs=MH(d);
  app.querySelectorAll('.mdots .dot').forEach(b=>b.onclick=()=>mv(+b.dataset.i));$('#mp').onclick=()=>mv(mn.k-1);if($('#mx'))$('#mx').onclick=()=>mv(mn.k+1);
  let sure=0;$('#mz').onclick=()=>{const e=mn.a.filter(x=>x==='').length;if(!sure){sure=1;$('#mfb').className='fb bad';$('#mfb').innerHTML=(e?L1(`まだ ${e}問 空いているよ。`,`还有 ${e} 题没填。`):L1('ぜんぶ 入れたね。','都填好了。'))+' '+L1('もう一度 おすと 答え合わせを するよ。','再按一次就对答案。');return}
   let ok=0;mn.res=MI.map((t,i)=>{const g=gen[t](TY[t].vars[mVar(t,mn.r)]),y=mn.a[i]!==''&&Math.abs(+mn.a[i]-g.ans)<1e-6;if(y)ok++;else setRec(t,{tw:(rec(t).tw||0)+1});return y?1:0});
-  mn.done=1;mn.ok=ok;hs.push({ok,sec:mn.sec});save();gain(20+ok*10);render();window.scrollTo(0,0)};
+  mn.done=1;mn.ok=ok;hs.push({ok,sec:mn.sec});save();try{window.JLOG&&window.JLOG.mini('j',d,{r:mn.r,a:mn.a,res:mn.res,ok,sec:mn.sec})}catch(e){}gain(20+ok*10);render();window.scrollTo(0,0)};
  tick=setInterval(()=>{if(document.hidden)return;mn.sec++;if(mn.sec%5==0)save();const c=$('#clk');if(c)c.firstChild.textContent=`⏱ ${mm(mn.sec)}`},1000)}
 function miniEnd(app,mn,d){const MI=MINIS[d];
  app.innerHTML=`${back()}<section class="card"><div class="ql">${miniT(d)} ${L1('結果','结果')}</div><p class="score"><b>${mn.ok}</b> / 8<small>⏱ ${mm(mn.sec)}</small></p>${paceHTML(X,8,mn.sec,30,18)}<p>${mn.ok==8?X(J('全問正解！ すごい！','全部答对！太厉害了！')):X(J('まちがえた 問題は「まちがえた問題 ぜんぶもう一度」に 入ったよ。とき方を 見て、もう一度 やってみよう。','做错的题已经放进「错题全部再练」。看看解法，再试一次。'))}</p>
@@ -2220,5 +2221,6 @@ render();
 })();
 
 </script>
-<!--pwa--><script>window.__WQ_H="4854db4effb52ece";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+<script src="jan-log.js" defer></script>
+<!--pwa--><script>window.__WQ_H="8b9e20c4876b48e8";</script><script src="pwa.js" defer></script><!--/pwa--></body>
 </html>

@@ -1333,7 +1333,8 @@ const chHTML=ch=>`<div class="chs lst">${ch.map((c,i)=>`<button type="button" cl
 const ansN=q=>`<div class="ans"><button type="button" class="fld wide on" id="fld" aria-label="答え"></button>${q.unit?`<span class="un">${bj(q.unit)}</span>`:''}</div>${padHTML}`;
 const expl=q=>`${q.k=='n'?`<div class="sol"><b>とき方</b>${solHTML(q)}</div>`:q.k=='k'?'':q.e&&(q.e.ja||q.e.zh)?`<p class="ex"><b>かいせつ</b>${JAM()?bj(q.e.ja):`${bj(q.e.ja)}<span class="czh">${bx(q.e.zh)}</span>`}</p>`:''}`;
 /* o:{t,vi,mode:'n'|'r'|'g',next,n} */
-function ask(box,o){const q=ITEMS[o.t].get(o.vi),ch=q.k=='c'?mix(q):null;const R=box.closest('.card');A={o,q,ch,tries:0,done:0,v:'',R,box};const me=A;box.addEventListener('click',()=>{A=me},true);/* two battles can be open at once when unlocked */const $b=x=>box.querySelector(x);
+const LG=(t,i,c)=>{try{return window.JLOG?window.JLOG.q('p',t,i,c):null}catch(e){return null}},lg=(k,v)=>{try{A&&A.lg&&A.lg[k](v)}catch(e){}};
+function ask(box,o){const q=ITEMS[o.t].get(o.vi),ch=q.k=='c'?mix(q):null;const R=box.closest('.card');A={o,q,ch,tries:0,done:0,v:'',R,box,lg:LG(o.t,o.vi,o.c||o.mode)};const me=A;box.addEventListener('click',()=>{A=me},true);/* two battles can be open at once when unlocked */const $b=x=>box.querySelector(x);
  let inner='';
  if(q.k=='c')inner=chHTML(ch);
  if(q.k=='n')inner=ansN(q);
@@ -1342,20 +1343,20 @@ function ask(box,o){const q=ITEMS[o.t].get(o.vi),ch=q.k=='c'?mix(q):null;const R
  const sh=q.k=='w'||q.k=='k';
  box.innerHTML=`<div class="pq">${qBody(q,o.t,o.n,`${inner}<div class="row act">${q.k=='n'?'<button type="button" class="big atk">⚔ こうげき</button>':sh?`<button type="button" class="big shw">${q.k=='w'?'答えを 見る':'書けた！ ポイントを 見る'}</button>`:''}${q.h&&(q.h.ja||q.h.zh)?'<button type="button" class="sb hnt">💡 ヒント</button>':''}</div><div class="hints"></div><div class="fb" aria-live="polite"></div><div class="exb"></div>`)}</div>`;
  keepPS(box);
- if($b('.hnt'))$b('.hnt').onclick=()=>{$b('.hints').innerHTML=`<p>💡 ${X(q.h)}</p>`;$b('.hnt').disabled=true};
- if(q.k=='c')box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(A.done||b.disabled)return;const c=ch[+b.dataset.i];if(c.ok){b.classList.add('ok');right()}else{b.classList.add('ng');b.disabled=true;wrong(c.fb)}});
+ if($b('.hnt'))$b('.hnt').onclick=()=>{$b('.hints').innerHTML=`<p>💡 ${X(q.h)}</p>`;$b('.hnt').disabled=true;lg('hint')};
+ if(q.k=='c')box.querySelectorAll('.ch').forEach(b=>b.onclick=()=>{if(A.done||b.disabled)return;const c=ch[+b.dataset.i];if(c.ok){b.classList.add('ok');right()}else{b.classList.add('ng');b.disabled=true;lg('bad',q.ch.indexOf(c.t));wrong(c.fb)}});
  if(q.k=='n'){box.querySelectorAll('.pad button').forEach(b=>b.onclick=()=>{if(A.done)return;A.v=keyIn(A.v,b.dataset.k);$b('.fld').textContent=A.v});
-  $b('.atk').onclick=()=>{if(A.done)return;if(A.v===''){$b('.fb').innerHTML=X(J('答えを 入れてね。','请先输入答案。'));return}const x=+A.v;if(Math.abs(x-q.ans)<1e-6){$b('.atk').disabled=true;right()}else{wrong((q.wf&&q.wf(x))||SLIP(q,x,A.tries+1));if(A.tries>=2)$b('.exb').innerHTML=expl(q)}}}
+  $b('.atk').onclick=()=>{if(A.done)return;if(A.v===''){$b('.fb').innerHTML=X(J('答えを 入れてね。','请先输入答案。'));return}const x=+A.v;if(Math.abs(x-q.ans)<1e-6){$b('.atk').disabled=true;right()}else{lg('bad',A.v);wrong((q.wf&&q.wf(x))||SLIP(q,x,A.tries+1));if(A.tries>=2){$b('.exb').innerHTML=expl(q);lg('sol')}}}}
  if(q.k=='w')$b('.shw').onclick=()=>{$b('.kbox').hidden=false;$b('.exb').innerHTML=`<p class="ex">${X(q.e)}</p>`;$b('.act').innerHTML='<button type="button" class="big gd">⭕ 書けた</button><button type="button" class="sb bd">❌ ちがった</button>';
   $b('.gd').onclick=()=>{$b('.act').innerHTML='';right()};
-  $b('.bd').onclick=()=>{$b('.act').innerHTML='';wrong(J('正しい 字を 3回 書いて みよう。へん・つくり・送りがなを 見くらべてね。','把正确的字写 3 遍，对照偏旁和送假名。'));$b('.act').innerHTML='<button type="button" class="big gd">3回 書いた</button>';$b('.gd').onclick=()=>{$b('.act').innerHTML='';right()}}};
+  $b('.bd').onclick=()=>{$b('.act').innerHTML='';lg('bad',1);wrong(J('正しい 字を 3回 書いて みよう。へん・つくり・送りがなを 見くらべてね。','把正确的字写 3 遍，对照偏旁和送假名。'));$b('.act').innerHTML='<button type="button" class="big gd">3回 書いた</button>';$b('.gd').onclick=()=>{$b('.act').innerHTML='';right()}}};
  if(q.k=='k')$b('.shw').onclick=()=>{const kk=$b('.kk');kk.hidden=false;$b('.act').innerHTML='';
   kk.innerHTML=`<b>${X(J('書けた ポイントに チェック','写到的要点打勾'))}</b>${q.pts.map((p,i)=>`<label><input type="checkbox" data-i="${i}"><span>${JAM()?bj(p.ja):`${bj(p.ja)}<span class="czh">${p.zh}</span>`}</span></label>`).join('')}<div class="row"><button type="button" class="big gd">たしかめた</button></div>`;
   kk.querySelector('.gd').onclick=()=>{const n=kk.querySelectorAll('input:checked').length,all=n==q.pts.length;kk.querySelectorAll('input').forEach(i=>i.disabled=true);kk.querySelector('.row').remove();
    const ex=`<p class="ex"><b>書き方の れい</b>${bj(q.model)}</p><p class="ex"><b>コツ</b>${JAM()?bj(q.e.ja):`${bj(q.e.ja)}<span class="czh">${q.e.zh}</span>`}</p>`;
    if(all){right();$b('.exb').insertAdjacentHTML('afterbegin',ex)}
-   else{wrong(J(`${n} / ${q.pts.length} 書けたね。たりない ポイントを、ノートに 書きたそう。`,`写到了 ${n} / ${q.pts.length} 个。把缺的要点补写在本子上。`));$b('.exb').innerHTML=ex+'<div class="row"><button type="button" class="big gd2">書きたした</button></div>';$b('.gd2').onclick=()=>{right();$b('.exb').innerHTML=ex}}}}}
-function right(){const{o,q,box}=A,t=o.t,$b=x=>box.querySelector(x);A.tries++;A.done=1;const first=A.tries==1;if(first)setRec(t,{vc:o.vi});beep('hit');if($b('.hnt'))$b('.hnt').remove();
+   else{lg('bad',`${n}/${q.pts.length}`);wrong(J(`${n} / ${q.pts.length} 書けたね。たりない ポイントを、ノートに 書きたそう。`,`写到了 ${n} / ${q.pts.length} 个。把缺的要点补写在本子上。`));$b('.exb').innerHTML=ex+'<div class="row"><button type="button" class="big gd2">書きたした</button></div>';$b('.gd2').onclick=()=>{right();$b('.exb').innerHTML=ex}}}}}
+function right(){const{o,q,box}=A,t=o.t,$b=x=>box.querySelector(x);A.tries++;A.done=1;lg('ok');const first=A.tries==1;if(first)setRec(t,{vc:o.vi});beep('hit');if($b('.hnt'))$b('.hnt').remove();
  let dmg=10,xp=0,ko=0;
  if(o.mode=='n'){const pv=o.i>0?rec(o.ls[o.i-1]):null;if(first&&pv&&pv.ok&&pv.first)dmg=20;setRec(t,{ok:1,first:first?1:0});xp=dmg;if(bst(o.s,o.lv).done){xp+=50;ko=1;dexAdd(o.mid)}}
  else{const r=rec(t);setRec(t,{rc:(r.rc||0)+(first?1:0),rvok:o.mode=='r'?1:r.rvok});xp=first?10:5;if(o.mode=='r')dmg=15}
@@ -1390,7 +1391,7 @@ function queue(app,c){if(!Z){const o=c.v&&S.q[c.v];Z=o&&o.l.every(t=>ITEMS[t])?{
  if(Z.k>=n){if(!Z.end){Z.end=1;if(c.v)delete S.q[c.v];c.end();save();if(n){dexAdd(c.id);gain(c.xp);beep('ko');toast(`${nm}を たおした！ +${c.xp} EXP`,1)}}
   $('.qa').innerHTML=`<div class="won"><p>${c.fin||X(J('ぜんぶ おわったよ！','全部做完了！'))}</p><div class="row"><button class="big" type="button" id="mnb">もくじへ</button></div></div>`;$('#mnb').onclick=()=>go('menu');return}
  const t=Z.l[Z.k];
- ask($('.qa'),{t,mode:'g',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;if(c.v&&Z.k<n){S.q[c.v]={l:Z.l,k:Z.k};save()}queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
+ ask($('.qa'),{t,mode:'g',c:c.v||'rv',vi:nextV(t),n:`${Z.k+1} / ${n}`,next:()=>{Z.k++;if(c.v&&Z.k<n){S.q[c.v]={l:Z.l,k:Z.k};save()}queue(app,c);window.scrollTo({top:$('#gm').getBoundingClientRect().top+scrollY-20,behavior:beh()})}})}
 
 const paceT=(n,sec,m,N)=>paceHTML(X,n,sec,m,N);
 /* ---------- mini test: one try, no hints, clock counts up ---------- */
@@ -1423,7 +1424,7 @@ function miniSelf(app,mn,s){const ix=mn.res.map((x,i)=>i).filter(i=>mItem(mn,s,i
  app.innerHTML=`${back()}<section class="card"><div class="ql">漢字の 答え合わせ</div><p class="gq">${X(J('紙の 字と 見くらべて、⭕か ❌を おそう。','和纸上的字对照，按 ⭕ 或 ❌。'))}</p>${ix.map(i=>{const{q}=mItem(mn,s,i);return`<div class="ks"><span class="n">${i+1}</span><span class="kq">${bj(q.q)}</span><span class="kj sm">${q.ans}</span><span class="kb"><button type="button" class="sb${mn.res[i]===1?' on':''}" data-i="${i}" data-r="1" aria-label="せいかい">⭕</button><button type="button" class="sb${mn.res[i]===0?' on':''}" data-i="${i}" data-r="0" aria-label="ちがった">❌</button></span><p class="kn">${X(q.e)}</p></div>`}).join('')}<div class="row"><button type="button" class="big" id="mok" ${mn.res.includes(-1)?'disabled':''}>結果を 見る ▶</button></div></section>`;
  $('#toMenu').onclick=()=>go('menu');app.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{mn.res[+b.dataset.i]=+b.dataset.r;save();const y=scrollY;render();window.scrollTo(0,y)});$('#mok').onclick=()=>miniDone(mn,s)}
 function miniDone(mn,s){let ok=0;mn.res.forEach((y,i)=>{const t=s.mini[i],r=rec(t);setRec(t,Object.assign({vc:mVar(t,mn.r)},y?{}:{tw:(r.tw||0)+1}));if(y)ok++});
- mn.done=1;mn.chk=0;mn.ok=ok;(S.mh[s.id]=S.mh[s.id]||[]).push({ok,sec:mn.sec});save();gain(20+ok*10);render();window.scrollTo(0,0)}
+ mn.done=1;mn.chk=0;mn.ok=ok;(S.mh[s.id]=S.mh[s.id]||[]).push({ok,sec:mn.sec});save();try{window.JLOG&&window.JLOG.mini('p',s.id,{r:mn.r,a:mn.a,o:mn.o,res:mn.res,ok,sec:mn.sec})}catch(e){}gain(20+ok*10);render();window.scrollTo(0,0)}
 function miniEnd(app,mn,s){const n=s.mini.length,ss=dayS(s.d),nx=s.sb=='s'&&!S.br[s.d]?['K'+s.d,'きゅうけいへ']:(()=>{const x=ss.find(x=>!full(x));return x?['S'+x.id,`${SB[x.sb][0]}へ`]:S.bs[s.d]?null:['B'+s.d,'さいごは 弱点BOSS！']})();
  app.innerHTML=`${back()}<section class="card"><div class="ql">${DN[s.d-1]} ${SB[s.sb][0]} ミニテスト 結果</div><p class="score"><b>${mn.ok}</b> / ${n}<small>⏱ ${mm(mn.sec)}</small></p>${s.sb=='k'?'':paceT(n,mn.sec,15,22)}<p>${mn.ok==n?X(J('全問正解！ すごい！','全部答对！太厉害了！')):X(J('まちがえた 問題は「まちがえた問題 ぜんぶもう一度」に 入ったよ。下で かいせつを 読もう。','做错的题已经放进「错题全部再练」。先看看下面的解说。'))}</p>
  ${s.mini.map((_,i)=>{const{t,q,ch}=mItem(mn,s,i),a=mn.a[i],y=mn.res[i],ans=q.k=='c'?q.ch[0]:q.k=='n'?q.ans+q.unit:q.ans,me=a===''?'空らん':q.k=='c'?ch[a].t:q.k=='n'?a:'';
@@ -1437,5 +1438,6 @@ render();
 })();
 
 </script>
-<!--pwa--><script>window.__WQ_H="bb07a4750dc70861";</script><script src="pwa.js" defer></script><!--/pwa--></body>
+<script src="jan-log.js" defer></script>
+<!--pwa--><script>window.__WQ_H="2f18573932658c5d";</script><script src="pwa.js" defer></script><!--/pwa--></body>
 </html>

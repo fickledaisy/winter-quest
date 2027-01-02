@@ -201,4 +201,5 @@ document.querySelector('#dex summary').textContent=`モンスター図鑑・怪�
 document.getElementById('dg').innerHTML=Object.keys(RS).map(k=>`<h3>${NM[k]}　${got(k).length} / ${Object.keys(RS[k]).length}</h3><div class="dg">${Object.keys(RS[k]).map(id=>{const m=RS[k][id],ok=!!(H.s[k]&&H.s[k].dex&&H.s[k].dex[id]);return `<div class="dc">${GMON.svg(m,64,ok?'':'sil')}<b>${ok?m.ja:'？？？'}</b>${ok?`<span>${m.zh}</span>`:''}</div>`}).join('')}</div>`).join('');
 }
 </script>
-<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=11;</script><script>window.__WQ_H="c60047519f519581";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>
+<script src="jan-log.js" defer></script>
+<!--pwa--><meta name="quest-home" content="1"><script>window.__PWA_N=11;</script><script>window.__WQ_H="cd39d5ca6cd7cc9d";</script><script src="pwa.js" defer></script><!--/pwa--></body></html>
